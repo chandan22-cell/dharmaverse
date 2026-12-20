@@ -1,0 +1,39 @@
+name: Daily Game Design Study
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # 10:00 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run daily game study script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: node scripts/daily-study.mjs
+
+      - name: Commit updated study log
+        run: |
+          if [ -n "$(git status --porcelain study/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add study/
+            git commit -m "chore(study): log daily game-design entry [skip ci]"
+            git push
+          else
+            echo "No study changes to commit."
+          fi
