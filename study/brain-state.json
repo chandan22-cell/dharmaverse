@@ -1,17 +1,21 @@
 {
-  "totalCycles": 1,
-  "nextTrackIndex": 1,
+  "totalCycles": 2,
+  "nextTrackIndex": 2,
   "trackPointers": {
     "game_design": 2,
-    "threejs_low_vram": 0,
+    "threejs_low_vram": 1,
     "canvas2d_combat": 0,
     "mythic_lore": 0
   },
-  "lastRun": "2026-12-20T06:24:08.681Z",
+  "lastRun": "2026-12-20T13:57:23.583Z",
   "lastSummary": {
     "game_design": {
       "topic": "Hollow Knight: Silksong (Crisp 2D combat feel, knockback, hitstop)",
       "updated": "2026-12-20 06:24 UTC"
+    },
+    "threejs_low_vram": {
+      "topic": "InstancedMesh and draw-call batching for ancient temple courtyards on 0.5 GB VRAM",
+      "updated": "2026-12-20 13:57 UTC"
     }
   }
 }

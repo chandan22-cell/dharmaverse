@@ -1,0 +1,33 @@
+# Three.js & Low-VRAM 3D
+
+Auto-updated by the 24/7 GitHub Cloud Brain (`cloud-brain-247.yml`).
+
+## 2026-12-20 13:57 UTC — InstancedMesh and draw-call batching for ancient temple courtyards on 0.5 GB VRAM (1/6)
+
+### 1. Core Insight
+When rendering ancient temple courtyards on integrated AMD Radeon GPUs with a strict 0.5 GB VRAM ceiling, traditional mesh duplication destroys performance via draw-call overhead. By replacing individual meshes with `THREE.InstancedMesh`, you can render thousands of repetitive architectural elements (pillars, stone tiles, lanterns) in a single draw call. This drastically reduces CPU-to-GPU state switching while keeping memory footprints minimal.
+
+### 2. Concrete Implementation Pattern
+Allocate a single shared geometry and material, then use a matrix array to position, scale, and rotate each instance dynamically via `setMatrixAt()`. Always flag the instance matrix attribute as dynamic (`usage = THREE.DynamicDrawUsage`) only if positions change per frame; otherwise, leave it static for maximum driver optimization.
+
+```typescript
+const geometry = new THREE.BoxGeometry(1, 4, 1);
+const material = new THREE.MeshStandardMaterial({ color: 0xd4af37 });
+const count = 500;
+
+const templePillars = new THREE.InstancedMesh(geometry, material, count);
+const matrix = new THREE.Matrix4();
+
+for (let i = 0; i < count; i++) {
+  matrix.setPosition(i * 3, 2, 0);
+  templePillars.setMatrixAt(i, matrix);
+}
+templePillars.instanceMatrix.needsUpdate = true;
+scene.add(templePillars);
+```
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Ticket DV-3D-042:** Refactor the Treta Yuga (Ramayana) Ayodhya courtyard asset loader to batch repetitive stone pillars and perimeter walls into a unified `THREE.InstancedMesh`, capping total draw calls under 15 for the entire environment.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Ticket YC-2D-019:** Implement a spatial grid-based rendering culling system for the Dvapara Yuga (Mahabharata) Hastinapura palace tilemap to ensure only visible background pillars are processed in the 2D canvas render loop.
