@@ -1,0 +1,26 @@
+{
+  "threejs_low_vram": [
+    "InstancedMesh and draw-call batching for ancient temple courtyards on 0.5 GB VRAM",
+    "Baked vertex ambient occlusion and lightweight fog depth instead of real-time shadows",
+    "Procedural PBR-lite canvas textures and mipmap budgeting in Three.js",
+    "Frustum culling, LOD rings, and DPR capping (max 1.5) for smooth 60 FPS on integrated GPUs",
+    "GPU-friendly particle pools for dust motes, embers, and energy auras",
+    "Efficient post-processing alternatives: bloom sprites and additive halo meshes"
+  ],
+  "canvas2d_combat": [
+    "Hitstop (impact freeze-frames) and micro camera shake curves for heavy strikes",
+    "Coyote time, input buffering, and crisp parry windows in top-down/2D boss fights",
+    "Readable enemy attack telegraphing using silhouette, hue shift, and wind-up timing",
+    "Web Audio API procedural foley: metallic clangs, bowstrings, and resonant dhol hits",
+    "Dynamic Phase II boss transitions with escalating attack cadence and visual aura",
+    "Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs"
+  ],
+  "mythic_lore": [
+    "Treta Yuga (Ramayana) ONLY: Kishkindha and Dandakaranya forest shrine geometry, lighting, and atmosphere",
+    "Treta Yuga (Ramayana) ONLY: Visual identity and readable combat roles of Shri Rama, Hanuman, and Lakshmana",
+    "Treta Yuga (Ramayana) ONLY: Indrajit illusion mechanics vs Ravana multi-phase arena pacing",
+    "Dvapara Yuga (Mahabharata) ONLY: Kurukshetra dawn-to-dusk lighting shifts and chariot arena silhouettes",
+    "Dvapara Yuga (Mahabharata) ONLY: Arjuna archery rhythm and Shri Krishna tactical buff telegraphing",
+    "Dvapara Yuga (Mahabharata) ONLY: Bhishma Pitamaha arrow-barrage defense vs Karna Suryaputra aura escalation"
+  ]
+}

@@ -1,8 +1,6 @@
 name: Daily Game Design Study
 
 on:
-  schedule:
-    - cron: "30 4 * * *" # 10:00 IST daily
   workflow_dispatch:
 
 permissions:

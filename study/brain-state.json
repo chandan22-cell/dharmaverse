@@ -1,0 +1,12 @@
+{
+  "totalCycles": 0,
+  "nextTrackIndex": 0,
+  "trackPointers": {
+    "game_design": 1,
+    "threejs_low_vram": 0,
+    "canvas2d_combat": 0,
+    "mythic_lore": 0
+  },
+  "lastRun": null,
+  "lastSummary": {}
+}
