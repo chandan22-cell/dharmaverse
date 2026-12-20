@@ -1,13 +1,13 @@
 {
-  "totalCycles": 3,
-  "nextTrackIndex": 3,
+  "totalCycles": 4,
+  "nextTrackIndex": 0,
   "trackPointers": {
     "game_design": 2,
     "threejs_low_vram": 1,
     "canvas2d_combat": 1,
-    "mythic_lore": 0
+    "mythic_lore": 1
   },
-  "lastRun": "2026-12-20T19:42:09.405Z",
+  "lastRun": "2026-12-20T22:57:38.660Z",
   "lastSummary": {
     "game_design": {
       "topic": "Hollow Knight: Silksong (Crisp 2D combat feel, knockback, hitstop)",
@@ -20,6 +20,10 @@
     "canvas2d_combat": {
       "topic": "Hitstop (impact freeze-frames) and micro camera shake curves for heavy strikes",
       "updated": "2026-12-20 19:42 UTC"
+    },
+    "mythic_lore": {
+      "topic": "Treta Yuga (Ramayana) ONLY: Kishkindha and Dandakaranya forest shrine geometry, lighting, and atmosphere",
+      "updated": "2026-12-20 22:57 UTC"
     }
   }
 }
