@@ -25,7 +25,7 @@ const idx = (Number(state.nextIndex) || 0) % queue.length;
 const gameTitle = queue[idx];
 const today = new Date().toISOString().slice(0, 10);
 const apiKey = process.env.GEMINI_API_KEY || "";
-const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 let entryBody = "";
 
