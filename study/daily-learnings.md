@@ -8,3 +8,35 @@ Each entry studies one title from `study/game-study-queue.txt` and extracts lega
 * **Signature Mechanic & Feel**
   * *Combat Loop:* Reactive spacing, stamina/resource management, and rhythmic punish windows following multi-hit boss combos.
   * *Pacing & Readability:* Extended wind-up animations (delayed tracking) paired with explosive Phase II velocity shifts to sub
+
+## 2026-12-20 06:24 UTC — Hollow Knight: Silksong (Crisp 2D combat feel, knockback, hitstop) (2/10)
+
+1. **Core Insight**
+*Hollow Knight: Silksong* achieves its legendary combat weight and readability through micro-pauses (hitstop), rigorous momentum conservation during knockback, and immediate state-canceling. For low-spec hardware (AMD Radeon 0.5GB VRAM, 7.4GB RAM), these deterministic frame-based feedback loops eliminate the need for heavy particle systems or complex physics engines to make hits feel visceral.
+
+2. **Concrete Implementation Pattern**
+Implement a centralized frame-freeze manager and a velocity-override state machine for entities:
+```typescript
+class CombatSystem {
+  private hitstopFrames: number = 0;
+
+  public triggerHitstop(durationFrames: number) {
+    this.hitstopFrames = Math.max(this.hitstopFrames, durationFrames);
+  }
+
+  public update(dt: number) {
+    if (this.hitstopFrames > 0) {
+      this.hitstopFrames--;
+      return; // Skip physics/animation updates, render static frame
+    }
+    // Proceed with normal frame update...
+  }
+}
+```
+For knockback, apply a decaying impulse vector directly to entity velocity, bypassing standard input-movement loops for a set duration.
+
+3. **Immediate Task for DharmaVerse (3D)**
+* **Ticket DV-HY-01:** Implement a lightweight Three.js hitstop manager that pauses skeletal animation mixers (`mixer.timeScale = 0`) and camera bob scripts for 4 frames upon heavy melee impacts (e.g., Gada strikes in Dvapara Yuga), ensuring zero overhead on the integrated AMD GPU.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+* **Ticket YC-SK-01:** Code a crisp 2D hitstop and directional knockback function in the HTML5 Canvas game loop, applying a 6-frame freeze and a 120px/s retreating velocity decay to enemy sprites upon taking a bow-string hit (Treta Yuga strict).

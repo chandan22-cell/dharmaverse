@@ -1,12 +1,17 @@
 {
-  "totalCycles": 0,
-  "nextTrackIndex": 0,
+  "totalCycles": 1,
+  "nextTrackIndex": 1,
   "trackPointers": {
-    "game_design": 1,
+    "game_design": 2,
     "threejs_low_vram": 0,
     "canvas2d_combat": 0,
     "mythic_lore": 0
   },
-  "lastRun": null,
-  "lastSummary": {}
+  "lastRun": "2026-12-20T06:24:08.681Z",
+  "lastSummary": {
+    "game_design": {
+      "topic": "Hollow Knight: Silksong (Crisp 2D combat feel, knockback, hitstop)",
+      "updated": "2026-12-20 06:24 UTC"
+    }
+  }
 }
