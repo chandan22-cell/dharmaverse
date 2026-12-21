@@ -31,3 +31,17 @@ scene.add(templePillars);
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Ticket YC-2D-019:** Implement a spatial grid-based rendering culling system for the Dvapara Yuga (Mahabharata) Hastinapura palace tilemap to ensure only visible background pillars are processed in the 2D canvas render loop.
+
+## 2026-12-21 11:23 UTC — Baked vertex ambient occlusion and lightweight fog depth instead of real-time shadows (2/6)
+
+1. **Core Insight**
+Real-time shadow maps and dynamic volumetric lighting destroy frame rates on integrated AMD Radeon GPUs with 0.5 GB VRAM. Pre-calculating ambient occlusion into vertex color attributes eliminates runtime shadow map calculations entirely while preserving directional depth cues. Combining this with a lightweight, camera-space exponential depth fog provides rich atmospheric perspective at zero additional GPU cost.
+
+2. **Concrete Implementation Pattern**
+Compute vertex AO in Blender or via a custom node script by raycasting local hemisphere occlusion per vertex and writing the scalar (0.0 to 1.0) into the geometry's `color` attribute (`BufferGeometry.setAttribute('color', ...)`). Ensure `Material.vertexColors = true` is set in Three.js. For fog, inject custom GLSL chunks into standard materials via `onBeforeCompile` to calculate exponential height-based fog directly in the fragment shader using `gl_FragCoord.z`.
+
+3. **Immediate Task for DharmaVerse (3D)**
+**Ticket DV-3D-AO-01:** Implement a shader snippet injector via `material.onBeforeCompile` for the Treta Yuga forest assets (e.g., Dandaka forest canopy) that multiplies diffuse lighting by the geometry's vertex color AO attribute and applies a lightweight exponential distance fog using camera depth.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+**Ticket YC-2D-BG-01:** Bake static pre-rendered ambient occlusion drop-shadow gradients directly into the Dvapara Yuga background tile sprite sheets for Hastinapura architecture, bypassing runtime canvas shadow operations.
