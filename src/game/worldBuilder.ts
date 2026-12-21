@@ -1,4 +1,12 @@
 import * as THREE from 'three';
+import {
+  applyBakedAoAndExpFog,
+  applyBakedAoToGroup,
+  bakeCanopyAO,
+  bakeTerrainAO,
+  DVAPARA_AO_FOG_PRESET,
+  TRETA_AO_FOG_PRESET,
+} from './lowVramShader';
 import { REALM_QUESTS } from './quests';
 import type { ProceduralTextures } from './textures';
 import type { BlockType, RealmId } from './types';
@@ -50,9 +58,11 @@ function makePalmTree(x: number, y: number, z: number, seed: number): THREE.Grou
     roughness: 0.72,
     side: THREE.DoubleSide,
   });
+  const leafGeo = new THREE.ConeGeometry(0.65, 3.6, 4);
+  bakeCanopyAO(leafGeo, 0.4, 1.0, 0.35);
   for (let i = 0; i < 6; i++) {
     const angle = (i / 6) * Math.PI * 2 + seed;
-    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.65, 3.6, 4), leafMat);
+    const leaf = new THREE.Mesh(leafGeo, leafMat);
     leaf.position.set(Math.cos(angle) * 1.4, 7.0, Math.sin(angle) * 1.4);
     leaf.rotation.z = Math.PI * 0.56;
     leaf.rotation.y = -angle;
@@ -260,7 +270,9 @@ function makeBanyanShrine(x: number, y: number, z: number, tex: ProceduralTextur
   }
 
   const canopyMat = new THREE.MeshStandardMaterial({ color: 0x2f753a, roughness: 0.82 });
-  const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(4.6, 1), canopyMat);
+  const crownGeo = new THREE.DodecahedronGeometry(4.6, 1);
+  bakeCanopyAO(crownGeo, 0.36, 1.0, 0.38);
+  const crown = new THREE.Mesh(crownGeo, canopyMat);
   crown.scale.set(1.25, 0.65, 1.25);
   crown.position.y = 7.5;
   crown.castShadow = true;
@@ -463,6 +475,7 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     const waterMesh = new THREE.Mesh(waterGeo, waterMat);
     waterMesh.position.y = -0.85;
     waterMesh.receiveShadow = true;
+    applyBakedAoAndExpFog(waterMat, TRETA_AO_FOG_PRESET, false);
     group.add(waterMesh);
 
     const southLand = new THREE.Mesh(
@@ -589,6 +602,9 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     lotusPad.position.set(0, -0.78, -1);
     group.add(lotusPad);
 
+    // Apply Treta Yuga (Ramayana) baked vertex AO + coastal exponential depth fog
+    applyBakedAoToGroup(group, TRETA_AO_FOG_PRESET, 0.48, waterMat);
+
     const instancedArmyCount = instancedArmies.reduce((sum, a) => sum + a.count, 0);
 
     return {
@@ -634,6 +650,7 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     posAttr.setY(i, getGroundHeight(vx, vz));
   }
   terrainGeo.computeVertexNormals();
+  bakeTerrainAO(terrainGeo, getGroundHeight, 3.0, 0.56, 1.0);
   const terrainMesh = new THREE.Mesh(
     terrainGeo,
     new THREE.MeshStandardMaterial({ map: textures.battleEarth, roughness: 0.94 }),
@@ -728,6 +745,9 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
   }
   starterBlocks.push({ x: -8, y: 1.0, z: 18, type: 'gold' });
   starterBlocks.push({ x: 8, y: 1.0, z: 18, type: 'gold' });
+
+  // Apply Dvapara Yuga (Mahabharata) baked vertex AO + Kurukshetra dawn exponential fog
+  applyBakedAoToGroup(group, DVAPARA_AO_FOG_PRESET, 0.48);
 
   const instancedArmyCount = instancedArmies.reduce((sum, a) => sum + a.count, 0);
 

@@ -182,8 +182,8 @@ export class DharmaVerseEngine {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Low-VRAM mode (DV-3D-AO-01): rely on baked vertex AO + exp height fog instead of 2048px shadow maps
+    this.renderer.shadowMap.enabled = false;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
 
@@ -195,15 +195,7 @@ export class DharmaVerseEngine {
 
     this.sunLight = new THREE.DirectionalLight(0xfff0c8, 2.2);
     this.sunLight.position.set(42, 68, 36);
-    this.sunLight.castShadow = true;
-    this.sunLight.shadow.mapSize.set(2048, 2048);
-    this.sunLight.shadow.camera.near = 10;
-    this.sunLight.shadow.camera.far = 210;
-    const sc = 72;
-    this.sunLight.shadow.camera.left = -sc;
-    this.sunLight.shadow.camera.right = sc;
-    this.sunLight.shadow.camera.top = sc;
-    this.sunLight.shadow.camera.bottom = -sc;
+    this.sunLight.castShadow = false;
     this.scene.add(this.sunLight);
 
     this.textures = createProceduralTextures();
