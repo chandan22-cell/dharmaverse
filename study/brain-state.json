@@ -1,17 +1,17 @@
 {
-  "totalCycles": 4,
-  "nextTrackIndex": 0,
+  "totalCycles": 5,
+  "nextTrackIndex": 1,
   "trackPointers": {
-    "game_design": 2,
+    "game_design": 3,
     "threejs_low_vram": 1,
     "canvas2d_combat": 1,
     "mythic_lore": 1
   },
-  "lastRun": "2026-12-20T22:57:38.660Z",
+  "lastRun": "2026-12-21T03:09:49.302Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Hollow Knight: Silksong (Crisp 2D combat feel, knockback, hitstop)",
-      "updated": "2026-12-20 06:24 UTC"
+      "topic": "Metaphor: ReFantazio (Bold stylized HUD framing, typography, transitions)",
+      "updated": "2026-12-21 03:09 UTC"
     },
     "threejs_low_vram": {
       "topic": "InstancedMesh and draw-call batching for ancient temple courtyards on 0.5 GB VRAM",

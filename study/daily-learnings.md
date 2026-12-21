@@ -40,3 +40,29 @@ For knockback, apply a decaying impulse vector directly to entity velocity, bypa
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 * **Ticket YC-SK-01:** Code a crisp 2D hitstop and directional knockback function in the HTML5 Canvas game loop, applying a 6-frame freeze and a 120px/s retreating velocity decay to enemy sprites upon taking a bow-string hit (Treta Yuga strict).
+
+## 2026-12-21 03:09 UTC — Metaphor: ReFantazio (Bold stylized HUD framing, typography, transitions) (3/10)
+
+### 1. Core Insight
+*Metaphor: ReFantazio* achieves its striking, high-impact aesthetic by treating UI as dimensional, paper-cutout architecture rather than flat overlays, utilizing jagged geometric framing and high-contrast typography. For low-VRAM AMD APU hardware (0.5 GB), we can replicate this dynamic, high-end stylized look entirely via CSS clip-paths, DOM layering, and lightweight canvas geometry, avoiding expensive post-processing shaders or heavy raster textures.
+
+### 2. Concrete Implementation Pattern
+Use CSS `clip-path: polygon(...)` combined with CSS custom properties to generate sharp, asymmetrical UI panels and frame corners without texture memory overhead. For smooth stylistic transitions, animate the polygon coordinates or apply a CSS step-function (`animation-timing-function: steps(4, end)`) to mimic the abrupt, stylish page-tear cuts of high-end JRPGs.
+
+```css
+.metaphor-panel {
+  background: var(--ui-ink-black);
+  color: var(--ui-parchment);
+  clip-path: polygon(0 0, 100% 5%, 95% 100%, 5% 95%);
+  transition: clip-path 0.15s steps(3, end);
+}
+.metaphor-panel:hover {
+  clip-path: polygon(2% 2%, 98% 0%, 100% 98%, 0% 100%);
+}
+```
+
+### 3. Immediate Task for DharmaVerse (3D)
+*   **Ticket DV-UI-042:** Implement a 3D HUD framing script in TypeScript that generates jagged, asymmetrical SVG-based borders for Treta Yuga (Ramayana) inventory screens, projecting them onto a screen-space orthographic HTML overlay layer to preserve the 0.5 GB VRAM budget.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+*   **Ticket YC-HUD-019:** Build a canvas-based dynamic typography renderer for Dvapara Yuga (Mahabharata) dialogue boxes that draws high-contrast, angular text backing plates using native `CanvasRenderingContext2D.clip()` paths instead of pre-rendered PNG assets.
