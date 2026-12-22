@@ -45,3 +45,29 @@ Compute vertex AO in Blender or via a custom node script by raycasting local hem
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 **Ticket YC-2D-BG-01:** Bake static pre-rendered ambient occlusion drop-shadow gradients directly into the Dvapara Yuga background tile sprite sheets for Hastinapura architecture, bypassing runtime canvas shadow operations.
+
+## 2026-12-22 21:11 UTC — Procedural PBR-lite canvas textures and mipmap budgeting in Three.js (3/6)
+
+1. **Core Insight**
+Procedural PBR-lite textures generated via HTML5 `OffscreenCanvas` bypass heavy disk asset loads while keeping VRAM consumption under strict control for integrated AMD GPUs. By manually generating base color and roughness maps into a single `Uint8Array` texture atlas and explicitly disabling full mipmaps for non-scrolling assets, we prevent texture memory bloat and eliminate memory thrashing.
+
+2. **Concrete Implementation Pattern**
+```typescript
+// Generate a low-VRAM 512x512 PBR-lite texture (RGB: Albedo, A: Roughness)
+const canvas = new OffscreenCanvas(512, 512);
+const ctx = canvas.getContext('2d')!;
+// Draw procedural noise/patterns
+ctx.fillStyle = '#222'; ctx.fillRect(0, 0, 512, 512);
+const imgData = ctx.getImageData(0, 0, 512, 512);
+
+const texture = new THREE.CanvasTexture(canvas as unknown as HTMLCanvasElement);
+texture.generateMipmaps = false; // Save 33% VRAM per texture
+texture.minFilter = THREE.LinearFilter; // Avoid mipmap generation cost
+texture.magFilter = THREE.LinearFilter;
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+**Ticket DV-3D-PBR-01:** Implement a procedural stone-texture generator using `OffscreenCanvas` for Treta Yuga temple pillars, packing roughness into the alpha channel to avoid loading separate map files on the 0.5 GB VRAM target.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+**Ticket YC-2D-CANVAS-01:** Optimize dynamic background tile rendering by reusing a single offscreen buffer context for the Dvapara Yuga palace floors, preventing garbage collection spikes during rapid scrolling.

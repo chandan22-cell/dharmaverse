@@ -1,21 +1,21 @@
 {
-  "totalCycles": 9,
-  "nextTrackIndex": 1,
+  "totalCycles": 10,
+  "nextTrackIndex": 2,
   "trackPointers": {
     "game_design": 4,
-    "threejs_low_vram": 2,
+    "threejs_low_vram": 3,
     "canvas2d_combat": 2,
     "mythic_lore": 2
   },
-  "lastRun": "2026-12-22T15:26:13.386Z",
+  "lastRun": "2026-12-22T21:11:00.770Z",
   "lastSummary": {
     "game_design": {
       "topic": "BioShock (Environmental storytelling, warm lighting contrast, arena mood)",
       "updated": "2026-12-22 15:26 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Baked vertex ambient occlusion and lightweight fog depth instead of real-time shadows",
-      "updated": "2026-12-21 11:23 UTC"
+      "topic": "Procedural PBR-lite canvas textures and mipmap budgeting in Three.js",
+      "updated": "2026-12-22 21:11 UTC"
     },
     "canvas2d_combat": {
       "topic": "Coyote time, input buffering, and crisp parry windows in top-down/2D boss fights",
