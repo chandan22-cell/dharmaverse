@@ -69,7 +69,24 @@ const prompt = [
 ].join("\n");
 
 const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-const res = await fetch(url, {
+async function fetchWithRetry(url, options, maxAttempts = 3) {
+  let lastErr = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const res = await fetch(url, options);
+    if (res.ok) return res;
+    const errText = await res.text();
+    if ((res.status === 429 || res.status === 503 || res.status === 500) && attempt < maxAttempts) {
+      const waitMs = attempt * 4000;
+      console.log(`Transient ${res.status}; retrying in ${waitMs / 1000}s (attempt ${attempt}/${maxAttempts})...`);
+      await new Promise((r) => setTimeout(r, waitMs));
+      lastErr = new Error(`Gemini API error ${res.status}: ${errText.slice(0, 300)}`);
+      continue;
+    }
+    throw new Error(`Gemini API error ${res.status}: ${errText.slice(0, 300)}`);
+  }
+  throw lastErr || new Error("Gemini API request failed after retries.");
+}
+const res = await fetchWithRetry(url, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
