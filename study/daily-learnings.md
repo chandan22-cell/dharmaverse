@@ -66,3 +66,8 @@ Use CSS `clip-path: polygon(...)` combined with CSS custom properties to generat
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 *   **Ticket YC-HUD-019:** Build a canvas-based dynamic typography renderer for Dvapara Yuga (Mahabharata) dialogue boxes that draws high-contrast, angular text backing plates using native `CanvasRenderingContext2D.clip()` paths instead of pre-rendered PNG assets.
+
+## 2026-12-22 15:26 UTC — BioShock (Environmental storytelling, warm lighting contrast, arena mood) (4/10)
+
+### 1. Core Insight
+BioShock’s atmospheric mastery relies on the psychological tension between warm, inviting light sources (neon signs, glowing hearths) and decayed, oppressive architecture. For low-end AMD integrated GPUs (0.5 GB VRAM), we achieve this mood without heavy dynamic lighting by baking environmental contrast
