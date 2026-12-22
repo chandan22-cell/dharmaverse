@@ -15,3 +15,8 @@ Use a custom vertex shader utilizing instanced matrices (`THREE.InstancedMesh`) 
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 *   **Ticket YC-TR-012:** Build a layered parallax canvas renderer for Dandakaranya forest shrines featuring a dense, scrolling silhouette canopy (1-bit alpha green tint) moving at 0.2x speed to create claustrophobic depth without impacting 60 FPS on low-spec hardware.
+
+## 2026-12-22 13:47 UTC — Treta Yuga (Ramayana) ONLY: Visual identity and readable combat roles of Shri Rama, Hanuman, and Lakshmana (2/6)
+
+1. **Core Insight**
+To maintain instant combat readability on budget integrated AMD hardware (0.5 GB VRAM), Treta Yuga character design must rely on exaggerated silhouette geometry and high-contrast primary color blocking rather than heavy normal maps or complex shaders. Shri Rama, Hanuman, and Lakshmana must be instantly distinguishable by posture, weapon profile, and celestial color palette alone. This minimizes pixel shader overhead while maximizing tactical clarity in real
