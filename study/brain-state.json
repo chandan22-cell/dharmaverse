@@ -1,13 +1,13 @@
 {
-  "totalCycles": 6,
-  "nextTrackIndex": 2,
+  "totalCycles": 7,
+  "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 3,
     "threejs_low_vram": 2,
-    "canvas2d_combat": 1,
+    "canvas2d_combat": 2,
     "mythic_lore": 1
   },
-  "lastRun": "2026-12-21T11:23:12.476Z",
+  "lastRun": "2026-12-22T04:53:18.663Z",
   "lastSummary": {
     "game_design": {
       "topic": "Metaphor: ReFantazio (Bold stylized HUD framing, typography, transitions)",
@@ -18,8 +18,8 @@
       "updated": "2026-12-21 11:23 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Hitstop (impact freeze-frames) and micro camera shake curves for heavy strikes",
-      "updated": "2026-12-20 19:42 UTC"
+      "topic": "Coyote time, input buffering, and crisp parry windows in top-down/2D boss fights",
+      "updated": "2026-12-22 04:53 UTC"
     },
     "mythic_lore": {
       "topic": "Treta Yuga (Ramayana) ONLY: Kishkindha and Dandakaranya forest shrine geometry, lighting, and atmosphere",

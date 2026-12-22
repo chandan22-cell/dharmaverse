@@ -54,3 +54,37 @@ class JuiceManager {
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 *   **Ticket YC-2D-SK1:** Integrate canvas transform-matrix shaking into the Treta Yuga combat pipeline. Apply the `JuiceManager` offset via `ctx.translate()` immediately before rendering the main tilemap and sprite layers during Rama's divine arrow impacts, and restore the identity matrix with `ctx.setTransform()` to prevent cumulative floating-point rendering drift.
+
+## 2026-12-22 04:53 UTC — Coyote time, input buffering, and crisp parry windows in top-down/2D boss fights (2/6)
+
+### 1. Core Insight
+Tight, responsive action combat relies on decoupling input state from strict frame execution via temporal buffers and grace periods. By tracking input requests for a short window before and after game-state validity (input buffering and coyote time), we eliminate frustrating drop-inputs on low-end hardware.
+
+### 2. Concrete Implementation Pattern
+Track inputs with frame-decrementing timers rather than instantaneous checks, and enforce precise millisecond-based action windows:
+```typescript
+class CombatBuffer {
+  private bufferWindow = 120; // ms (~7 frames at 60fps)
+  private attackBufferedUntil = 0;
+  private coyoteTimeUntil = 0;
+
+  public pressAttack() { this.attackBufferedUntil = performance.now() + this.bufferWindow; }
+  public setGrounded(isGrounded: boolean, lastGroundedTime: number) {
+    if (isGrounded) this.coyoteTimeUntil = performance.now() + 100;
+  }
+
+  public consumeAttack(canExecute: boolean): boolean {
+    if (canExecute && performance.now() < this.attackBufferedUntil) {
+      this.attackBufferedUntil = 0; // consume
+      return true;
+    }
+    return false;
+  }
+}
+```
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Ticket DV-3D-401:** Implement a 100ms input buffer for Dvapara Yuga melee combos using Three.js animation mixers, ensuring heavy mace swings (Bheema style) register fluidly despite potential micro-stutters on 0.5GB VRAM integrated GPUs.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Ticket YC-2D-208:** Build a precise 150ms parry-window state machine on the HTML5 Canvas for Treta Yuga boss encounters, pairing visual screen-flash juice with strict state validation to reward frame-accurate defense against Rama's adversaries.
