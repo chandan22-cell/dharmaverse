@@ -88,3 +88,42 @@ class CombatBuffer {
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Ticket YC-2D-208:** Build a precise 150ms parry-window state machine on the HTML5 Canvas for Treta Yuga boss encounters, pairing visual screen-flash juice with strict state validation to reward frame-accurate defense against Rama's adversaries.
+
+## 2026-12-23 04:02 UTC — Readable enemy attack telegraphing using silhouette, hue shift, and wind-up timing (3/6)
+
+1. **Core Insight**  
+To prevent visual clutter on integrated AMD Radeon GPUs (0.5 GB VRAM), enemy attack telegraphing must rely on high-contrast silhouette shifts and sharp timing rather than heavy particle effects. By splitting telegraphing into distinct phases—anticipation (wind-up), execution, and recovery—players can read and react to attacks at 60 FPS without straining memory or fill-rate.
+
+2. **Concrete Implementation Pattern**  
+Use a lightweight state machine combined with canvas composition operations to handle wind-up hue shifts and silhouette stroking with zero allocations during the render loop:
+```typescript
+class EnemyAttacker {
+  private state: 'IDLE' | 'WINDUP' | 'ATTACK' = 'IDLE';
+  private timer: number = 0;
+
+  update(dt: number) {
+    if (this.state === 'WINDUP') {
+      this.timer -= dt;
+      if (this.timer <= 0) this.state = 'ATTACK';
+    }
+  }
+
+  draw(ctx: CanvasRenderingContext2D, sprite: HTMLImageElement) {
+    if (this.state === 'WINDUP') {
+      // Draw silhouette flash or hue shift via globalCompositeOperation
+      ctx.save();
+      ctx.filter = 'brightness(200%) hue-rotate(90deg)';
+      ctx.drawImage(sprite, this.x, this.y);
+      ctx.restore();
+    } else {
+      ctx.drawImage(sprite, this.x, this.y);
+    }
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**  
+*Ticket DV-3D-88:* Implement a low-cost material flash for Dvapara Yuga bosses (e.g., Duryodhana) by swapping out the standard fragment shader uniform `uFlashIntensity` during the wind-up phase, avoiding runtime material instantiation to respect the 0.5 GB VRAM limit.
+
+4. **Immediate Task for Yuga Chronicles (2D)**  
+*Ticket YC-2D-41:* Add a 3-frame anticipation wind-up pose and an off-white silhouette outline to Treta Yuga spear-infantry sprites using cached `OffscreenCanvas` renders, ensuring zero per-frame canvas filter allocation.
