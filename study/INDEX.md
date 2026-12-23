@@ -1,13 +1,13 @@
 # DharmaVerse 24/7 Cloud Brain — Index
 
-- **Total Cloud Learning Cycles:** 12
+- **Total Cloud Learning Cycles:** 13
 - **Schedule:** Every 4 hours (`0 */4 * * *`, 6 cycles/day, 24/7 in GitHub Actions)
-- **Last Cycle:** 2026-12-23 15:21 UTC
-- **Next Track:** Game Design Queue
+- **Last Cycle:** 2026-12-23 20:58 UTC
+- **Next Track:** Three.js & Low-VRAM 3D
 
 | Track | Latest Topic | Updated | Log |
 | --- | --- | --- | --- |
-| Game Design Queue | BioShock (Environmental storytelling, warm lighting contrast, arena mood) | 2026-12-22 15:26 UTC | [daily-learnings.md](./daily-learnings.md) |
+| Game Design Queue | Forza Horizon 5 (Open-world speed feel, boost juice, landmark readability) | 2026-12-23 20:58 UTC | [daily-learnings.md](./daily-learnings.md) |
 | Three.js & Low-VRAM 3D | Procedural PBR-lite canvas textures and mipmap budgeting in Three.js | 2026-12-22 21:11 UTC | [knowledge/threejs-low-vram.md](./knowledge/threejs-low-vram.md) |
 | 2D Canvas Combat & Juice | Readable enemy attack telegraphing using silhouette, hue shift, and wind-up timing | 2026-12-23 04:02 UTC | [knowledge/canvas2d-combat.md](./knowledge/canvas2d-combat.md) |
 | Mythic Lore (Separated Yugas) | Treta Yuga (Ramayana) ONLY: Indrajit illusion mechanics vs Ravana multi-phase arena pacing | 2026-12-23 15:21 UTC | [knowledge/mythic-lore.md](./knowledge/mythic-lore.md) |

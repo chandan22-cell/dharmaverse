@@ -71,3 +71,31 @@ Use CSS `clip-path: polygon(...)` combined with CSS custom properties to generat
 
 ### 1. Core Insight
 BioShock’s atmospheric mastery relies on the psychological tension between warm, inviting light sources (neon signs, glowing hearths) and decayed, oppressive architecture. For low-end AMD integrated GPUs (0.5 GB VRAM), we achieve this mood without heavy dynamic lighting by baking environmental contrast
+
+## 2026-12-23 20:58 UTC — Forza Horizon 5 (Open-world speed feel, boost juice, landmark readability) (5/10)
+
+1. **Core Insight**
+Forza Horizon 5 achieves an intoxicating sense of speed and open-world readability through aggressive peripheral motion blur, dynamic camera field-of-view (FOV) stretching at high velocities, and high-contrast landmark lighting. On constrained hardware (0.5 GB VRAM), we can replicate this high-octane readability without heavy post-processing by using procedural camera FOV scaling tied to velocity and low-overhead artistic signposting.
+
+2. **Concrete Implementation Pattern**
+Implement a lightweight speed-juice loop that scales camera FOV and injects screen-space motion streaks via a simple canvas/shader overlay rather than full-screen post-processing blur passes:
+```typescript
+// Pseudo-code: Velocity-based FOV & Speed Lines
+class SpeedJuiceSystem {
+    private baseFOV: number = 60;
+    private maxFOVOffset: number = 15;
+
+    update(currentSpeed: number, maxSpeed: number, camera: THREE.PerspectiveCamera) {
+        const speedRatio = Math.min(currentSpeed / maxSpeed, 1.0);
+        // Smoothly stretch FOV based on speed to heighten kinetic feel
+        camera.fov = THREE.MathUtils.lerp(camera.fov, this.baseFOV + (this.maxFOVOffset * speedRatio), 0.1);
+        camera.updateProjectionMatrix();
+    }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+*   **Ticket DV-FH5-01:** Implement a dynamic chariot/vimana velocity FOV-stretch in Three.js + TypeScript, paired with high-emissive milestone pillars (Dvapara Yuga architecture only—e.g., Hastinapura border obelisks) that cut through atmospheric fog to maintain high-speed navigation readability for the player.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+*   **Ticket YC-FH5-01:** Build a 2D Canvas speed-line particle overlay that spawns at screen edges during high-speed forest dashes (Treta Yuga—Ayodhya/Dandaka forest trails), paired with high-contrast background parallax scrubbing to simulate open-world momentum without dropping below 60 FPS on low-end integrated graphics.
