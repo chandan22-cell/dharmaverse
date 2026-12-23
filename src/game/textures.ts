@@ -11,12 +11,26 @@ function makeCanvas(size = 256): [HTMLCanvasElement, CanvasRenderingContext2D] {
   return [canvas, ctx];
 }
 
-function finalize(canvas: HTMLCanvasElement, repeatX = 1, repeatY = 1): THREE.CanvasTexture {
+/**
+ * Finalizes a procedural CanvasTexture with low-VRAM mipmap budgeting (DV-3D-PBR-01).
+ * Disabling mipmaps saves ~33% GPU memory per texture and avoids upload-time mip generation
+ * on 0.5 GB integrated GPUs.
+ */
+function finalize(
+  canvas: HTMLCanvasElement,
+  repeatX = 1,
+  repeatY = 1,
+  generateMipmaps = false,
+): THREE.CanvasTexture {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeatX, repeatY);
+  tex.generateMipmaps = generateMipmaps;
+  tex.minFilter = generateMipmaps ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 1;
   tex.needsUpdate = true;
   return tex;
 }
