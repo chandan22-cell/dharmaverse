@@ -127,3 +127,35 @@ class EnemyAttacker {
 
 4. **Immediate Task for Yuga Chronicles (2D)**  
 *Ticket YC-2D-41:* Add a 3-frame anticipation wind-up pose and an off-white silhouette outline to Treta Yuga spear-infantry sprites using cached `OffscreenCanvas` renders, ensuring zero per-frame canvas filter allocation.
+
+## 2026-12-24 15:16 UTC — Web Audio API procedural foley: metallic clangs, bowstrings, and resonant dhol hits (4/6)
+
+1. **Core Insight**
+Procedural Web Audio eliminates disk I/O and asset bloat by synthesizing mechanical impacts, tensions, and resonant bodies directly in real-time. By chaining basic oscillators, noise nodes, and biquad filters, we achieve infinite acoustic variation with virtually zero memory footprint—ideal for low-spec integrated GPUs and constrained RAM.
+
+2. **Concrete Implementation Pattern**
+```javascript
+// Metallic Clang (Sword/Armor impact) via dual detuned square waves + highpass filter
+function playMetallicClang(ctx, dest, freq = 440) {
+    const now = ctx.currentTime;
+    const osc1 = ctx.createOscillator(); const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain(); const filter = ctx.createBiquadFilter();
+
+    osc1.type = 'square'; osc1.frequency.setValueAtTime(freq, now);
+    osc2.type = 'square'; osc2.frequency.setValueAtTime(freq * 1.005, now); // slight beat frequency
+
+    filter.type = 'highpass'; filter.frequency.setValueAtTime(800, now);
+
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+    osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(dest);
+    osc1.start(now); osc2.start(now); osc1.stop(now + 0.4); osc2.stop(now + 0.4);
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+*   **Ticket DV-AUD-01:** Implement a procedural bowstring tension and release sound generator for Treta Yuga ranged combat, combining a filtered white noise burst (friction) with a rapidly ascending sine sweep (pitch drop upon release) tied to the player's draw duration.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+*   **Ticket YC-AUD-01:** Implement a resonant procedural dhol hit for Dvapara Yuga battlefield melee impacts, utilizing a low-frequency sine oscillator pitch-dropped sharply from 180Hz to 60Hz layered with a short bandpass-filtered noise transient.
