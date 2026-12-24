@@ -180,7 +180,7 @@ export class DharmaVerseEngine {
     this.onHud = onHud;
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // DV-3D-DPR-01
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     // Low-VRAM mode (DV-3D-AO-01): rely on baked vertex AO + exp height fog instead of 2048px shadow maps
     this.renderer.shadowMap.enabled = false;
@@ -1684,6 +1684,7 @@ export class DharmaVerseEngine {
   private onResize = (): void => {
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   };
 
