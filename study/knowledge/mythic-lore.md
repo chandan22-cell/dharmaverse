@@ -62,3 +62,31 @@ class TretaEncounterManager {
 
 ### 4. **Immediate Task for Yuga Chronicles (2D)**
 * **Ticket YC-2D-441:** Build a canvas-based multi-phase state machine for Ravana's throne room arena, ensuring sprite sheets for Phase 1 (Minister advisors) and Phase 2 (Ten-headed manifestation) are explicitly garbage-collected via reference nulling during the interim screen wipe.
+
+## 2026-12-24 20:57 UTC — Dvapara Yuga (Mahabharata) ONLY: Kurukshetra dawn-to-dusk lighting shifts and chariot arena silhouettes (4/6)
+
+### 1. Core Insight
+Simulating the 18-day Kurukshetra war's passage of time requires dynamic, multi-stage lighting shifts that evoke an oppressive, blood-red dusk without choking integrated AMD Radeon VRAM. By shifting fog density and directional light color arrays over a fixed time-step cycle, we achieve dramatic battlefield atmosphere while keeping shader math lightweight. Silhouettes of chariot wheels and towering war standards against a high-contrast horizon maximize visual readability on low-spec hardware without expensive post-processing bloom.
+
+### 2. Concrete Implementation Pattern
+Implement a discrete phase-state machine for lighting instead of continuous costly calculations, updating uniforms every 30 frames:
+```typescript
+interface YugaLightPhase {
+  time: number; // 0.0 (Dawn) to 1.0 (Dusk)
+  sunColor: THREE.Color;
+  fogColor: THREE.Color;
+  fogDensity: number;
+}
+const dvaparaPhases: YugaLightPhase[] = [
+  { time: 0.0, sunColor: new THREE.Color(0xffaa77), fogColor: new THREE.Color(0x3a2520), fogDensity: 0.015 }, // Dawn
+  { time: 0.5, sunColor: new THREE.Color(0xffffff), fogColor: new THREE.Color(0x7a6b5d), fogDensity: 0.005 }, // Noon
+  { time: 1.0, sunColor: new THREE.Color(0xcc2200), fogColor: new THREE.Color(0x1a0505), fogDensity: 0.025 }  // Blood Dusk
+];
+```
+For 2D silhouettes, draw simplified vector paths of Rathas (chariots) and elephants directly to an offscreen canvas composite layer using `globalCompositeOperation = 'source-over'` against a gradient skybox.
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Ticket DV-DY-041:** Implement the Dvapara Yuga Kurukshetra directional light and fog transition manager in TypeScript, binding sun elevation to a 5-minute full-day cycle that strictly excludes Treta Yuga assets (no solar-flare arrows or aerial vimanas). Optimize for 0.5 GB VRAM by disabling real-time shadow maps on secondary soldiers, baking shadows solely for central chariot arenas.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Ticket YC-DY-023:** Build the Canvas background rendering loop for the Kurukshetra dusk phase, featuring layered parallax silhouette scrolling of Arjuna's chariot (*Nandi-ghosha*) and Karna's chariot against a shifting crimson-to-black gradient sky, avoiding any cross-Yuga contamination (no mention of Pushpaka Vimana or golden deer).
