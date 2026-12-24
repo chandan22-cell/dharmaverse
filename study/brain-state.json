@@ -1,21 +1,21 @@
 {
-  "totalCycles": 13,
-  "nextTrackIndex": 1,
+  "totalCycles": 14,
+  "nextTrackIndex": 2,
   "trackPointers": {
     "game_design": 5,
-    "threejs_low_vram": 3,
+    "threejs_low_vram": 4,
     "canvas2d_combat": 3,
     "mythic_lore": 3
   },
-  "lastRun": "2026-12-23T20:58:57.481Z",
+  "lastRun": "2026-12-24T04:09:24.086Z",
   "lastSummary": {
     "game_design": {
       "topic": "Forza Horizon 5 (Open-world speed feel, boost juice, landmark readability)",
       "updated": "2026-12-23 20:58 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Procedural PBR-lite canvas textures and mipmap budgeting in Three.js",
-      "updated": "2026-12-22 21:11 UTC"
+      "topic": "Frustum culling, LOD rings, and DPR capping (max 1.5) for smooth 60 FPS on integrated GPUs",
+      "updated": "2026-12-24 04:09 UTC"
     },
     "canvas2d_combat": {
       "topic": "Readable enemy attack telegraphing using silhouette, hue shift, and wind-up timing",

@@ -71,3 +71,50 @@ texture.magFilter = THREE.LinearFilter;
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 **Ticket YC-2D-CANVAS-01:** Optimize dynamic background tile rendering by reusing a single offscreen buffer context for the Dvapara Yuga palace floors, preventing garbage collection spikes during rapid scrolling.
+
+## 2026-12-24 04:09 UTC — Frustum culling, LOD rings, and DPR capping (max 1.5) for smooth 60 FPS on integrated GPUs (4/6)
+
+1. **Core Insight**
+Integrated AMD Radeon GPUs with 0.5 GB VRAM collapse under high fill rates and unculled draw calls. Capping the Device Pixel Ratio (DPR) to 1.5 prevents internal resolution scaling from choking the memory bus, while dynamic frustum culling and distance-based LOD rings restrict active vertex processing to what is strictly visible to the player.
+
+2. **Concrete Implementation Pattern**
+```typescript
+// DPR & Frustum/LOD setup for low-VRAM 3D
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+// Per-frame LOD ring and frustum culling update loop
+const frustum = new THREE.Frustum();
+const cameraMatrix = new THREE.Matrix4();
+
+function updateSceneCulling(camera: THREE.PerspectiveCamera, objects: THREE.Object3D[]) {
+    camera.updateMatrixWorld();
+    cameraMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    frustum.setFromProjectionMatrix(cameraMatrix);
+
+    for (let i = 0, l = objects.length; i < l; i++) {
+        const obj = objects[i];
+        // 1. Frustum Culling
+        if (obj.geometry && !frustum.intersectsObject(obj)) {
+            obj.visible = false;
+            continue;
+        }
+        
+        // 2. Distance LOD Ring
+        const dist = camera.position.distanceTo(obj.position);
+        obj.visible = true;
+        if (dist > 100) {
+            obj.userData.setLOD(2); // Low poly / Imposter
+        } else if (dist > 50) {
+            obj.userData.setLOD(1); // Medium poly
+        } else {
+            obj.userData.setLOD(0); // High detail (Treta Yuga asset)
+        }
+    }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a distance-based geometry LOD switcher for the Dandaka Forest asset pack (Treta Yuga), swapping high-poly Sal tree meshes for billboard imposters when distance exceeds 60 units, integrated with the main render loop.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+*Not applicable to this 3D track.* (Reserved for future 2D canvas optimization topics like dirty-rectangle rendering or layer caching for Dvapara Yuga battlefields).
