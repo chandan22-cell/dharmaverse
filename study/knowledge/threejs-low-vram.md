@@ -118,3 +118,57 @@ Implement a distance-based geometry LOD switcher for the Dandaka Forest asset pa
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 *Not applicable to this 3D track.* (Reserved for future 2D canvas optimization topics like dirty-rectangle rendering or layer caching for Dvapara Yuga battlefields).
+
+## 2026-12-25 11:14 UTC — GPU-friendly particle pools for dust motes, embers, and energy auras (5/6)
+
+### 1. Core Insight
+To prevent garbage collection stutters and VRAM exhaustion on an integrated AMD Radeon GPU (0.5 GB VRAM), avoid instantiating dynamic particle objects during runtime. Instead, allocate a single `THREE.InstancedBufferGeometry` paired with a custom or basic `THREE.ShaderMaterial`, and update particle positions via a CPU-driven Float32Array recycling loop.
+
+### 2. Concrete Implementation Pattern
+Use a flat Float32Array buffer for position/lifetime tracking and push updates directly to an `InstancedBufferAttribute` with `dynamicUsage = true`. Wrap recycling logic in a tight, loop-based particle manager:
+
+```ts
+class ParticlePool {
+  private count: number;
+  private positions: Float32Array;
+  private lifetimes: Float32Array;
+  private mesh: THREE.InstancedMesh;
+
+  constructor(count: number, geometry: THREE.BufferGeometry, material: THREE.Material) {
+    this.count = count;
+    this.positions = new Float32Array(count * 3);
+    this.lifetimes = new Float32Array(count * 2); // [currentLife, maxLife]
+    
+    const instGeom = new THREE.InstancedBufferGeometry();
+    // Copy attributes from base geometry...
+    this.mesh = new THREE.InstancedMesh(instGeom, material, count);
+    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  }
+
+  public update(delta: number) {
+    const matrix = new THREE.Matrix4();
+    for (let i = 0; i < this.count; i++) {
+      this.lifetimes[i * 2] += delta;
+      if (this.lifetimes[i * 2] >= this.lifetimes[i * 2 + 1]) {
+        // Reset particle to emitter origin
+        this.positions[i * 3] = 0; // x
+        this.positions[i * 3 + 1] = 0; // y
+        this.positions[i * 3 + 2] = 0; // z
+        this.lifetimes[i * 2] = 0;
+      } else {
+        // Apply velocity vector
+        this.positions[i * 3 + 1] += delta * 1.5; 
+      }
+      matrix.setPosition(this.positions[i*3], this.positions[i*3+1], this.positions[i*3+2]);
+      this.mesh.setMatrixAt(i, matrix);
+    }
+    this.mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+```
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Ticket DV-PART-01:** Implement a low-VRAM `InstancedMesh` dust mote and golden ember pool for the Dandaka Forest scene (Treta Yuga), capping total active particles at 500 to maintain 60 FPS on the target AMD Radeon integrated GPU. 
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Ticket YC-PART-01:** Build a pooled object array for Dvapara Yuga energy-aura sparks using an offscreen canvas or typed-array coordinate tracker, ensuring zero runtime object allocation during intense Kurukshetra battlefield spell effects.
