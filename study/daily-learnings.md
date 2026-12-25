@@ -99,3 +99,37 @@ class SpeedJuiceSystem {
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 *   **Ticket YC-FH5-01:** Build a 2D Canvas speed-line particle overlay that spawns at screen edges during high-speed forest dashes (Treta Yuga—Ayodhya/Dandaka forest trails), paired with high-contrast background parallax scrubbing to simulate open-world momentum without dropping below 60 FPS on low-end integrated graphics.
+
+## 2026-12-25 03:53 UTC — The Outer Worlds 2 (Branching moral choices and faction consequences) (6/10)
+
+1. **Core Insight**
+Branching moral choices require a deterministic state matrix rather than fragile narrative flags to prevent cross-Yuga contamination and memory bloat. By tracking faction alignment as lightweight bitwise flags or a bounded integer array, indie web games can evaluate complex moral consequences instantly without heavy database lookups. This approach keeps state persistence within local storage limits while respecting strict historical-mythological boundaries.
+
+2. **Concrete Implementation Pattern**
+```typescript
+// Lightweight Faction & Moral State Matrix (Fits within 7.4 GB RAM / 0.5 GB VRAM constraints)
+const enum FactionAlignment {
+  NEUTRAL = 0,
+  KOSHALA_LOYALIST = 1 << 0, // Treta Yuga only
+  LANKA_INFILTRATOR = 1 << 1, // Treta Yuga only
+  HASTINAPUR_STATE = 1 << 2, // Dvapara Yuga only
+  INDRAprastha_REBEL = 1 << 3 // Dvapara Yuga only
+}
+
+class MoralChoiceEngine {
+  private playerState: number = FactionAlignment.NEUTRAL;
+
+  public makeChoice(choiceMask: number, yugaLock: 'TRETA' | 'DVAPARA', targetYuga: 'TRETA' | 'DVAPARA'): void {
+    if (yugaLock !== targetYuga) {
+      throw new Error(`Yuga Violation: Cannot apply choice from ${targetYuga} to ${yugaLock} timeline.`);
+    }
+    this.playerState |= choiceMask;
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+* **Ticket DV-3D-409**: Implement a localized `TretaFactionManager` in TypeScript that restricts diplomatic standing updates exclusively to Ayodhya-centric entities, ensuring zero variable leakage into Dvapara Yuga contexts during Three.js scene transitions.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+* **Ticket YC-2D-214**: Build a lightweight JSON-backed consequence ledger on the HTML5 Canvas UI that renders moral alignment shifts for Hastinapur nobility without spawning heavy DOM elements or exceeding integrated AMD Radeon memory budgets.
