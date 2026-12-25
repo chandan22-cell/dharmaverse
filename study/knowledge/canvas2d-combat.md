@@ -159,3 +159,41 @@ function playMetallicClang(ctx, dest, freq = 440) {
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 *   **Ticket YC-AUD-01:** Implement a resonant procedural dhol hit for Dvapara Yuga battlefield melee impacts, utilizing a low-frequency sine oscillator pitch-dropped sharply from 180Hz to 60Hz layered with a short bandpass-filtered noise transient.
+
+## 2026-12-25 18:05 UTC — Dynamic Phase II boss transitions with escalating attack cadence and visual aura (5/6)
+
+### 1. **Core Insight**
+Dynamic boss transitions must synchronize state changes across rendering, game logic, and audio without dropping frames on low-VRAM hardware. By utilizing a lightweight pixel/particle threshold toggle combined with flat-array state pooling, we maintain a locked 60 FPS while radically shifting the boss's attack cadence and visual aura.
+
+### 2. **Concrete Implementation Pattern**
+Drive phase switches using a deterministic integer state machine checking health percentages inside the main update loop, avoiding heavy object allocations during transitions:
+
+```typescript
+class BossPhaseController {
+  private phase: number = 1;
+  private auraHue: number = 0;
+
+  public update(hpRatio: number, dt: number) {
+    if (hpRatio <= 0.5 && this.phase === 1) {
+      this.phase = 2;
+      this.triggerPhaseTwoTransition();
+    }
+    
+    // Low-overhead continuous visual update
+    if (this.phase === 2) {
+      this.auraHue = (this.auraHue + dt * 120) % 360; // Fast color cycle
+    }
+  }
+
+  private triggerPhaseTwoTransition() {
+    // Modify attack cadence globally via multiplier
+    globalAttackInterval *= 0.6; 
+  }
+}
+```
+
+### 3. **Immediate Task for DharmaVerse (3D)**
+* **Ticket DV-3D-88:** Implement Phase II Ravana multi-arm glowing aura shader toggle in Three.js without adding new draw calls, using a uniform boolean switch on the existing body material to avoid VRAM allocation spikes on integrated AMD GPUs.
+
+### 4. **Immediate Task for Yuga Chronicles (2D)**
+* **Ticket YC-2D-88:** Build canvas-based screen-space particle burst and canvas global composite operation (`lighter`) flash for Duryodhana's Phase II Dvapara Yuga enrage transition, utilizing a pre-pooled array of 50 static particles to prevent garbage collection stutter.
