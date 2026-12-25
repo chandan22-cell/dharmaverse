@@ -90,3 +90,27 @@ For 2D silhouettes, draw simplified vector paths of Rathas (chariots) and elepha
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Ticket YC-DY-023:** Build the Canvas background rendering loop for the Kurukshetra dusk phase, featuring layered parallax silhouette scrolling of Arjuna's chariot (*Nandi-ghosha*) and Karna's chariot against a shifting crimson-to-black gradient sky, avoiding any cross-Yuga contamination (no mention of Pushpaka Vimana or golden deer).
+
+## 2026-12-25 23:38 UTC — Dvapara Yuga (Mahabharata) ONLY: Arjuna archery rhythm and Shri Krishna tactical buff telegraphing (5/6)
+
+1. **Core Insight**
+Dvapara Yuga tactical mechanics rely on balancing precise player input (Arjuna's archer rhythm) with predictable environmental information (Krishna's battlefield buffs). By driving telegraph systems via deterministic state math rather than heavy particle particles, we preserve performance on 0.5GB VRAM AMD iGPUs. Synchronizing audio beat windows with shader-based glow loops eliminates visual stutter during heavy tactical encounters.
+
+2. **Concrete Implementation Pattern**
+Use a shared float-uniform or CSS custom property driven by an exact clock ticker (`performance.now()`) to sync rhythm windows and telegraph pulses. For cooldowns and rhythm windows, pass integer frame counts to avoid floating-point drift across varying refresh rates.
+```typescript
+class DvaparaRhythmSync {
+  private beatIntervalMs: number = 500; // e.g., 120 BPM tactical pulse
+  public getTelegraphAlpha(now: number): number {
+    const progress = (now % this.beatIntervalMs) / this.beatIntervalMs;
+    // Triangle wave pulse for smooth visual telegraphing (0 to 1 and back)
+    return progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+* **Ticket DV-3D-042:** Implement `ArjunaBowDrawSystem.ts` using Three.js instanced meshes for multi-arrow volleys (e.g., *Indra'astra*) to minimize draw calls. Integrate `DvaparaRhythmSync` to scale an inner reticle ring shader uniform, rewarding timed release inputs with critical hit flags while keeping GPU memory footprint under 50MB.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+* **Ticket YC-2D-019:** Build `KrishnaTacticalTelegraph.ts` on the HTML5 Canvas 2D context using cached offscreen canvases for tactical aura sprites. Render directional grid line pulses using integer-snapped `ctx.strokeRect` calls around targeted units to keep CPU draw overhead minimal for integrated graphics.
