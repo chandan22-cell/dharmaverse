@@ -172,3 +172,29 @@ class ParticlePool {
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Ticket YC-PART-01:** Build a pooled object array for Dvapara Yuga energy-aura sparks using an offscreen canvas or typed-array coordinate tracker, ensuring zero runtime object allocation during intense Kurukshetra battlefield spell effects.
+
+## 2026-12-26 04:14 UTC — Efficient post-processing alternatives: bloom sprites and additive halo meshes (6/6)
+
+1. **Core Insight**
+Full-screen post-processing bloom passes are too heavy for an AMD Radeon integrated GPU with 0.5 GB VRAM, as they require multiple frame-buffer allocations and downscale/upscale loops. Instead, lightweight glow effects can be achieved using additive-blending billboard sprites or semi-transparent halo meshes placed directly in the 3D scene. This bypasses render targets entirely, preserving frame rate while maintaining a mythic, divine luminescence for celestial weapons or deities.
+
+2. **Concrete Implementation Pattern**
+Create a reusable glowing halo using a standard `SpriteMaterial` or a flat plane with `AdditiveBlending` and depth testing enabled:
+```ts
+const haloMat = new THREE.SpriteMaterial({
+  map: glowTexture,
+  color: 0xffd700, // Divine gold
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  transparent: true
+});
+const haloSprite = new THREE.Sprite(haloMat);
+haloSprite.scale.set(3.5, 3.5, 1);
+targetMesh.add(haloSprite); // Attach directly to weapon or character object
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Add a lightweight additive sprite glow to the Dvapara Yuga divine weapons pool in `src/game/worldBuilder.ts` to signify celestial energy without adding render passes.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement an off-screen canvas radial gradient pre-render cache for projectile glows in the Treta Yuga battle scenes to avoid heavy runtime arc/shadow blur calls on the 2D context.

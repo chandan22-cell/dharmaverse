@@ -1,21 +1,21 @@
 {
-  "totalCycles": 21,
-  "nextTrackIndex": 1,
+  "totalCycles": 22,
+  "nextTrackIndex": 2,
   "trackPointers": {
     "game_design": 7,
-    "threejs_low_vram": 5,
+    "threejs_low_vram": 0,
     "canvas2d_combat": 5,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-26T03:51:44.552Z",
+  "lastRun": "2026-12-26T04:14:51.097Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "GPU-friendly particle pools for dust motes, embers, and energy auras",
-      "updated": "2026-12-25 11:14 UTC"
+      "topic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
+      "updated": "2026-12-26 04:14 UTC"
     },
     "canvas2d_combat": {
       "topic": "Dynamic Phase II boss transitions with escalating attack cadence and visual aura",
@@ -25,5 +25,11 @@
       "topic": "Dvapara Yuga (Mahabharata) ONLY: Arjuna archery rhythm and Shri Krishna tactical buff telegraphing",
       "updated": "2026-12-25 23:38 UTC"
     }
+  },
+  "queueStats": {
+    "curiosityPending": 2,
+    "curiosityTotal": 2,
+    "ticketsPending": 1,
+    "ticketsTotal": 1
   }
 }

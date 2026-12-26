@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tkt-0fd510a3",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Attach lightweight additive glow sprite to Dvapara Yuga weapons",
+    "description": "In src/game/worldBuilder.ts, create a helper function that generates an additive blend sprite with a canvas-drawn radial gradient texture and attaches it as a child to Dvapara Yuga weapon entities.",
+    "acceptanceCheck": "Weapon entities display a soft additive glow without creating EffectComposer passes, and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T04:14:51.097Z"
+  }
+]
