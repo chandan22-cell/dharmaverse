@@ -1,29 +1,47 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  addCuriosityItem,
+  addImplementationTicket,
+  checkYugaSeparation,
+  extractBrainJson,
+  fetchWithRetry,
+  listSrcFiles,
+  pickNextCuriosity,
+  readJsonArray,
+  writeJson
+} from "./cloud-brain-lib.mjs";
 
 const root = process.cwd();
-const queueFile = path.join(root, "study", "game-study-queue.txt");
-const topicsFile = path.join(root, "study", "brain-topics.json");
-const stateFile = path.join(root, "study", "brain-state.json");
-const indexFile = path.join(root, "study", "INDEX.md");
-const knowledgeDir = path.join(root, "study", "knowledge");
+const studyDir = path.join(root, "study");
+const queueFile = path.join(studyDir, "game-study-queue.txt");
+const topicsFile = path.join(studyDir, "brain-topics.json");
+const stateFile = path.join(studyDir, "brain-state.json");
+const indexFile = path.join(studyDir, "INDEX.md");
+const curiosityFile = path.join(studyDir, "curiosity-queue.json");
+const implQueueFile = path.join(studyDir, "implementation-queue.json");
+const knowledgeDir = path.join(studyDir, "knowledge");
 
 fs.mkdirSync(knowledgeDir, { recursive: true });
 
 const TRACKS = [
-  { id: "game_design", label: "Game Design Queue", outFile: path.join(root, "study", "daily-learnings.md") },
+  { id: "game_design", label: "Game Design Queue", outFile: path.join(studyDir, "daily-learnings.md") },
   { id: "threejs_low_vram", label: "Three.js & Low-VRAM 3D", outFile: path.join(knowledgeDir, "threejs-low-vram.md") },
   { id: "canvas2d_combat", label: "2D Canvas Combat & Juice", outFile: path.join(knowledgeDir, "canvas2d-combat.md") },
   { id: "mythic_lore", label: "Mythic Lore (Separated Yugas)", outFile: path.join(knowledgeDir, "mythic-lore.md") }
 ];
 
-const gameQueue = fs
-  .readFileSync(queueFile, "utf8")
-  .split(/\r?\n/)
-  .map((l) => l.trim())
-  .filter((l) => l && !l.startsWith("#"));
+const trackById = new Map(TRACKS.map((t, i) => [t.id, { track: t, idx: i }]));
 
-const topics = JSON.parse(fs.readFileSync(topicsFile, "utf8"));
+const gameQueue = fs.existsSync(queueFile)
+  ? fs
+      .readFileSync(queueFile, "utf8")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith("#"))
+  : [];
+
+const topics = fs.existsSync(topicsFile) ? JSON.parse(fs.readFileSync(topicsFile, "utf8")) : {};
 const state = fs.existsSync(stateFile)
   ? JSON.parse(fs.readFileSync(stateFile, "utf8"))
   : {
@@ -34,18 +52,9 @@ const state = fs.existsSync(stateFile)
       lastSummary: {}
     };
 
-const trackIdx = (Number(state.nextTrackIndex) || 0) % TRACKS.length;
-const track = TRACKS[trackIdx];
-const list = track.id === "game_design" ? gameQueue : (topics[track.id] || []);
-if (list.length === 0) {
-  console.log(`No topics for track ${track.id}.`);
-  process.exit(0);
-}
+let curiosityQueue = readJsonArray(curiosityFile);
+let implQueue = readJsonArray(implQueueFile);
 
-const ptr = (Number(state.trackPointers?.[track.id]) || 0) % list.length;
-const topic = list[ptr];
-const now = new Date();
-const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 const apiKey = process.env.GEMINI_API_KEY || "";
 const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
@@ -54,74 +63,190 @@ if (!apiKey) {
   process.exit(0);
 }
 
+// Pick highest-priority pending curiosity item, skipping any that fail Yuga separation.
+let activeCuriosity = null;
+while (true) {
+  const candidate = pickNextCuriosity(curiosityQueue);
+  if (!candidate) break;
+  const guard = checkYugaSeparation(candidate.topic);
+  if (!guard.ok) {
+    candidate.status = "rejected";
+    candidate.rejectedReason = guard.reason;
+    continue;
+  }
+  activeCuriosity = candidate;
+  break;
+}
+
+let trackIdx;
+let track;
+let topic;
+let depth;
+let progressLabel;
+let usedFallback = false;
+let fallbackPtr = 0;
+let fallbackListLen = 0;
+
+if (activeCuriosity) {
+  const entry = trackById.get(activeCuriosity.track) || { track: TRACKS[0], idx: 0 };
+  track = entry.track;
+  trackIdx = entry.idx;
+  topic = activeCuriosity.topic;
+  depth = Number(activeCuriosity.depth) || 1;
+  progressLabel = `curiosity d${depth} p${activeCuriosity.priority}`;
+} else {
+  usedFallback = true;
+  trackIdx = (Number(state.nextTrackIndex) || 0) % TRACKS.length;
+  track = TRACKS[trackIdx];
+  const list = track.id === "game_design" ? gameQueue : (topics[track.id] || []);
+  if (list.length === 0) {
+    console.log(`No topics for track ${track.id}.`);
+    process.exit(0);
+  }
+  fallbackPtr = (Number(state.trackPointers?.[track.id]) || 0) % list.length;
+  fallbackListLen = list.length;
+  topic = list[fallbackPtr];
+  depth = 1;
+  progressLabel = `${fallbackPtr + 1}/${list.length}`;
+}
+
+const topicGuard = checkYugaSeparation(topic);
+if (!topicGuard.ok) {
+  console.log(`Skipped topic violating Yuga separation: ${topicGuard.reason}`);
+  writeJson(curiosityFile, curiosityQueue);
+  process.exit(0);
+}
+
+const srcFiles = listSrcFiles(root);
+const now = new Date();
+const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+
 const prompt = [
-  `You are the 24/7 cloud R&D brain for two indie web games: DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
+  `You are the 24/7 cloud R&D brain for DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
   `Hard rule: Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) strictly separated. Never mix characters, weapons, or storylines across the two Yugas.`,
   `Target PC constraint: integrated AMD Radeon GPU (0.5 GB VRAM), 7.4 GB RAM — prefer lightweight, practical techniques.`,
-  `Current track: ${track.label}`,
+  `Current track: ${track.label} (${track.id})`,
   `Current topic: ${topic}`,
+  `Depth: ${depth}`,
+  `Available single-file DharmaVerse src/ targets: ${srcFiles.join(", ")}`,
   "",
   "Write a crisp, high-signal Markdown study note with exactly these 4 sections:",
   "1. **Core Insight** (2-3 sentences, practical engineering or design principle)",
   "2. **Concrete Implementation Pattern** (short actionable technique or pseudo-code concept)",
   "3. **Immediate Task for DharmaVerse (3D)** (1 concrete ticket)",
-  "4. **Immediate Task for Yuga Chronicles (2D)** (1 concrete ticket)"
+  "4. **Immediate Task for Yuga Chronicles (2D)** (1 concrete ticket)",
+  "",
+  "Then append ONE fenced block tagged ```brain-json containing valid JSON with:",
+  "- `followUps`: 2 to 3 deeper follow-up questions to explore next (each `{ \"track\": one of game_design|threejs_low_vram|canvas2d_combat|mythic_lore, \"topic\": string, \"priority\": integer 1-100 }`). For mythic_lore topics, explicitly stay in ONE Yuga only.",
+  "- `ticket`: at most 1 small, safe, single-file DharmaVerse src/ engineering ticket (or `null` if none fits this topic). Shape: `{ \"targetFile\": exact path from the available src/ list, \"title\": short imperative title, \"description\": concrete low-VRAM-safe edit, \"acceptanceCheck\": verifiable check + npx tsc --noEmit && npm run build }`.",
+  "Example:",
+  "```brain-json",
+  JSON.stringify({
+    followUps: [
+      { track: track.id, topic: "Specific deeper follow-up question here", priority: 70 }
+    ],
+    ticket: null
+  }),
+  "```"
 ].join("\n");
 
 const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-async function fetchWithRetry(url, options, maxAttempts = 3) {
-  let lastErr = null;
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const res = await fetch(url, options);
-    if (res.ok) return res;
-    const errText = await res.text();
-    if ((res.status === 429 || res.status === 503 || res.status === 500) && attempt < maxAttempts) {
-      const waitMs = attempt * 4000;
-      console.log(`Transient ${res.status}; retrying in ${waitMs / 1000}s (attempt ${attempt}/${maxAttempts})...`);
-      await new Promise((r) => setTimeout(r, waitMs));
-      lastErr = new Error(`Gemini API error ${res.status}: ${errText.slice(0, 300)}`);
-      continue;
-    }
-    throw new Error(`Gemini API error ${res.status}: ${errText.slice(0, 300)}`);
-  }
-  throw lastErr || new Error("Gemini API request failed after retries.");
-}
 const res = await fetchWithRetry(url, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.45, maxOutputTokens: 2048 }
+    generationConfig: { temperature: 0.45, maxOutputTokens: 2560 }
   })
 });
 
-if (!res.ok) {
-  const errText = await res.text();
-  throw new Error(`Gemini API error ${res.status}: ${errText.slice(0, 300)}`);
-}
-
 const data = await res.json();
-const body = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-if (!body) {
+const rawBody = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+if (!rawBody) {
   throw new Error("Empty response from Gemini API.");
 }
 
+const { markdown, payload } = extractBrainJson(rawBody);
+
 if (!fs.existsSync(track.outFile)) {
-  fs.writeFileSync(track.outFile, `# ${track.label}\n\nAuto-updated by the 24/7 GitHub Cloud Brain (\`cloud-brain-247.yml\`).\n`, "utf8");
+  fs.writeFileSync(
+    track.outFile,
+    `# ${track.label}\n\nAuto-updated by the 24/7 GitHub Cloud Brain (\`cloud-brain-247.yml\`).\n`,
+    "utf8"
+  );
 }
 
-const entry = `\n## ${stamp} — ${topic} (${ptr + 1}/${list.length})\n\n${body}\n`;
+const entry = `\n## ${stamp} — ${topic} (${progressLabel})\n\n${markdown}\n`;
 fs.appendFileSync(track.outFile, entry, "utf8");
 
+if (activeCuriosity) {
+  activeCuriosity.status = "done";
+  activeCuriosity.completedAt = now.toISOString();
+}
+
+let addedFollowUps = 0;
+let rejectedFollowUps = 0;
+if (payload && Array.isArray(payload.followUps)) {
+  for (const fu of payload.followUps.slice(0, 3)) {
+    const result = addCuriosityItem(curiosityQueue, {
+      track: fu?.track || track.id,
+      topic: fu?.topic,
+      parentTopic: topic,
+      depth: depth + 1,
+      priority: fu?.priority ?? 60,
+      createdAt: now.toISOString()
+    });
+    if (result.added) {
+      curiosityQueue = result.queue;
+      addedFollowUps++;
+    } else {
+      rejectedFollowUps++;
+    }
+  }
+}
+
+let addedTicket = false;
+let ticketReason = null;
+if (payload && payload.ticket && typeof payload.ticket === "object") {
+  const result = addImplementationTicket(implQueue, root, {
+    ...payload.ticket,
+    track: track.id,
+    sourceTopic: topic,
+    createdAt: now.toISOString()
+  });
+  if (result.added) {
+    implQueue = result.queue;
+    addedTicket = true;
+  } else {
+    ticketReason = result.reason;
+  }
+}
+
+writeJson(curiosityFile, curiosityQueue);
+writeJson(implQueueFile, implQueue);
+
 state.totalCycles = (Number(state.totalCycles) || 0) + 1;
-state.nextTrackIndex = (trackIdx + 1) % TRACKS.length;
 state.trackPointers = state.trackPointers || {};
-state.trackPointers[track.id] = (ptr + 1) % list.length;
+if (usedFallback) {
+  state.nextTrackIndex = (trackIdx + 1) % TRACKS.length;
+  state.trackPointers[track.id] = (fallbackPtr + 1) % fallbackListLen;
+}
 state.lastRun = now.toISOString();
 state.lastSummary = state.lastSummary || {};
 state.lastSummary[track.id] = { topic, updated: stamp };
+state.queueStats = {
+  curiosityPending: curiosityQueue.filter((c) => c.status === "pending").length,
+  curiosityTotal: curiosityQueue.length,
+  ticketsPending: implQueue.filter((t) => t.status === "pending").length,
+  ticketsTotal: implQueue.length
+};
 
-fs.writeFileSync(stateFile, JSON.stringify(state, null, 2) + "\n", "utf8");
+writeJson(stateFile, state);
+
+const nextPending = pickNextCuriosity(curiosityQueue);
+const nextLabel = nextPending
+  ? `Curiosity: ${nextPending.topic} (p${nextPending.priority})`
+  : TRACKS[(Number(state.nextTrackIndex) || 0) % TRACKS.length].label;
 
 const indexLines = [
   "# DharmaVerse 24/7 Cloud Brain — Index",
@@ -129,17 +254,21 @@ const indexLines = [
   `- **Total Cloud Learning Cycles:** ${state.totalCycles}`,
   `- **Schedule:** Every 4 hours (\`0 */4 * * *\`, 6 cycles/day, 24/7 in GitHub Actions)`,
   `- **Last Cycle:** ${stamp}`,
-  `- **Next Track:** ${TRACKS[state.nextTrackIndex].label}`,
+  `- **Next Up:** ${nextLabel}`,
+  `- **Curiosity Queue:** ${state.queueStats.curiosityPending} pending / ${state.queueStats.curiosityTotal} tracked`,
+  `- **Implementation Queue:** ${state.queueStats.ticketsPending} pending / ${state.queueStats.ticketsTotal} tracked`,
   "",
   "| Track | Latest Topic | Updated | Log |",
   "| --- | --- | --- | --- |"
 ];
 
 for (const t of TRACKS) {
-  const rel = path.relative(path.join(root, "study"), t.outFile).replace(/\\/g, "/");
+  const rel = path.relative(studyDir, t.outFile).replace(/\\/g, "/");
   const info = state.lastSummary[t.id];
   indexLines.push(`| ${t.label} | ${info ? info.topic : "Pending"} | ${info ? info.updated : "-"} | [${rel}](./${rel}) |`);
 }
 
 fs.writeFileSync(indexFile, indexLines.join("\n") + "\n", "utf8");
-console.log(`Cloud brain cycle #${state.totalCycles} complete: [${track.id}] ${topic}`);
+console.log(
+  `Cloud brain cycle #${state.totalCycles} complete: [${track.id}] ${topic} | followUps +${addedFollowUps} (skipped ${rejectedFollowUps}) | ticket ${addedTicket ? "queued" : ticketReason || "none"}`
+);

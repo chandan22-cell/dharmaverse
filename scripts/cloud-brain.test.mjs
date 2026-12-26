@@ -1,0 +1,211 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+  addCuriosityItem,
+  addImplementationTicket,
+  applySurgicalEdits,
+  checkYugaSeparation,
+  extractBrainJson,
+  pickNextCuriosity,
+  validateTargetFile
+} from "./cloud-brain-lib.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, "..");
+const implementScript = path.join(__dirname, "cloud-brain-implement.mjs");
+
+function makeTempProject() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dharmaverse-brain-test-"));
+  fs.mkdirSync(path.join(dir, "src", "game"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "study"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "src", "game", "sample.ts"), "export const budget = 512;\n", "utf8");
+  fs.writeFileSync(path.join(dir, "src", "game", "sample.ts.bak"), "old\n", "utf8");
+  fs.writeFileSync(path.join(dir, "package.json"), "{}\n", "utf8");
+  return dir;
+}
+
+test("curiosity queue deduplicates across case/punctuation and respects cap", () => {
+  let queue = [];
+  let r1 = addCuriosityItem(queue, {
+    track: "threejs_low_vram",
+    topic: "InstancedMesh batching for temple courtyards!",
+    priority: 60,
+    depth: 1
+  }, 3);
+  assert.equal(r1.added, true);
+  queue = r1.queue;
+
+  // Same topic with different casing & punctuation must be rejected
+  const dup = addCuriosityItem(queue, {
+    track: "threejs_low_vram",
+    topic: "  instancedmesh batching for temple courtyards  ",
+    priority: 90,
+    depth: 2
+  }, 3);
+  assert.equal(dup.added, false);
+  assert.equal(dup.reason, "duplicate topic");
+
+  // Add more items and verify highest-priority selection + cap
+  queue[0].status = "done";
+  queue = addCuriosityItem(queue, { track: "game_design", topic: "Boss telegraph silhouette contrast", priority: 70 }, 3).queue;
+  queue = addCuriosityItem(queue, { track: "canvas2d_combat", topic: "Hitstop micro-shake decay curves", priority: 85 }, 3).queue;
+  queue = addCuriosityItem(queue, { track: "game_design", topic: "Low-VRAM fog depth layering", priority: 50 }, 3).queue;
+
+  assert.equal(queue.length, 3);
+  const picked = pickNextCuriosity(queue);
+  assert.equal(picked?.topic, "Hitstop micro-shake decay curves");
+});
+
+test("implementation queue deduplicates and enforces path + Yuga guards", () => {
+  const tmp = makeTempProject();
+  try {
+    let queue = [];
+    const ok = addImplementationTicket(queue, tmp, {
+      targetFile: "src/game/sample.ts",
+      title: "Expose VRAM budget constant",
+      description: "Add typed export comment",
+      acceptanceCheck: "npx tsc --noEmit && npm run build"
+    });
+    assert.equal(ok.added, true);
+    queue = ok.queue;
+
+    const dup = addImplementationTicket(queue, tmp, {
+      targetFile: "src/game/sample.ts",
+      title: "expose vram budget constant!",
+      acceptanceCheck: "npx tsc --noEmit && npm run build"
+    });
+    assert.equal(dup.added, false);
+
+    const traversal = addImplementationTicket(queue, tmp, {
+      targetFile: "src/../package.json",
+      title: "Touch package json",
+      acceptanceCheck: "build"
+    });
+    assert.equal(traversal.added, false);
+
+    const mixedYuga = addImplementationTicket(queue, tmp, {
+      targetFile: "src/game/sample.ts",
+      title: "Team up Hanuman and Arjuna in Kurukshetra",
+      acceptanceCheck: "build"
+    });
+    assert.equal(mixedYuga.added, false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("Yuga separation guard keeps Treta and Dvapara strictly separated without false positives", () => {
+  assert.equal(checkYugaSeparation("Treta Yuga (Ramayana) ONLY: Kishkindha forest fog and Shri Rama bow").ok, true);
+  assert.equal(checkYugaSeparation("Treta Yuga (Ramayana) ONLY: Kishkindha forest fog and Shri Rama bow").yuga, "treta");
+
+  assert.equal(checkYugaSeparation("Dvapara Yuga (Mahabharata) ONLY: Kurukshetra dawn chariot lighting and Arjuna").ok, true);
+  assert.equal(checkYugaSeparation("Dvapara Yuga (Mahabharata) ONLY: Kurukshetra dawn chariot lighting and Arjuna").yuga, "dvapara");
+
+  // Technical words containing substrings like "ram", "vali", "rama" must remain neutral
+  const neutral = checkYugaSeparation("Keep 0.5 GB RAM valid across dramatic panorama frame updates");
+  assert.equal(neutral.ok, true);
+  assert.equal(neutral.yuga, "neutral");
+
+  const mixed = checkYugaSeparation("Indrajit illusion duel against Bhishma at Kurukshetra");
+  assert.equal(mixed.ok, false);
+  assert.equal(mixed.yuga, "mixed");
+});
+
+test("validateTargetFile blocks traversal, workflows, secrets, .bak, absolute, and missing paths", () => {
+  const tmp = makeTempProject();
+  try {
+    assert.equal(validateTargetFile(tmp, "src/game/sample.ts").ok, true);
+    assert.equal(validateTargetFile(tmp, "src\\game\\sample.ts").ok, true);
+    assert.equal(validateTargetFile(tmp, "../package.json").ok, false);
+    assert.equal(validateTargetFile(tmp, "src/../package.json").ok, false);
+    assert.equal(validateTargetFile(tmp, ".github/workflows/ci.yml").ok, false);
+    assert.equal(validateTargetFile(tmp, ".env").ok, false);
+    assert.equal(validateTargetFile(tmp, "src/.env.local").ok, false);
+    assert.equal(validateTargetFile(tmp, "src/game/sample.ts.bak").ok, false);
+    assert.equal(validateTargetFile(tmp, "src/game/does-not-exist.ts").ok, false);
+    assert.equal(validateTargetFile(tmp, path.join(tmp, "src", "game", "sample.ts")).ok, false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  // Sanity check against real repo src file
+  assert.equal(validateTargetFile(repoRoot, "src/game/lowVramShader.ts").ok, true);
+});
+
+test("extractBrainJson strips fenced JSON and handles malformed input gracefully", () => {
+  const raw = "1. **Core Insight**\nKeep draw calls low.\n\n```brain-json\n{\"followUps\":[],\"ticket\":null}\n```";
+  const parsed = extractBrainJson(raw);
+  assert.equal(parsed.markdown.includes("brain-json"), false);
+  assert.deepEqual(parsed.payload, { followUps: [], ticket: null });
+
+  const broken = "1. **Core Insight**\nKeep it simple.\n\n```brain-json\n{not json}\n```";
+  const bad = extractBrainJson(broken);
+  assert.equal(bad.payload, null);
+  assert.equal(bad.markdown.includes("Keep it simple."), true);
+});
+
+test("applySurgicalEdits applies unique edits and blocks Yuga mixing", () => {
+  const src = "export const mode = 'treta';\nexport const label = 'Rama';\n";
+  const ok = applySurgicalEdits(src, [
+    { search: "export const label = 'Rama';", replace: "export const label = 'Shri Rama';" }
+  ]);
+  assert.equal(ok.ok, true);
+  assert.equal(ok.appliedCount, 1);
+  assert.equal(ok.content.includes("Shri Rama"), true);
+
+  const mixed = applySurgicalEdits(src, [
+    { search: "export const label = 'Rama';", replace: "export const label = 'Rama & Krishna';" }
+  ]);
+  assert.equal(mixed.ok, false);
+  assert.equal(mixed.reason.includes("Yuga separation"), true);
+});
+
+test("cloud-brain-implement.mjs --dry-run prints plan without modifying src/ or study/", () => {
+  const tmp = makeTempProject();
+  try {
+    const srcPath = path.join(tmp, "src", "game", "sample.ts");
+    const queuePath = path.join(tmp, "study", "implementation-queue.json");
+    const implementedPath = path.join(tmp, "study", "IMPLEMENTED.md");
+
+    const initialQueue = JSON.stringify([
+      {
+        id: "tkt-dryrun01",
+        track: "threejs_low_vram",
+        targetFile: "src/game/sample.ts",
+        title: "Document 512 MB VRAM budget",
+        description: "Add concise inline note",
+        acceptanceCheck: "npx tsc --noEmit && npm run build",
+        status: "pending",
+        attempts: 0
+      }
+    ], null, 2) + "\n";
+
+    fs.writeFileSync(queuePath, initialQueue, "utf8");
+    const beforeSrc = fs.readFileSync(srcPath, "utf8");
+
+    const env = { ...process.env };
+    delete env.GEMINI_API_KEY;
+
+    const stdout = execFileSync(process.execPath, [implementScript, "--dry-run"], {
+      cwd: tmp,
+      env,
+      encoding: "utf8"
+    });
+
+    assert.match(stdout, /DRY RUN/);
+    assert.match(stdout, /tkt-dryrun01/);
+    assert.match(stdout, /Path Guard:\s+OK/);
+    assert.match(stdout, /Yuga Guard:\s+OK/);
+    assert.match(stdout, /No files modified\./);
+    assert.equal(fs.readFileSync(srcPath, "utf8"), beforeSrc);
+    assert.equal(fs.readFileSync(queuePath, "utf8"), initialQueue);
+    assert.equal(fs.existsSync(implementedPath), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
