@@ -417,3 +417,75 @@ export async function fetchWithRetry(url, options, maxAttempts = 3) {
   }
   throw lastErr || new Error("Gemini API request failed after retries.");
 }
+
+export function collectRecentHeadings(filePath, limit = 8) {
+  if (!filePath || !fs.existsSync(filePath)) return [];
+  const cap = Math.max(1, Math.min(25, Number(limit) || 8));
+  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  const headings = [];
+  for (let i = lines.length - 1; i >= 0 && headings.length < cap; i--) {
+    const m = lines[i].match(/^##\s+(.+)$/);
+    if (m && m[1].trim()) {
+      headings.push(m[1].trim());
+    }
+  }
+  return headings;
+}
+
+export function readRelevantKnowledgeDigest(studyDir, maxChars = 900) {
+  const indexPath = path.join(studyDir, "INDEX.md");
+  if (!fs.existsSync(indexPath)) return "";
+  const lines = fs
+    .readFileSync(indexPath, "utf8")
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith("| ") && !l.startsWith("| Track |") && !l.startsWith("| ---"));
+  const compact = lines.map((l) => l.replace(/\s*\|\s*\[[^\]]+\]\([^)]+\)\s*\|\s*$/, " |")).join("\n");
+  return compact.slice(0, Math.max(120, Number(maxChars) || 900));
+}
+
+export function buildBrainBatchPlan(state, curiosityQueue, tracks, batchSize = 1) {
+  const targetCount = Math.max(1, Math.min(tracks.length, Math.min(8, Number(batchSize) || 1)));
+  const plan = [];
+  const usedTrackIds = new Set();
+
+  const sortedCuriosity = [...(Array.isArray(curiosityQueue) ? curiosityQueue : [])]
+    .filter((c) => c && c.status === "pending")
+    .sort((a, b) => (Number(b.priority) || 0) - (Number(a.priority) || 0));
+
+  for (const item of sortedCuriosity) {
+    if (plan.length >= targetCount) break;
+    const trackIdx = tracks.findIndex((t) => t.id === item.track);
+    const resolvedIdx = trackIdx >= 0 ? trackIdx : 0;
+    const track = tracks[resolvedIdx];
+    if (usedTrackIds.has(track.id)) continue;
+    const guard = checkYugaSeparation(item.topic);
+    if (!guard.ok) continue;
+    usedTrackIds.add(track.id);
+    plan.push({
+      mode: "curiosity",
+      trackIdx: resolvedIdx,
+      curiosityId: item.id,
+      topic: item.topic,
+      depth: Number(item.depth) || 1,
+      priority: Number(item.priority) || 60
+    });
+  }
+
+  let nextIdx = (Number(state?.nextTrackIndex) || 0) % tracks.length;
+  let attempts = 0;
+  while (plan.length < targetCount && attempts < tracks.length) {
+    const track = tracks[nextIdx];
+    attempts++;
+    if (!usedTrackIds.has(track.id)) {
+      usedTrackIds.add(track.id);
+      plan.push({
+        mode: "round_robin",
+        trackIdx: nextIdx,
+        curiosityId: null
+      });
+    }
+    nextIdx = (nextIdx + 1) % tracks.length;
+  }
+
+  return plan;
+}
