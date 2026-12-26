@@ -22,5 +22,41 @@
     "Dvapara Yuga (Mahabharata) ONLY: Kurukshetra dawn-to-dusk lighting shifts and chariot arena silhouettes",
     "Dvapara Yuga (Mahabharata) ONLY: Arjuna archery rhythm and Shri Krishna tactical buff telegraphing",
     "Dvapara Yuga (Mahabharata) ONLY: Bhishma Pitamaha arrow-barrage defense vs Karna Suryaputra aura escalation"
+  ],
+  "cinema_direction": [
+    "Chiaroscuro and warm-vs-cool lighting contrast (Roger Deakins / Akira Kurosawa) for low-VRAM silhouettes",
+    "Blocking and staging along the Z-axis so player, allies, and boss read clearly without cluttering the frame",
+    "The beat of silence before impact: audio ducking and anticipation frames before major strikes",
+    "Sound bridges (J-cuts and L-cuts) to smooth realm transitions, boss intros, and victory screens",
+    "Focal length, subtle FOV shifts, and camera height for heroic scale vs intimate tension in 3D/2D cameras",
+    "Visual weather storytelling (wind-swept dust, slanting rain, drifting ash) inspired by classic samurai cinema",
+    "Match-cuts and negative space framing for diegetic quest reveals and landmark onboarding"
+  ],
+  "series_pacing": [
+    "Cold-open hook design: dropping players into clear spatial stakes within the first 10 seconds",
+    "Episode-arc structure (hook, build, reversal, payoff) mapped onto a 5-minute combat encounter",
+    "Rising tension ladders: alternating high-intensity skirmishes with brief breathing-room beats",
+    "Mid-season twist and Phase II boss cliffhangers that recontextualize previously learned rules",
+    "B-plot environmental echoes: small ally interactions that raise emotional stakes without long cutscenes",
+    "Callback payoffs: planting a visual or audio cue early in an arc that lands dramatically in the finale",
+    "Pacing the aftermath: post-boss exhale moments so victories feel weighty and earned"
+  ],
+  "novels_worldbuilding": [
+    "Show, don't tell through architectural motifs, weathered banners, and relic placement",
+    "Tragic irony and foreshadowing: letting players sense approaching danger before characters confirm it",
+    "Theme and moral mirror: designing opposing bosses as philosophical counterpoints rather than flat obstacles",
+    "Recurring literary motifs (dawn light, conch resonance, broken banners) reinforcing progression across realms",
+    "Subtext and economy of dialogue: communicating character weight in one crisp, dignified line",
+    "Layered world history: visible ruins beneath newer fortifications to imply deep mythological time",
+    "Epigraphs and chapter-title framing to set tone and focus player intent before each quest"
+  ],
+  "theory_and_psychology": [
+    "Flow state tuning: balancing challenge escalation, clear immediate goals, and rapid feedback loops",
+    "Cognitive load budgeting on the HUD: grouping signals spatially so combat stays readable at speed",
+    "Anticipation, overshoot, and secondary motion principles for unmistakable player agency",
+    "Rhythm and entrainment: spacing enemy attack windows so players internalize musical combat timing",
+    "Color emotion theory and value contrast to guide sightlines without noisy floating waypoints",
+    "Psychoacoustics and timbre: low-end weight, metallic transients, and harmonic resolution in Web Audio",
+    "Cross-cultural narrative theory: Kishotenketsu four-act surprise, Hero's Journey thresholds, and Navarasa emotional arcs"
   ]
 }

@@ -28,7 +28,11 @@ const TRACKS = [
   { id: "game_design", label: "Game Design Queue", outFile: path.join(studyDir, "daily-learnings.md") },
   { id: "threejs_low_vram", label: "Three.js & Low-VRAM 3D", outFile: path.join(knowledgeDir, "threejs-low-vram.md") },
   { id: "canvas2d_combat", label: "2D Canvas Combat & Juice", outFile: path.join(knowledgeDir, "canvas2d-combat.md") },
-  { id: "mythic_lore", label: "Mythic Lore (Separated Yugas)", outFile: path.join(knowledgeDir, "mythic-lore.md") }
+  { id: "mythic_lore", label: "Mythic Lore (Separated Yugas)", outFile: path.join(knowledgeDir, "mythic-lore.md") },
+  { id: "cinema_direction", label: "Cinema Direction & Framing", outFile: path.join(knowledgeDir, "cinema-direction.md") },
+  { id: "series_pacing", label: "Series Pacing & Arcs", outFile: path.join(knowledgeDir, "series-pacing.md") },
+  { id: "novels_worldbuilding", label: "Novels, Epics & Worldbuilding", outFile: path.join(knowledgeDir, "novels-worldbuilding.md") },
+  { id: "theory_and_psychology", label: "Theory, Psychology & Rasa", outFile: path.join(knowledgeDir, "theory-and-psychology.md") }
 ];
 
 const trackById = new Map(TRACKS.map((t, i) => [t.id, { track: t, idx: i }]));
@@ -47,7 +51,16 @@ const state = fs.existsSync(stateFile)
   : {
       totalCycles: 0,
       nextTrackIndex: 0,
-      trackPointers: { game_design: 0, threejs_low_vram: 0, canvas2d_combat: 0, mythic_lore: 0 },
+      trackPointers: {
+        game_design: 0,
+        threejs_low_vram: 0,
+        canvas2d_combat: 0,
+        mythic_lore: 0,
+        cinema_direction: 0,
+        series_pacing: 0,
+        novels_worldbuilding: 0,
+        theory_and_psychology: 0
+      },
       lastRun: null,
       lastSummary: {}
     };
@@ -123,6 +136,7 @@ const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
 const prompt = [
   `You are the 24/7 cloud R&D brain for DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
+  `You study games alongside great cinema, web series, novels/epics, and foundational theory/psychology — translating craft, structure, and technique (never copyrighted dialogue dumps) directly into concrete game feel, camera framing, audio pacing, storytelling, and low-VRAM engineering.`,
   `Hard rule: Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) strictly separated. Never mix characters, weapons, or storylines across the two Yugas.`,
   `Target PC constraint: integrated AMD Radeon GPU (0.5 GB VRAM), 7.4 GB RAM — prefer lightweight, practical techniques.`,
   `Current track: ${track.label} (${track.id})`,
@@ -131,14 +145,14 @@ const prompt = [
   `Available single-file DharmaVerse src/ targets: ${srcFiles.join(", ")}`,
   "",
   "Write a crisp, high-signal Markdown study note with exactly these 4 sections:",
-  "1. **Core Insight** (2-3 sentences, practical engineering or design principle)",
-  "2. **Concrete Implementation Pattern** (short actionable technique or pseudo-code concept)",
+  "1. **Core Insight** (2-3 sentences capturing the craft/engineering/psychology principle and why it works)",
+  "2. **Concrete Implementation Pattern** (short actionable game-design hypothesis translated into camera framing, audio pacing, HUD, storytelling, or lightweight pseudo-code)",
   "3. **Immediate Task for DharmaVerse (3D)** (1 concrete ticket)",
   "4. **Immediate Task for Yuga Chronicles (2D)** (1 concrete ticket)",
   "",
   "Then append ONE fenced block tagged ```brain-json containing valid JSON with:",
-  "- `followUps`: 2 to 3 deeper follow-up questions to explore next (each `{ \"track\": one of game_design|threejs_low_vram|canvas2d_combat|mythic_lore, \"topic\": string, \"priority\": integer 1-100 }`). For mythic_lore topics, explicitly stay in ONE Yuga only.",
-  "- `ticket`: at most 1 small, safe, single-file DharmaVerse src/ engineering ticket (or `null` if none fits this topic). Shape: `{ \"targetFile\": exact path from the available src/ list, \"title\": short imperative title, \"description\": concrete low-VRAM-safe edit, \"acceptanceCheck\": verifiable check + npx tsc --noEmit && npm run build }`.",
+  `- \`followUps\`: 2 to 3 deeper follow-up questions to explore next (each \`{ "track": one of ${TRACKS.map((t) => t.id).join("|")}, "topic": string, "priority": integer 1-100 }\`). For mythic_lore topics, explicitly stay in ONE Yuga only.`,
+  "- `ticket`: at most 1 small, safe, single-file DharmaVerse src/ engineering ticket (or `null` if none fits this topic). Shape: `{ \"targetFile\": exact path from the available src/ list, \"title\": short imperative title, \"description\": concrete low-VRAM-safe edit translating this lesson into game feel/camera/audio/UI, \"acceptanceCheck\": verifiable check + npx tsc --noEmit && npm run build }`.",
   "Example:",
   "```brain-json",
   JSON.stringify({

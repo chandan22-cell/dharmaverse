@@ -12,6 +12,7 @@ import {
   checkYugaSeparation,
   extractBrainJson,
   pickNextCuriosity,
+  VALID_TRACKS,
   validateTargetFile
 } from "./cloud-brain-lib.mjs";
 
@@ -208,4 +209,32 @@ test("cloud-brain-implement.mjs --dry-run prints plan without modifying src/ or 
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test("cross-disciplinary tracks are registered, pass Yuga separation, and deduplicate cleanly", () => {
+  const newTracks = [
+    "cinema_direction",
+    "series_pacing",
+    "novels_worldbuilding",
+    "theory_and_psychology"
+  ];
+  const topics = JSON.parse(fs.readFileSync(path.join(repoRoot, "study", "brain-topics.json"), "utf8"));
+
+  let queue = [];
+  for (const track of newTracks) {
+    assert.equal(VALID_TRACKS.has(track), true, `Expected ${track} in VALID_TRACKS`);
+    const list = topics[track];
+    assert.ok(Array.isArray(list) && list.length >= 6 && list.length <= 8, `${track} should have 6-8 seed topics`);
+    for (const topic of list) {
+      const check = checkYugaSeparation(topic);
+      assert.equal(check.ok, true, `Topic failed Yuga separation in ${track}: ${topic} (${check.reason})`);
+      const res = addCuriosityItem(queue, { track, topic, priority: 60 }, 60);
+      assert.equal(res.added, true, `Expected unique seed topic to be added: ${topic}`);
+      queue = res.queue;
+      const dup = addCuriosityItem(queue, { track, topic: topic.toUpperCase(), priority: 90 }, 60);
+      assert.equal(dup.added, false, `Expected duplicate topic to be rejected: ${topic}`);
+      assert.equal(dup.reason, "duplicate topic");
+    }
+  }
+  assert.equal(queue.every((item) => newTracks.includes(item.track)), true);
 });

@@ -9,7 +9,11 @@ export const VALID_TRACKS = new Set([
   "game_design",
   "threejs_low_vram",
   "canvas2d_combat",
-  "mythic_lore"
+  "mythic_lore",
+  "cinema_direction",
+  "series_pacing",
+  "novels_worldbuilding",
+  "theory_and_psychology"
 ]);
 
 const TRETA_PATTERNS = [
