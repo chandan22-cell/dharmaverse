@@ -119,3 +119,17 @@ class DvaparaRhythmSync {
 
 1. **Core Insight**
 Dvapara Yuga (Mahabharata) celestial weaponry demands a strict operational taxonomy—distinguishing *Astra* (mantra-invoked force multipliers requiring precise concentration states) from physical kinetic or structural weaponry like high-tensile composite bows and
+
+## 2026-12-26 21:45 UTC — Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves (curiosity d4 p85)
+
+1. **Core Insight**
+Translating Dvapara Yuga (Mahabharata) celestial astras (such as the Brahmashirsha or Vaishnava Astra) into mathematical motion curves requires decoupling visual spectacle from high-VRAM particle systems by utilizing procedural parametric trajectories (e.g., epitrochoids, logarithmic spirals, and variable-frequency sine damping) computed directly on the CPU vertex update loop. Drawing inspiration from classical Indian rhythmic cycles (*tala*) and epic narrative pacing—where divine ordnance begins with absolute, singular focus before fracturing into geometric mandalas—prevents cognitive overload on integrated AMD Radeon GPUs (0.5 GB VRAM) while instilling a crushing sense of cosmic inevitability.
+
+2. **Concrete Implementation Pattern**
+To achieve readable, low-VRAM celestial weapon trajectories in Dvapara Yuga encounters, implement a parametric curve function that routes projectile positions through a dual-phase motion matrix: an initial ballistic acceleration phase governed by an exponential curve ($y = a \cdot e^{kt}$), transitioning seamlessly into a harmonic rotational orbit using Lissajous parameters ($x = A \sin(a t + \delta)$, $y = B \sin(b t)$). Pair this mathematical arc with audio pacing that drops ambient frequencies right before the trajectory inflection point, creating a sudden vacuum of sound that heightens player tension before the impact shockwave triggers a localized screen-shake and additive blending flash.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/engine.ts` to include a lightweight parametric projectile trajectory updater using pre-allocated Float32Array buffers for Dvapara Yuga celestial weapon instances, avoiding garbage collection spikes on low-RAM systems.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a Canvas-based mathematical curve drawer in `src/game/worldBuilder.ts` (or equivalent 2D renderer utility) that plots spiral-interpolated attack vectors for Dvapara Yuga ranged combat encounters, keeping draw calls minimal.

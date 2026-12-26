@@ -226,3 +226,17 @@ Extend `src/game/lowVramShader.ts` to support instanced trajectory offsets and t
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas projectile pooling system in Yuga Chronicles to batch-render projectile trails using a single batched `ctx.drawImage` pass rather than individual stroke calls.
+
+## 2026-12-26 21:45 UTC — GPU instancing buffer reuse and recycling strategies for dynamic projectile pools (curiosity d4 p90)
+
+1. **Core Insight**
+Dynamic projectile pools on integrated GPUs (0.5 GB VRAM) degrade when buffer reallocation triggers garbage collection pauses or full attribute data transfers every frame. By implementing a ring-buffered TypedArray allocation with dynamic pointer swapping and lazy attribute flag updates (`needsUpdate = false` on static offsets), we eliminate allocation overhead during intense Dvapara Yuga volley fire. This preserves frame pacing at a steady 60 FPS while keeping memory bandwidth consumption minimal.
+
+2. **Concrete Implementation Pattern**
+To manage cognitive load under high-density projectile combat without relying on expensive post-processing, we couple buffer recycling with a visual rhythm strategy inspired by classical orchestral crescendos. As active projectile pool density crosses 50% and 80% thresholds, we modulate the vertex shader's color emission and scale parameters via a single shared uniform array, avoiding per-instance CPU loops. Concurrently, audio pacing layers subtle, low-frequency ambient hums that rise in pitch, matching the visual saturation of the active instance pool.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor projectile buffer management in `src/game/engine.ts` to utilize a pre-allocated ring-buffered Float32Array for Dvapara Yuga celestial projectile transforms, updating only active indices per frame to protect integrated GPU memory bandwidth.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a recycling object pool for projectile arrays on the HTML5 Canvas context to eliminate per-frame garbage collection spikes during dense ranged encounters.

@@ -1,5 +1,5 @@
 {
-  "totalCycles": 27,
+  "totalCycles": 31,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-26T16:19:55.464Z",
+  "lastRun": "2026-12-26T21:45:47.946Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-      "updated": "2026-12-26 16:19 UTC"
+      "topic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
+      "updated": "2026-12-26 21:45 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs",
-      "updated": "2026-12-26 16:19 UTC"
+      "topic": "Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs",
+      "updated": "2026-12-26 21:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Proper celestial weapon categorization for Dvapara Yuga (Mahabharata)",
-      "updated": "2026-12-26 16:19 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves",
+      "updated": "2026-12-26 21:45 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-      "updated": "2026-12-26 16:19 UTC"
+      "topic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
+      "updated": "2026-12-26 21:45 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 6,
-    "curiosityTotal": 10,
-    "ticketsPending": 5,
-    "ticketsTotal": 5
+    "curiosityPending": 10,
+    "curiosityTotal": 18,
+    "ticketsPending": 9,
+    "ticketsTotal": 9
   }
 }

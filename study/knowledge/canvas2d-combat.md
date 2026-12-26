@@ -233,3 +233,17 @@ Implement touch-driven orbit/look deadzones in `src/ui/hud.ts` to ensure touch i
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update `src/ui/hud.ts` to render a lightweight Canvas2D dynamic floating virtual joystick and touch action triggers that interface directly with the combat input buffer.
+
+## 2026-12-26 21:45 UTC — Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs (curiosity d2 p85)
+
+1. **Core Insight**
+Complex Dvapara Yuga weapon arts on mobile touchscreens require multi-touch chord buffering and slide-off cancellation to prevent accidental input drops during high-speed combat. By establishing a temporal chord window (e.g., 60ms) and tracking continuous touch vector trajectories rather than discrete up/down events, the engine gracefully handles overlapping thumb gestures for heavy-medium combinations without violating low-VRAM constraints or frame budgets.
+
+2. **Concrete Implementation Pattern**
+Implement a spatial-temporal touch registry in `src/game/engine.ts` that tracks multi-touch down/move/up events with a sliding buffer array. When a player drags their thumb from a primary action button (e.g., a Mace strike) to an auxiliary modifier button (e.g., a divine wheel stance), the input system detects the vector slip angle, cancels the premature release event, and fires a unified chorded execution event once both indices are verified within tolerance.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/lowVramShader.ts`, optimize the fragment shader branch handling for Dvapara Yuga celestial chariot wheel emissions to minimize register pressure on integrated AMD Radeon GPUs (0.5 GB VRAM target).
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+In `src/game/engine.ts`, add multi-touch chord buffering and slide-off cancellation logic for mobile touch event listeners to ensure reliable execution of complex Dvapara Yuga combat strings.

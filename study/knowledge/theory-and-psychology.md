@@ -15,3 +15,17 @@ Refactor `src/game/lowVramShader.ts` to implement a pooled, instanced point-part
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas particle emitter in `src/game/engine.ts` to skip update frames for off-screen or low-priority background dust particles when active entity count exceeds 50.
+
+## 2026-12-26 21:45 UTC — Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds (curiosity d4 p85)
+
+1. **Core Insight**
+The *Navarasa* framework provides a psychological mapping where emotional intensity must directly modulate audio-visual clutter thresholds to prevent cognitive fatigue on 0.5 GB VRAM integrated GPUs. By linking specific rasas—such as *Raudra* (Fierce/Wrath) and *Bhayanaka* (Terrible/Fear)—to dynamic culling planes, particle density clamps, and audio frequency compression, we translate classical Indian aesthetics into disciplined hardware performance. This ensures that chaotic, high-stakes moments spike psychological immersion without crashing the frame budget or overwhelming the player's working memory.
+
+2. **Concrete Implementation Pattern**
+Translate *Raudra* (Wrath) in a Dvapara Yuga context into a system that tightens the Three.js frustum culling threshold, reduces non-essential particle updates by 50%, scales up distortion screen-space shaders, and ducking mid-range ambient audio to isolate low-frequency war drums. Visually, the UI strips away non-critical HUD chrome, replacing ambient clutter with high-contrast, low-poly particle sparsity that prioritizes readability and raw emotional impact over superfluous detail.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to implement a dynamic clutter scale factor based on the active Rasa state, reducing particle emission rates and tightening vertex shader displacement bounds when `Raudra` is active.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a Canvas overlay clear-alpha and particle-pooling throttle in the 2D render loop that scales background cloud and debris draw frequency dynamically as the player's *Bhayanaka* (fear/tension) meter rises.
