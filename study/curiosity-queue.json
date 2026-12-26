@@ -6,8 +6,9 @@
     "parentTopic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
     "depth": 2,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-26T04:14:51.097Z"
+    "status": "done",
+    "createdAt": "2026-12-26T04:14:51.097Z",
+    "completedAt": "2026-12-26T04:51:13.634Z"
   },
   {
     "id": "cur-26a41d2f",
@@ -18,5 +19,25 @@
     "priority": 75,
     "status": "pending",
     "createdAt": "2026-12-26T04:14:51.097Z"
+  },
+  {
+    "id": "cur-98d56737",
+    "track": "threejs_low_vram",
+    "topic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
+    "parentTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
+    "depth": 3,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-26T04:51:13.634Z"
+  },
+  {
+    "id": "cur-4a484405",
+    "track": "theory_and_psychology",
+    "topic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
+    "parentTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
+    "depth": 3,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-26T04:51:13.634Z"
   }
 ]

@@ -10,5 +10,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-26T04:14:51.097Z"
+  },
+  {
+    "id": "tkt-ed87817f",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/textures.ts",
+    "title": "Create low-VRAM procedural divine sprite atlas",
+    "description": "Implement a helper in src/game/textures.ts that renders procedural divine spark and flame sprites onto an offscreen 1024x1024 HTMLCanvasElement, returning a clean THREE.CanvasTexture configured with nearest-neighbor filtering and mipmaps disabled to conserve 0.5 GB VRAM budget.",
+    "acceptanceCheck": "Texture successfully generates without errors and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T04:51:13.634Z"
   }
 ]

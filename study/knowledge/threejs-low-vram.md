@@ -198,3 +198,17 @@ Add a lightweight additive sprite glow to the Dvapara Yuga divine weapons pool i
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement an off-screen canvas radial gradient pre-render cache for projectile glows in the Treta Yuga battle scenes to avoid heavy runtime arc/shadow blur calls on the 2D context.
+
+## 2026-12-26 04:51 UTC — Optimizing texture atlases for divine particle sprites to minimize draw calls (curiosity d2 p85)
+
+1. **Core Insight**
+Texture atlasing for divine particle sprites consolidates dozens of individual material bindings and draw calls into a single shared `THREE.CanvasTexture` or `THREE.DataTexture`, starving mobile and integrated AMD Radeon pipelines (0.5 GB VRAM) of state-change overhead. By packing varying celestial blooms, flame tongues, and divine glyphs onto a power-of-two 1024x1024 grid, UV offsets can be calculated per-particle via instanced attributes (`InstancedBufferAttribute`), eliminating geometry duplication. This preserves fill-rate headroom and sustains 60 FPS during chaotic celestial VFX encounters.
+
+2. **Concrete Implementation Pattern**
+To achieve an epic cinematic "divine aura" scale without spiking draw calls, instantiate a single `THREE.InstancedMesh` for an entire weapon aura effect (e.g., celestial discharge during Dvapara Yuga's Kurukshetra conflict). Map sub-rectangles of the atlas via custom UV scaling attributes injected into a lightweight custom shader (`src/game/lowVramShader.ts`), passing individual frame indices over time. Pair this low-overhead particle pulse with a sharp low-frequency audio thrum (`src/game/audio.ts`) that ducks dynamically when particle counts peak, reinforcing mythic weight through audio-visual synchronicity.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor particle sprite sheet handling in `src/game/textures.ts` to generate a unified 1024x1024 grid texture containing low-res procedural divine spark glyphs, and expose UV offset uniform arrays for `lowVramShader.ts`.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Build a sprite-sheet packer utility in the 2D canvas pipeline that stitches multiple divine projectile assets into a single static image, reducing browser layout and canvas context state swaps during high-density combat sequences.
