@@ -197,3 +197,39 @@ class BossPhaseController {
 
 ### 4. **Immediate Task for Yuga Chronicles (2D)**
 * **Ticket YC-2D-88:** Build canvas-based screen-space particle burst and canvas global composite operation (`lighter`) flash for Duryodhana's Phase II Dvapara Yuga enrage transition, utilizing a pre-pooled array of 50 static particles to prevent garbage collection stutter.
+
+## 2026-12-26 16:19 UTC — Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs (6/6)
+
+1. **Core Insight**
+Mobile virtual controls on Android PWAs fail when they demand static thumb placement, fighting natural thumb arcs and inducing "glass-thumb fatigue" during intense boss encounters. By implementing a dynamic floating thumbstick (which snaps to the initial touch coordinate within a designated screen half) alongside a responsive chorded action layout, we reduce ergonomic strain and preserve input precision for coyote-time dodges and parry windows. Grounding this in cognitive psychology, minimal translucent UI footprints prevent visual occlusion on 0.5 GB VRAM hardware while maintaining high-frequency tactile feedback.
+
+2. **Concrete Implementation Pattern**
+Structure touch handling into a split-screen viewport division: the left quadrant registers dynamic touch-start events to spawn a floating base ring with a constrained thumb cap, while the right quadrant manages multi-touch action buttons (Attack, Dodge, Special) with slide-off cancellation support. To match our prior Web Audio procedural foley lesson, map every button touch-down to an immediate low-latency synthetic click or bowstring tension cue. 
+
+```typescript
+// Conceptual Touch Ergonomics State
+interface VirtualStick {
+  active: boolean;
+  baseX: number; baseY: number;
+  currentX: number; currentY: number;
+  maxRadius: number;
+}
+function updateThumbstick(touchX: number, touchY: number, stick: VirtualStick) {
+  const dx = touchX - stick.baseX;
+  const dy = touchY - stick.baseY;
+  const dist = Math.hypot(dx, dy);
+  if (dist > stick.maxRadius) {
+    stick.currentX = stick.baseX + (dx / dist) * stick.maxRadius;
+    stick.currentY = stick.baseY + (dy / dist) * stick.maxRadius;
+  } else {
+    stick.currentX = touchX;
+    stick.currentY = touchY;
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement touch-driven orbit/look deadzones in `src/ui/hud.ts` to ensure touch inputs scale cleanly across low-end mobile viewports without triggering accidental full-screen gestures.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update `src/ui/hud.ts` to render a lightweight Canvas2D dynamic floating virtual joystick and touch action triggers that interface directly with the combat input buffer.

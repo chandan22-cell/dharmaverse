@@ -114,3 +114,8 @@ class DvaparaRhythmSync {
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 * **Ticket YC-2D-019:** Build `KrishnaTacticalTelegraph.ts` on the HTML5 Canvas 2D context using cached offscreen canvases for tactical aura sprites. Render directional grid line pulses using integer-snapped `ctx.strokeRect` calls around targeted units to keep CPU draw overhead minimal for integrated graphics.
+
+## 2026-12-26 16:19 UTC — Proper celestial weapon categorization for Dvapara Yuga (Mahabharata) (curiosity d2 p75)
+
+1. **Core Insight**
+Dvapara Yuga (Mahabharata) celestial weaponry demands a strict operational taxonomy—distinguishing *Astra* (mantra-invoked force multipliers requiring precise concentration states) from physical kinetic or structural weaponry like high-tensile composite bows and

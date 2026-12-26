@@ -212,3 +212,17 @@ Refactor particle sprite sheet handling in `src/game/textures.ts` to generate a 
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Build a sprite-sheet packer utility in the 2D canvas pipeline that stitches multiple divine projectile assets into a single static image, reducing browser layout and canvas context state swaps during high-density combat sequences.
+
+## 2026-12-26 16:19 UTC — Instanced attribute animation packing for Dvapara Yuga celestial projectiles (curiosity d3 p95)
+
+1. **Core Insight**
+Moving beyond individual particle sprites and texture atlases, dense salvos of celestial projectiles (such as the divine *Astras* of Dvapara Yuga) require packing animation state directly into custom instanced attributes (`THREE.InstancedBufferAttribute`). By baking phase offsets, trajectory curves, and velocity multipliers per instance on the CPU and evaluating them via a lightweight vertex shader modification in `lowVramShader.ts`, we eliminate CPU-to-GPU uniform updates and per-frame matrix recalculations entirely. This maintains a steady 60 FPS on 0.5 GB VRAM integrated AMD architectures while handling hundreds of concurrent divine missiles.
+
+2. **Concrete Implementation Pattern**
+To convey overwhelming mythical scale without exceeding low memory budgets, structure the projectile flight path using a trigonometric lifetime attribute (`aLifespanAndPhase`) per instance. The camera framing uses a dynamic, low-angle tracking shot that subtly widens its FOV when a massive salvo is loosed, letting the sheer density of parallel trajectories sell the combat weight. Audio pacing layers a low-frequency sub-bass swell with a crisp metallic hum that scales dynamically with active instance count, avoiding audio channel clipping while signaling high threat levels to the player.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Extend `src/game/lowVramShader.ts` to support instanced trajectory offsets and time-based scaling attributes for Dvapara Yuga celestial projectiles.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas projectile pooling system in Yuga Chronicles to batch-render projectile trails using a single batched `ctx.drawImage` pass rather than individual stroke calls.
