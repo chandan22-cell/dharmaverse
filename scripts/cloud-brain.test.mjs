@@ -9,9 +9,12 @@ import {
   addCuriosityItem,
   addImplementationTicket,
   applySurgicalEdits,
+  buildBrainBatchPlan,
   checkYugaSeparation,
+  collectRecentHeadings,
   extractBrainJson,
   pickNextCuriosity,
+  readRelevantKnowledgeDigest,
   VALID_TRACKS,
   validateTargetFile
 } from "./cloud-brain-lib.mjs";
@@ -237,4 +240,49 @@ test("cross-disciplinary tracks are registered, pass Yuga separation, and dedupl
     }
   }
   assert.equal(queue.every((item) => newTracks.includes(item.track)), true);
+});
+
+test("Cloud Brain v2 helpers ground recent headings, digest, and distinct-track batches", () => {
+  const tmp = makeTempProject();
+  try {
+    const logPath = path.join(tmp, "study", "sample.md");
+    fs.writeFileSync(
+      logPath,
+      "# Track\n\n## 2026-12-24 — Topic A\nBody\n\n## 2026-12-25 — Topic B\nBody\n\n## 2026-12-26 — Topic C\nBody\n",
+      "utf8"
+    );
+    const headings = collectRecentHeadings(logPath, 2);
+    assert.deepEqual(headings, ["2026-12-26 — Topic C", "2026-12-25 — Topic B"]);
+
+    fs.writeFileSync(
+      path.join(tmp, "study", "INDEX.md"),
+      "# Index\n\n| Track | Latest Topic | Updated | Log |\n| --- | --- | --- | --- |\n| Game Design | Boss telegraph | 2026-12-26 | [a](./a.md) |\n",
+      "utf8"
+    );
+    const digest = readRelevantKnowledgeDigest(path.join(tmp, "study"), 400);
+    assert.match(digest, /Game Design/);
+    assert.match(digest, /Boss telegraph/);
+    assert.equal(digest.includes("./a.md"), false);
+
+    const tracks = [
+      { id: "game_design" },
+      { id: "threejs_low_vram" },
+      { id: "canvas2d_combat" },
+      { id: "mythic_lore" }
+    ];
+    const curiosity = [
+      { id: "c1", track: "mythic_lore", topic: "Treta Yuga (Ramayana) ONLY: Kishkindha arch", priority: 90, status: "pending" },
+      { id: "c2", track: "mythic_lore", topic: "Dvapara Yuga (Mahabharata) ONLY: Kurukshetra fog", priority: 85, status: "pending" },
+      { id: "c3", track: "mythic_lore", topic: "Mix Rama and Krishna", priority: 99, status: "pending" },
+      { id: "c4", track: "threejs_low_vram", topic: "Instanced banner sway", priority: 70, status: "pending" }
+    ];
+    const plan = buildBrainBatchPlan({ nextTrackIndex: 0 }, curiosity, tracks, 4);
+    assert.equal(plan.length, 4);
+    assert.equal(new Set(plan.map((p) => p.trackIdx)).size, 4);
+    assert.equal(plan[0].curiosityId, "c1");
+    assert.equal(plan[1].curiosityId, "c4");
+    assert.equal(plan.some((p) => p.curiosityId === "c3"), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
