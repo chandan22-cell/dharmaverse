@@ -133,3 +133,35 @@ class MoralChoiceEngine {
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 * **Ticket YC-2D-214**: Build a lightweight JSON-backed consequence ledger on the HTML5 Canvas UI that renders moral alignment shifts for Hastinapur nobility without spawning heavy DOM elements or exceeding integrated AMD Radeon memory budgets.
+
+## 2026-12-26 03:51 UTC — Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation) (7/10)
+
+### 1. Core Insight
+Massive battlefield atmosphere is an illusion driven by audio layering and visual multiplicity, not heavy simulation. By dynamically scaling procedural particle counts and cross-fading multi-tiered audio stems based on local combat intensity, we can simulate an epic warfront on a 0.5 GB VRAM iGPU without exhausting system RAM.
+
+### 2. Concrete Implementation Pattern
+Implement an Audio-Visual Density Manager that scales emitter states based on camera proximity and active combat triggers, keeping draw calls and audio channels capped.
+
+```typescript
+class BattlefieldDensityManager {
+  private maxParticles = 300; // Hard cap for AMD iGPU VRAM safety
+  private currentIntensity = 0.0; // 0.0 (calm) to 1.0 (total war)
+
+  update(delta: number, localEnemiesEngaged: number) {
+    this.currentIntensity = Math.min(1.0, localEnemiesEngaged / 15);
+    
+    // Scale ambient dust/smoke particle spawn rate dynamically
+    const targetRate = Math.floor(this.maxParticles * this.currentIntensity);
+    ParticleSystem.setEmissionRate(targetRate);
+
+    // Cross-fade dynamic audio stems (e.g., distant war drums to chaotic clash)
+    AudioManager.setBusVolume("ambient_war", 0.3 + (0.7 * this.currentIntensity));
+  }
+}
+```
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Ticket DV-BY-01**: Implement instanced mesh rendering for distant, non-interactive combatants (spearmen/archers) on the Kurukshetra plain to maintain 60 FPS on the target AMD iGPU, ensuring strict separation of Dvapara Yuga units (Kaurava/Pandava arrays) without mixing Treta Yuga assets.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Ticket YC-TR-01**: Build a Canvas-based multi-layered parallax dust and arrow-volley particle system for the Kishkindha or Lanka battlefield segments, keeping draw loops lightweight to prevent GC pauses on low-spec systems.
