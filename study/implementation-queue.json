@@ -8,9 +8,11 @@
     "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
     "sourceTopic": "cloud-brain-ears",
     "source": "ears",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T12:57:38.587Z"
+    "status": "failed_requeued",
+    "attempts": 1,
+    "createdAt": "2026-12-27T12:57:38.587Z",
+    "lastError": "Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
+    "updatedAt": "2026-12-27T13:57:21.965Z"
   },
   {
     "id": "tkt-vis-qytd60",
