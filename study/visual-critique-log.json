@@ -182,5 +182,40 @@
         "spec": "Apply detailed roughness and normal maps to sandstone and wooden assets to eliminate the flat plastic look under ULTRA settings."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:21:25.995Z",
+    "sha": "9a47cc8",
+    "scores": {
+      "silhouette": 3,
+      "lightingContrast": 4,
+      "colorHarmony": 4,
+      "pbrDepth": 3,
+      "vfxPolish": 3,
+      "overall": 3.4
+    },
+    "toySignals": [
+      "Player character and guard units are rendered as primitive colored cones and spheres, directly violating the mythic-fantasy indie aesthetic.",
+      "Foreground bridge abutments and floating obstacles consist of bare, untextured boxes and raw geometric shapes.",
+      "Lighting is completely flat across all tiers with virtually no dramatic shadow contrast or subsurface depth.",
+      "Palettes rely on saturated primary blues and flat orange cones that read like a children's plastic playset rather than an aged epic."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive Player and Unit Meshes with GLB Models",
+        "spec": "Remove procedural cone/sphere geometries for hero and guard units; instantiate detailed character models from public/models/ with proper bronze and leather PBR materials."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Upgrade Bridge and Landmark Geometries",
+        "spec": "Swap standalone raw box barriers and untextured bridge blocks for stone-textured models featuring stepped plinths and corbeled bracket details."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Increase Directional Lighting and Shadow Contrast",
+        "spec": "Strengthen directional sun intensity, enable deep ambient occlusion shading, and add high-contrast warm-to-cool color grading to eliminate flat ambient wash."
+      }
+    ]
   }
 ]
