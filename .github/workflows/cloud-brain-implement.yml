@@ -88,7 +88,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add study/implementation-queue.json study/curiosity-queue.json
           git commit -m "chore(brain): record impl attempt state for ${TICKET_ID:-ticket} [skip ci]"
-          git pull --rebase --autostash origin main
-          git push origin main
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 3))
+          done
+          exit 1
         env:
           TICKET_ID: ${{ steps.implement.outputs.ticket_id }}

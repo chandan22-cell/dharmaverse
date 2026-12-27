@@ -11,10 +11,17 @@ import {
   applySurgicalEdits,
   buildBrainBatchPlan,
   checkYugaSeparation,
+  clampScore,
   collectRecentHeadings,
   extractBrainJson,
+  ingestSensoryFindings,
+  listPublicModels,
+  normalizeScores,
   pickNextCuriosity,
   readRelevantKnowledgeDigest,
+  readSensoryDigest,
+  sanitizeCritiqueJson,
+  updateSensorySnapshot,
   VALID_TRACKS,
   validateTargetFile
 } from "./cloud-brain-lib.mjs";
@@ -286,3 +293,134 @@ test("Cloud Brain v2 helpers ground recent headings, digest, and distinct-track 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("sanitizeCritiqueJson and normalizeScores handle malformed LLM JSON and clamp ranges", () => {
+  const repaired = sanitizeCritiqueJson("```json\n{\"scores\":{\"silhouette\":12,\"lightingContrast\":-,\"overall\":NaN,},\"toySignals\":[\"flat box\"],}\n```");
+  assert.equal(repaired.ok, true);
+  const scores = normalizeScores(repaired.data.scores, ["silhouette", "lightingContrast", "pbrDepth"]);
+  assert.equal(scores.silhouette, 10);
+  assert.equal(scores.lightingContrast, 0);
+  assert.equal(scores.pbrDepth, 0);
+  assert.equal(scores.overall, 10);
+  assert.equal(clampScore(-3), 0);
+  assert.equal(clampScore("7.46"), 7.5);
+  assert.equal(sanitizeCritiqueJson("[1, 2, 3]").ok, false);
+});
+
+test("listPublicModels ignores README and returns only glb/gltf assets", () => {
+  const tmp = makeTempProject();
+  try {
+    fs.mkdirSync(path.join(tmp, "public", "models"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "public", "models", "README.md"), "# docs\n", "utf8");
+    fs.writeFileSync(path.join(tmp, "public", "models", "lanka-keep.glb"), "glb", "utf8");
+    fs.writeFileSync(path.join(tmp, "public", "models", "chariot.gltf"), "gltf", "utf8");
+    assert.deepEqual(listPublicModels(tmp), ["public/models/chariot.gltf", "public/models/lanka-keep.glb"]);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("ingestSensoryFindings validates src paths, blocks mixed Yuga, deduplicates, and feeds readSensoryDigest", () => {
+  const tmp = makeTempProject();
+  try {
+    const first = ingestSensoryFindings(tmp, {
+      source: "eyes",
+      runtimeErrors: ["WebGL context lost during realm transition"],
+      signals: [
+        "HUD badge clips on narrow viewport width",
+        "Camera motion feels stiff during jump pan"
+      ],
+      topFixes: [
+        { targetFile: "src/game/uiManager.ts", title: "Hallucinated file", spec: "Should be blocked" },
+        { targetFile: "src/game/sample.ts", title: "Fix shadow contrast bias", spec: "Adjust shadow bias for cleaner ground shadows" },
+        { targetFile: "src/game/sample.ts", title: "Blend Rama and Arjuna", spec: "Mixed Yuga should be blocked" }
+      ]
+    });
+    assert.equal(first.curiosityAdded, 3);
+    assert.equal(first.ticketsAdded, 1);
+    assert.equal(first.skippedFixes.length, 2);
+
+    // Re-running with identical data must deduplicate cleanly
+    const second = ingestSensoryFindings(tmp, {
+      source: "eyes",
+      runtimeErrors: ["WebGL context lost during realm transition"],
+      signals: ["HUD badge clips on narrow viewport width"],
+      topFixes: [{ targetFile: "src/game/sample.ts", title: "Fix shadow contrast bias", spec: "Adjust shadow bias for cleaner ground shadows" }]
+    });
+    assert.equal(second.curiosityAdded, 0);
+    assert.equal(second.ticketsAdded, 0);
+
+    // Verify readSensoryDigest surfaces Eyes delta, Ears DSP metrics, and external Uranium feed
+    const studyDir = path.join(tmp, "study");
+    fs.writeFileSync(
+      path.join(studyDir, "visual-critique-log.json"),
+      JSON.stringify([
+        { date: "2026-12-26T00:00:00Z", scores: { overall: 4.0 }, toySignals: ["old flaw"] },
+        { date: "2026-12-27T00:00:00Z", scores: { overall: 5.5 }, toySignals: ["flat lighting"], motionSignals: ["camera pop"] }
+      ]),
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(studyDir, "audio-critique-log.json"),
+      JSON.stringify([
+        {
+          date: "2026-12-27T01:00:00Z",
+          scores: { overall: 6.2 },
+          metrics: { peakDb: -1.1, rmsDb: -15.4, crestFactorDb: 14.3, clippedSamples: 0, captureMode: "offline-audio-context" },
+          harshSignals: ["brittle noise transient"]
+        }
+      ]),
+      "utf8"
+    );
+    updateSensorySnapshot(studyDir, {
+      eyes: { fpsEstimate: 38.4, videoRecorded: true, consoleErrorCount: 0 },
+      externalSources: { uranium: { summary: "Screen capture active", updatedAt: "2026-12-27" } }
+    });
+
+    const digest = readSensoryDigest(studyDir, 1400);
+    assert.match(digest, /overall 5\.5\/10 \(delta \+1\.5\)/);
+    assert.match(digest, /video=yes/);
+    assert.match(digest, /offline-audio-context/);
+    assert.match(digest, /External\[uranium\]/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("ingestSensoryFindings caps pending visual tickets, prepends urgent fixes, and stays Yuga-safe", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "brain-sensory-cap-"));
+  fs.mkdirSync(path.join(tmp, "src", "game"), { recursive: true });
+  fs.mkdirSync(path.join(tmp, "study"), { recursive: true });
+  fs.writeFileSync(path.join(tmp, "src", "game", "worldBuilder.ts"), "export const x = 1;\n", "utf8");
+  fs.writeFileSync(
+    path.join(tmp, "study", "implementation-queue.json"),
+    JSON.stringify([
+      { id: "old-1", track: "threejs_low_vram", targetFile: "src/game/worldBuilder.ts", title: "Old task", status: "pending" },
+      { id: "vis-1", track: "visual_art_direction", targetFile: "src/game/worldBuilder.ts", title: "Existing visual 1", status: "pending" },
+      { id: "vis-2", track: "visual_art_direction", targetFile: "src/game/worldBuilder.ts", title: "Existing visual 2", status: "pending" }
+    ]),
+    "utf8"
+  );
+  try {
+    const res = ingestSensoryFindings(tmp, {
+      source: "eyes",
+      topFixes: [
+        { targetFile: "src/game/worldBuilder.ts", title: "Fix shadow contrast", spec: "Adjust directional light fill" },
+        { targetFile: "src/game/worldBuilder.ts", title: "Should hit cap", spec: "Blocked by cap of 3" }
+      ],
+      maxPendingPerSource: 3,
+      prepend: true
+    });
+    assert.equal(res.ticketsAdded, 1);
+    assert.equal(res.skippedFixes.length, 1);
+    assert.match(res.skippedFixes[0].reason, /queue cap reached/);
+
+    const queue = JSON.parse(fs.readFileSync(path.join(tmp, "study", "implementation-queue.json"), "utf8"));
+    assert.equal(queue[0].title, "Fix shadow contrast");
+    const yuga = checkYugaSeparation(`${queue[0].title}\n${queue[0].description}\n${queue[0].acceptanceCheck}`);
+    assert.equal(yuga.ok, true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+

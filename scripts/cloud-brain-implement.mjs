@@ -9,6 +9,7 @@ import {
   fetchWithRetry,
   pickNextTicket,
   readJsonArray,
+  readSensoryDigest,
   validateTargetFile,
   writeJson
 } from "./cloud-brain-lib.mjs";
@@ -136,6 +137,11 @@ if (!apiKey) {
 }
 
 const originalContent = fs.readFileSync(targetCheck.resolved, "utf8");
+const modelsDir = path.join(root, "public", "models");
+const availableModels = fs.existsSync(modelsDir)
+  ? fs.readdirSync(modelsDir).filter((f) => /\.(glb|gltf)$/i.test(f)).sort()
+  : [];
+const sensoryDigest = readSensoryDigest(studyDir, 900);
 const specialist = routeSpecialist(`${ticket.track || ""} ${targetCheck.normalized} ${ticket.title || ""} ${ticket.description || ""} ${ticket.acceptanceCheck || ""}`);
 console.log(`Specialist: ${specialist.id} (pool: ${specialist.poolSize})`);
 const prompt = [
@@ -145,8 +151,10 @@ const prompt = [
   "- Modify ONLY the provided single file using minimal, exact search/replace edits.",
   "- Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) lore strictly separated.",
   "- Respect the auto-tiered graphics architecture in src/game/graphicsTiers.ts (keep LOW tier fast for 0.5 GB iGPUs, while supporting full shadows, HDR GLSL shaders, UnrealBloomPass, and RoomEnvironment IBL in BALANCED/ULTRA). Reuse src/game/divineShaders.ts, src/game/modelLoader.ts, and bump-mapped PBR textures in src/game/textures.ts. Prioritize grounded, weathered mythic art direction, multi-part architectural silhouettes, and crisp boss/combat feel over trivial helper utilities.",
+  `- Never reference non-existent GLB files. Existing files under public/models/: ${availableModels.length > 0 ? availableModels.join(", ") : "(none — build procedural geometry instead)"}.`,
   "- Never introduce eval, secrets, .env reads, or external dependencies.",
   "- TypeScript runs with strict noUnusedLocals (TS6133): every new function, variable, type, or import MUST be exported or called inside this file.",
+  ...(sensoryDigest ? ["", "Latest Cloud Brain Eyes/Ears sensory telemetry:", sensoryDigest] : []),
   "",
   `Ticket ID: ${ticket.id}`,
   `Target File: ${targetCheck.normalized}`,
@@ -159,17 +167,27 @@ const prompt = [
   originalContent,
   "```",
   "",
-  "Respond ONLY with valid JSON matching this exact schema (no prose outside JSON):",
-  JSON.stringify({
-    summary: "Short one-line description of the patch",
-    edits: [
-      {
-        search: "Exact unique substring from the current file",
-        replace: "Replacement substring"
-      }
-    ]
-  })
+  "Respond ONLY with valid JSON matching the schema (no prose outside JSON)."
 ].join("\n");
+
+const PATCH_RESPONSE_SCHEMA = {
+  type: "OBJECT",
+  required: ["summary", "edits"],
+  properties: {
+    summary: { type: "STRING" },
+    edits: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["search", "replace"],
+        properties: {
+          search: { type: "STRING" },
+          replace: { type: "STRING" }
+        }
+      }
+    }
+  }
+};
 
 let patchPayload;
 try {
@@ -182,7 +200,8 @@ try {
       generationConfig: {
         temperature: 0.2,
         maxOutputTokens: 4096,
-        responseMimeType: "application/json"
+        responseMimeType: "application/json",
+        responseSchema: PATCH_RESPONSE_SCHEMA
       }
     })
   });

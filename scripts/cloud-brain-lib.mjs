@@ -278,6 +278,7 @@ export function addCuriosityItem(queue, candidate, maxSize = MAX_CURIOSITY_QUEUE
     depth,
     priority,
     status: "pending",
+    ...(candidate?.source ? { source: String(candidate.source).slice(0, 32) } : {}),
     createdAt: candidate?.createdAt || new Date().toISOString()
   };
 
@@ -337,6 +338,7 @@ export function addImplementationTicket(queue, root, candidate, maxSize = MAX_IM
     description: description || title,
     acceptanceCheck,
     sourceTopic: candidate.sourceTopic || null,
+    ...(candidate.source ? { source: String(candidate.source).slice(0, 32) } : {}),
     status: "pending",
     attempts: 0,
     createdAt: candidate.createdAt || new Date().toISOString()
@@ -346,7 +348,8 @@ export function addImplementationTicket(queue, root, candidate, maxSize = MAX_IM
     return { queue, added: false, reason: "duplicate ticket id" };
   }
 
-  const next = pruneQueue([...queue, entry], maxSize, (it) => it.status === "pr_opened");
+  const ordered = candidate.prepend ? [entry, ...queue] : [...queue, entry];
+  const next = pruneQueue(ordered, maxSize, (it) => it.status === "pr_opened");
   return { queue: next, added: true, item: entry, reason: null };
 }
 
@@ -489,3 +492,266 @@ export function buildBrainBatchPlan(state, curiosityQueue, tracks, batchSize = 1
 
   return plan;
 }
+
+export function listPublicModels(root) {
+  const modelsDir = path.resolve(root, "public", "models");
+  if (!fs.existsSync(modelsDir)) return [];
+  return fs
+    .readdirSync(modelsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.(glb|gltf)$/i.test(entry.name))
+    .map((entry) => `public/models/${entry.name}`)
+    .sort();
+}
+
+export function sanitizeCritiqueJson(rawText) {
+  let cleaned = String(rawText || "")
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+  const sIdx = cleaned.indexOf("{");
+  const eIdx = cleaned.lastIndexOf("}");
+  if (sIdx !== -1 && eIdx > sIdx) {
+    cleaned = cleaned.slice(sIdx, eIdx + 1);
+  }
+  cleaned = cleaned
+    .replace(/,\s*([}\]])/g, "$1")
+    .replace(/:\s*-\s*(?=[,}\]])/g, ": 0")
+    .replace(/:\s*-\s*([^\d.\s])/g, ": 0$1")
+    .replace(/:\s*NaN\b/g, ": 0")
+    .replace(/:\s*Infinity\b/g, ": 10")
+    .replace(/:\s*-Infinity\b/g, ": 0");
+  try {
+    const data = JSON.parse(cleaned);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { ok: false, data: null, error: "Parsed JSON was not an object", cleaned };
+    }
+    return { ok: true, data, error: null, cleaned };
+  } catch (err) {
+    return { ok: false, data: null, error: err instanceof Error ? err.message : String(err), cleaned };
+  }
+}
+
+export function clampScore(value, fallback = 0) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.round(Math.max(0, Math.min(10, n)) * 10) / 10;
+}
+
+export function normalizeScores(rawScores, metricKeys) {
+  const src = rawScores && typeof rawScores === "object" ? rawScores : {};
+  const out = {};
+  const values = [];
+  for (const key of metricKeys) {
+    const v = clampScore(src[key], 0);
+    out[key] = v;
+    if (v > 0) values.push(v);
+  }
+  const explicitOverall = clampScore(src.overall, 0);
+  if (explicitOverall > 0) {
+    out.overall = explicitOverall;
+  } else if (values.length > 0) {
+    out.overall = Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10;
+  } else {
+    out.overall = 0;
+  }
+  return out;
+}
+
+export function readSensorySnapshot(studyDir) {
+  const snapPath = path.join(studyDir, "sensory-snapshot.json");
+  if (!fs.existsSync(snapPath)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(snapPath, "utf8"));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function updateSensorySnapshot(studyDir, patch) {
+  const current = readSensorySnapshot(studyDir);
+  const next = {
+    ...current,
+    ...patch,
+    updatedAt: new Date().toISOString()
+  };
+  writeJson(path.join(studyDir, "sensory-snapshot.json"), next);
+  return next;
+}
+
+export function ingestSensoryFindings(root, options = {}) {
+  const {
+    source = "eyes",
+    signals = [],
+    topFixes = [],
+    runtimeErrors = [],
+    defaultTrack = source === "ears" ? "game_design" : "threejs_low_vram",
+    maxSignals = 3,
+    maxTickets = 2,
+    maxPendingPerSource = source === "eyes" ? 3 : 2,
+    prepend = true
+  } = options;
+
+  const studyDir = path.join(root, "study");
+  const curiosityFile = path.join(studyDir, "curiosity-queue.json");
+  const implQueueFile = path.join(studyDir, "implementation-queue.json");
+  const now = new Date().toISOString();
+
+  let curiosityQueue = readJsonArray(curiosityFile);
+  let implQueue = readJsonArray(implQueueFile);
+
+  let curiosityAdded = 0;
+  let ticketsAdded = 0;
+  const skippedFixes = [];
+
+  const activePending = implQueue.filter(
+    (t) =>
+      t &&
+      (t.status === "pending" || !t.status) &&
+      (t.source === source || (source === "eyes" && t.track === "visual_art_direction"))
+  ).length;
+
+  for (const err of runtimeErrors.slice(0, 2)) {
+    const clean = String(err || "").replace(/\s+/g, " ").trim().slice(0, 140);
+    if (!clean) continue;
+    const topic = `[${source.toUpperCase()} Runtime Error] Investigate and eliminate: ${clean}`;
+    const res = addCuriosityItem(curiosityQueue, {
+      track: source === "ears" ? "game_design" : "threejs_low_vram",
+      topic,
+      parentTopic: `${source} telemetry`,
+      depth: 1,
+      priority: 92,
+      source,
+      createdAt: now
+    });
+    if (res.added) {
+      curiosityQueue = res.queue;
+      curiosityAdded++;
+    }
+  }
+
+  for (const sig of signals.slice(0, maxSignals)) {
+    const clean = String(sig || "").replace(/\s+/g, " ").trim().slice(0, 180);
+    if (!clean || clean.length < 12) continue;
+    const isMotion = /camera|motion|anim|pacing|fps|frame|flicker|jitter|video|record/i.test(clean);
+    const isUi = /ui|hud|badge|overlay|border|text|readability|button|contrast|overlap/i.test(clean);
+    const track = source === "ears"
+      ? (isMotion ? "canvas2d_combat" : "game_design")
+      : (isUi ? "canvas2d_combat" : isMotion ? "cinema_direction" : defaultTrack);
+    const topic = `[${source.toUpperCase()} Critique] Fix sensory issue: ${clean}`;
+    const res = addCuriosityItem(curiosityQueue, {
+      track,
+      topic,
+      parentTopic: `cloud-brain-${source}`,
+      depth: 1,
+      priority: source === "ears" ? 80 : 84,
+      source,
+      createdAt: now
+    });
+    if (res.added) {
+      curiosityQueue = res.queue;
+      curiosityAdded++;
+    }
+  }
+
+  for (const fix of topFixes) {
+    if (ticketsAdded >= maxTickets || activePending + ticketsAdded >= maxPendingPerSource) {
+      if (activePending + ticketsAdded >= maxPendingPerSource) {
+        skippedFixes.push({
+          targetFile: fix?.targetFile || "",
+          title: fix?.title || "",
+          reason: `pending ${source} queue cap reached (${maxPendingPerSource})`
+        });
+      }
+      continue;
+    }
+    if (!fix || typeof fix !== "object") continue;
+    const targetCheck = validateTargetFile(root, fix.targetFile);
+    if (!targetCheck.ok) {
+      skippedFixes.push({ targetFile: fix.targetFile || "", title: fix.title || "", reason: targetCheck.reason });
+      continue;
+    }
+    const spec = String(fix.spec || "").trim();
+    const title = String(fix.title || "").trim();
+    if (!title || !spec) continue;
+    const acceptanceCheck = source === "eyes"
+      ? "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build."
+      : `Addresses latest Cloud Brain ${source.toUpperCase()} finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.`;
+    const res = addImplementationTicket(implQueue, root, {
+      track: source === "ears" ? "game_design" : defaultTrack,
+      targetFile: targetCheck.normalized,
+      title,
+      description: spec,
+      acceptanceCheck,
+      sourceTopic: `cloud-brain-${source}`,
+      source,
+      prepend,
+      createdAt: now
+    });
+    if (res.added) {
+      implQueue = res.queue;
+      ticketsAdded++;
+    } else {
+      skippedFixes.push({ targetFile: targetCheck.normalized, title, reason: res.reason });
+    }
+  }
+
+  if (curiosityAdded > 0) writeJson(curiosityFile, curiosityQueue);
+  if (ticketsAdded > 0) writeJson(implQueueFile, implQueue);
+
+  return { curiosityAdded, ticketsAdded, skippedFixes };
+}
+
+export function readSensoryDigest(studyDir, maxChars = 1400) {
+  const sections = [];
+  const eyesLog = readJsonArray(path.join(studyDir, "visual-critique-log.json"));
+  const earsLog = readJsonArray(path.join(studyDir, "audio-critique-log.json"));
+  const snapshot = readSensorySnapshot(studyDir);
+
+  if (eyesLog.length > 0) {
+    const latest = eyesLog[eyesLog.length - 1];
+    const prev = eyesLog.length > 1 ? eyesLog[eyesLog.length - 2] : null;
+    const overall = latest?.scores?.overall ?? "?";
+    const delta =
+      prev && Number.isFinite(Number(latest?.scores?.overall)) && Number.isFinite(Number(prev?.scores?.overall))
+        ? ` (delta ${(Number(latest.scores.overall) - Number(prev.scores.overall) >= 0 ? "+" : "")}${(Number(latest.scores.overall) - Number(prev.scores.overall)).toFixed(1)})`
+        : "";
+    const topFlaws = [...(latest?.toySignals || []), ...(latest?.motionSignals || [])]
+      .slice(0, 3)
+      .map((s) => String(s).slice(0, 120));
+    const eyesMeta = snapshot?.eyes
+      ? ` | fps=${snapshot.eyes.fpsEstimate ?? "?"} | video=${snapshot.eyes.videoRecorded ? "yes" : "no"} | errors=${snapshot.eyes.consoleErrorCount ?? 0}`
+      : "";
+    sections.push(
+      `Eyes (latest ${latest?.date?.slice(0, 16) || "?"}): overall ${overall}/10${delta}${eyesMeta}` +
+      (topFlaws.length > 0 ? `\n  Flaws: ${topFlaws.join(" ; ")}` : "")
+    );
+  }
+
+  if (earsLog.length > 0) {
+    const latest = earsLog[earsLog.length - 1];
+    const overall = latest?.scores?.overall ?? "?";
+    const metrics = latest?.metrics || snapshot?.ears?.metrics || null;
+    const mStr = metrics
+      ? ` | peak=${metrics.peakDb ?? "?"}dB rms=${metrics.rmsDb ?? "?"}dB crest=${metrics.crestFactorDb ?? "?"}dB clipped=${metrics.clippedSamples ?? 0} mode=${metrics.captureMode || "?"}`
+      : "";
+    const topFlaws = (latest?.harshSignals || []).slice(0, 3).map((s) => String(s).slice(0, 120));
+    sections.push(
+      `Ears (latest ${latest?.date?.slice(0, 16) || "?"}): overall ${overall}/10${mStr}` +
+      (topFlaws.length > 0 ? `\n  Flaws: ${topFlaws.join(" ; ")}` : "")
+    );
+  }
+
+  if (snapshot?.externalSources && typeof snapshot.externalSources === "object") {
+    for (const [name, info] of Object.entries(snapshot.externalSources)) {
+      if (info && typeof info === "object") {
+        sections.push(
+          `External[${name}]: ${String(info.summary || "connected").slice(0, 140)} (${info.updatedAt || "?"})`
+        );
+      }
+    }
+  }
+
+  return sections.join("\n").slice(0, Math.max(200, Number(maxChars) || 1400));
+}
+
