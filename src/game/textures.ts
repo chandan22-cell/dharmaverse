@@ -43,6 +43,7 @@ export interface ProceduralTextures {
   gold: THREE.CanvasTexture;
   obsidian: THREE.CanvasTexture;
   water: THREE.CanvasTexture;
+  divineSpriteAtlas: THREE.CanvasTexture;
   dispose: () => void;
 }
 
@@ -168,6 +169,27 @@ export function createProceduralTextures(): ProceduralTextures {
   }
   const water = finalize(waterC, 14, 14);
 
+  // Procedural divine spark and flame sprites (1024x1024 offscreen atlas, nearest-neighbor, no mipmaps)
+  const [atlasC, atlasCtx] = makeCanvas(1024);
+  atlasCtx.clearRect(0, 0, 1024, 1024);
+  // Draw Divine Sparks / Celestial Auras
+  for (let i = 0; i < 16; i++) {
+    const cx = (i % 4) * 256 + 128;
+    const cy = Math.floor(i / 4) * 256 + 128;
+    const sparkGrad = atlasCtx.createRadialGradient(cx, cy, 2, cx, cy, 110);
+    sparkGrad.addColorStop(0, 'rgba(255, 255, 220, 1)');
+    sparkGrad.addColorStop(0.3, 'rgba(255, 215, 0, 0.85)');
+    sparkGrad.addColorStop(0.7, 'rgba(255, 120, 20, 0.35)');
+    sparkGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    atlasCtx.fillStyle = sparkGrad;
+    atlasCtx.beginPath();
+    atlasCtx.arc(cx, cy, 110, 0, Math.PI * 2);
+    atlasCtx.fill();
+  }
+  const divineSpriteAtlas = finalize(atlasC, 1, 1, false);
+divineSpriteAtlas.magFilter = THREE.NearestFilter;
+divineSpriteAtlas.minFilter = THREE.NearestFilter;
+
   return {
     sand,
     battleEarth,
@@ -176,6 +198,7 @@ export function createProceduralTextures(): ProceduralTextures {
     gold,
     obsidian,
     water,
+    divineSpriteAtlas,
     dispose: () => {
       sand.dispose();
       battleEarth.dispose();
@@ -184,6 +207,7 @@ export function createProceduralTextures(): ProceduralTextures {
       gold.dispose();
       obsidian.dispose();
       water.dispose();
+      divineSpriteAtlas.dispose();
     },
   };
 }
