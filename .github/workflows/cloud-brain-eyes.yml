@@ -57,7 +57,7 @@ jobs:
           if [ -n "$(git status --porcelain study/visual-critique-log.json)" ]; then
             git config user.name "dharmaverse-brain[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add study/visual-critique-log.json
+            git add study/visual-critique-log.json study/implementation-queue.json
             git commit -m "chore(eyes): record visual critique score for ${GITHUB_SHA::7} [skip ci]"
             git push
           fi

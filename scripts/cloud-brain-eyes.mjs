@@ -240,6 +240,68 @@ async function callGeminiVision(shots, bibleText) {
   }
 }
 
+function enqueueVisualFixes(critique, sha) {
+  const queuePath = path.join(ROOT, 'study', 'implementation-queue.json');
+  if (!fs.existsSync(queuePath) || !Array.isArray(critique.topFixes)) return 0;
+
+  let queue = [];
+  try {
+    queue = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
+    if (!Array.isArray(queue)) return 0;
+  } catch {
+    return 0;
+  }
+
+  const activeVisual = queue.filter(
+    (t) => t.track === 'visual_art_direction' && (t.status === 'pending' || !t.status),
+  ).length;
+  if (activeVisual >= 3) {
+    console.log(`Visual queue already has ${activeVisual} pending tickets; skipping enqueue.`);
+    return 0;
+  }
+
+  let added = 0;
+  for (const fix of critique.topFixes) {
+    if (activeVisual + added >= 3) break;
+    const targetFile = String(fix?.targetFile || '').trim();
+    const title = String(fix?.title || '').trim();
+    const spec = String(fix?.spec || '').trim();
+    if (!targetFile || !title || !spec) continue;
+    // Only enqueue files that actually exist in the repo (blocks hallucinated paths)
+    if (!targetFile.startsWith('src/') || !fs.existsSync(path.join(ROOT, targetFile))) {
+      console.log(`Skipping visual fix with missing/invalid targetFile: ${targetFile}`);
+      continue;
+    }
+    const dup = queue.some(
+      (t) =>
+        t.targetFile === targetFile &&
+        String(t.title || '').toLowerCase() === title.toLowerCase() &&
+        (t.status === 'pending' || t.status === 'pr_opened'),
+    );
+    if (dup) continue;
+
+    const id = `tkt-vis-${Date.now().toString(36).slice(-5)}${added}`;
+    queue.unshift({
+      id,
+      track: 'visual_art_direction',
+      targetFile,
+      title,
+      description: `${spec} (Auto-queued by Cloud Brain Eyes from sha ${sha}, overall ${critique.scores?.overall ?? '?'}/10).`,
+      acceptanceCheck: 'Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep Treta/Dvapara strictly separated, and pass npx tsc --noEmit && npm run build.',
+      sourceTopic: `Cloud Brain Eyes critique (${sha})`,
+      status: 'pending',
+      attempts: 0,
+      createdAt: new Date().toISOString(),
+    });
+    added++;
+  }
+
+  if (added > 0) {
+    fs.writeFileSync(queuePath, JSON.stringify(queue, null, 2) + '\n', 'utf8');
+    console.log(`Enqueued ${added} visual art-direction ticket(s) into implementation-queue.json.`);
+  }
+  return added;
+}
 function writeReport(critique, shots) {
   const s = critique.scores || {};
   const lines = [
@@ -316,6 +378,7 @@ async function main() {
     const bibleText = fs.existsSync(BIBLE_PATH) ? fs.readFileSync(BIBLE_PATH, 'utf8') : '';
     const critique = await callGeminiVision(shots, bibleText);
     const md = writeReport(critique, shots);
+  enqueueVisualFixes(critique, process.env.GITHUB_SHA?.slice(0, 7) || 'local');
     appendLog(critique);
     console.log(md);
 
