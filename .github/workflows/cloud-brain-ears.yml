@@ -3,16 +3,21 @@ name: Cloud Brain Ears (Audio Critic)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 5,17 * * *"
+    - cron: "41 */6 * * *"
   push:
     branches: [main]
     paths:
       - "src/game/audio.ts"
       - "scripts/cloud-brain-ears.mjs"
+      - "scripts/cloud-brain-lib.mjs"
       - ".github/workflows/cloud-brain-ears.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: cloud-brain-ears
+  cancel-in-progress: false
 
 jobs:
   audio-critique:
@@ -20,17 +25,27 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: "22"
+          cache: "npm"
+
       - name: Install dependencies
         run: npm ci
-      - name: Run offline audio telemetry & Gemini Ears critique
+
+      - name: Install Playwright Chromium for real OfflineAudioContext capture
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Capture real Web Audio cues, compute DSP telemetry & run Gemini Ears critique
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: node scripts/cloud-brain-ears.mjs
-      - name: Upload synthesized WAVs & audio critique report
+
+      - name: Upload stereo WAV cue reel, DSP telemetry & audio critique report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -38,15 +53,17 @@ jobs:
           path: artifacts/ears/
           retention-days: 14
           if-no-files-found: warn
-      - name: Commit audio critique log if updated
+
+      - name: Commit audio critique log, snapshot & Brain queues
+        if: success()
         run: |
-          if [ -f study/audio-critique-log.json ]; then
-            git config user.name "dharmaverse-cloud-brain[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add study/audio-critique-log.json
-            if ! git diff --cached --quiet; then
-              git commit -m "chore(brain): log Cloud Brain Ears critique [skip ci]"
-              git pull --rebase --autostash origin main
-              git push origin main
-            fi
+          git config user.name "dharmaverse-brain[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in study/audio-critique-log.json study/sensory-snapshot.json study/curiosity-queue.json study/implementation-queue.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ears): log real Web Audio critique & feed Brain for ${GITHUB_SHA::7} [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin main
           fi

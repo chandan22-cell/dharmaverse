@@ -2,17 +2,31 @@ name: Cloud Brain Eyes (Visual Critic)
 
 on:
   workflow_dispatch:
+    inputs:
+      record_video:
+        description: "Capture WebM screen recording alongside screenshots"
+        type: boolean
+        required: false
+        default: true
   schedule:
-    - cron: "23 4,16 * * *"
+    - cron: "23 */6 * * *"
   push:
     branches: [main]
     paths:
       - "src/game/**"
+      - "src/ui/**"
+      - "src/styles.css"
       - "scripts/cloud-brain-eyes.mjs"
+      - "scripts/cloud-brain-lib.mjs"
       - "study/art-direction-bible.md"
+      - ".github/workflows/cloud-brain-eyes.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: cloud-brain-eyes
+  cancel-in-progress: false
 
 jobs:
   visual-critique:
@@ -36,28 +50,32 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
-      - name: Capture WebGL views & run Gemini Vision Art Director
+      - name: Capture WebGL views, screen recording & run Gemini Vision Art Director
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          EYES_RECORD_VIDEO: ${{ github.event_name == 'workflow_dispatch' && inputs.record_video == false && 'false' || 'true' }}
         run: node scripts/cloud-brain-eyes.mjs
 
-      - name: Upload captured screenshots & critique report
+      - name: Upload captured screenshots, WebM recording & critique report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cloud-brain-eyes-${{ github.run_id }}
           path: artifacts/eyes/
           retention-days: 14
+          if-no-files-found: warn
 
-      - name: Commit updated visual critique score log
-        if: success() && env.GEMINI_API_KEY != ''
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Commit updated visual critique log, snapshot & Brain queues
+        if: success()
         run: |
-          if [ -n "$(git status --porcelain study/visual-critique-log.json)" ]; then
-            git config user.name "dharmaverse-brain[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add study/visual-critique-log.json
-            git commit -m "chore(eyes): record visual critique score for ${GITHUB_SHA::7} [skip ci]"
-            git push
+          git config user.name "dharmaverse-brain[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in study/visual-critique-log.json study/sensory-snapshot.json study/curiosity-queue.json study/implementation-queue.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(eyes): record visual/motion critique & feed Brain for ${GITHUB_SHA::7} [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin main
           fi
