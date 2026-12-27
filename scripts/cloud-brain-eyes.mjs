@@ -65,45 +65,47 @@ async function captureShots() {
 
   const shots = [];
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-    const page = await context.newPage();
-    page.setDefaultTimeout(20000);
-
-    // 1. LOW tier baseline
-    await page.addInitScript(() => {
+    // 1. LOW tier baseline (isolated context)
+    const lowCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const lowPage = await lowCtx.newPage();
+    lowPage.setDefaultTimeout(20000);
+    await lowPage.addInitScript(() => {
       window.localStorage.setItem('dv_graphics_tier', 'low');
     });
-    await page.goto(URL, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2500);
-    await dismissTitleIfPresent(page);
-    await page.waitForTimeout(1500);
+    await lowPage.goto(URL, { waitUntil: 'domcontentloaded' });
+    await lowPage.waitForTimeout(2500);
+    await dismissTitleIfPresent(lowPage);
+    await lowPage.waitForTimeout(1500);
     const lowFile = path.join(OUT_DIR, 'treta-low.png');
-    await page.screenshot({ path: lowFile });
+    await lowPage.screenshot({ path: lowFile });
     shots.push({ name: 'treta-low.png', label: 'LOW tier baseline (Treta)', path: lowFile });
+    await lowCtx.close();
 
-    // 2. ULTRA tier
-    await page.evaluate(() => {
+    // 2. ULTRA tier (fresh isolated context so addInitScript never reverts to low)
+    const ultraCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ultraPage = await ultraCtx.newPage();
+    ultraPage.setDefaultTimeout(20000);
+    await ultraPage.addInitScript(() => {
       window.localStorage.setItem('dv_graphics_tier', 'ultra');
     });
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(2500);
-    await dismissTitleIfPresent(page);
-    await page.waitForTimeout(2200);
+    await ultraPage.goto(URL, { waitUntil: 'domcontentloaded' });
+    await ultraPage.waitForTimeout(2500);
+    await dismissTitleIfPresent(ultraPage);
+    await ultraPage.waitForTimeout(2400);
     const ultraFile = path.join(OUT_DIR, 'treta-ultra.png');
-    await page.screenshot({ path: ultraFile });
+    await ultraPage.screenshot({ path: ultraFile });
     shots.push({ name: 'treta-ultra.png', label: 'ULTRA tier (Treta)', path: ultraFile });
 
-    // 3. Turn camera slightly & trigger combat/pulse for VFX capture
-    await page.mouse.move(640, 360);
-    await page.keyboard.press('q').catch(() => {});
-    await page.keyboard.press('Space').catch(() => {});
-    await page.mouse.click(640, 360).catch(() => {});
-    await page.waitForTimeout(350);
+    // 3. Trigger combat/pulse for VFX capture
+    await ultraPage.mouse.move(640, 360);
+    await ultraPage.keyboard.press('q').catch(() => {});
+    await ultraPage.keyboard.press('Space').catch(() => {});
+    await ultraPage.mouse.click(640, 360).catch(() => {});
+    await ultraPage.waitForTimeout(350);
     const vfxFile = path.join(OUT_DIR, 'combat-ultra.png');
-    await page.screenshot({ path: vfxFile });
+    await ultraPage.screenshot({ path: vfxFile });
     shots.push({ name: 'combat-ultra.png', label: 'ULTRA combat/VFX shot', path: vfxFile });
-
-    await context.close();
+    await ultraCtx.close();
   } finally {
     await browser.close();
   }
