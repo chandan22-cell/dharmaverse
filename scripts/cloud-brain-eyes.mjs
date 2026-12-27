@@ -287,7 +287,7 @@ function enqueueVisualFixes(critique, sha) {
       targetFile,
       title,
       description: `${spec} (Auto-queued by Cloud Brain Eyes from sha ${sha}, overall ${critique.scores?.overall ?? '?'}/10).`,
-      acceptanceCheck: 'Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep Treta/Dvapara strictly separated, and pass npx tsc --noEmit && npm run build.',
+      acceptanceCheck: 'Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.',
       sourceTopic: `Cloud Brain Eyes critique (${sha})`,
       status: 'pending',
       attempts: 0,
