@@ -46,29 +46,75 @@ function makePalmTree(x: number, y: number, z: number, seed: number): THREE.Grou
   const g = new THREE.Group();
   g.position.set(x, y, z);
 
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7c5333, roughness: 0.9 });
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.36, 7.2, 7), trunkMat);
-  trunk.position.y = 3.6;
-  trunk.rotation.z = ((seed % 5) - 2) * 0.04;
-  trunk.castShadow = true;
-  g.add(trunk);
+  const lean = ((seed % 5) - 2) * 0.14;
+  const height = 6.8 + (seed % 3) * 0.9;
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c412c, roughness: 0.94 });
 
-  const leafMat = new THREE.MeshStandardMaterial({
-    color: 0x2c8a47,
-    roughness: 0.72,
-    side: THREE.DoubleSide,
-  });
-  const leafGeo = new THREE.ConeGeometry(0.65, 3.6, 4);
-  bakeCanopyAO(leafGeo, 0.4, 1.0, 0.35);
-  for (let i = 0; i < 6; i++) {
-    const angle = (i / 6) * Math.PI * 2 + seed;
-    const leaf = new THREE.Mesh(leafGeo, leafMat);
-    leaf.position.set(Math.cos(angle) * 1.4, 7.0, Math.sin(angle) * 1.4);
-    leaf.rotation.z = Math.PI * 0.56;
-    leaf.rotation.y = -angle;
-    leaf.scale.set(0.55, 1, 1);
-    leaf.castShadow = true;
-    g.add(leaf);
+  // Segmented curving ringed trunk
+  const segs = 6;
+  let cx = 0;
+  let cy = 0;
+  for (let s = 0; s < segs; s++) {
+    const t0 = s / segs;
+    const t1 = (s + 1) / segs;
+    const segH = height / segs;
+    const rBot = 0.42 * (1 - t0 * 0.52);
+    const rTop = 0.42 * (1 - t1 * 0.52);
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, segH * 1.08, 7), trunkMat);
+    const sway = Math.pow(t0, 1.4) * lean * 2.2;
+    seg.position.set(cx + sway * 0.35, cy + segH * 0.5, 0);
+    seg.rotation.z = -lean * (0.25 + t0 * 0.45);
+    seg.castShadow = true;
+    seg.receiveShadow = true;
+    g.add(seg);
+    cx += sway * 0.22;
+    cy += segH * 0.96;
+  }
+
+  // Crown anchor + coconut cluster
+  const crown = new THREE.Group();
+  crown.position.set(cx, cy, 0);
+  g.add(crown);
+
+  const nutMat = new THREE.MeshStandardMaterial({ color: 0x3b2a19, roughness: 0.88 });
+  for (let n = 0; n < 3; n++) {
+    const a = (n / 3) * Math.PI * 2 + seed;
+    const nut = new THREE.Mesh(new THREE.SphereGeometry(0.18, 7, 7), nutMat);
+    nut.position.set(Math.cos(a) * 0.22, -0.18, Math.sin(a) * 0.22);
+    crown.add(nut);
+  }
+
+  // Muted, weathered two-tier drooping fronds
+  const frondMatUpper = new THREE.MeshStandardMaterial({ color: 0x3a5a32, roughness: 0.84, side: THREE.DoubleSide });
+  const frondMatLower = new THREE.MeshStandardMaterial({ color: 0x2c4527, roughness: 0.88, side: THREE.DoubleSide });
+  const frondGeo = new THREE.ConeGeometry(0.42, 2.2, 4);
+  bakeCanopyAO(frondGeo, 0.35, 1.0, 0.35);
+
+  const tiers: Array<{ count: number; pitch: number; droop: number; mat: THREE.Material; scale: number }> = [
+    { count: 5, pitch: 0.55, droop: 1.25, mat: frondMatUpper, scale: 0.9 },
+    { count: 7, pitch: 1.15, droop: 1.72, mat: frondMatLower, scale: 1.15 },
+  ];
+  for (const tier of tiers) {
+    for (let i = 0; i < tier.count; i++) {
+      const angle = (i / tier.count) * Math.PI * 2 + seed + tier.pitch;
+      const arm = new THREE.Group();
+      arm.rotation.y = angle;
+      // Inner rising frond segment
+      const seg1 = new THREE.Mesh(frondGeo, tier.mat);
+      seg1.position.set(0.95 * tier.scale, 0.22, 0);
+      seg1.rotation.z = -(Math.PI * 0.5 - 0.32);
+      seg1.scale.set(0.42, tier.scale, 1.15);
+      seg1.castShadow = true;
+      arm.add(seg1);
+      // Outer drooping frond tip
+      const seg2 = new THREE.Mesh(frondGeo, tier.mat);
+      seg2.position.set(2.45 * tier.scale, -0.35, 0);
+      seg2.rotation.z = -(Math.PI * 0.5 + tier.droop * 0.32);
+      seg2.scale.set(0.34, tier.scale * 0.92, 0.9);
+      seg2.castShadow = true;
+      arm.add(seg2);
+      crown.add(arm);
+    }
   }
   return g;
 }
