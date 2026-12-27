@@ -111,35 +111,93 @@ function makeBanner(
 function makeShikharaGate(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.16, roughness: 0.88 });
-  const goldMat = new THREE.MeshStandardMaterial({
-    map: tex.gold,
-    metalness: 0.62,
-    roughness: 0.28,
+  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.18, roughness: 0.88 });
+  const darkStoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.2, color: 0x7c6c56, roughness: 0.92 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, metalness: 0.82, roughness: 0.34 });
+  const emberMat = new THREE.MeshStandardMaterial({ color: 0xffa040, emissive: 0xff7b1a, emissiveIntensity: 2.2, roughness: 0.4 });
+
+  const addBox = (w: number, h: number, d: number, px: number, py: number, pz: number, mat: THREE.Material) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(px, py, pz);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    g.add(m);
+    return m;
+  };
+
+  for (const sx of [-4.8, 4.8]) {
+    // Stepped adhishthana plinth
+    addBox(4.0, 0.7, 4.0, sx, 0.35, 0, darkStoneMat);
+    addBox(3.4, 0.6, 3.4, sx, 1.0, 0, stoneMat);
+    addBox(3.0, 0.4, 3.0, sx, 1.5, 0, goldMat);
+
+    // Core shaft + corner pilasters for fluted silhouette
+    addBox(2.2, 6.2, 2.2, sx, 4.8, 0, stoneMat);
+    for (const dx of [-1.05, 1.05]) {
+      for (const dz of [-1.05, 1.05]) {
+        addBox(0.55, 6.0, 0.55, sx + dx, 4.8, dz, darkStoneMat);
+      }
+    }
+    // Bronze collar bands
+    addBox(2.85, 0.32, 2.85, sx, 3.4, 0, goldMat);
+    addBox(2.85, 0.32, 2.85, sx, 6.2, 0, goldMat);
+
+    // Flared lotus capital
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.2, 0.85, 8), darkStoneMat);
+    cap.position.set(sx, 8.2, 0);
+    cap.castShadow = true;
+    g.add(cap);
+    addBox(3.4, 0.45, 3.4, sx, 8.8, 0, goldMat);
+
+    // Flanking stone brazier with HDR ember flame
+    const bzX = sx < 0 ? sx + 2.2 : sx - 2.2;
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.46, 1.5, 6), darkStoneMat);
+    ped.position.set(bzX, 0.75, 1.8);
+    g.add(ped);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.28, 0.35, 8), goldMat);
+    bowl.position.set(bzX, 1.65, 1.8);
+    g.add(bowl);
+    const flame = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), emberMat);
+    flame.position.set(bzX, 2.02, 1.8);
+    g.add(flame);
+  }
+
+  // Corbeled arch brackets framing the opening
+  for (const sx of [-3.0, 3.0]) {
+    addBox(1.4, 0.7, 1.8, sx, 7.6, 0, darkStoneMat);
+    addBox(0.9, 0.65, 1.6, sx * 0.85, 8.25, 0, stoneMat);
+  }
+
+  // Layered lintel + projecting kapota cornice
+  addBox(14.0, 1.35, 3.2, 0, 9.7, 0, stoneMat);
+  addBox(15.0, 0.55, 3.9, 0, 10.65, 0, darkStoneMat);
+  addBox(12.2, 0.4, 3.0, 0, 11.1, 0, goldMat);
+
+  // Tapering multi-tier Nagara shikhara superstructure
+  const tiers: [number, number, number, number][] = [
+    [9.4, 1.35, 2.7, 11.95],
+    [7.0, 1.3, 2.35, 13.25],
+    [4.9, 1.25, 2.0, 14.5],
+    [3.1, 1.1, 1.65, 15.65],
+  ];
+  tiers.forEach(([w, h, d, py], i) => {
+    addBox(w, h, d, 0, py, 0, i % 2 === 0 ? stoneMat : darkStoneMat);
+    addBox(w + 0.35, 0.24, d + 0.35, 0, py + h * 0.5, 0, goldMat);
   });
 
-  const left = new THREE.Mesh(new THREE.BoxGeometry(2.6, 8.5, 2.6), stoneMat);
-  left.position.set(-4.6, 4.25, 0);
-  left.castShadow = true;
-  left.receiveShadow = true;
-  g.add(left);
+  // Ribbed amalaka disc + kalasha finial
+  const amalaka = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.36, 8, 16), stoneMat);
+  amalaka.rotation.x = Math.PI / 2;
+  amalaka.position.set(0, 16.55, 0);
+  g.add(amalaka);
 
-  const right = left.clone();
-  right.position.x = 4.6;
-  g.add(right);
+  const kalashaBody = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), goldMat);
+  kalashaBody.scale.set(1, 1.25, 1);
+  kalashaBody.position.set(0, 17.35, 0);
+  g.add(kalashaBody);
 
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(13.2, 2.1, 3.0), stoneMat);
-  lintel.position.set(0, 9.2, 0);
-  lintel.castShadow = true;
-  g.add(lintel);
-
-  const tier1 = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.8, 2.4), goldMat);
-  tier1.position.set(0, 11.1, 0);
-  g.add(tier1);
-
-  const spire = new THREE.Mesh(new THREE.ConeGeometry(2.8, 4.6, 4), goldMat);
-  spire.position.set(0, 14.3, 0);
-  spire.rotation.y = Math.PI / 4;
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.65, 8), goldMat);
+  spire.position.set(0, 18.65, 0);
   g.add(spire);
 
   return g;
@@ -177,29 +235,71 @@ function makeWarTent(x: number, y: number, z: number, color: number): THREE.Grou
 function makeKishkindhaArch(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.16, color: 0x9c886c, roughness: 0.9 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.34 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.18, color: 0x907c62, roughness: 0.92 });
+  const woodMat = new THREE.MeshStandardMaterial({ map: tex.cedar, bumpMap: tex.cedarBump, bumpScale: 0.14, roughness: 0.88 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, metalness: 0.82, roughness: 0.34 });
 
-  for (const sx of [-3.6, 3.6]) {
-    const col = new THREE.Mesh(new THREE.BoxGeometry(2.0, 7.2, 2.2), stoneMat);
-    col.position.set(sx, 3.6, 0);
+  for (const sx of [-3.8, 3.8]) {
+    // Stepped base plinth
+    const b1 = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.7, 3.1), stoneMat);
+    b1.position.set(sx, 0.35, 0);
+    b1.castShadow = true;
+    b1.receiveShadow = true;
+    g.add(b1);
+
+    const b2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.6, 2.5), woodMat);
+    b2.position.set(sx, 1.0, 0);
+    g.add(b2);
+
+    // Fluted octagonal stone pillar
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.08, 6.2, 8), stoneMat);
+    col.position.set(sx, 4.4, 0);
     col.castShadow = true;
     col.receiveShadow = true;
     g.add(col);
 
-    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.55), goldMat);
-    cap.position.set(sx, 7.8, 0);
-    g.add(cap);
-  }
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(10.0, 1.8, 2.6), stoneMat);
-  beam.position.set(0, 7.6, 0);
-  beam.castShadow = true;
-  g.add(beam);
+    // Bronze rings
+    for (const ry of [2.8, 5.8]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.14, 6, 12), goldMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(sx, ry, 0);
+      g.add(ring);
+    }
 
-  const crown = new THREE.Mesh(new THREE.ConeGeometry(1.8, 2.8, 4), goldMat);
-  crown.position.set(0, 9.8, 0);
-  crown.rotation.y = Math.PI / 4;
+    // Capital & miniature side turret
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.55, 2.4), stoneMat);
+    cap.position.set(sx, 7.65, 0);
+    g.add(cap);
+
+    const turret = new THREE.Mesh(new THREE.ConeGeometry(0.78, 1.85, 6), goldMat);
+    turret.position.set(sx, 10.6, 0);
+    g.add(turret);
+  }
+
+  // Twin torana crossbeams with carved overhang
+  const lowBeam = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.85, 2.3), woodMat);
+  lowBeam.position.set(0, 7.8, 0);
+  lowBeam.castShadow = true;
+  g.add(lowBeam);
+
+  const topBeam = new THREE.Mesh(new THREE.BoxGeometry(11.8, 1.0, 2.7), stoneMat);
+  topBeam.position.set(0, 9.1, 0);
+  topBeam.castShadow = true;
+  g.add(topBeam);
+
+  const crownBar = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.65, 2.1), goldMat);
+  crownBar.position.set(0, 10.0, 0);
+  g.add(crownBar);
+
+  const amalaka = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.24, 6, 12), stoneMat);
+  amalaka.rotation.x = Math.PI / 2;
+  amalaka.position.set(0, 10.65, 0);
+  g.add(amalaka);
+
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(0.55, 2.1, 8), goldMat);
+  crown.position.set(0, 11.95, 0);
   g.add(crown);
+
   return g;
 }
 
@@ -312,19 +412,80 @@ function makeLotusSanctuary(x: number, y: number, z: number, tex: ProceduralText
 function makeWatchtower(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const obsMat = new THREE.MeshStandardMaterial({ map: tex.obsidian, bumpMap: tex.obsidianBump, bumpScale: 0.18, roughness: 0.74, metalness: 0.18 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.36 });
+  const obsMat = new THREE.MeshStandardMaterial({ map: tex.obsidian, bumpMap: tex.obsidianBump, bumpScale: 0.22, roughness: 0.72, metalness: 0.2 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, metalness: 0.84, roughness: 0.36 });
+  const slitMat = new THREE.MeshStandardMaterial({ color: 0xff5a20, emissive: 0xff3b0d, emissiveIntensity: 2.3, roughness: 0.3 });
 
-  const tower = new THREE.Mesh(new THREE.BoxGeometry(5.5, 14, 5.5), obsMat);
-  tower.position.y = 7;
+  // Battered sloped bastion plinth
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 5.4, 2.8, 4), obsMat);
+  base.position.y = 1.4;
+  base.rotation.y = Math.PI / 4;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  g.add(base);
+
+  // Main shaft
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(5.2, 11.8, 5.2), obsMat);
+  tower.position.y = 8.4;
   tower.castShadow = true;
   tower.receiveShadow = true;
   g.add(tower);
 
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(4.8, 4.8, 4), goldMat);
-  roof.position.y = 16.4;
-  roof.rotation.y = Math.PI / 4;
-  g.add(roof);
+  // Corner buttresses
+  for (const bx of [-2.55, 2.55]) {
+    for (const bz of [-2.55, 2.55]) {
+      const but = new THREE.Mesh(new THREE.BoxGeometry(1.15, 13.0, 1.15), obsMat);
+      but.position.set(bx, 7.6, bz);
+      but.castShadow = true;
+      g.add(but);
+    }
+  }
+
+  // Tarnished bronze banding rings
+  for (const ry of [5.0, 10.6, 13.8]) {
+    const band = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.42, 6.3), goldMat);
+    band.position.y = ry;
+    g.add(band);
+  }
+
+  // Glowing ember arrow slits on all 4 faces
+  for (const side of [0, 1, 2, 3]) {
+    const slit = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.1, 0.25), slitMat);
+    const angle = (side * Math.PI) / 2;
+    slit.position.set(Math.sin(angle) * 2.66, 9.6, Math.cos(angle) * 2.66);
+    slit.rotation.y = angle;
+    g.add(slit);
+  }
+
+  // Projecting crenellated parapet + corner merlons
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.9, 7.2), obsMat);
+  deck.position.y = 14.55;
+  deck.castShadow = true;
+  g.add(deck);
+
+  for (const mx of [-3.0, 0, 3.0]) {
+    for (const mz of [-3.0, 3.0]) {
+      const merlon = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.25, 0.85), obsMat);
+      merlon.position.set(mx, 15.55, mz);
+      g.add(merlon);
+    }
+  }
+
+  // Stepped dark bronze spire roof + iron finial
+  const roofLower = new THREE.Mesh(new THREE.ConeGeometry(4.4, 2.6, 4), obsMat);
+  roofLower.position.y = 16.3;
+  roofLower.rotation.y = Math.PI / 4;
+  g.add(roofLower);
+
+  const roofUpper = new THREE.Mesh(new THREE.ConeGeometry(2.6, 4.2, 4), goldMat);
+  roofUpper.position.y = 19.2;
+  roofUpper.rotation.y = Math.PI / 4;
+  g.add(roofUpper);
+
+  const spike = new THREE.Mesh(new THREE.ConeGeometry(0.24, 2.2, 6), goldMat);
+  spike.position.y = 22.1;
+  g.add(spike);
+
   return g;
 }
 
