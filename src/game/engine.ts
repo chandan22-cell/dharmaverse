@@ -259,66 +259,182 @@ export class DharmaVerseEngine {
 
   private createPlayerMesh(): THREE.Group {
     const g = new THREE.Group();
-    const robe = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.45, 0.62, 1.55, 8),
-      new THREE.MeshStandardMaterial({ color: 0xea7c2a, roughness: 0.55 }),
-    );
-    robe.position.y = 0.78;
-    robe.castShadow = true;
-    g.add(robe);
 
-    const torso = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.46, 0.36, 0.85, 8),
-      new THREE.MeshStandardMaterial({ color: 0x3b78b8, roughness: 0.45 }),
-    );
-    torso.position.y = 1.68;
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0x3b536b, roughness: 0.58, metalness: 0.08 });
+    const dhotiMat = new THREE.MeshStandardMaterial({ color: 0x8a4c20, roughness: 0.88, metalness: 0.05 });
+    const clothDarkMat = new THREE.MeshStandardMaterial({ color: 0x5c201b, roughness: 0.9, metalness: 0.04 });
+    const bronzeMat = new THREE.MeshStandardMaterial({ color: 0xb0843f, metalness: 0.78, roughness: 0.42 });
+    const bronzeDarkMat = new THREE.MeshStandardMaterial({ color: 0x6e5128, metalness: 0.72, roughness: 0.52 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x1b1a1f, roughness: 0.86 });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: 0x3d281a, roughness: 0.88 });
+    const bowMat = new THREE.MeshStandardMaterial({
+      color: 0xc99c4a,
+      metalness: 0.74,
+      roughness: 0.34,
+      emissive: 0x452c08,
+      emissiveIntensity: 0.55,
+    });
+
+    // Wide heroic stance: armored legs, greaves & leather sandals
+    for (const sx of [-0.22, 0.22]) {
+      const boot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.36), leatherMat);
+      boot.position.set(sx, 0.06, -0.04);
+      boot.castShadow = true;
+      g.add(boot);
+
+      const greave = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.52, 8), bronzeDarkMat);
+      greave.position.set(sx, 0.36, 0);
+      greave.castShadow = true;
+      g.add(greave);
+
+      const knee = new THREE.Mesh(new THREE.SphereGeometry(0.105, 8, 6), bronzeMat);
+      knee.position.set(sx, 0.64, -0.06);
+      g.add(knee);
+
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.52, 8), dhotiMat);
+      thigh.position.set(sx, 0.86, 0);
+      thigh.castShadow = true;
+      g.add(thigh);
+    }
+
+    // Layered pleated dhoti skirt + front hanging sash
+    const waistSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.62, 10), dhotiMat);
+    waistSkirt.position.y = 0.92;
+    waistSkirt.castShadow = true;
+    g.add(waistSkirt);
+
+    const frontSash = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.82, 0.06), clothDarkMat);
+    frontSash.position.set(0, 0.72, -0.34);
+    frontSash.rotation.x = -0.08;
+    g.add(frontSash);
+
+    // Ornate antique bronze waist belt (kamarbandh)
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.36, 0.14, 10), bronzeMat);
+    belt.position.y = 1.24;
+    g.add(belt);
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.12), bronzeMat);
+    buckle.position.set(0, 1.24, -0.34);
+    g.add(buckle);
+
+    // Broad V-tapered armored torso + layered cuirass plate
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.31, 0.72, 10), skinMat);
+    torso.position.y = 1.62;
     torso.castShadow = true;
     g.add(torso);
 
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(0.32, 12, 12),
-      new THREE.MeshStandardMaterial({ color: 0x5c96cc, roughness: 0.4 }),
-    );
-    head.position.y = 2.38;
+    const cuirass = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.54, 0.38), bronzeDarkMat);
+    cuirass.position.set(0, 1.68, -0.06);
+    cuirass.castShadow = true;
+    g.add(cuirass);
+
+    // Crossed chest sash / quiver strap
+    const chestBand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.82, 0.44), bronzeMat);
+    chestBand.position.set(0, 1.66, -0.02);
+    chestBand.rotation.z = 0.58;
+    g.add(chestBand);
+
+    // Twin curved shoulder pauldrons
+    for (const sx of [-0.46, 0.46]) {
+      const pauldron = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        bronzeMat,
+      );
+      pauldron.position.set(sx, 1.9, 0);
+      pauldron.rotation.z = sx < 0 ? 0.45 : -0.45;
+      pauldron.castShadow = true;
+      g.add(pauldron);
+    }
+
+    // Arms + bronze bracers
+    const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.62, 8), skinMat);
+    leftArm.position.set(-0.5, 1.56, -0.1);
+    leftArm.rotation.z = 0.25;
+    leftArm.rotation.x = 0.32;
+    leftArm.castShadow = true;
+    g.add(leftArm);
+
+    const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.62, 8), skinMat);
+    rightArm.position.set(0.5, 1.58, -0.18);
+    rightArm.rotation.z = -0.22;
+    rightArm.rotation.x = 0.58;
+    rightArm.castShadow = true;
+    g.add(rightArm);
+
+    const rightBracer = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.09, 0.22, 8), bronzeMat);
+    rightBracer.position.set(0.54, 1.46, -0.34);
+    rightBracer.rotation.x = 0.58;
+    g.add(rightBracer);
+
+    // Neck + head + dark swept hair
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 8), skinMat);
+    neck.position.y = 2.04;
+    g.add(neck);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), skinMat);
+    head.scale.set(0.92, 1.08, 0.96);
+    head.position.y = 2.28;
     head.castShadow = true;
     g.add(head);
 
-    // Golden crown (Mukuta)
-    const crown = new THREE.Mesh(
-      new THREE.ConeGeometry(0.28, 0.58, 6),
-      new THREE.MeshStandardMaterial({
-        color: 0xf4c868,
-        metalness: 0.8,
-        roughness: 0.22,
-        emissive: 0x6b4708,
-      }),
-    );
-    crown.position.y = 2.86;
-    g.add(crown);
+    const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.24), hairMat);
+    hairBack.position.set(0, 2.26, 0.16);
+    g.add(hairBack);
 
-    // Luminous divine bow
+    // Three-tier Kirita-Mukuta crown (band, stepped dome, narrow finial)
+    const crownBand = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.245, 0.12, 12), bronzeMat);
+    crownBand.position.y = 2.46;
+    g.add(crownBand);
+    const crownMid = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.23, 0.26, 10), bronzeMat);
+    crownMid.position.y = 2.64;
+    g.add(crownMid);
+    const crownTop = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 8), bronzeMat);
+    crownTop.position.y = 2.88;
+    g.add(crownTop);
+
+    // Back quiver with feathered arrows
+    const quiver = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.72, 8), leatherMat);
+    quiver.position.set(-0.18, 1.82, 0.32);
+    quiver.rotation.z = -0.35;
+    quiver.rotation.x = 0.2;
+    g.add(quiver);
+    for (let a = 0; a < 3; a++) {
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.28, 5), bronzeMat);
+      shaft.position.set(-0.3 + a * 0.06, 2.22, 0.34 + a * 0.02);
+      shaft.rotation.z = -0.35;
+      g.add(shaft);
+    }
+
+    // Recurve divine bow + bowstring
     const bow = new THREE.Mesh(
-      new THREE.TorusGeometry(0.72, 0.055, 6, 16, Math.PI),
-      new THREE.MeshStandardMaterial({
-        color: 0xffe280,
-        metalness: 0.7,
-        roughness: 0.2,
-        emissive: 0x7c540b,
-      }),
+      new THREE.TorusGeometry(0.76, 0.042, 6, 18, Math.PI),
+      bowMat,
     );
-    bow.position.set(0.55, 1.65, -0.35);
+    bow.position.set(0.58, 1.56, -0.38);
     bow.rotation.z = -Math.PI / 2;
     bow.rotation.y = Math.PI / 2;
+    bow.castShadow = true;
     g.add(bow);
 
-    // Flowing royal cape
-    const cape = new THREE.Mesh(
-      new THREE.BoxGeometry(0.76, 1.5, 0.08),
-      new THREE.MeshStandardMaterial({ color: 0xd94b2b, roughness: 0.65 }),
+    const stringGeo = new THREE.CylinderGeometry(0.008, 0.008, 1.5, 4);
+    const bowString = new THREE.Mesh(
+      stringGeo,
+      new THREE.MeshBasicMaterial({ color: 0xe6d3a3 }),
     );
-    cape.position.set(0, 1.4, 0.48);
-    cape.rotation.x = 0.22;
-    g.add(cape);
+    bowString.position.set(0.58, 1.56, -0.38);
+    g.add(bowString);
+
+    // Layered billowing royal cape with bronze clasp
+    const capeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.055), clothDarkMat);
+    capeUpper.position.set(0, 1.62, 0.32);
+    capeUpper.rotation.x = 0.18;
+    capeUpper.castShadow = true;
+    g.add(capeUpper);
+
+    const capeLower = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.92, 0.05), clothDarkMat);
+    capeLower.position.set(0, 0.92, 0.46);
+    capeLower.rotation.x = 0.3;
+    capeLower.castShadow = true;
+    g.add(capeLower);
 
     return g;
   }
@@ -327,13 +443,15 @@ export class DharmaVerseEngine {
     const g = new THREE.Group();
     const goldMat = new THREE.MeshStandardMaterial({
       map: this.textures.gold,
-      metalness: 0.72,
-      roughness: 0.26,
+      color: 0xc29548,
+      metalness: 0.76,
+      roughness: 0.44,
     });
     const woodMat = new THREE.MeshStandardMaterial({ map: this.textures.cedar, roughness: 0.75 });
     const flagMat = new THREE.MeshStandardMaterial({
-      color: 0xea7c2a,
-      emissive: 0x4b1d05,
+      color: 0x8f431d,
+      roughness: 0.9,
+      emissive: 0x2a1004,
       side: THREE.DoubleSide,
     });
 
