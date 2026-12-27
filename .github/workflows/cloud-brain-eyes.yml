@@ -21,10 +21,6 @@ on:
       - "study/art-direction-bible.md"
       - ".github/workflows/cloud-brain-eyes.yml"
 
-concurrency:
-  group: cloud-brain-eyes
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
