@@ -214,12 +214,14 @@ export class DharmaVerseEngine {
 
     this.textures = createProceduralTextures();
     this.blockMaterials = {
-      limestone: new THREE.MeshStandardMaterial({ map: this.textures.limestone, roughness: 0.78 }),
-      cedar: new THREE.MeshStandardMaterial({ map: this.textures.cedar, roughness: 0.85 }),
+      limestone: new THREE.MeshStandardMaterial({ map: this.textures.limestone, bumpMap: this.textures.limestoneBump, bumpScale: 0.14, roughness: 0.86 }),
+      cedar: new THREE.MeshStandardMaterial({ map: this.textures.cedar, bumpMap: this.textures.cedarBump, bumpScale: 0.12, roughness: 0.88 }),
       gold: new THREE.MeshStandardMaterial({
         map: this.textures.gold,
-        metalness: 0.65,
-        roughness: 0.26,
+        bumpMap: this.textures.goldBump,
+        bumpScale: 0.08,
+        metalness: 0.78,
+        roughness: 0.34,
       }),
     };
 

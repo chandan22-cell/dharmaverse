@@ -111,7 +111,7 @@ function makeBanner(
 function makeShikharaGate(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, roughness: 0.78 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.16, roughness: 0.88 });
   const goldMat = new THREE.MeshStandardMaterial({
     map: tex.gold,
     metalness: 0.62,
@@ -177,8 +177,8 @@ function makeWarTent(x: number, y: number, z: number, color: number): THREE.Grou
 function makeKishkindhaArch(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, color: 0xc2aa8c, roughness: 0.86 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, metalness: 0.65, roughness: 0.28 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.16, color: 0x9c886c, roughness: 0.9 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.34 });
 
   for (const sx of [-3.6, 3.6]) {
     const col = new THREE.Mesh(new THREE.BoxGeometry(2.0, 7.2, 2.2), stoneMat);
@@ -206,12 +206,12 @@ function makeKishkindhaArch(x: number, y: number, z: number, tex: ProceduralText
 function makePanchavatiShrine(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const woodMat = new THREE.MeshStandardMaterial({ map: tex.cedar, roughness: 0.84 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, metalness: 0.6, roughness: 0.3 });
+  const woodMat = new THREE.MeshStandardMaterial({ map: tex.cedar, bumpMap: tex.cedarBump, bumpScale: 0.14, roughness: 0.88 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.36 });
 
   const floor = new THREE.Mesh(
     new THREE.CylinderGeometry(4.6, 5.1, 0.7, 8),
-    new THREE.MeshStandardMaterial({ map: tex.limestone, roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.14, roughness: 0.88 }),
   );
   floor.position.y = 0.35;
   floor.receiveShadow = true;
@@ -249,7 +249,7 @@ function makeBanyanShrine(x: number, y: number, z: number, tex: ProceduralTextur
 
   const altar = new THREE.Mesh(
     new THREE.CylinderGeometry(4.4, 4.9, 0.9, 8),
-    new THREE.MeshStandardMaterial({ map: tex.limestone, roughness: 0.84 }),
+    new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.14, roughness: 0.9 }),
   );
   altar.position.y = 0.45;
   altar.receiveShadow = true;
@@ -283,7 +283,7 @@ function makeBanyanShrine(x: number, y: number, z: number, tex: ProceduralTextur
 function makeLotusSanctuary(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, metalness: 0.68, roughness: 0.26 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.32 });
   const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, color: 0xf4e8d2, roughness: 0.72 });
 
   const base = new THREE.Mesh(new THREE.CylinderGeometry(5.0, 5.8, 0.8, 12), stoneMat);
@@ -312,8 +312,8 @@ function makeLotusSanctuary(x: number, y: number, z: number, tex: ProceduralText
 function makeWatchtower(x: number, y: number, z: number, tex: ProceduralTextures): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, y, z);
-  const obsMat = new THREE.MeshStandardMaterial({ map: tex.obsidian, roughness: 0.78 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, metalness: 0.65, roughness: 0.3 });
+  const obsMat = new THREE.MeshStandardMaterial({ map: tex.obsidian, bumpMap: tex.obsidianBump, bumpScale: 0.18, roughness: 0.74, metalness: 0.18 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.1, metalness: 0.82, roughness: 0.36 });
 
   const tower = new THREE.Mesh(new THREE.BoxGeometry(5.5, 14, 5.5), obsMat);
   tower.position.y = 7;
@@ -480,7 +480,7 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
 
     const southLand = new THREE.Mesh(
       new THREE.BoxGeometry(128, 2.4, 62),
-      new THREE.MeshStandardMaterial({ map: textures.sand, roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ map: textures.sand, bumpMap: textures.sandBump, bumpScale: 0.12, roughness: 0.94 }),
     );
     southLand.position.set(0, -1.2, 45);
     southLand.receiveShadow = true;
@@ -488,7 +488,7 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
 
     const northLand = new THREE.Mesh(
       new THREE.BoxGeometry(124, 3.0, 62),
-      new THREE.MeshStandardMaterial({ map: textures.sand, color: 0xcab087, roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ map: textures.sand, bumpMap: textures.sandBump, bumpScale: 0.14, color: 0x9c8666, roughness: 0.95 }),
     );
     northLand.position.set(0, -0.9, -45);
     northLand.receiveShadow = true;
@@ -503,7 +503,7 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     // Golden Lanka Obsidian Citadel
     const citadelGroup = new THREE.Group();
     citadelGroup.position.set(0, 0.6, -54);
-    const obsMat = new THREE.MeshStandardMaterial({ map: textures.obsidian, roughness: 0.7 });
+    const obsMat = new THREE.MeshStandardMaterial({ map: textures.obsidian, bumpMap: textures.obsidianBump, bumpScale: 0.18, roughness: 0.72, metalness: 0.22 });
     const goldMat = new THREE.MeshStandardMaterial({
       map: textures.gold,
       metalness: 0.7,
