@@ -1,0 +1,52 @@
+name: Cloud Brain Ears (Audio Critic)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5,17 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "src/game/audio.ts"
+      - "scripts/cloud-brain-ears.mjs"
+      - ".github/workflows/cloud-brain-ears.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  audio-critique:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run offline audio telemetry & Gemini Ears critique
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/cloud-brain-ears.mjs
+      - name: Upload synthesized WAVs & audio critique report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-brain-ears-${{ github.run_id }}
+          path: artifacts/ears/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Commit audio critique log if updated
+        run: |
+          if [ -f study/audio-critique-log.json ]; then
+            git config user.name "dharmaverse-cloud-brain[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add study/audio-critique-log.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(brain): log Cloud Brain Ears critique [skip ci]"
+              git pull --rebase --autostash origin main
+              git push origin main
+            fi
+          fi
