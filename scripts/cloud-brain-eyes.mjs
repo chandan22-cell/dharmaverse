@@ -31,8 +31,11 @@ function waitForServer(url, timeoutMs = 20000) {
   });
 }
 
-async function dismissTitleIfPresent(page) {
+async function enterRealm(page, realm = 'ramayan') {
   const selectors = [
+    `.realm-card.${realm}`,
+    `[data-realm="${realm}"]`,
+    realm === 'ramayan' ? 'text=/Ramayan|Treta/i' : 'text=/Mahabharat|Dvapara/i',
     'button:has-text("Play")',
     'button:has-text("Enter")',
     'button:has-text("Start")',
@@ -43,11 +46,13 @@ async function dismissTitleIfPresent(page) {
   for (const sel of selectors) {
     const el = page.locator(sel).first();
     if ((await el.count()) > 0 && (await el.isVisible().catch(() => false))) {
-      await el.click({ timeout: 2500 }).catch(() => {});
-      await page.waitForTimeout(1200);
+      await el.click({ timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(1600);
+      console.log(`Entered realm (${realm}) via selector: ${sel}`);
       return true;
     }
   }
+  console.warn(`Could not find realm selector for ${realm}`);
   return false;
 }
 
@@ -74,7 +79,7 @@ async function captureShots() {
     });
     await lowPage.goto(URL, { waitUntil: 'domcontentloaded' });
     await lowPage.waitForTimeout(2500);
-    await dismissTitleIfPresent(lowPage);
+    await enterRealm(lowPage, 'ramayan');
     await lowPage.waitForTimeout(1500);
     const lowFile = path.join(OUT_DIR, 'treta-low.png');
     await lowPage.screenshot({ path: lowFile });
@@ -90,7 +95,7 @@ async function captureShots() {
     });
     await ultraPage.goto(URL, { waitUntil: 'domcontentloaded' });
     await ultraPage.waitForTimeout(2500);
-    await dismissTitleIfPresent(ultraPage);
+    await enterRealm(ultraPage, 'ramayan');
     await ultraPage.waitForTimeout(2400);
     const ultraFile = path.join(OUT_DIR, 'treta-ultra.png');
     await ultraPage.screenshot({ path: ultraFile });
@@ -106,6 +111,22 @@ async function captureShots() {
     await ultraPage.screenshot({ path: vfxFile });
     shots.push({ name: 'combat-ultra.png', label: 'ULTRA combat/VFX shot', path: vfxFile });
     await ultraCtx.close();
+
+    // 4. Separate Dvapara Yuga (Kurukshetra) ULTRA capture
+    const dvapCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const dvapPage = await dvapCtx.newPage();
+    dvapPage.setDefaultTimeout(20000);
+    await dvapPage.addInitScript(() => {
+      window.localStorage.setItem('dv_graphics_tier', 'ultra');
+    });
+    await dvapPage.goto(URL, { waitUntil: 'domcontentloaded' });
+    await dvapPage.waitForTimeout(2500);
+    await enterRealm(dvapPage, 'mahabharat');
+    await dvapPage.waitForTimeout(2400);
+    const dvapFile = path.join(OUT_DIR, 'dvapara-ultra.png');
+    await dvapPage.screenshot({ path: dvapFile });
+    shots.push({ name: 'dvapara-ultra.png', label: 'ULTRA tier (Dvapara / Kurukshetra)', path: dvapFile });
+    await dvapCtx.close();
   } finally {
     await browser.close();
   }
