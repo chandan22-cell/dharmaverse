@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GraphicsPipeline } from './graphicsTiers';
+import { trySwapWithModel } from './modelLoader';
 import { createAstraProjectileMaterial, createBurstParticleMaterial, createSkyBeamMaterial, tickDivineShaders, updateSkyBeamMaterial, createShockwaveRingMaterial, updateShockwaveMaterial } from './divineShaders';
 import { SoundEngine } from './audio';
 import { REALM_QUESTS } from './quests';
@@ -241,9 +242,11 @@ export class DharmaVerseEngine {
 
     this.playerMesh = this.createPlayerMesh();
     this.scene.add(this.playerMesh);
+    void trySwapWithModel('player', this.playerMesh, () => this.graphics.refreshShadows());
 
     this.chariotMesh = this.createChariotMesh();
     this.scene.add(this.chariotMesh);
+    void trySwapWithModel('chariot', this.chariotMesh, () => this.graphics.refreshShadows());
 
     this.dustPoints = this.createAtmosphericMotes();
     this.scene.add(this.dustPoints);
