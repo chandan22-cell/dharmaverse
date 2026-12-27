@@ -119,6 +119,55 @@ function makePalmTree(x: number, y: number, z: number, seed: number): THREE.Grou
   return g;
 }
 
+function makeWovenBannerTexture(hexColor: number): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  const base = `#${hexColor.toString(16).padStart(6, '0')}`;
+
+  // Deep weathered cloth gradient
+  const grad = ctx.createLinearGradient(0, 0, 256, 128);
+  grad.addColorStop(0, base);
+  grad.addColorStop(0.65, base);
+  grad.addColorStop(1, '#1e1612');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 128);
+
+  // Subtle woven linen grain & dirt along bottom edge
+  for (let y = 0; y < 128; y += 3) {
+    ctx.fillStyle = y % 6 === 0 ? 'rgba(0,0,0,0.08)' : 'rgba(255,240,210,0.04)';
+    ctx.fillRect(0, y, 256, 1);
+  }
+  const grime = ctx.createLinearGradient(0, 92, 0, 128);
+  grime.addColorStop(0, 'rgba(0,0,0,0)');
+  grime.addColorStop(1, 'rgba(18,12,8,0.45)');
+  ctx.fillStyle = grime;
+  ctx.fillRect(0, 92, 256, 36);
+
+  // Tarnished antique gold border trim
+  ctx.strokeStyle = 'rgba(194,149,72,0.82)';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(8, 10, 240, 108);
+  ctx.strokeStyle = 'rgba(194,149,72,0.42)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(18, 20, 220, 88);
+
+  // Centered sacred diamond emblem
+  ctx.fillStyle = 'rgba(208,162,82,0.72)';
+  ctx.beginPath();
+  ctx.moveTo(118, 34);
+  ctx.lineTo(148, 64);
+  ctx.lineTo(118, 94);
+  ctx.lineTo(88, 64);
+  ctx.closePath();
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function makeBanner(
   x: number,
   y: number,
@@ -129,26 +178,59 @@ function makeBanner(
   const g = new THREE.Group();
   g.position.set(x, y, z);
 
-  const pole = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.08, 0.1, 7.2, 6),
-    new THREE.MeshStandardMaterial({ color: 0x4b331d, roughness: 0.8 }),
-  );
-  pole.position.y = 3.6;
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x3b332d, roughness: 0.94, metalness: 0.08 });
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x3b2616, roughness: 0.9 });
+  const bronzeMat = new THREE.MeshStandardMaterial({ color: 0xa67c3c, metalness: 0.76, roughness: 0.46 });
+
+  // Stepped stone anchor plinth
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.45, 0.92), stoneMat);
+  base.position.y = 0.225;
+  base.castShadow = true;
+  base.receiveShadow = true;
+  g.add(base);
+
+  const plinthCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.35, 8), bronzeMat);
+  plinthCollar.position.y = 0.6;
+  g.add(plinthCollar);
+
+  // Dark weathered timber pole with iron/bronze collars
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.105, 7.2, 8), woodMat);
+  pole.position.y = 3.85;
   pole.castShadow = true;
   g.add(pole);
 
-  const finial = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.28),
-    new THREE.MeshStandardMaterial({ color: 0xa67c3c, metalness: 0.74, roughness: 0.48 }),
-  );
-  finial.position.y = 7.35;
-  g.add(finial);
+  for (const cy of [2.4, 4.9, 6.75]) {
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 8), bronzeMat);
+    band.position.y = cy;
+    g.add(band);
+  }
 
+  // Horizontal mounting crossbar
+  const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.35, 6), bronzeMat);
+  crossbar.rotation.z = Math.PI / 2;
+  crossbar.position.set(1.12, 6.75, 0);
+  g.add(crossbar);
+
+  // Antique bronze kalasha finial
+  const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), bronzeMat);
+  finial.position.y = 7.62;
+  g.add(finial);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.46, 6), bronzeMat);
+  tip.position.y = 7.98;
+  g.add(tip);
+
+  // Woven cloth banner with swallowtail notch feel via texture & matte roughness
   const flag = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.1, 1.0, 4, 1),
-    new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: 0.6 }),
+    new THREE.PlaneGeometry(2.25, 1.12, 6, 2),
+    new THREE.MeshStandardMaterial({
+      map: makeWovenBannerTexture(color),
+      side: THREE.DoubleSide,
+      roughness: 0.92,
+      metalness: 0.04,
+    }),
   );
-  flag.position.set(1.05, 6.2, 0);
+  flag.position.set(1.14, 6.18, 0);
+  flag.castShadow = true;
   g.add(flag);
   flags.push(flag);
   return g;
@@ -918,21 +1000,21 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     ];
     palmCoords.forEach(([x, y, z], i) => group.add(makePalmTree(x, y, z, i * 1.7)));
 
-    group.add(makeBanner(-8, 0, 17, 0xea7c2a, bannerFlags));
-    group.add(makeBanner(8, 0, 17, 0xea7c2a, bannerFlags));
-    group.add(makeBanner(-9, 0.6, -17, 0xc63b2b, bannerFlags));
-    group.add(makeBanner(9, 0.6, -17, 0xc63b2b, bannerFlags));
+    group.add(makeBanner(-8, 0, 17, 0xa65320, bannerFlags));
+    group.add(makeBanner(8, 0, 17, 0xa65320, bannerFlags));
+    group.add(makeBanner(-9, 0.6, -17, 0x72231e, bannerFlags));
+    group.add(makeBanner(9, 0.6, -17, 0x72231e, bannerFlags));
 
     // GPU-Instanced flanking armies (160 Vanara allies + 160 Rakshasa legion = 320 warriors!)
     const vanaraLeft = generateGridRank(4, 20, -34, 42, 2.2, 2.2, Math.PI, getGroundHeight);
     const vanaraRight = generateGridRank(4, 20, 34, 42, 2.2, 2.2, Math.PI, getGroundHeight);
-    const vanaraArmy = makeInstancedArmy([...vanaraLeft, ...vanaraRight], 0xd98a3b);
+    const vanaraArmy = makeInstancedArmy([...vanaraLeft, ...vanaraRight], 0x945c2c);
     group.add(vanaraArmy.mesh);
     instancedArmies.push(vanaraArmy);
 
     const rakshasaLeft = generateGridRank(4, 20, -36, -42, 2.2, 2.2, 0, getGroundHeight);
     const rakshasaRight = generateGridRank(4, 20, 36, -42, 2.2, 2.2, 0, getGroundHeight);
-    const rakshasaArmy = makeInstancedArmy([...rakshasaLeft, ...rakshasaRight], 0x5c1a24);
+    const rakshasaArmy = makeInstancedArmy([...rakshasaLeft, ...rakshasaRight], 0x42151c);
     group.add(rakshasaArmy.mesh);
     instancedArmies.push(rakshasaArmy);
 
@@ -1027,8 +1109,8 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
   // Rotating concentric Chakravyuh formation rings
   const ringSpecs = [
     { inner: 9.5, outer: 10.4, color: 0xf4c868, opacity: 0.55 },
-    { inner: 18.0, outer: 19.1, color: 0xea7c2a, opacity: 0.42 },
-    { inner: 27.5, outer: 28.6, color: 0xc63b2b, opacity: 0.34 },
+    { inner: 18.0, outer: 19.1, color: 0xa65320, opacity: 0.42 },
+    { inner: 27.5, outer: 28.6, color: 0x72231e, opacity: 0.34 },
   ];
   ringSpecs.forEach((spec, i) => {
     const geo = new THREE.RingGeometry(spec.inner, spec.outer, 48, 1, 0, Math.PI * 1.72);
@@ -1089,13 +1171,13 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
   // GPU-Instanced grand battlefield ranks (320 Pandava + 320 Kaurava = 640 warriors!)
   const pandavaLeft = generateGridRank(8, 20, -44, 34, 2.2, 2.2, Math.PI, getGroundHeight);
   const pandavaRight = generateGridRank(8, 20, 44, 34, 2.2, 2.2, Math.PI, getGroundHeight);
-  const pandavaArmy = makeInstancedArmy([...pandavaLeft, ...pandavaRight], 0x2b8c86);
+  const pandavaArmy = makeInstancedArmy([...pandavaLeft, ...pandavaRight], 0x245956);
   group.add(pandavaArmy.mesh);
   instancedArmies.push(pandavaArmy);
 
   const kauravaLeft = generateGridRank(8, 20, -44, -46, 2.2, 2.2, 0, getGroundHeight);
   const kauravaRight = generateGridRank(8, 20, 44, -46, 2.2, 2.2, 0, getGroundHeight);
-  const kauravaArmy = makeInstancedArmy([...kauravaLeft, ...kauravaRight], 0x8a1f20);
+  const kauravaArmy = makeInstancedArmy([...kauravaLeft, ...kauravaRight], 0x591b1d);
   group.add(kauravaArmy.mesh);
   instancedArmies.push(kauravaArmy);
 
