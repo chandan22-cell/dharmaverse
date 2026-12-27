@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GraphicsPipeline } from './graphicsTiers';
+import { createAstraProjectileMaterial, createBurstParticleMaterial, createSkyBeamMaterial, tickDivineShaders, updateSkyBeamMaterial } from './divineShaders';
 import { SoundEngine } from './audio';
 import { REALM_QUESTS } from './quests';
 import { createProceduralTextures, type ProceduralTextures } from './textures';
@@ -920,19 +921,19 @@ export class DharmaVerseEngine {
     let projMesh: THREE.Object3D;
     if (astra.id === 'sudarshan') {
       projMesh = new THREE.Mesh(
-        new THREE.TorusGeometry(0.68, 0.16, 6, 16),
-        new THREE.MeshBasicMaterial({ color: astra.emissive }),
+        new THREE.TorusGeometry(0.68, 0.16, 8, 24),
+        createAstraProjectileMaterial(astra.emissive, 2.35),
       );
       projMesh.rotation.x = Math.PI / 2;
     } else if (astra.id === 'brahmastra') {
       projMesh = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.62),
-        new THREE.MeshBasicMaterial({ color: astra.emissive }),
+        new THREE.OctahedronGeometry(0.62, 1),
+        createAstraProjectileMaterial(astra.emissive, 2.65),
       );
     } else {
       projMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(astra.id === 'vayu' ? 0.55 : 0.44, 10, 10),
-        new THREE.MeshBasicMaterial({ color: astra.emissive }),
+        new THREE.SphereGeometry(astra.id === 'vayu' ? 0.55 : 0.44, 14, 14),
+        createAstraProjectileMaterial(astra.emissive, 2.05),
       );
     }
 
@@ -983,7 +984,7 @@ export class DharmaVerseEngine {
 
   private spawnBurst(x: number, y: number, z: number, color: number, count: number): void {
     for (let i = 0; i < count; i++) {
-      const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1 });
+      const mat = createBurstParticleMaterial(color);
       const mesh = new THREE.Mesh(this.particleGeo, mat);
       mesh.position.set(x, y, z);
       this.dynamicGroup.add(mesh);
@@ -1004,12 +1005,7 @@ export class DharmaVerseEngine {
 
   private spawnSkyBeam(x: number, z: number, color: number): void {
     const geo = new THREE.CylinderGeometry(1.4, 3.2, 46, 12, 1, true);
-    const mat = new THREE.MeshBasicMaterial({
-      color,
-      transparent: true,
-      opacity: 0.78,
-      side: THREE.DoubleSide,
-    });
+    const mat = createSkyBeamMaterial(color);
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(x, 22, z);
     this.dynamicGroup.add(mesh);
@@ -1486,6 +1482,7 @@ export class DharmaVerseEngine {
     }
     this.particles = alive;
 
+    tickDivineShaders();
     const aliveBeams: SkyBeam[] = [];
     for (const beam of this.skyBeams) {
       beam.life -= dt;
@@ -1496,7 +1493,7 @@ export class DharmaVerseEngine {
         continue;
       }
       const r = beam.life / beam.maxLife;
-      (beam.mesh.material as THREE.MeshBasicMaterial).opacity = r * 0.78;
+      updateSkyBeamMaterial(beam.mesh.material, r);
       beam.mesh.scale.set(1 + (1 - r) * 0.8, 1, 1 + (1 - r) * 0.8);
       aliveBeams.push(beam);
     }
