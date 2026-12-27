@@ -144,7 +144,7 @@ const prompt = [
   "Hard rules:",
   "- Modify ONLY the provided single file using minimal, exact search/replace edits.",
   "- Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) lore strictly separated.",
-  "- Preserve 0.5 GB AMD Radeon iGPU / low-VRAM efficiency (no heavy shadows, no extra allocations in hot loops, no external assets or network calls).",
+  "- Respect the auto-tiered graphics architecture in src/game/graphicsTiers.ts (keep LOW tier fast for 0.5 GB iGPUs, while supporting full shadows, HDR GLSL shaders, UnrealBloomPass, and RoomEnvironment IBL in BALANCED/ULTRA). Reuse src/game/divineShaders.ts, src/game/modelLoader.ts, and bump-mapped PBR textures in src/game/textures.ts. Prioritize grounded, weathered mythic art direction, multi-part architectural silhouettes, and crisp boss/combat feel over trivial helper utilities.",
   "- Never introduce eval, secrets, .env reads, or external dependencies.",
   "- TypeScript runs with strict noUnusedLocals (TS6133): every new function, variable, type, or import MUST be exported or called inside this file.",
   "",
