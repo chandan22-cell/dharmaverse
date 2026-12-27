@@ -287,5 +287,40 @@
         "spec": "Adjust directional light angle and increase shadow darkness for Kurukshetra to create dramatic copper-and-indigo contrast."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T11:08:21.041Z",
+    "sha": "7793fc2",
+    "scores": {
+      "silhouette": 4.5,
+      "lightingContrast": 5,
+      "colorHarmony": 5.5,
+      "pbrDepth": 3.5,
+      "vfxPolish": 4,
+      "overall": 4.5
+    },
+    "toySignals": [
+      "Floating raw brown cube blocks serving as path barriers look completely primitive and unbaked.",
+      "NPC guard heads are oversized primitive yellow spheres with zero facial topology or helmets matching the hero.",
+      "Flat untextured orange flags and simple vertical poles lack cloth simulation and weathered relief.",
+      "Water boundaries and background structures read as low-poly placeholder geometry rather than epic mythic fantasy."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Raw Cubes with Sculpted Stone Barriers",
+        "spec": "Swap out floating brown cube barriers for weathered basalt or sandstone modular `.glb` pillar assets with stepped plinths and normal map relief."
+      },
+      {
+        "targetFile": "src/game/npcBuilder.ts",
+        "title": "Upgrade NPC Head Geometry and Helmets",
+        "spec": "Replace yellow sphere placeholder heads with detailed helmeted character meshes matching the hero's brass/bronze aesthetic standard."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enhance PBR Material Roughness and Normal Maps",
+        "spec": "Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look."
+      }
+    ]
   }
 ]

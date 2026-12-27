@@ -1,5 +1,29 @@
 [
   {
+    "id": "tkt-vis-qvy5s1",
+    "track": "visual_art_direction",
+    "targetFile": "src/game/graphicsTiers.ts",
+    "title": "Enhance PBR Material Roughness and Normal Maps",
+    "description": "Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Cloud Brain Eyes critique (7793fc2)",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:08:21.040Z"
+  },
+  {
+    "id": "tkt-vis-qvy5s0",
+    "track": "visual_art_direction",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Replace Raw Cubes with Sculpted Stone Barriers",
+    "description": "Swap out floating brown cube barriers for weathered basalt or sandstone modular `.glb` pillar assets with stepped plinths and normal map relief. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Cloud Brain Eyes critique (7793fc2)",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:08:21.040Z"
+  },
+  {
     "id": "tkt-vis-qlw7z1",
     "track": "visual_art_direction",
     "targetFile": "src/game/graphicsTiers.ts",
