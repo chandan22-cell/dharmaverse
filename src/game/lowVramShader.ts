@@ -254,6 +254,25 @@ uniform float uDvFogBaseHeight;`,
  * that doesn't already have a custom `color` attribute, then injects the Yuga-specific
  * AO + exponential depth fog shader once per unique material instance.
  */
+/**
+ * Appends custom instanced buffer attributes for phase offsets and flight durations
+ * to enable low-VRAM GPU-side trajectory calculation for Dvapara Yuga projectile salvos.
+ */
+export function setupProjectileInstancedAttributes(
+  instancedMesh: THREE.InstancedMesh,
+  phaseOffsets: Float32Array,
+  flightDurations: Float32Array,
+): void {
+  instancedMesh.geometry.setAttribute(
+    'aDvPhaseOffset',
+    new THREE.InstancedBufferAttribute(phaseOffsets, 1)
+  );
+  instancedMesh.geometry.setAttribute(
+    'aDvFlightDuration',
+    new THREE.InstancedBufferAttribute(flightDurations, 1)
+  );
+}
+
 export function applyBakedAoToGroup(
   group: THREE.Group,
   preset: AoFogPreset,
