@@ -11,6 +11,10 @@ on:
       - "scripts/cloud-brain-eyes.mjs"
       - "study/art-direction-bible.md"
 
+concurrency:
+  group: cloud-brain-eyes
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
