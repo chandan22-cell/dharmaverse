@@ -45,9 +45,13 @@
     "description": "Replace raw box meshes with weathered stone barrier GLB models featuring bronze collars and cracked relief textures. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
     "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
     "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-27T11:00:31.967Z"
+    "createdAt": "2026-12-27T11:00:31.967Z",
+    "branch": "brain/auto-tkt-vis-qlw7z0",
+    "summary": "Replace primitive box barricades with weathered stone barrier GLB models featuring bronze collars and cracked relief textures in Dvapara Yuga realm",
+    "specialist": "dvapara_vyuha_architect__threejs_3d__draw_call_auditor",
+    "updatedAt": "2026-12-27T11:07:04.837Z"
   },
   {
     "id": "tkt-0fd510a3",
