@@ -1,0 +1,263 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, 'artifacts', 'eyes');
+const BIBLE_PATH = path.join(ROOT, 'study', 'art-direction-bible.md');
+const LOG_PATH = path.join(ROOT, 'study', 'visual-critique-log.json');
+const PORT = 4173;
+const URL = `http://127.0.0.1:${PORT}/`;
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+function waitForServer(url, timeoutMs = 20000) {
+  const start = Date.now();
+  return new Promise((resolve, reject) => {
+    const check = async () => {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return resolve();
+      } catch {
+        // retry
+      }
+      if (Date.now() - start > timeoutMs) {
+        return reject(new Error(`Preview server did not start within ${timeoutMs}ms`));
+      }
+      setTimeout(check, 400);
+    };
+    check();
+  });
+}
+
+async function dismissTitleIfPresent(page) {
+  const selectors = [
+    'button:has-text("Play")',
+    'button:has-text("Enter")',
+    'button:has-text("Start")',
+    'button:has-text("Begin")',
+    '.start-btn',
+    '#start-btn',
+  ];
+  for (const sel of selectors) {
+    const el = page.locator(sel).first();
+    if ((await el.count()) > 0 && (await el.isVisible().catch(() => false))) {
+      await el.click({ timeout: 2500 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      return true;
+    }
+  }
+  return false;
+}
+
+async function captureShots() {
+  const browser = await chromium.launch({
+    headless: true,
+    args: [
+      '--use-gl=angle',
+      '--use-angle=swiftshader',
+      '--enable-unsafe-swiftshader',
+      '--ignore-gpu-blocklist',
+      '--no-sandbox',
+    ],
+  });
+
+  const shots = [];
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(20000);
+
+    // 1. LOW tier baseline
+    await page.addInitScript(() => {
+      window.localStorage.setItem('dv_graphics_tier', 'low');
+    });
+    await page.goto(URL, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(2500);
+    await dismissTitleIfPresent(page);
+    await page.waitForTimeout(1500);
+    const lowFile = path.join(OUT_DIR, 'treta-low.png');
+    await page.screenshot({ path: lowFile });
+    shots.push({ name: 'treta-low.png', label: 'LOW tier baseline (Treta)', path: lowFile });
+
+    // 2. ULTRA tier
+    await page.evaluate(() => {
+      window.localStorage.setItem('dv_graphics_tier', 'ultra');
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(2500);
+    await dismissTitleIfPresent(page);
+    await page.waitForTimeout(2200);
+    const ultraFile = path.join(OUT_DIR, 'treta-ultra.png');
+    await page.screenshot({ path: ultraFile });
+    shots.push({ name: 'treta-ultra.png', label: 'ULTRA tier (Treta)', path: ultraFile });
+
+    // 3. Turn camera slightly & trigger combat/pulse for VFX capture
+    await page.mouse.move(640, 360);
+    await page.keyboard.press('q').catch(() => {});
+    await page.keyboard.press('Space').catch(() => {});
+    await page.mouse.click(640, 360).catch(() => {});
+    await page.waitForTimeout(350);
+    const vfxFile = path.join(OUT_DIR, 'combat-ultra.png');
+    await page.screenshot({ path: vfxFile });
+    shots.push({ name: 'combat-ultra.png', label: 'ULTRA combat/VFX shot', path: vfxFile });
+
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+  return shots;
+}
+
+async function callGeminiVision(shots, bibleText) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is missing.');
+  }
+
+  const parts = [
+    {
+      text: [
+        'You are the Senior 3D Art Director for DharmaVerse.',
+        'Inspect the attached live WebGL screenshots against this Art Direction Bible:',
+        '',
+        bibleText,
+        '',
+        'Be brutally honest. Do NOT flatter. If anything still looks like a toy, children\'s game, primitive box, washed-out flat scene, or broken UI overlay, call it out clearly.',
+        'Respond ONLY with valid JSON matching this exact shape (no markdown fences):',
+        '{',
+        '  "scores": { "silhouette": 0, "lightingContrast": 0, "colorHarmony": 0, "pbrDepth": 0, "vfxPolish": 0, "overall": 0 },',
+        '  "toySignals": ["specific visual flaw..."],',
+        '  "strengths": ["what genuinely looks strong..."],',
+        '  "topFixes": [',
+        '    { "targetFile": "src/game/worldBuilder.ts", "title": "concise upgrade title", "spec": "exact concrete visual change" }',
+        '  ]',
+        '}',
+      ].join('\n'),
+    },
+  ];
+
+  for (const s of shots) {
+    const b64 = fs.readFileSync(s.path).toString('base64');
+    parts.push({ text: `Screenshot: ${s.label}` });
+    parts.push({ inline_data: { mime_type: 'image/png', data: b64 } });
+  }
+
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 2048,
+        responseMimeType: 'application/json',
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Gemini Vision HTTP ${res.status}: ${body.slice(0, 400)}`);
+  }
+
+  const data = await res.json();
+  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+
+function writeReport(critique, shots) {
+  const s = critique.scores || {};
+  const lines = [
+    '# DharmaVerse Cloud Brain — Visual Critique',
+    '',
+    `**Overall Score:** \`${s.overall ?? '?'}/10\` (Target: \`>= 8/10\`)`,
+    '',
+    '| Metric | Score |',
+    '| --- | --- |',
+    `| Silhouette | ${s.silhouette ?? '?'}/10 |`,
+    `| Lighting Contrast | ${s.lightingContrast ?? '?'}/10 |`,
+    `| Color Harmony | ${s.colorHarmony ?? '?'}/10 |`,
+    `| PBR Depth | ${s.pbrDepth ?? '?'}/10 |`,
+    `| VFX Polish | ${s.vfxPolish ?? '?'}/10 |`,
+    '',
+    '## Captured Views',
+    ...shots.map((sh) => `- \`${sh.name}\` — ${sh.label}`),
+    '',
+    '## Toy / Weak Signals to Eliminate',
+    ...(critique.toySignals || []).map((t) => `- ${t}`),
+    '',
+    '## What Already Works',
+    ...(critique.strengths || []).map((t) => `- ${t}`),
+    '',
+    '## Top High-Impact Fixes',
+    ...(critique.topFixes || []).map(
+      (f, i) => `${i + 1}. **${f.title}** (\`${f.targetFile}\`) — ${f.spec}`,
+    ),
+    '',
+  ];
+  const md = lines.join('\n');
+  fs.writeFileSync(path.join(OUT_DIR, 'critique.md'), md, 'utf8');
+  return md;
+}
+
+function appendLog(critique) {
+  let log = [];
+  if (fs.existsSync(LOG_PATH)) {
+    try {
+      log = JSON.parse(fs.readFileSync(LOG_PATH, 'utf8'));
+      if (!Array.isArray(log)) log = [];
+    } catch {
+      log = [];
+    }
+  }
+  log.push({
+    date: new Date().toISOString(),
+    sha: (process.env.GITHUB_SHA || 'local').slice(0, 7),
+    scores: critique.scores || {},
+    toySignals: (critique.toySignals || []).slice(0, 5),
+    topFixes: (critique.topFixes || []).slice(0, 3),
+  });
+  log = log.slice(-30);
+  fs.writeFileSync(LOG_PATH, JSON.stringify(log, null, 2) + '\n', 'utf8');
+}
+
+async function main() {
+  const preview = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
+    stdio: 'ignore',
+    shell: process.platform === 'win32',
+  });
+
+  try {
+    await waitForServer(URL);
+    console.log('Preview server ready. Capturing WebGL screenshots...');
+    const shots = await captureShots();
+    console.log(`Captured ${shots.length} screenshots.`);
+
+    if (!process.env.GEMINI_API_KEY) {
+      console.log('No GEMINI_API_KEY set; saved screenshots without Vision call.');
+      return;
+    }
+
+    const bibleText = fs.existsSync(BIBLE_PATH) ? fs.readFileSync(BIBLE_PATH, 'utf8') : '';
+    const critique = await callGeminiVision(shots, bibleText);
+    const md = writeReport(critique, shots);
+    appendLog(critique);
+    console.log(md);
+
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n', 'utf8');
+    }
+  } finally {
+    preview.kill('SIGTERM');
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,0 +1,63 @@
+name: Cloud Brain Eyes (Visual Critic)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4,16 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "src/game/**"
+      - "scripts/cloud-brain-eyes.mjs"
+      - "study/art-direction-bible.md"
+
+permissions:
+  contents: write
+
+jobs:
+  visual-critique:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install project deps & build dist
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright Chromium (runner-only)
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Capture WebGL views & run Gemini Vision Art Director
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/cloud-brain-eyes.mjs
+
+      - name: Upload captured screenshots & critique report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-brain-eyes-${{ github.run_id }}
+          path: artifacts/eyes/
+          retention-days: 14
+
+      - name: Commit updated visual critique score log
+        if: success() && env.GEMINI_API_KEY != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$(git status --porcelain study/visual-critique-log.json)" ]; then
+            git config user.name "dharmaverse-brain[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add study/visual-critique-log.json
+            git commit -m "chore(eyes): record visual critique score for ${GITHUB_SHA::7} [skip ci]"
+            git push
+          fi
