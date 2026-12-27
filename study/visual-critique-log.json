@@ -132,5 +132,21 @@
         "spec": "Assign physical bump, normal, and roughness texture maps to sandstone and cedar shaders to eliminate flat, toy-like diffuse shading across BALANCED and ULTRA tiers."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:13:55.397Z",
+    "sha": "9ba49a8",
+    "scores": {
+      "silhouette": 0,
+      "lightingContrast": 0,
+      "colorHarmony": 0,
+      "pbrDepth": 0,
+      "vfxPolish": 0,
+      "overall": 0
+    },
+    "toySignals": [
+      "Malformed JSON from Gemini Vision: No number after minus sign in JSON at position 776 (line 17 column 6)"
+    ],
+    "topFixes": []
   }
 ]
