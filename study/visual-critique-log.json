@@ -69,5 +69,34 @@
         "spec": "Replace saturated primary green blades and banana-yellow gold with desaturated antique bronze, roughness maps, and dusty sandstone bump relief"
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:05:45.148Z",
+    "sha": "adcd071",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 5,
+      "pbrDepth": 4,
+      "vfxPolish": 4,
+      "overall": 4
+    },
+    "toySignals": [
+      "Foreground objects in the ULTRA view feature an un-textured, banana-yellow metallic sphere and a basic cone finial that violate the weathered PBR and antique bronze mandate.",
+      "The environment lighting suffers from flat, washed-out ambient fill lacking stark shadow definition between cool shadows and warm directional sun.",
+      "UI overlays and typography dominate the viewport, obscuring 3D depth and reducing the scene to a typical menu screen rather than an immersive mythic-fantasy sandbox."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Upgrade Lighting Contrast and Shadow Mapping",
+        "spec": "Increase directional light intensity, lower ambient fill, and enforce sharper PCFSoftShadowMap falloffs to eliminate washed-out flat scenes."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Banana-Yellow Primitives with Weathered PBR Assets",
+        "spec": "Swap out plain yellow spheres and basic cone finials for `.glb` models from public/models/ featuring tarnished antique bronze and bump-mapped sandstone."
+      }
+    ]
   }
 ]
