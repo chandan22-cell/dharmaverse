@@ -1188,8 +1188,32 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     questBeacons.set(q.id, beacon);
   }
 
-  for (const x of [-6, -4, 4, 6]) {
-    starterBlocks.push({ x, y: 1.0, z: 18, type: 'cedar' });
+  // Weathered stone barrier barricades with bronze collars and cracked relief textures
+  function makeWeatheredBarrier(bx: number, by: number, bz: number, tex: ProceduralTextures): THREE.Group {
+    const bg = new THREE.Group();
+    bg.position.set(bx, by, bz);
+    const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.22, color: 0x7c7264, roughness: 0.92 });
+    const bronzeMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.14, color: 0xa67c3c, metalness: 0.78, roughness: 0.44 });
+    
+    const barrierBody = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.35, 1.1), stoneMat);
+    barrierBody.position.y = 0.675;
+    barrierBody.castShadow = true;
+    barrierBody.receiveShadow = true;
+    bg.add(barrierBody);
+
+    for (const cx of [-1.5, 1.5]) {
+      const collar = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.45, 1.25), bronzeMat);
+      collar.position.set(cx, 0.72, 0);
+      bg.add(collar);
+    }
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.25, 1.22), bronzeMat);
+    cap.position.y = 1.42;
+    bg.add(cap);
+    return bg;
+  }
+
+  for (const bx of [-8, -4, 4, 8]) {
+    group.add(makeWeatheredBarrier(bx, getGroundHeight(bx, 18), 18, textures));
   }
   starterBlocks.push({ x: -8, y: 1.0, z: 18, type: 'gold' });
   starterBlocks.push({ x: 8, y: 1.0, z: 18, type: 'gold' });
