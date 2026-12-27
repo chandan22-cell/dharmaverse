@@ -20,9 +20,12 @@
     "description": "Implement a helper in src/game/textures.ts that renders procedural divine spark and flame sprites onto an offscreen 1024x1024 HTMLCanvasElement, returning a clean THREE.CanvasTexture configured with nearest-neighbor filtering and mipmaps disabled to conserve 0.5 GB VRAM budget.",
     "acceptanceCheck": "Texture successfully generates without errors and npx tsc --noEmit && npm run build passes successfully.",
     "sourceTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-26T04:51:13.634Z"
+    "createdAt": "2026-12-26T04:51:13.634Z",
+    "branch": "brain/auto-tkt-ed87817f",
+    "summary": "Add procedural divine sprite atlas to procedural textures with 1024x1024 canvas and nearest-neighbor filtering",
+    "updatedAt": "2026-12-27T05:08:41.649Z"
   },
   {
     "id": "tkt-a3b1096e",
