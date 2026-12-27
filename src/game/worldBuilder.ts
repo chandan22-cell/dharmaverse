@@ -139,7 +139,7 @@ function makeBanner(
 
   const finial = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.28),
-    new THREE.MeshStandardMaterial({ color: 0xf4c868, metalness: 0.75, roughness: 0.25 }),
+    new THREE.MeshStandardMaterial({ color: 0xa67c3c, metalness: 0.74, roughness: 0.48 }),
   );
   finial.position.y = 7.35;
   g.add(finial);
@@ -159,7 +159,7 @@ function makeShikharaGate(x: number, y: number, z: number, tex: ProceduralTextur
   g.position.set(x, y, z);
   const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.18, roughness: 0.88 });
   const darkStoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.2, color: 0x7c6c56, roughness: 0.92 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, metalness: 0.82, roughness: 0.34 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, color: 0xc29548, metalness: 0.76, roughness: 0.46 });
   const emberMat = new THREE.MeshStandardMaterial({ color: 0xffa040, emissive: 0xff7b1a, emissiveIntensity: 2.2, roughness: 0.4 });
 
   const addBox = (w: number, h: number, d: number, px: number, py: number, pz: number, mat: THREE.Material) => {
@@ -271,7 +271,7 @@ function makeWarTent(x: number, y: number, z: number, color: number): THREE.Grou
 
   const tip = new THREE.Mesh(
     new THREE.SphereGeometry(0.32, 8, 8),
-    new THREE.MeshStandardMaterial({ color: 0xf4c868, metalness: 0.8, roughness: 0.2 }),
+    new THREE.MeshStandardMaterial({ color: 0xa67c3c, metalness: 0.76, roughness: 0.46 }),
   );
   tip.position.y = 5.45;
   g.add(tip);
@@ -283,7 +283,7 @@ function makeKishkindhaArch(x: number, y: number, z: number, tex: ProceduralText
   g.position.set(x, y, z);
   const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.18, color: 0x907c62, roughness: 0.92 });
   const woodMat = new THREE.MeshStandardMaterial({ map: tex.cedar, bumpMap: tex.cedarBump, bumpScale: 0.14, roughness: 0.88 });
-  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, metalness: 0.82, roughness: 0.34 });
+  const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.12, color: 0xc29548, metalness: 0.76, roughness: 0.46 });
 
   for (const sx of [-3.8, 3.8]) {
     // Stepped base plinth

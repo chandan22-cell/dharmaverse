@@ -41,8 +41,8 @@ const REALM_ATMOSPHERES: Record<'ramayan' | 'mahabharat', RealmAtmosphere> = {
     // Treta Yuga: radiant golden-dawn sanctity
     sunColor: 0xffe8b6,
     sunPos: [42, 68, 36],
-    hemiSky: 0xb7f2ff,
-    hemiGround: 0x9c7f52,
+    hemiSky: 0x7cb6c9,
+    hemiGround: 0x5c462e,
     horizonColor: 0xfadca8,
     zenithColor: 0x3b72b0,
     rayColor: 0xffe6a8,
@@ -51,8 +51,8 @@ const REALM_ATMOSPHERES: Record<'ramayan' | 'mahabharat', RealmAtmosphere> = {
     // Dvapara Yuga: dramatic low-angle twilight-copper battlefield
     sunColor: 0xffc184,
     sunPos: [-48, 34, 42],
-    hemiSky: 0x7c8eb8,
-    hemiGround: 0x5c3e2e,
+    hemiSky: 0x56648a,
+    hemiGround: 0x3b261d,
     horizonColor: 0xe6956c,
     zenithColor: 0x1e2c4f,
     rayColor: 0xffb36b,
@@ -72,7 +72,7 @@ const TIER_CONFIGS: Record<GraphicsTier, TierConfig> = {
     envMap: false,
     skyShader: false,
     godRays: false,
-    exposure: 1.08,
+    exposure: 1.02,
   },
   balanced: {
     label: 'BALANCED',
@@ -86,7 +86,7 @@ const TIER_CONFIGS: Record<GraphicsTier, TierConfig> = {
     envMap: true,
     skyShader: true,
     godRays: false,
-    exposure: 1.12,
+    exposure: 1.04,
   },
   ultra: {
     label: 'ULTRA',
@@ -100,7 +100,7 @@ const TIER_CONFIGS: Record<GraphicsTier, TierConfig> = {
     envMap: true,
     skyShader: true,
     godRays: true,
-    exposure: 1.16,
+    exposure: 1.06,
   },
 };
 
@@ -453,7 +453,8 @@ export class GraphicsPipeline {
     }
 
     // Tier light intensity balance
-    this.hemiLight.intensity = tier === 'ultra' ? 1.02 : tier === 'balanced' ? 0.94 : 0.85;
+    this.hemiLight.intensity = tier === 'ultra' ? 0.42 : tier === 'balanced' ? 0.54 : 0.70;
+    this.sunLight.intensity = tier === 'ultra' ? 2.75 : tier === 'balanced' ? 2.35 : 1.95;
     this.sunLight.intensity = tier === 'ultra' ? 2.55 : tier === 'balanced' ? 2.35 : 2.2;
 
     // Procedural IBL reflections (makes gold / metallic props gleam)

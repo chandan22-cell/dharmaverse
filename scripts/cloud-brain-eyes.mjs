@@ -168,8 +168,23 @@ async function callGeminiVision(shots, bibleText) {
 
   const data = await res.json();
   const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-  return JSON.parse(cleaned);
+  let cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+  const sIdx = cleaned.indexOf('{');
+  const eIdx = cleaned.lastIndexOf('}');
+  if (sIdx !== -1 && eIdx > sIdx) cleaned = cleaned.slice(sIdx, eIdx + 1);
+  // Strip trailing commas before } or ] that occasionally trip JSON.parse
+  cleaned = cleaned.replace(/,\s*([}\]])/g, '$1');
+  try {
+    return JSON.parse(cleaned);
+  } catch (err) {
+    console.warn('JSON.parse failed on Gemini Vision output, saving fallback:', err.message);
+    return {
+      scores: { silhouette: 0, lightingContrast: 0, colorHarmony: 0, pbrDepth: 0, vfxPolish: 0, overall: 0 },
+      toySignals: [`Malformed JSON from Gemini Vision: ${err.message}`],
+      topFixes: [],
+      rawSnippet: cleaned.slice(0, 600),
+    };
+  }
 }
 
 function writeReport(critique, shots) {
