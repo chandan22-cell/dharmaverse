@@ -151,3 +151,57 @@ export function createBurstParticleMaterial(colorHex: number): THREE.MeshBasicMa
     depthWrite: false,
   });
 }
+/**
+ * Expanding HDR ground shockwave ring for Dharma Pulse, Brahmastra & boss impacts.
+ */
+export function createShockwaveRingMaterial(colorHex: number): THREE.ShaderMaterial {
+  const baseColor = new THREE.Color(colorHex);
+  const hotColor = baseColor.clone().lerp(new THREE.Color(0xffffff), 0.58);
+
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uColor: { value: baseColor },
+      uHotColor: { value: hotColor },
+      uAlpha: { value: 1.0 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform vec3 uHotColor;
+      uniform float uAlpha;
+      varying vec2 vUv;
+
+      void main() {
+        float dist = length(vUv - 0.5) * 2.0;
+        float rim = smoothstep(0.62, 0.90, dist) * smoothstep(1.0, 0.90, dist);
+        float innerGlow = smoothstep(0.35, 0.86, dist) * (1.0 - smoothstep(0.86, 1.0, dist)) * 0.35;
+        vec3 col = mix(uColor, uHotColor, rim * 0.85);
+        float a = clamp((rim + innerGlow) * uAlpha, 0.0, 1.0);
+        gl_FragColor = vec4(col * 2.4 * a, a);
+      }
+    `,
+  });
+}
+
+export function updateShockwaveMaterial(
+  mat: THREE.Material | THREE.Material[],
+  alpha: number,
+): void {
+  if (Array.isArray(mat)) {
+    mat.forEach((m) => updateShockwaveMaterial(m, alpha));
+    return;
+  }
+  if (mat instanceof THREE.ShaderMaterial && mat.uniforms.uAlpha) {
+    mat.uniforms.uAlpha.value = Math.max(0, alpha);
+  }
+}

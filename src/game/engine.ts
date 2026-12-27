@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GraphicsPipeline } from './graphicsTiers';
-import { createAstraProjectileMaterial, createBurstParticleMaterial, createSkyBeamMaterial, tickDivineShaders, updateSkyBeamMaterial } from './divineShaders';
+import { createAstraProjectileMaterial, createBurstParticleMaterial, createSkyBeamMaterial, tickDivineShaders, updateSkyBeamMaterial, createShockwaveRingMaterial, updateShockwaveMaterial } from './divineShaders';
 import { SoundEngine } from './audio';
 import { REALM_QUESTS } from './quests';
 import { createProceduralTextures, type ProceduralTextures } from './textures';
@@ -72,6 +72,13 @@ interface Particle {
   life: number;
   maxLife: number;
   scale: number;
+}
+
+interface Shockwave {
+  mesh: THREE.Mesh;
+  life: number;
+  maxLife: number;
+  maxRadius: number;
 }
 
 interface SkyBeam {
@@ -154,6 +161,8 @@ export class DharmaVerseEngine {
   private projectiles: Projectile[] = [];
   private particles: Particle[] = [];
   private skyBeams: SkyBeam[] = [];
+  private shockwaves: Shockwave[] = [];
+  private hitstopTimer = 0;
 
   // Dust motes for Kurukshetra atmosphere / ocean sparkles
   private dustPoints: THREE.Points;
@@ -546,6 +555,8 @@ export class DharmaVerseEngine {
     this.allies = [];
     this.projectiles = [];
     this.particles = [];
+    for (const sw of this.shockwaves) { sw.mesh.geometry.dispose(); (sw.mesh.material as THREE.Material).dispose(); }
+    this.shockwaves = [];
     this.skyBeams = [];
   }
 
@@ -967,6 +978,8 @@ export class DharmaVerseEngine {
     this.audio.unlock();
     this.audio.playImpact(true);
     this.spawnBurst(this.playerX, this.playerY + 1.2, this.playerZ, 0xffe280, 18);
+    this.spawnShockwave(this.playerX, this.playerY + 0.12, this.playerZ, 0xffe280, 11.5, 0.42);
+    this.hitstopTimer = Math.max(this.hitstopTimer, 0.045);
     this.screenShake = Math.max(this.screenShake, 0.28);
 
     for (const e of this.enemies) {
@@ -1010,6 +1023,17 @@ export class DharmaVerseEngine {
     mesh.position.set(x, 22, z);
     this.dynamicGroup.add(mesh);
     this.skyBeams.push({ mesh, life: 0.55, maxLife: 0.55 });
+  }
+
+  private spawnShockwave(x: number, y: number, z: number, color: number, maxRadius: number, duration: number): void {
+    const geo = new THREE.PlaneGeometry(2, 2);
+    const mat = createShockwaveRingMaterial(color);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.set(x, y, z);
+    mesh.scale.setScalar(0.5);
+    this.dynamicGroup.add(mesh);
+    this.shockwaves.push({ mesh, life: duration, maxLife: duration, maxRadius });
   }
 
   private damageEnemy(enemy: Unit, amount: number, color: number): void {
@@ -1357,8 +1381,8 @@ export class DharmaVerseEngine {
       if (e.isBoss && dist > 8 && dist < 44 && e.attackCooldown <= 0) {
         e.attackCooldown = 2.1;
         const orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.68, 10, 10),
-          new THREE.MeshBasicMaterial({ color: 0xff4526 }),
+          new THREE.SphereGeometry(0.72, 16, 16),
+          createAstraProjectileMaterial(0xff4526, 2.55),
         );
         const sy = e.y + 3.2;
         orb.position.set(e.x, sy, e.z);
@@ -1418,6 +1442,7 @@ export class DharmaVerseEngine {
           this.hp -= p.damage;
           this.screenShake = Math.max(this.screenShake, 0.25);
           this.spawnBurst(p.x, p.y, p.z, p.color, 10);
+          this.spawnShockwave(p.x, this.getEffectiveGround(p.x, p.z) + 0.12, p.z, 0xff4526, 4.5, 0.3);
           hit = true;
         }
       } else {
@@ -1436,6 +1461,8 @@ export class DharmaVerseEngine {
           this.audio.playImpact(p.astraId === 'brahmastra');
           if (p.astraId === 'brahmastra') {
             this.spawnSkyBeam(p.x, p.z, 0xffe280);
+            this.spawnShockwave(p.x, groundY + 0.14, p.z, 0xffe280, 14.0, 0.52);
+            this.hitstopTimer = Math.max(this.hitstopTimer, 0.065);
             this.screenShake = Math.max(this.screenShake, 0.5);
           }
           this.spawnBurst(p.x, Math.max(p.y, groundY + 0.4), p.z, p.color, p.astraId === 'brahmastra' ? 24 : 12);
@@ -1498,6 +1525,23 @@ export class DharmaVerseEngine {
       aliveBeams.push(beam);
     }
     this.skyBeams = aliveBeams;
+
+    const aliveShockwaves: Shockwave[] = [];
+    for (const sw of this.shockwaves) {
+      sw.life -= dt;
+      if (sw.life <= 0) {
+        this.dynamicGroup.remove(sw.mesh);
+        sw.mesh.geometry.dispose();
+        (sw.mesh.material as THREE.Material).dispose();
+        continue;
+      }
+      const p = 1 - sw.life / sw.maxLife;
+      const eased = 1 - Math.pow(1 - p, 2.5);
+      sw.mesh.scale.setScalar(0.5 + eased * sw.maxRadius);
+      updateShockwaveMaterial(sw.mesh.material, 1 - p);
+      aliveShockwaves.push(sw);
+    }
+    this.shockwaves = aliveShockwaves;
   }
 
   private findNearestEnemy(x: number, z: number): Unit | null {
@@ -1586,6 +1630,7 @@ export class DharmaVerseEngine {
   private loop = (now: number): void => {
     this.rafId = requestAnimationFrame(this.loop);
     const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+    if (this.hitstopTimer > 0) { this.hitstopTimer = Math.max(0, this.hitstopTimer - dt); this.graphics.render(); return; }
     this.lastTime = now;
 
     this.stepSimulation(dt);
