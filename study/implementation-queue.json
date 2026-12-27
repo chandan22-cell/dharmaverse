@@ -1,5 +1,17 @@
 [
   {
+    "id": "tkt-vis-qytd60",
+    "track": "visual_art_direction",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Replace Raw Cubes with Sculpted Plinths",
+    "description": "Replace generic block obstacles with stepped sandstone plinths and corbeled bracket assets from public/models/ (Auto-queued by Cloud Brain Eyes from sha 5d49646, overall 4.1/10).",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Cloud Brain Eyes critique (5d49646)",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:10:34.794Z"
+  },
+  {
     "id": "tkt-vis-qvy5s1",
     "track": "visual_art_direction",
     "targetFile": "src/game/graphicsTiers.ts",

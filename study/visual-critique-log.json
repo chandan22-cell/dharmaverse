@@ -322,5 +322,40 @@
         "spec": "Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T11:10:34.795Z",
+    "sha": "5d49646",
+    "scores": {
+      "silhouette": 4.5,
+      "lightingContrast": 3.8,
+      "colorHarmony": 5,
+      "pbrDepth": 3,
+      "vfxPolish": 4,
+      "overall": 4.1
+    },
+    "toySignals": [
+      "Primitive untextured blocks used for gateway pillars and bridge obstacles reading like raw primitive shapes",
+      "Overly bright, uniform ambient lighting flattening out shadow contrast across the landscape",
+      "Stylized low-poly rounded cap heads on guard units lacking gritty mythic detail",
+      "Floating flat UI panels and stark white untextured geometry blocks near the chariot"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Raw Cubes with Sculpted Plinths",
+        "spec": "Replace generic block obstacles with stepped sandstone plinths and corbeled bracket assets from public/models/"
+      },
+      {
+        "targetFile": "src/game/graphicsManager.ts",
+        "title": "Enhance Shadow Contrast and Ambient Occlusion",
+        "spec": "Increase directional light intensity, lower ambient fill to create deeper cool shadows, and enable PCFSoftShadowMap explicitly across ULTRA"
+      },
+      {
+        "targetFile": "src/game/actorRenderer.ts",
+        "title": "Refactor Guard Units to Remove Toy Look",
+        "spec": "Replace primitive rounded head spheres with detailed helmet geometry and weathered armor texturing with roughness relief"
+      }
+    ]
   }
 ]
