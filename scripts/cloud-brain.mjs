@@ -12,6 +12,8 @@ import {
   pickNextCuriosity,
   readJsonArray,
   readRelevantKnowledgeDigest,
+  readSensoryDigest,
+  readSensorySnapshot,
   writeJson
 } from "./cloud-brain-lib.mjs";
 
@@ -102,15 +104,25 @@ function writeIndex(stamp) {
     ? `Curiosity: ${nextPending.topic} (p${nextPending.priority})`
     : TRACKS[(Number(state.nextTrackIndex) || 0) % TRACKS.length].label;
 
+  const snapshot = readSensorySnapshot(studyDir);
+  const eyesSummary = snapshot?.eyes
+    ? `${snapshot.eyes.overall ?? "?"}/10 (fps=${snapshot.eyes.fpsEstimate ?? "?"}, video=${snapshot.eyes.videoRecorded ? "yes" : "no"}, errors=${snapshot.eyes.consoleErrorCount ?? 0})`
+    : "Pending";
+  const earsSummary = snapshot?.ears
+    ? `${snapshot.ears.overall ?? "?"}/10 (rms=${snapshot.ears.metrics?.rmsDb ?? "?"}dB, clipped=${snapshot.ears.metrics?.clippedSamples ?? 0}, mode=${snapshot.ears.metrics?.captureMode || "?"})`
+    : "Pending";
+
   const indexLines = [
     "# DharmaVerse 24/7 Cloud Brain — Index",
     "",
     `- **Total Cloud Learning Cycles:** ${state.totalCycles}`,
-    `- **Schedule:** Every 2 hours (\`17 */2 * * *\`, batch of 4 = up to 48 grounded cycles/day)`,
+    `- **Schedule:** Every 2 hours (\`17 */2 * * *\`, batch of 4) + reactive cycles after Eyes/Ears runs`,
     `- **Last Cycle:** ${stamp}`,
     `- **Next Up:** ${nextLabel}`,
     `- **Curiosity Queue:** ${state.queueStats.curiosityPending} pending / ${state.queueStats.curiosityTotal} tracked`,
     `- **Implementation Queue:** ${state.queueStats.ticketsPending} pending / ${state.queueStats.ticketsTotal} tracked`,
+    `- **Live Eyes (Vision + Recording):** ${eyesSummary}`,
+    `- **Live Ears (Web Audio + DSP):** ${earsSummary}`,
     "",
     "| Track | Latest Topic | Updated | Log |",
     "| --- | --- | --- | --- |"
@@ -169,11 +181,12 @@ for (let stepIdx = 0; stepIdx < batchPlan.length; stepIdx++) {
 
   const recentHeadings = collectRecentHeadings(track.outFile, 6);
   const knowledgeDigest = readRelevantKnowledgeDigest(studyDir, 850);
+  const sensoryDigest = readSensoryDigest(studyDir, 1400);
   const now = new Date();
   const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
   const prompt = [
-    `You are the 24/7 cloud R&D brain (v2, memory-grounded) for DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
+    `You are the 24/7 cloud R&D brain (v2, memory-grounded + sensory-coupled) for DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
     `You study games alongside great cinema, web series, novels/epics, and foundational theory/psychology — translating craft, structure, and technique (never copyrighted dialogue dumps) directly into concrete game feel, camera framing, audio pacing, storytelling, and low-VRAM engineering.`,
     `Hard rule: Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) strictly separated. Never mix characters, weapons, or storylines across the two Yugas.`,
     `Target PC constraint: integrated AMD Radeon GPU (0.5 GB VRAM), 7.4 GB RAM — prefer lightweight, practical techniques.`,
@@ -185,6 +198,9 @@ for (let stepIdx = 0; stepIdx < batchPlan.length; stepIdx++) {
       ? `Recent lessons ALREADY covered in this track (build forward, do NOT repeat):\n- ${recentHeadings.join("\n- ")}`
       : "",
     knowledgeDigest ? `Cross-track INDEX digest:\n${knowledgeDigest}` : "",
+    sensoryDigest
+      ? `Live Eyes & Ears sensory digest (use these real observations from screenshots, video recording, runtime telemetry, and Web Audio DSP to ground your lesson and fix real flaws):\n${sensoryDigest}`
+      : "",
     "",
     "Write a crisp, high-signal Markdown study note with exactly these 4 sections:",
     "1. **Core Insight** (2-3 sentences capturing the craft/engineering/psychology principle and why it works — advancing beyond prior listed lessons)",
