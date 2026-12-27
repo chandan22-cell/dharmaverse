@@ -98,5 +98,39 @@
         "spec": "Swap out plain yellow spheres and basic cone finials for `.glb` models from public/models/ featuring tarnished antique bronze and bump-mapped sandstone."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:09:44.292Z",
+    "sha": "223b4b2",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 6,
+      "pbrDepth": 4,
+      "vfxPolish": 5,
+      "overall": 4.8
+    },
+    "toySignals": [
+      "The UI menu overlay completely blocks the 3D viewport across all attached captures, making it impossible to evaluate actual live scene depth, lighting, or VFX bloom in real-time.",
+      "Background architectural landmarks present minimal silhouette variation, relying on simple stacked geometry rather than complex corbeled brackets, stepped plinths, and finials.",
+      "Lack of visible PBR texture relief on foreground elements, resulting in flat, matte surfaces that border on untextured primitive blocks."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/ui/mainMenu.ts",
+        "title": "Add Viewport Opacity Toggle or Intro Fade",
+        "spec": "Implement a semi-transparent backdrop for the main menu overlay or allow it to fade out after startup so that 3D world lighting, bloom, and silhouettes can be actively inspected and tuned."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Enhance Landmark Silhouette Complexity",
+        "spec": "Replace blocky primitive extrusion on distant citadels with multi-tiered stepped plinths, fluted profiles, and detailed bronze finial `.glb` models from `public/models/`."
+      },
+      {
+        "targetFile": "src/game/materials.ts",
+        "title": "Inject PBR Normal and Roughness Maps",
+        "spec": "Assign physical bump, normal, and roughness texture maps to sandstone and cedar shaders to eliminate flat, toy-like diffuse shading across BALANCED and ULTRA tiers."
+      }
+    ]
   }
 ]
