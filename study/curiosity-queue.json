@@ -576,5 +576,27 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-27T22:12:27.813Z"
+  },
+  {
+    "id": "cur-4238740a",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.095 due to mono-summed or centrally panned procedural nodes without stereo spread or a stereo convolver impulse.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-27T22:40:29.451Z"
+  },
+  {
+    "id": "cur-5f16452c",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is heavily concentrated in the low-mid spectrum (97.5% in lowMid, 1% in subBass) leaving the fundamental sub frequencies underrepresented for heavy impacts and Brah",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-27T22:40:29.451Z"
   }
 ]
