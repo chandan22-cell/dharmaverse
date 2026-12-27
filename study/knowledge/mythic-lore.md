@@ -133,3 +133,32 @@ Update `src/game/engine.ts` to include a lightweight parametric projectile traje
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a Canvas-based mathematical curve drawer in `src/game/worldBuilder.ts` (or equivalent 2D renderer utility) that plots spiral-interpolated attack vectors for Dvapara Yuga ranged combat encounters, keeping draw calls minimal.
+
+## 2026-12-27 01:29 UTC — Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves (curiosity d5 p85)
+
+1. **Core Insight**
+Classical Mahabharata military formations (*Vyuhas* like the *Chakra Vyuha* or *Makara Vyuha*) function mathematically as nested, state-dependent vector fields and pressure gradients rather than static sprite grids. By mapping units to parametric spiral and concentric flow curves, we simulate real-time flanking pressure and corridor compression while maintaining a strict zero-allocation profile for AMD integrated graphics (0.5 GB VRAM). Applying fluid-dynamic spacing equations to unit positioning replaces expensive pathfinding with lightweight analytical vector steering.
+
+2. **Concrete Implementation Pattern**
+Model a dynamic Vyuha as a polar coordinate matrix where individual unit position vectors $\vec{P}(t)$ update via angular velocity $\omega$ and radial compression factor $r(t) = R_0 e^{-kt}$. 
+* *Camera Framing*: Lock the tactical top-down perspective to the Vyuha's focal breach point, dynamically scaling FOV based on aggregate unit density to visually telegraph structural collapse.
+* *Audio Pacing*: Map overall formation integrity percentage to dynamic low-pass filter cutoffs on distant war-drum layers, shifting from rhythmic resonance to chaotic noise as the matrix fractures.
+* *Pseudo-code (Zero-Allocation Unit Flow)*:
+```typescript
+// Lightweight parametric spiral update for Vyuha units
+function updateVyuhaFlow(positions: Float32Array, count: number, time: number, tightness: number) {
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 4 + time * 0.5;
+    const radius = (1.0 - (i / count) * 0.8) * Math.exp(-tightness * time * 0.1);
+    positions[i * 3]     = Math.cos(angle) * radius * 50; // X
+    positions[i * 3 + 1] = 0;                             // Y (Ground)
+    positions[i * 3 + 2] = Math.sin(angle) * radius * 50; // Z
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight parametric Vyuha unit-position generator inside `src/game/engine.ts` utilizing pre-allocated `Float32Array` buffers to update tactical formation layouts without triggering garbage collection overhead on low-VRAM integrated GPUs.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Build a 2D canvas procedural rendering pass in the game loop that maps Dvapara Yuga Vyuha density curves to screen-space particle clusters, pulsing formation opacity and stroke width based on current tactical breach thresholds.

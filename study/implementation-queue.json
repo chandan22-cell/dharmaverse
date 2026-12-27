@@ -106,5 +106,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-26T21:45:47.946Z"
+  },
+  {
+    "id": "tkt-042ade45",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add zero-allocation Float32Array attribute update helpers for Dvapara projectiles",
+    "description": "Expose a static buffer slicing utility using subarray views to update instanced projectile attributes without triggering runtime allocations.",
+    "acceptanceCheck": "Verify zero-alloc buffer updates execute without garbage collection spikes and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T01:28:45.195Z"
+  },
+  {
+    "id": "tkt-1e434b1e",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add distance-based fragment culling uniform for dense projectile instanced meshes",
+    "description": "Inject a lightweight distance and density culling check into the lowVramShader fragment pass to dynamically discard low-priority Dvapara Yuga projectile fragments when active particle count exceeds VRAM safety thresholds, preserving framerate on 0.5 GB AMD hardware.",
+    "acceptanceCheck": "Verify shader compiles successfully, particle density scales down gracefully past threshold, and npx tsc --noEmit && npm run build passes without errors.",
+    "sourceTopic": "Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T01:28:56.970Z"
+  },
+  {
+    "id": "tkt-aa4816b3",
+    "track": "mythic_lore",
+    "targetFile": "src/game/engine.ts",
+    "title": "Add zero-allocation Vyuha parametric position update loop",
+    "description": "Create a reusable Float32Array buffer and update function in engine.ts that calculates dynamic circular and spiral formation coordinates analytically per frame, keeping memory overhead minimal for AMD 0.5GB VRAM targets.",
+    "acceptanceCheck": "Verify that Vyuha position vectors update smoothly at 60 FPS without memory allocation spikes, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T01:29:09.854Z"
+  },
+  {
+    "id": "tkt-a942c7fc",
+    "track": "canvas2d_combat",
+    "targetFile": "src/game/engine.ts",
+    "title": "Implement frame-rate independent touch polling buffer",
+    "description": "Replace reactive touch event handlers with a synchronous polling map in engine.ts to eliminate GC overhead and ensure deterministic input sampling for Dvapara Yuga combat actions on low-end mobile hardware.",
+    "acceptanceCheck": "Touch coordinates update synchronously per frame without throwing errors; npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T01:29:21.022Z"
   }
 ]

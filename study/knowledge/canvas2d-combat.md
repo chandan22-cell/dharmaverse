@@ -247,3 +247,17 @@ In `src/game/lowVramShader.ts`, optimize the fragment shader branch handling for
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 In `src/game/engine.ts`, add multi-touch chord buffering and slide-off cancellation logic for mobile touch event listeners to ensure reliable execution of complex Dvapara Yuga combat strings.
+
+## 2026-12-27 01:29 UTC — Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers (curiosity d3 p85)
+
+1. **Core Insight**
+Relying solely on asynchronous native `touchstart`/`touchmove` DOM events for mobile combat introduces frame-rate jitter and micro-stutters on low-end Android browsers because event dispatches desynchronize from the fixed game loop. By migrating to a persistent boolean state array polled synchronously at the start of each update tick, we ensure deterministic weapon-art execution and eliminate garbage collection spikes from native event objects. This pairs with cognitive load theory: locking input polling to the render tick prevents input drop during high-density Dvapara Yuga melee skirmishes on 0.5 GB VRAM hardware.
+
+2. **Concrete Implementation Pattern**
+Implement an input manager that intercepts native touch coordinates via non-passive passive-preventing listeners, storing raw identifiers into a flat Uint8Array input map. During the engine's fixed update step (`src/game/engine.ts`), sample this map to resolve active chords, applying zero-allocation slide-off tolerance vectors to sustain fluid multi-touch combos without triggering layout thrashing. Audio and visual foley hooks read this polled state synchronously, guaranteeing that weapon release frames lock precisely with procedural audio triggers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Audit `src/game/engine.ts` to ensure input pooling and matrix transformations for 3D projections avoid heap allocations during high-frequency update loops on integrated AMD Radeon chips.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Refactor the 2D touch controller polling loop in `src/game/engine.ts` to replace ad-hoc event listeners with a frame-synchronized state buffer for reliable Dvapara Yuga weapon art execution.

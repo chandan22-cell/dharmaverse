@@ -29,3 +29,17 @@ Update `src/game/lowVramShader.ts` to implement a dynamic clutter scale factor b
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a Canvas overlay clear-alpha and particle-pooling throttle in the 2D render loop that scales background cloud and debris draw frequency dynamically as the player's *Bhayanaka* (fear/tension) meter rises.
+
+## 2026-12-27 01:28 UTC — Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages (curiosity d5 p85)
+
+1. **Core Insight**
+During high-density Dvapara Yuga celestial projectile barrages (e.g., multi-layered *Astra* salvos), cognitive overload occurs not from raw particle count, but from uniform visual contrast and un-hierarchical frequency distribution across the 0.5 GB VRAM pipeline. By applying the cinematic psychology of *Raudra* (Furious) and *Bibhatsa* (Disgust/Overwhelm) rasa alongside audio-visual masking—where low-frequency sub-bass hums suppress high-frequency visual clutter—we direct player attention to priority threat vectors without violating low-VRAM constraints. We achieve this via temporal staccato flashing and dynamic opacity occlusion rather than increasing geometry or draw calls.
+
+2. **Concrete Implementation Pattern**
+Translate Akira Kurosawa’s framing technique of "unbalanced compositional density" into real-time projectile management: cluster minor kinetic *Astras* into cohesive, low-detail instanced mesh groups while reserving high-contrast, high-frequency chromatic aberration exclusively for high-tier divine weapons (e.g., *Brahmashira*). Pair this visually with audio ducking in `src/game/audio.ts`, where overlapping projectile impacts trigger a sharp high-pass filter sweep on ambient sounds, isolating the player's immediate parry feedback window and preventing auditory fatigue during chaotic battlefield states.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to implement a dynamic distance-based alpha-fade and frequency-culling uniform for dense projectile instanced meshes, ensuring fragment shader execution drops by 40% when particle counts exceed safe 0.5 GB VRAM thresholds.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas projectile manager to implement layer-sorted rendering passes, grouping fast-moving minor projectiles into a single off-screen canvas composition layer to eliminate per-frame composite state changes during heavy Dvapara Yuga combat sequences.

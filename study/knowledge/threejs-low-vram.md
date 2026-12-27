@@ -240,3 +240,17 @@ Refactor projectile buffer management in `src/game/engine.ts` to utilize a pre-a
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a recycling object pool for projectile arrays on the HTML5 Canvas context to eliminate per-frame garbage collection spikes during dense ranged encounters.
+
+## 2026-12-27 01:28 UTC — Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles (curiosity d4 p90)
+
+1. **Core Insight**
+Zero-allocation Float32Array vertex attribute packing eliminates Garbage Collection stutters on integrated AMD Radeon GPUs (0.5 GB VRAM) by permanently suballocating a single master ArrayBuffer for Dvapara Yuga celestial projectiles. By leveraging fixed-stride interleaved data views (`Float32Array.subarray`), CPU-to-GPU updates bypass dynamic memory allocation entirely, sustaining steady 60 FPS performance during high-density *Astra* barrages.
+
+2. **Concrete Implementation Pattern**
+To render Arjuna’s *Pashupatastra* or Karna’s *Nagastra* without triggering browser memory allocation, manage projectile state via an interleaved static buffer where position, velocity, life, and spiral frequency are written directly to pre-allocated indices. Pair this low-level layout with a lightweight custom vertex shader in `src/game/lowVramShader.ts` that decodes attribute strides on the fly, keeping memory bandwidth minimal and VRAM footprints strictly bounded below 50 MB.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a pre-allocated interleaved `Float32Array` staging buffer in `src/game/engine.ts` for managing Dvapara Yuga projectile transform updates without invoking `new Float32Array()` inside the active render loop.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Build a recycled typed-array ring buffer for particle emission during Dvapara Yuga chariot maneuvers to prevent garbage collection pauses on mobile Canvas2D contexts.
