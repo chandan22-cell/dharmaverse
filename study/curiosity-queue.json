@@ -115,8 +115,9 @@
     "parentTopic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
     "depth": 5,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-26T21:45:21.278Z"
+    "status": "done",
+    "createdAt": "2026-12-26T21:45:21.278Z",
+    "completedAt": "2026-12-27T22:12:06.015Z"
   },
   {
     "id": "cur-405d8d7c",
@@ -470,8 +471,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
     "depth": 8,
     "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:32.579Z"
+    "status": "done",
+    "createdAt": "2026-12-27T16:57:32.579Z",
+    "completedAt": "2026-12-27T22:11:55.619Z"
   },
   {
     "id": "cur-d880f900",
@@ -500,8 +502,9 @@
     "parentTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
     "depth": 8,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:42.029Z"
+    "status": "done",
+    "createdAt": "2026-12-27T16:57:42.029Z",
+    "completedAt": "2026-12-27T22:12:27.813Z"
   },
   {
     "id": "cur-d308d98e",
@@ -520,8 +523,9 @@
     "parentTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
     "depth": 6,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:53.731Z"
+    "status": "done",
+    "createdAt": "2026-12-27T16:57:53.731Z",
+    "completedAt": "2026-12-27T22:12:17.077Z"
   },
   {
     "id": "cur-e7108bb7",
@@ -532,5 +536,45 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T16:57:53.731Z"
+  },
+  {
+    "id": "cur-3f7586c8",
+    "track": "canvas2d_combat",
+    "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
+    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
+    "depth": 7,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:12:17.077Z"
+  },
+  {
+    "id": "cur-c3999284",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping touch-action input cadence to the rhythmic pressure of Arjuna's Gandiva draw-weight mechanics",
+    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
+    "depth": 7,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:12:17.077Z"
+  },
+  {
+    "id": "cur-c68ba918",
+    "track": "theory_and_psychology",
+    "topic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
+    "parentTopic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
+    "depth": 9,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:12:27.813Z"
+  },
+  {
+    "id": "cur-dbd8b27a",
+    "track": "threejs_low_vram",
+    "topic": "Low-VRAM post-processing color grading and filter sweeps for emotional state shifts in Three.js",
+    "parentTopic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
+    "depth": 9,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:12:27.813Z"
   }
 ]

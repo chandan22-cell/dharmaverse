@@ -206,3 +206,19 @@ Implement a lightweight trigonometric lookup table and vector-field velocity cal
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Create a zero-allocation rotational sector collision pass for the 2D touch canvas, utilizing pre-baked angle arrays to render the shifting gaps of the Chakra Vyuha at a stable 60 FPS on low-memory webviews.
+
+## 2026-12-27 22:11 UTC — Dvapara Yuga (Mahabharata) ONLY: Mathematical modeling of Abhimanyu's entrapment state and acoustic spatial attenuation inside the collapsing Chakra Vyuha core (curiosity d8 p92)
+
+1. **Core Insight**
+To simulate Abhimanyu's entrapment state inside the collapsing Chakra Vyuha core, we model the concentric ranks as a multi-tier phase-space oscillator whose rotational velocity scales inversely with its radius ($\omega_k = \frac{\omega_0}{r_k}$). Simultaneously, we map acoustic spatial attenuation to a dynamic low-pass filter with distance-dependent phase cancellation, directly correcting the narrow stereo width (0.122) and low-mid muddy spectral balance observed in telemetry. By coupling this mathematical containment state to procedural audio node panning, we evoke *Bhayanaka Rasa* (terror/dread) through acoustic claustrophobia rather than visual clutter, keeping VRAM impact absolute zero on integrated AMD graphics (0.5 GB VRAM target).
+
+2. **Concrete Implementation Pattern**
+- **Camera & Spatial Framing**: Implement a tightening orthographic/perspective frustum lerp where the camera's field of view constricts proportionally to the radial gap closure of the inner defensive ring ($FOV(t) = FOV_{base} \cdot (1 - 0.3 \cdot e^{-\lambda t})$), creating visual oppression.
+- **Audio Panning & DSP**: Bypass mono-summing bottlenecks by instantiating a Web Audio `StereoPannerNode` and a biquad low-pass filter whose cutoff frequency $\omega_c$ and pan angle $\theta$ oscillate based on the relative angle between Abhimanyu and the nearest rotating rank sector. Inject high-frequency air bands (8kHz–12kHz) with procedural white noise bursts modulated by the collapse velocity to eliminate the 0% air spectrum flaw.
+- **Low-VRAM Shader State**: Drive the collapsing formation rings entirely within `src/game/lowVramShader.ts` via mathematical vertex displacement using trigonometric modulo operations instead of instantiating new mesh buffers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+- **src/game/audio.ts**: Update the spatial positioning and routing logic for tactical audio channels to instantiate `StereoPannerNode` explicitly, breaking the 0.122 narrow stereo width by panning rotating combat sounds across a $\pm 0.8$ azimuth range based on entity world-space coordinates.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+- **Canvas 2D Entrapment Grid**: Implement a ring-sector distance check in the canvas render loop that scales background war drum volume and applies a high-frequency canvas composite filter (multiplicative vignette contraction) whenever the player avatar is bounded by three or more concentric enemy entity radii.

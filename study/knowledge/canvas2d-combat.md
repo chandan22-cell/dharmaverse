@@ -289,3 +289,17 @@ To enforce unhindered touch processing, inject CSS rules targeting the primary c
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 - **Ticket**: Refactor the canvas touch event handler registration in the 2D input engine to attach non-passive touch listeners with mandatory `e.preventDefault()` calls, ensuring zero layout reflows during rapid multi-touch Dvapara Yuga weapon combo inputs.
+
+## 2026-12-27 22:12 UTC — Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers (curiosity d6 p90)
+
+1. **Core Insight**
+On Android mobile browsers, combining `touch-action: none` with a virtual thumbstick requires explicit deadzone math and coordinate clamping to prevent gestures from registering as edge-of-screen edge-swipes or back-navigation triggers. By isolating touch identifiers at the moment of `touchstart` and mapping them strictly within a localized coordinate radius, the engine eliminates drift-induced input cancellation without triggering layout thrashing or browser edge-gestures.
+
+2. **Concrete Implementation Pattern**
+Implement a touch-tracking gate in the input loop that ignores coordinates within a 12px outer bezel of the canvas viewport while enforcing an inner deadzone radius (e.g., 18% of thumbstick base radius) to stabilize micro-jitters. For the Dvapara Yuga combat loop, this ensures that rapid sweeping motions near the screen borders during close-quarters encounters maintain continuous weapon inputs instead of dropping events to OS-level swipe handlers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor touch coordinate normalization in the 3D viewport wrapper to clamp pointer events away from mobile browser system-gesture margins.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas virtual thumbstick event handlers to incorporate edge-margin rejection and deadzone vector calculations.

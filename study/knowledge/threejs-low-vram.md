@@ -296,3 +296,17 @@ Implement ring-buffer pointer arithmetic and offset wrapping inside `src/game/di
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Apply identical circular indexing logic to the 2D projectile trail point queue to eliminate runtime array shifting (`Array.prototype.shift()`) during intense combat sequences.
+
+## 2026-12-27 22:12 UTC — Ring-buffer interleaving strategies for dynamic velocity and lifetime attributes in Three.js InstancedMesh (curiosity d5 p90)
+
+1. **Core Insight**
+Building directly upon prior ring-buffer wrapping and sub-range updates, true zero-allocation performance for dynamic *InstancedMesh* velocity and lifetime packing requires a **double-buffered interleaved attributes stride structure with persistent CPU-side tracking arrays**. By cleanly separating static transform matrices from dynamic runtime attributes (velocity vector `vec3` and scalar lifetime/age `float`) inside a tightly packed `Float32Array` managed by a circular write-head index, we completely eliminate garbage collection spikes and overhead on AMD 0.5GB VRAM hardware during intense Dvapara Yuga projectile barrages. 
+
+2. **Concrete Implementation Pattern**
+To maintain cinematic framing and visceral tactile weight without triggering JavaScript array reallocations or GPU buffer recreation during high-speed combat, we track a rolling `writeCursor` integer. When a new celestial projectile is spawned (e.g., an Astra volley), its initial velocity and maximum lifetime are written directly into the pre-allocated mapped slice of the `InstancedBufferAttribute` using `setXYZ` and `setW` at `writeCursor`, incrementing the cursor with modulo arithmetic (`writeCursor = (writeCursor + 1) % maxInstances`), and marking only that exact slice via `attribute.addUpdateRange(writeCursor * stride, 1)` and `attribute.needsUpdate = true`.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor the instanced projectile lifecycle handler in `src/game/engine.ts` to utilize a unified interleaved ring-buffer data layout for velocity and lifetime attributes, applying explicit `updateRange` modifications rather than full array re-uploads.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize canvas entity pooling arrays in the 2D projectile management loop by pre-allocating fixed-size typed arrays for particle velocities and lifespans, utilizing index pointers to prevent runtime `Array.push()` and `splice()` operations during heavy multi-touch combat combos.

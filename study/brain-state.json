@@ -1,5 +1,5 @@
 {
-  "totalCycles": 45,
+  "totalCycles": 49,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T16:57:53.731Z",
+  "lastRun": "2026-12-27T22:12:27.813Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
-      "updated": "2026-12-27 16:57 UTC"
+      "topic": "Ring-buffer interleaving strategies for dynamic velocity and lifetime attributes in Three.js InstancedMesh",
+      "updated": "2026-12-27 22:12 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
-      "updated": "2026-12-27 16:57 UTC"
+      "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
+      "updated": "2026-12-27 22:12 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
-      "updated": "2026-12-27 16:57 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical modeling of Abhimanyu's entrapment state and acoustic spatial attenuation inside the collapsing Chakra Vyuha core",
+      "updated": "2026-12-27 22:11 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
-      "updated": "2026-12-27 16:57 UTC"
+      "topic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
+      "updated": "2026-12-27 22:12 UTC"
     }
   },
   "queueStats": {
     "curiosityPending": 29,
-    "curiosityTotal": 51,
-    "ticketsPending": 23,
-    "ticketsTotal": 29
+    "curiosityTotal": 55,
+    "ticketsPending": 25,
+    "ticketsTotal": 31
   }
 }

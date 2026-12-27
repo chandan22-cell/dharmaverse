@@ -74,3 +74,20 @@ Update `src/game/divineShaders.ts` or `src/game/worldBuilder.ts` to implement a 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a Canvas composite-operation color-grading pass that instantly desaturates the game viewport into a chalky, blood-drained sepia tone alongside a sluggish, drooping camera screen-shake decay when entering post-battlefield exploration.
+
+## 2026-12-27 22:12 UTC — Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration (curiosity d8 p88)
+
+1. **Core Insight**
+Moving the player from the oppressive, visceral revulsion of *Bibhatsa Rasa* (post-war Kurukshetra carnage) into the profound stillness of *Shanta Rasa* requires an intentional psychological recovery window, modeled after cinematic breath-holds and acoustic decompression. Instead of an abrupt tonal snap, the transition demands a deliberate attenuation of spatial audio frequencies (cutting the muddy low-mids and introducing high-frequency "air" for wind and open skies), combined with a slow, stabilizing camera focal-length expansion. By clearing out the sensory clutter—fading aggressive UI and lowering contrast—the engine allows the player's cognitive load to reset from survival-driven disgust to meditative acceptance of cosmic impermanence in post-war Dvapara Yuga.
+
+2. **Concrete Implementation Pattern**
+Translate this psychological decompression into engine parameters by implementing a gradual sensory washout:
+- **Audio DSP (`src/game/audio.ts`)**: When entering a Shanta zone, apply a low-pass filter sweep while simultaneously widening stereo panning and injecting a delicate, high-frequency procedural air layer (pink noise filtered above 8kHz) to counteract the narrow 0.122 stereo width flaw.
+- **Camera & Lighting (`src/game/worldBuilder.ts` & `src/main.ts`)**: Smoothly ramp down uniform ambient intensity, increase shadow contrast, and widen the field of view (FOV) from a claustrophobic 45° to a contemplative 65°, letting the desolate yet vast landscape breathe.
+- **HUD (`src/ui/hud.ts`)**: Dissolve all combat readiness indicators and minimap markers over a 4-second linear interpolation window, leaving only subtle, low-frequency pulse markers for meditative checkpoints.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, implement a `transitionToShantaRasa(durationMs)` method that sweeps the Master BiquadLowPassFilter cutoff from 800Hz to 18000Hz, widens stereo spatializer azimuths, and introduces a subtle, low-gain high-frequency air stream to relieve the 98.1% low-mid spectral concentration.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas rendering loop, introduce a post-processing color-grading step that desaturates blood-red and bile-yellow chromatic channels over a 3-second window, replacing them with cooling slate-blue and ash-grey tones while fading out active combat button HUD overlays to signal the onset of Shanta Rasa.
