@@ -35,9 +35,13 @@
     "description": "Implement a lightweight helper in lowVramShader.ts that appends custom instanced buffer attributes for phase offsets and flight durations, enabling low-VRAM GPU-side trajectory calculation for Dvapara Yuga projectile salvos.",
     "acceptanceCheck": "Functions compile without type errors; npx tsc --noEmit && npm run build passes successfully.",
     "sourceTopic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-26T16:19:26.961Z"
+    "createdAt": "2026-12-26T16:19:26.961Z",
+    "branch": "brain/auto-tkt-a3b1096e",
+    "summary": "Implement setupProjectileInstancedAttributes helper to pack phase offsets and flight durations for Dvapara Yuga projectile salvos.",
+    "specialist": "dvapara_vyuha_architect__threejs_3d__lore_separator",
+    "updatedAt": "2026-12-27T05:21:10.104Z"
   },
   {
     "id": "tkt-4776625d",
