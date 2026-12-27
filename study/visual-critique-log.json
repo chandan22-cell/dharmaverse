@@ -217,5 +217,40 @@
         "spec": "Strengthen directional sun intensity, enable deep ambient occlusion shading, and add high-contrast warm-to-cool color grading to eliminate flat ambient wash."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:26:19.739Z",
+    "sha": "19b0b33",
+    "scores": {
+      "silhouette": 4.5,
+      "lightingContrast": 5,
+      "colorHarmony": 6,
+      "pbrDepth": 4,
+      "vfxPolish": 4.5,
+      "overall": 4.8
+    },
+    "toySignals": [
+      "Foreground guards look like primitive capsules with spherical heads resembling children's toys rather than mythic warriors",
+      "Floating block obstacles near the bridge entrance use flat, uninspired box primitives lacking structural relief",
+      "Bridge structure and pillars read as simplistic extruded geometry rather than chiseled ancient stonework",
+      "Lack of ambient occlusion and strong directional shadow contrast makes the scene look flat and plastic"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/characterBuilder.ts",
+        "title": "Replace guard capsule meshes with detailed GLB models",
+        "spec": "Replace primitive capsule geometries for guards with textured armor models from public/models/ to eliminate the toy-like appearance."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Upgrade bridge obstacle blocks with sculpted stonework",
+        "spec": "Replace raw standalone boxes with stepped plinths, corbeled brackets, and normal-mapped sandstone textures."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enforce stronger shadow maps and directional contrast",
+        "spec": "Increase shadow intensity and lower ambient fill on ULTRA tier to create deep, cool shadows against warm directional sunlight."
+      }
+    ]
   }
 ]
