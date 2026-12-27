@@ -34,8 +34,9 @@ function mdCell(text) {
 function recordFailure(implQueue, ticket, reason) {
   const now = new Date().toISOString();
   const shortReason = String(reason || "Unknown failure").replace(/\s+/g, " ").trim().slice(0, 260);
-  ticket.status = "failed_requeued";
-  ticket.attempts = (Number(ticket.attempts) || 0) + 1;
+  const attempts = (Number(ticket.attempts) || 0) + 1;
+  ticket.attempts = attempts;
+  ticket.status = attempts >= 2 ? "skipped" : "failed_requeued";
   ticket.lastError = shortReason;
   ticket.updatedAt = now;
   writeJson(implQueueFile, implQueue);
@@ -58,7 +59,7 @@ function recordFailure(implQueue, ticket, reason) {
     }
   }
   setGithubOutput({ implemented: "false", ticket_id: ticket.id });
-  console.log(`Reverted and requeued ticket ${ticket.id} (failed_requeued): ${shortReason}`);
+  console.log(`Reverted ticket ${ticket.id} (${ticket.status}, attempt ${attempts}/2): ${shortReason}`);
 }
 
 function appendImplementedRow(row) {
@@ -141,6 +142,7 @@ const prompt = [
   "- Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) lore strictly separated.",
   "- Preserve 0.5 GB AMD Radeon iGPU / low-VRAM efficiency (no heavy shadows, no extra allocations in hot loops, no external assets or network calls).",
   "- Never introduce eval, secrets, .env reads, or external dependencies.",
+  "- TypeScript runs with strict noUnusedLocals (TS6133): every new function, variable, type, or import MUST be exported or called inside this file.",
   "",
   `Ticket ID: ${ticket.id}`,
   `Target File: ${targetCheck.normalized}`,
@@ -175,7 +177,7 @@ try {
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 2560,
+        maxOutputTokens: 4096,
         responseMimeType: "application/json"
       }
     })
