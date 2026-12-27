@@ -289,5 +289,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T08:46:30.043Z"
+  },
+  {
+    "id": "tkt-07dc7dfe",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/engine.ts",
+    "title": "Implement updateRange sub-buffer streaming for projectile trails",
+    "description": "Modify the trail vertex update sequence in engine.ts to assign updateRange.offset and updateRange.count before setting needsUpdate = true on interleaved attributes, minimizing VRAM bandwidth overhead on integrated AMD hardware.",
+    "acceptanceCheck": "Verify that trail updates only flag modified indices via updateRange and that npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T12:57:54.627Z"
+  },
+  {
+    "id": "tkt-f5237b12",
+    "track": "mythic_lore",
+    "targetFile": "src/game/engine.ts",
+    "title": "Add CPU-side polar coordinate matrix updater for Chakra Vyuha rings",
+    "description": "Implement a lightweight frame-update loop in engine.ts that calculates concentric ring positions using polar coordinates and applies them to instanced transform matrices without allocating new heap memory per frame.",
+    "acceptanceCheck": "Verify that Chakra Vyuha formation matrices update smoothly at 60fps without triggering GC pauses, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T12:58:04.457Z"
   }
 ]

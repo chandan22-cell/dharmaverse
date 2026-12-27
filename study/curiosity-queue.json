@@ -241,8 +241,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
     "depth": 6,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T01:29:09.854Z"
+    "status": "done",
+    "createdAt": "2026-12-27T01:29:09.854Z",
+    "completedAt": "2026-12-27T12:58:04.457Z"
   },
   {
     "id": "cur-44f82635",
@@ -282,8 +283,9 @@
     "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
     "depth": 6,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:45:59.308Z"
+    "status": "done",
+    "createdAt": "2026-12-27T08:45:59.308Z",
+    "completedAt": "2026-12-27T12:57:54.627Z"
   },
   {
     "id": "cur-8ca7300e",
@@ -386,5 +388,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-27T12:57:38.587Z"
+  },
+  {
+    "id": "cur-60437127",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
+    "parentTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
+    "depth": 7,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-27T12:57:54.627Z"
+  },
+  {
+    "id": "cur-ddd158f1",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing spatial audio telemetry for multi-target celestial weapon trajectories",
+    "parentTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
+    "depth": 7,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T12:57:54.627Z"
+  },
+  {
+    "id": "cur-4235a09a",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
+    "depth": 7,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-27T12:58:04.457Z"
+  },
+  {
+    "id": "cur-00125daf",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
+    "depth": 7,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-27T12:58:04.457Z"
   }
 ]

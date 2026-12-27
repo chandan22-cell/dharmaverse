@@ -268,3 +268,17 @@ Refactor the projectile trail vertex writing pipeline in `src/game/divineShaders
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a fixed-capacity pooled line-segment renderer in the 2D engine that reuses a single `Float32Array` for rendering projectile motion trails without triggering canvas garbage collection during heavy combat waves.
+
+## 2026-12-27 12:57 UTC — Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates (curiosity d6 p95)
+
+1. **Core Insight**
+Building on prior interleaved vertex layouts for Dvapara Yuga projectile trails, sub-range streaming via `geometry.attributes.position.updateRange` eliminates CPU-to-GPU memory transfer overhead by uploading only the modified vertex indices. On constrained integrated AMD Radeon hardware (0.5 GB VRAM), updating sub-ranges of a pre-allocated static buffer preserves frame rate stability during high-velocity celestial weaponry maneuvers. This approach prevents garbage collection spikes and driver-level buffer re-allocation stalls, translating into seamless, high-framerate visual fidelity for projectile effects.
+
+2. **Concrete Implementation Pattern**
+To render high-speed projectile trails without memory thrashing in Dvapara Yuga scenes, pre-allocate a fixed-size `InterleavedBuffer` for the maximum expected trail length. During each animation frame, calculate the new head index of the trail ring-buffer, update only the modified offset and count using `updateRange = { offset, count }`, and set `needsUpdate = true`. Pair this data-streaming strategy with localized audio panning to correct narrow stereo width, routing celestial projectile telemetry across spatial audio nodes to restore immersive acoustic breadth.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor the dynamic trail update loop in `src/game/engine.ts` to utilize `updateRange.offset` and `updateRange.count` on interleaved vertex attribute buffers instead of marking the entire attribute dirty.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a fixed-size vertex sub-array recycling pass for 2D canvas projectile trail coordinate arrays, avoiding per-frame array instantiation in low-memory mobile webviews.

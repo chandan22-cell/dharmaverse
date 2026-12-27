@@ -178,3 +178,17 @@ Implement the parametric trajectory function and low-overhead instanced trail lo
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Build a lightweight 2D canvas curve-interpolation function to render the celestial projectile trajectory and predictive arc targeting reticle on low-end mobile hardware without garbage collection spikes.
+
+## 2026-12-27 12:58 UTC — Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics (curiosity d6 p90)
+
+1. **Core Insight**
+The Chakra Vyuha (rotating spiral military formation from the *Mahabharata*, strictly Dvapara Yuga) is not merely a static maze; it is a dynamic, multi-tiered algorithmic vortex governed by nested polar coordinate equations where inner rings rotate at inversely proportional angular velocities to outer rings. By modeling the breach as a discrete-time ray-casting intersection against rotating, non-uniform unit vectors ($r(\theta) = a e^{b\theta}$), we evoke the overwhelming, claustrophobic dread of *Bhayanaka Rasa* while keeping VRAM utilization at absolute zero through lightweight CPU-side matrix transformation arrays.
+
+2. **Concrete Implementation Pattern**
+To render the labyrinthine horror and tactical pressure of Abhimanyu's solo breach without exceeding our 0.5 GB VRAM budget on AMD Radeon hardware, we translate the mathematical spiral into procedural Three.js instanced mesh positioning logic. Instead of loading complex 3D assets for the rotating ranks, we update a Float32Array of uniform transformation matrices on the CPU (`src/game/engine.ts`) using trigonometric offsets based on elapsed game time. Simultaneously, we modulate the audio spatialization pan and low-pass filter cutoff frequencies to simulate the acoustic doppler shift of marching phalanxes closing in from concentric tiers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/engine.ts`, implement a lightweight CPU-side matrix updater for the Chakra Vyuha rings that computes nested polar positions ($x = r \cos(\omega t + \theta)$, $z = r \sin(\omega t + \theta)$) per frame for instanced formations, avoiding garbage collection spikes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas tactical overview screen, implement a spiral collision-detection boundary check that calculates player intersection vectors against rotating arc segments, reducing complex polygon lookups to simple radial distance checks.

@@ -1,5 +1,5 @@
 {
-  "totalCycles": 39,
+  "totalCycles": 41,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T08:46:30.043Z",
+  "lastRun": "2026-12-27T12:58:04.457Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-      "updated": "2026-12-27 08:45 UTC"
+      "topic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
+      "updated": "2026-12-27 12:57 UTC"
     },
     "canvas2d_combat": {
       "topic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
       "updated": "2026-12-27 08:46 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
-      "updated": "2026-12-27 08:46 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
+      "updated": "2026-12-27 12:58 UTC"
     },
     "theory_and_psychology": {
       "topic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
@@ -31,9 +31,9 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 19,
-    "curiosityTotal": 35,
-    "ticketsPending": 14,
-    "ticketsTotal": 17
+    "curiosityPending": 23,
+    "curiosityTotal": 41,
+    "ticketsPending": 20,
+    "ticketsTotal": 25
   }
 }
