@@ -175,9 +175,41 @@ async function callGeminiVision(shots, bibleText) {
     body: JSON.stringify({
       contents: [{ parts }],
       generationConfig: {
-        temperature: 0.3,
+        temperature: 0.2,
         maxOutputTokens: 2048,
         responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            scores: {
+              type: 'OBJECT',
+              properties: {
+                silhouette: { type: 'NUMBER' },
+                lightingContrast: { type: 'NUMBER' },
+                colorHarmony: { type: 'NUMBER' },
+                pbrDepth: { type: 'NUMBER' },
+                vfxPolish: { type: 'NUMBER' },
+                overall: { type: 'NUMBER' },
+              },
+              required: ['silhouette', 'lightingContrast', 'colorHarmony', 'pbrDepth', 'vfxPolish', 'overall'],
+            },
+            toySignals: { type: 'ARRAY', items: { type: 'STRING' } },
+            strengths: { type: 'ARRAY', items: { type: 'STRING' } },
+            topFixes: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  targetFile: { type: 'STRING' },
+                  title: { type: 'STRING' },
+                  spec: { type: 'STRING' },
+                },
+                required: ['targetFile', 'title', 'spec'],
+              },
+            },
+          },
+          required: ['scores', 'toySignals', 'strengths', 'topFixes'],
+        },
       },
     }),
   });
