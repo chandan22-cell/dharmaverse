@@ -1188,32 +1188,53 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     questBeacons.set(q.id, beacon);
   }
 
-  // Weathered stone barrier barricades with bronze collars and cracked relief textures
-  function makeWeatheredBarrier(bx: number, by: number, bz: number, tex: ProceduralTextures): THREE.Group {
+  // Sculpted stepped sandstone plinth and corbeled bracket assets
+  function makeSculptedPlinth(bx: number, by: number, bz: number, tex: ProceduralTextures): THREE.Group {
     const bg = new THREE.Group();
     bg.position.set(bx, by, bz);
-    const stoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.22, color: 0x7c7264, roughness: 0.92 });
-    const bronzeMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.14, color: 0xa67c3c, metalness: 0.78, roughness: 0.44 });
-    
-    const barrierBody = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.35, 1.1), stoneMat);
-    barrierBody.position.y = 0.675;
-    barrierBody.castShadow = true;
-    barrierBody.receiveShadow = true;
-    bg.add(barrierBody);
+    const sandstoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.24, color: 0x9c8666, roughness: 0.9 });
+    const darkStoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.2, color: 0x6e6252, roughness: 0.94 });
+    const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.14, color: 0xc29548, metalness: 0.78, roughness: 0.42 });
 
-    for (const cx of [-1.5, 1.5]) {
-      const collar = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.45, 1.25), bronzeMat);
-      collar.position.set(cx, 0.72, 0);
-      bg.add(collar);
+    // Multi-tiered stepped sandstone base plinth
+    const base1 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.5, 2.2), darkStoneMat);
+    base1.position.y = 0.25;
+    base1.castShadow = true;
+    base1.receiveShadow = true;
+    bg.add(base1);
+
+    const base2 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.6, 1.8), sandstoneMat);
+    base2.position.y = 0.8;
+    base2.castShadow = true;
+    base2.receiveShadow = true;
+    bg.add(base2);
+
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.25, 2.0), goldMat);
+    cornice.position.y = 1.22;
+    bg.add(cornice);
+
+    // Corbeled bracket supports flanking the top plinth
+    for (const sx of [-1.2, 1.2]) {
+      const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 1.4), darkStoneMat);
+      bracket.position.set(sx, 1.85, 0);
+      bracket.castShadow = true;
+      bg.add(bracket);
+
+      const capPlate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 1.6), goldMat);
+      capPlate.position.set(sx, 2.45, 0);
+      bg.add(capPlate);
     }
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.25, 1.22), bronzeMat);
-    cap.position.y = 1.42;
-    bg.add(cap);
+
+    const topSlab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.4, 1.5), sandstoneMat);
+    topSlab.position.y = 2.1;
+    topSlab.castShadow = true;
+    bg.add(topSlab);
+
     return bg;
   }
 
-  for (const bx of [-8, -4, 4, 8]) {
-    group.add(makeWeatheredBarrier(bx, getGroundHeight(bx, 18), 18, textures));
+  for (const bx of [-12, -4, 4, 12]) {
+    group.add(makeSculptedPlinth(bx, getGroundHeight(bx, 18), 18, textures));
   }
   starterBlocks.push({ x: -8, y: 1.0, z: 18, type: 'gold' });
   starterBlocks.push({ x: 8, y: 1.0, z: 18, type: 'gold' });

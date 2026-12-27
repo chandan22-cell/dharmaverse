@@ -22,9 +22,13 @@
     "description": "Replace generic block obstacles with stepped sandstone plinths and corbeled bracket assets from public/models/ (Auto-queued by Cloud Brain Eyes from sha 5d49646, overall 4.1/10).",
     "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
     "sourceTopic": "Cloud Brain Eyes critique (5d49646)",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-27T11:10:34.794Z"
+    "createdAt": "2026-12-27T11:10:34.794Z",
+    "branch": "brain/auto-tkt-vis-qytd60",
+    "summary": "Replace raw generic block obstacles with sculpted stepped sandstone plinths and corbeled bracket assets in worldBuilder.ts, ensuring proper material mapping and strict Yuga separation.",
+    "specialist": "formation_flow_planner__threejs_3d__draw_call_auditor",
+    "updatedAt": "2026-12-27T22:38:54.575Z"
   },
   {
     "id": "tkt-vis-qvy5s1",
