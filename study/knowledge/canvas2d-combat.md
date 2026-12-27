@@ -275,3 +275,17 @@ Refactor dynamic particle emission in `src/game/divineShaders.ts` to use pre-all
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement the zero-allocation touch-pooling manager for mobile touch event coordinates in the 2D input handler to ensure frame-rate independent combat response without GC spikes.
+
+## 2026-12-27 16:57 UTC — Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos (curiosity d5 p88)
+
+1. **Core Insight**
+When high-frequency multi-touch weapon combos execute on low-end mobile webviews, default browser gesture handlers (`touch-action: auto`) trigger layout calculations and viewport panning that conflict with zero-allocation input loops. By applying precise CSS touch manipulation models (`touch-action: none` combined with strict overscroll containment) directly to the canvas container, we eliminate browser-level gesture anticipation delays. This guarantees that multi-touch chords for advanced Dvapara Yuga weapon arts execute within a single frame interval without layout thrashing.
+
+2. **Concrete Implementation Pattern**
+To enforce unhindered touch processing, inject CSS rules targeting the primary canvas viewport that strip default touch behaviors while preserving rendering performance on integrated AMD mobile GPUs. In `src/styles.css`, apply `touch-action: none; -webkit-user-select: none; user-select: none; overscroll-behavior: none;` to the canvas element container. In the touch input pooling manager, pair this with `e.preventDefault()` inside passive-disabled touch listeners to completely bypass browser gesture recognition pipelines and lock touch coordinates directly into the pre-allocated event ring buffer.
+
+3. **Immediate Task for DharmaVerse (3D)**
+- **Ticket**: Update `src/styles.css` to add explicit mobile viewport touch-action lockdowns (`touch-action: none`, `user-select: none`, `overscroll-behavior: none`) on canvas and HUD overlay containers to prevent layout thrashing during orbital camera drags.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+- **Ticket**: Refactor the canvas touch event handler registration in the 2D input engine to attach non-passive touch listeners with mandatory `e.preventDefault()` calls, ensuring zero layout reflows during rapid multi-touch Dvapara Yuga weapon combo inputs.

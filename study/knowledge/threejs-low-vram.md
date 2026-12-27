@@ -282,3 +282,17 @@ Refactor the dynamic trail update loop in `src/game/engine.ts` to utilize `updat
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a fixed-size vertex sub-array recycling pass for 2D canvas projectile trail coordinate arrays, avoiding per-frame array instantiation in low-memory mobile webviews.
+
+## 2026-12-27 16:57 UTC — Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation (curiosity d7 p95)
+
+1. **Core Insight**
+Building on prior interleaved vertex streaming, continuous projectile trails on an integrated AMD Radeon (0.5 GB VRAM) require managing a circular ring buffer index pointer to write vertex data sequentially without buffer reallocation or garbage collection stalls. By tracking an absolute write head and updating buffer sub-ranges via `bufferAttribute.updateRange` alongside dynamic index offset wrapping, we maintain a constant memory footprint for high-speed celestial weaponry (strictly Dvapara Yuga, such as celestial disc projectiles) while preventing CPU-GPU synchronization bottlenecks.
+
+2. **Concrete Implementation Pattern**
+Translate this zero-allocation ring buffer pattern into an engineering routine: maintain a fixed-size `Float32Array` mapped to a Three.js `BufferAttribute`, advance a `headIndex` modulo the maximum segment capacity each frame, and feed updated index geometry ranges directly to WebGL without reallocation. In terms of *Roudra Rasa* pacing and visual feedback, as the projectile accelerates, the ring buffer wraps faster, creating a dense, continuous streak that mimics cinematic motion blur without heavy post-processing fragment shaders.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement ring-buffer pointer arithmetic and offset wrapping inside `src/game/divineShaders.ts` or `src/game/engine.ts` to manage dynamic projectile trail vertex updates without recreating arrays.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Apply identical circular indexing logic to the 2D projectile trail point queue to eliminate runtime array shifting (`Array.prototype.shift()`) during intense combat sequences.

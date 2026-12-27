@@ -192,3 +192,17 @@ In `src/game/engine.ts`, implement a lightweight CPU-side matrix updater for the
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas tactical overview screen, implement a spiral collision-detection boundary check that calculates player intersection vectors against rotating arc segments, reducing complex polygon lookups to simple radial distance checks.
+
+## 2026-12-27 16:57 UTC — Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors (curiosity d7 p95)
+
+1. **Core Insight**
+Building directly upon the foundational Chakra Vyuha static breach mechanics, optimal entry vector calculation for Abhimanyu requires solving a real-time ray-circle intersection against concentric, counter-rotating defensive rings whose angular velocities scale inversely with their radius ($\omega_i = k / r_i$). By treating the formation as a non-Euclidean velocity field rather than discrete enemy units, we minimize CPU overhead ($O(1)$ lookup via trigonometric lookup tables) while preserving the desperate, pulse-pounding rhythm of *Roudra Rasa*. This allows low-spec AMD integrated hardware (0.5 GB VRAM) to simulate hundreds of shifting guards without expensive spatial partitioning trees.
+
+2. **Concrete Implementation Pattern**
+To translate this mathematical entry vector into visceral game feel and tactical clarity on constrained hardware, we utilize audio-visual telegraphing inspired by grand cinematic tracking shots and wide-crest audio mixing. As Abhimanyu identifies the fleeting temporal gap between rotating sector shields ($V_{\text{gap}} = \arccos(\dot{\theta}_i - \dot{\theta}_{i+1})$), the low-mid audio spectrum is pinched while a high-frequency air transient (above 8kHz) sweeps inward, expanding the stereo field width from 0.122 to 0.85. The camera simultaneously adopts a tight, high-contrast orthographic-to-perspective lerp over 300ms, sharpening shadow definition against flat ambient terrain and making the mathematical corridor physically palpable to the player.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight trigonometric lookup table and vector-field velocity calculation in `src/game/engine.ts` to compute real-time safe entry angles through multi-layered rotating formations without triggering garbage collection spikes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Create a zero-allocation rotational sector collision pass for the 2D touch canvas, utilizing pre-baked angle arrays to render the shifting gaps of the Chakra Vyuha at a stable 60 FPS on low-memory webviews.

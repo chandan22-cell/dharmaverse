@@ -334,8 +334,9 @@
     "parentTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
     "depth": 7,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:46:19.677Z"
+    "status": "done",
+    "createdAt": "2026-12-27T08:46:19.677Z",
+    "completedAt": "2026-12-27T16:57:42.029Z"
   },
   {
     "id": "cur-a7687680",
@@ -354,8 +355,9 @@
     "parentTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
     "depth": 5,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:46:30.043Z"
+    "status": "done",
+    "createdAt": "2026-12-27T08:46:30.043Z",
+    "completedAt": "2026-12-27T16:57:53.731Z"
   },
   {
     "id": "cur-350512a8",
@@ -396,8 +398,9 @@
     "parentTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
     "depth": 7,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-27T12:57:54.627Z"
+    "status": "done",
+    "createdAt": "2026-12-27T12:57:54.627Z",
+    "completedAt": "2026-12-27T16:57:23.902Z"
   },
   {
     "id": "cur-ddd158f1",
@@ -416,8 +419,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
     "depth": 7,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-27T12:58:04.457Z"
+    "status": "done",
+    "createdAt": "2026-12-27T12:58:04.457Z",
+    "completedAt": "2026-12-27T16:57:32.579Z"
   },
   {
     "id": "cur-00125daf",
@@ -438,5 +442,95 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T13:57:21.965Z"
+  },
+  {
+    "id": "cur-907d68ce",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
+    "parentTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
+    "depth": 8,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:23.902Z"
+  },
+  {
+    "id": "cur-11f41e0f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory calculations for high-velocity celestial disc weapons in mass combat formations",
+    "parentTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
+    "depth": 8,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:23.902Z"
+  },
+  {
+    "id": "cur-1c99842e",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical modeling of Abhimanyu's entrapment state and acoustic spatial attenuation inside the collapsing Chakra Vyuha core",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+    "depth": 8,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:32.579Z"
+  },
+  {
+    "id": "cur-d880f900",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing trigonometric lookup tables and pre-allocated float arrays for real-time non-Euclidean vector field calculations in WebGL",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+    "depth": 8,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:32.579Z"
+  },
+  {
+    "id": "cur-886d3135",
+    "track": "theory_and_psychology",
+    "topic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+    "depth": 8,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:32.579Z"
+  },
+  {
+    "id": "cur-e5402a83",
+    "track": "theory_and_psychology",
+    "topic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
+    "parentTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
+    "depth": 8,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:42.029Z"
+  },
+  {
+    "id": "cur-d308d98e",
+    "track": "cinema_direction",
+    "topic": "Using low-angle static framing to convey existential insignificance during aftermath sequences in low-VRAM 3D environments",
+    "parentTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
+    "depth": 8,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:42.029Z"
+  },
+  {
+    "id": "cur-bff5dfac",
+    "track": "canvas2d_combat",
+    "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
+    "parentTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
+    "depth": 6,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:53.731Z"
+  },
+  {
+    "id": "cur-e7108bb7",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing touch-driven multi-gesture sequencing for Arjuna's Gandiva rapid-fire suppression volleys",
+    "parentTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
+    "depth": 6,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T16:57:53.731Z"
   }
 ]

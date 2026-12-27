@@ -315,5 +315,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T12:58:04.457Z"
+  },
+  {
+    "id": "tkt-214ae812",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Implement ring-buffer offset wrapping for continuous projectile trails",
+    "description": "Add fixed-size ring-buffer index tracking and sub-range calculation logic for projectile trails to avoid runtime array allocation and memory churn on low-VRAM hardware.",
+    "acceptanceCheck": "Verify that trail vertex updates use circular indexing modulo buffer capacity, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T16:57:23.902Z"
+  },
+  {
+    "id": "tkt-5f85b524",
+    "track": "mythic_lore",
+    "targetFile": "src/game/engine.ts",
+    "title": "Add optimized rotating sector entry vector math for Chakra Vyuha breach simulation",
+    "description": "Implement a lightweight pre-calculated lookup structure in engine.ts for calculating counter-rotating defensive ring velocities and identifying safe entry vectors without runtime allocations, keeping frame drops under 2ms on AMD integrated graphics.",
+    "acceptanceCheck": "Verify that getChakraEntryVector() returns valid coordinates and angle deltas without heap allocation, and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T16:57:32.579Z"
+  },
+  {
+    "id": "tkt-b8530597",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add post-battlefield contrast and desaturation uniforms for Bibhatsa Rasa transition",
+    "description": "Expose lightweight uniform parameters in divineShaders.ts to instantly crank shadow contrast and desaturate diffuse output when transitioning from Roudra Rasa combat to Bibhatsa Rasa carnage exploration, correcting flat ambient lighting on a 0.5GB VRAM budget.",
+    "acceptanceCheck": "Verify uniform structures compile cleanly and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T16:57:42.029Z"
+  },
+  {
+    "id": "tkt-1f305c8f",
+    "track": "canvas2d_combat",
+    "targetFile": "src/styles.css",
+    "title": "Lock down canvas touch-action and overscroll behavior",
+    "description": "Add touch-action: none, user-select: none, and overscroll-behavior: none to canvas and UI overlay selectors in src/styles.css to eliminate browser layout thrashing during multi-touch weapon combos.",
+    "acceptanceCheck": "Verify CSS rules compile correctly and canvas prevents default touch gestures without console warnings. Run npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T16:57:53.731Z"
   }
 ]

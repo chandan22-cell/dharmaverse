@@ -1,5 +1,5 @@
 {
-  "totalCycles": 41,
+  "totalCycles": 45,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T12:58:04.457Z",
+  "lastRun": "2026-12-27T16:57:53.731Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
-      "updated": "2026-12-27 12:57 UTC"
+      "topic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
+      "updated": "2026-12-27 16:57 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-      "updated": "2026-12-27 08:46 UTC"
+      "topic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
+      "updated": "2026-12-27 16:57 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
-      "updated": "2026-12-27 12:58 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
+      "updated": "2026-12-27 16:57 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
-      "updated": "2026-12-27 08:46 UTC"
+      "topic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
+      "updated": "2026-12-27 16:57 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 23,
-    "curiosityTotal": 41,
-    "ticketsPending": 20,
-    "ticketsTotal": 25
+    "curiosityPending": 29,
+    "curiosityTotal": 51,
+    "ticketsPending": 23,
+    "ticketsTotal": 29
   }
 }

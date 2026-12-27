@@ -57,3 +57,20 @@ In `src/game/divineShaders.ts`, implement a low-cost chromatic aberration unifor
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D combat loop, inject an instantaneous canvas scale pulse (1.02x) on exact touch-down coordinates during high-enemy-density phases to mask input-to-render delays via perceived tactile impact.
+
+## 2026-12-27 16:57 UTC — Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration (curiosity d7 p88)
+
+1. **Core Insight**
+Transitioning directly from *Roudra Rasa* (fury, high adrenergic arousal, rhythmic drum pulses) to *Bibhatsa Rasa* (disgust, visceral revulsion, sensory vacuum) requires exploiting the cognitive "exhaustion drop" that occurs the microsecond adrenaline clears. In cinema and epic literature, this is the sudden, deafening silence and claustrophobic color-bleeding that follows the climax of a massive engagement—shifting the player's psychological state from aggressive agency to numbing revulsion when surveying the static carnage of the *Mahabharata* battlefield. By crushing high frequencies, slamming stereo width from wide combat to a sickening, isolated mono-weighted gutter, and shifting the visual palette toward desaturated ochres and heavy shadow contrast, we force the player's brain to process the human and spiritual cost without relying on heavy post-processing shaders that would choke our 0.5 GB VRAM AMD target.
+
+2. **Concrete Implementation Pattern**
+To achieve this without breaking low-VRAM constraints or compounding the existing "flat ambient lighting" visual flaw, we implement a lightweight fragment-shader or material tint transition coupled with a Web Audio DSP state swap:
+- **Audio DSP Pacing:** Instantly clamp stereo width to near-zero (addressing the 0.122 narrowness flaw deliberately to induce claustrophobia), high-pass strip all air frequencies above 4kHz, and introduce a low-frequency wet convolution drone that mimics ringing ears in a hollowed-out landscape.
+- **Camera & Lighting Framing:** Lock the camera's FOV into a slow, breathless downward drift, while shifting directional light parameters in `worldBuilder.ts` to harsh, low-angle, high-contrast shadows that expose the raw geometry of defeat rather than flat, uniform brightness.
+- **HUD Disgust Cue:** Remove vibrant ability indicators and replace them with a creeping, desaturated vignette via `hud.ts` that pulses at a sluggish, post-exhaustion heart rate (35 BPM).
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/divineShaders.ts` or `src/game/worldBuilder.ts` to implement a dynamic ambient lighting contrast multiplier and desaturation uniform triggered when the *Roudra Rasa* combat state switches to *Bibhatsa Rasa*, deepening shadow contrast to fix flat lighting across landscape obstacles.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a Canvas composite-operation color-grading pass that instantly desaturates the game viewport into a chalky, blood-drained sepia tone alongside a sluggish, drooping camera screen-shake decay when entering post-battlefield exploration.
