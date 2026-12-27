@@ -7,9 +7,11 @@
     "description": "Adjust directional light angle and increase shadow darkness for Kurukshetra to create dramatic copper-and-indigo contrast. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
     "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep Treta/Dvapara strictly separated, and pass npx tsc --noEmit && npm run build.",
     "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T11:00:31.967Z"
+    "status": "failed_requeued",
+    "attempts": 1,
+    "createdAt": "2026-12-27T11:00:31.967Z",
+    "lastError": "Yuga separation guard rejected: Mixed Treta Yuga (Treta) and Dvapara Yuga (Dvapara, Kurukshetra)",
+    "updatedAt": "2026-12-27T11:03:41.882Z"
   },
   {
     "id": "tkt-vis-qlw7z0",
