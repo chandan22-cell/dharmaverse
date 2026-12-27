@@ -12,6 +12,7 @@ import {
   validateTargetFile,
   writeJson
 } from "./cloud-brain-lib.mjs";
+import { formatSpecialistDirective, routeSpecialist } from "./specialist-router.mjs";
 
 const root = process.cwd();
 const studyDir = path.join(root, "study");
@@ -135,8 +136,11 @@ if (!apiKey) {
 }
 
 const originalContent = fs.readFileSync(targetCheck.resolved, "utf8");
+const specialist = routeSpecialist(`${ticket.track || ""} ${targetCheck.normalized} ${ticket.title || ""} ${ticket.description || ""} ${ticket.acceptanceCheck || ""}`);
+console.log(`Specialist: ${specialist.id} (pool: ${specialist.poolSize})`);
 const prompt = [
   "You are an automated surgical TypeScript/CSS patcher for DharmaVerse (Three.js + Vite, strict TypeScript).",
+  formatSpecialistDirective(specialist),
   "Hard rules:",
   "- Modify ONLY the provided single file using minimal, exact search/replace edits.",
   "- Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) lore strictly separated.",
@@ -225,6 +229,7 @@ if (verified) {
   ticket.status = "pr_opened";
   ticket.branch = branch;
   ticket.summary = String(patchPayload.summary || ticket.title).trim();
+  ticket.specialist = specialist.id;
   ticket.updatedAt = now.toISOString();
   writeJson(implQueueFile, implQueue);
 

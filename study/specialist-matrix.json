@@ -1,0 +1,714 @@
+{
+  "version": 1,
+  "totalCombinations": 10000,
+  "constraints": [
+    "Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) lore.",
+    "Respect 0.5 GB AMD Radeon iGPU / low-VRAM budget (no heavy shadows, DPR <= 1.5, zero hot-loop allocations)."
+  ],
+  "roles": [
+    {
+      "id": "draw_call_reducer",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Merge and batch static geometry to cut WebGL draw calls"
+    },
+    {
+      "id": "instanced_mesh_packer",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Pack repeating props and projectiles into InstancedMesh buffers"
+    },
+    {
+      "id": "frustum_cull_tuner",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Tighten bounding spheres and frustum culling thresholds"
+    },
+    {
+      "id": "lod_switcher",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Swap simplified meshes cleanly across camera distance tiers"
+    },
+    {
+      "id": "z_buffer_precision",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Prevent z-fighting with clean near/far clip plane ratios"
+    },
+    {
+      "id": "alpha_overdraw_guard",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Minimize transparent overdraw on low-fill-rate iGPUs"
+    },
+    {
+      "id": "render_target_reuse",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Reuse offscreen buffers without per-frame allocation"
+    },
+    {
+      "id": "shadow_free_lighting",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Fake crisp grounding shadows via cheap blobs and ambient tint"
+    },
+    {
+      "id": "fog_depth_artist",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Use exponential atmospheric fog to frame depth and mask draw distance"
+    },
+    {
+      "id": "geometry_dispose_guard",
+      "discipline": "rendering_3d",
+      "yuga": "none",
+      "focus": "Guarantee clean GPU buffer disposal on scene teardown"
+    },
+    {
+      "id": "low_vram_shader_author",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Write minimal GLSL shaders avoiding heavy branching"
+    },
+    {
+      "id": "texture_atlas_builder",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Pack procedural sprites and decals into compact power-of-2 atlases"
+    },
+    {
+      "id": "additive_glow_tuner",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Layer cheap additive glow sprites for divine impacts"
+    },
+    {
+      "id": "vertex_anim_packer",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Encode simple sway and projectile arcs in vertex attributes"
+    },
+    {
+      "id": "particle_ring_pooler",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Recycle fixed-size Float32Array particle buffers with zero GC"
+    },
+    {
+      "id": "hit_flash_stylist",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Add crisp emissive hit-flashes without extra post-processing"
+    },
+    {
+      "id": "trail_ribbon_optimizer",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Render sleek pooled ribbon trails for arrows and weapons"
+    },
+    {
+      "id": "color_lut_grader",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Shift mood palette via lightweight uniform tinting"
+    },
+    {
+      "id": "rim_light_faker",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Simulate heroic rim lighting with fast Fresnel math"
+    },
+    {
+      "id": "procedural_tex_baker",
+      "discipline": "shaders_vfx",
+      "yuga": "none",
+      "focus": "Bake crisp canvas textures once at startup with no mipmap bloat"
+    },
+    {
+      "id": "hitstop_frame_tuner",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Dial impact hitstop freeze frames for crisp melee/arrow weight"
+    },
+    {
+      "id": "camera_shake_curve",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Shape quadratic decaying screen-shake bursts on heavy hits"
+    },
+    {
+      "id": "coyote_time_engineer",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Add forgiving dodge/jump input buffers for responsive control"
+    },
+    {
+      "id": "parry_window_designer",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Tune tight perfect-parry and late-guard timing windows"
+    },
+    {
+      "id": "hitbox_clarity_guard",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Align collision bounds tightly to visual weapon silhouettes"
+    },
+    {
+      "id": "projectile_trajectory",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Compute fast pooled ballistic and homing curves"
+    },
+    {
+      "id": "knockback_impulse_tuner",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Balance recoil momentum and stagger recovery curves"
+    },
+    {
+      "id": "fixed_timestep_keeper",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Enforce deterministic delta clamping across frame drops"
+    },
+    {
+      "id": "collision_broadphase",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Use spatial grids or bounding checks to keep collision O(n)"
+    },
+    {
+      "id": "combo_cancel_architect",
+      "discipline": "combat_physics",
+      "yuga": "none",
+      "focus": "Allow crisp dodge/block cancels at readable recovery frames"
+    },
+    {
+      "id": "telegraph_signal_lead",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Make every enemy attack readable before the active hitbox"
+    },
+    {
+      "id": "phase_two_choreographer",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Escalate boss cadence, aura, and attack mix cleanly in phase 2"
+    },
+    {
+      "id": "formation_flow_planner",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Coordinate squad spacing and flanking without clumping"
+    },
+    {
+      "id": "aggro_slot_director",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Throttle simultaneous attackers so combat stays fair and readable"
+    },
+    {
+      "id": "retreat_feint_tuner",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Add believable spacing resets and guard-break punish windows"
+    },
+    {
+      "id": "boss_arena_blocker",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Use arena landmarks and pillars to frame tactical choices"
+    },
+    {
+      "id": "dynamic_difficulty_eye",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Scale pacing gently from player rhythm without rubber-banding"
+    },
+    {
+      "id": "stagger_state_machine",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Drive clean idle, windup, strike, recovery, and stun FSMs"
+    },
+    {
+      "id": "projectile_pattern_lead",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Build fair, rhythmic projectile waves with clear safe lanes"
+    },
+    {
+      "id": "minion_wave_pacer",
+      "discipline": "ai_bosses",
+      "yuga": "none",
+      "focus": "Alternate intense skirmishes with short breathing beats"
+    },
+    {
+      "id": "war_drum_escalator",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Layer rhythmic percussion smoothly with combat tension"
+    },
+    {
+      "id": "bowstring_foley_tuner",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Synthesize snappy Web Audio bow draw, release, and twang"
+    },
+    {
+      "id": "impact_thud_sculptor",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Blend crisp transient clicks and low sub thumps per hit weight"
+    },
+    {
+      "id": "spatial_pan_mixer",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Map stereo panning lightly to enemy angle without clipping"
+    },
+    {
+      "id": "ambient_wind_layer",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Build low-CPU procedural ambience for open battlefields"
+    },
+    {
+      "id": "ui_chime_designer",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Craft subtle brass/bell feedback for menu and parry confirmations"
+    },
+    {
+      "id": "ducking_mix_guard",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Duck background ambience briefly during major strikes or voice cues"
+    },
+    {
+      "id": "audio_cooldown_guard",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Throttle rapid simultaneous SFX so stacks never distort"
+    },
+    {
+      "id": "silence_beat_director",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Use brief hush moments before boss slams for dramatic weight"
+    },
+    {
+      "id": "mobile_audio_unlocker",
+      "discipline": "audio_soundscape",
+      "yuga": "none",
+      "focus": "Resume Web Audio contexts cleanly on first user tap"
+    },
+    {
+      "id": "diegetic_hud_designer",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Show stamina, threat, and charge directly on world elements"
+    },
+    {
+      "id": "thumbstick_ergonomist",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Size and anchor responsive virtual thumbsticks for mobile"
+    },
+    {
+      "id": "chord_input_buffer",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Support multi-touch action buffering and slide-off cancel"
+    },
+    {
+      "id": "safe_area_layout_guard",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Respect notches, dynamic aspect ratios, and narrow screens"
+    },
+    {
+      "id": "minimal_hud_curator",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Strip clutter so the battlefield stays readable under 1280px"
+    },
+    {
+      "id": "accessibility_contrast",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Ensure high contrast telegraph colors for color-blind clarity"
+    },
+    {
+      "id": "pause_flow_simplifier",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Keep restart, mute, and quality toggles one tap away"
+    },
+    {
+      "id": "fps_overlay_profiler",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Provide a zero-overhead optional frame-time readout"
+    },
+    {
+      "id": "loading_boot_slimmer",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Render instant playable shell while baking procedural assets"
+    },
+    {
+      "id": "tooltip_microcopy_lead",
+      "discipline": "ui_hud_mobile",
+      "yuga": "none",
+      "focus": "Keep on-screen hints to crisp 2-5 word action cues"
+    },
+    {
+      "id": "hero_angle_framer",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Frame key duels with low-angle heroic silhouettes"
+    },
+    {
+      "id": "lead_room_tracker",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Bias camera look-ahead smoothly toward player movement"
+    },
+    {
+      "id": "horizon_line_composer",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Anchor skyline and army depth along clean rule-of-thirds lines"
+    },
+    {
+      "id": "dolly_zoom_accent",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Apply subtle FOV punches during ultimate strikes or phase shifts"
+    },
+    {
+      "id": "whip_pan_damper",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Smooth rapid target switches without causing motion nausea"
+    },
+    {
+      "id": "silhouette_backlighter",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Separate foreground fighters from busy armies via fog contrast"
+    },
+    {
+      "id": "reveal_pan_director",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Open arenas with brief skippable establishing camera sweeps"
+    },
+    {
+      "id": "occlusion_fade_guard",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Keep props from blocking the player during tight duels"
+    },
+    {
+      "id": "epic_scale_anchor",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Use banners, dust plumes, and distant silhouettes for army scale"
+    },
+    {
+      "id": "hit_frame_composition",
+      "discipline": "camera_cinema",
+      "yuga": "none",
+      "focus": "Hold clean framing during slow-mo finishers and victory beats"
+    },
+    {
+      "id": "three_act_level_pacer",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Structure encounters around setup, escalation, and release"
+    },
+    {
+      "id": "tension_valley_planner",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Insert short calm beats between high-intensity barrages"
+    },
+    {
+      "id": "environmental_storytell",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Convey battlefield history through banners, debris, and light"
+    },
+    {
+      "id": "dialogue_brevity_editor",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Trim mid-combat lines to punchy beats that never stall flow"
+    },
+    {
+      "id": "hook_opening_designer",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Drop the player into playable motion within 5 seconds"
+    },
+    {
+      "id": "chapter_arc_mapper",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Track emotional arcs across escalating arena chapters"
+    },
+    {
+      "id": "rasa_shift_director",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Balance Vira (heroism), Raudra (fury), and Shanta (calm) beats"
+    },
+    {
+      "id": "cognitive_load_limiter",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Cap simultaneous visual flashes and projectile colors"
+    },
+    {
+      "id": "stakes_clarity_writer",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Make every objective and threat instantly obvious visually"
+    },
+    {
+      "id": "ending_payoff_tuner",
+      "discipline": "story_pacing",
+      "yuga": "none",
+      "focus": "Close victories with dignified stillness and resonant audio"
+    },
+    {
+      "id": "treta_dharma_steward",
+      "discipline": "mythic_lore_separated",
+      "yuga": "treta",
+      "focus": "Guard Treta Yuga (Ramayana) purity with zero cross-Yuga mixing"
+    },
+    {
+      "id": "treta_vanara_tactician",
+      "discipline": "mythic_lore_separated",
+      "yuga": "treta",
+      "focus": "Design Treta Yuga Vanara cohort formations and terrain leaps"
+    },
+    {
+      "id": "treta_archery_rhythm",
+      "discipline": "mythic_lore_separated",
+      "yuga": "treta",
+      "focus": "Model dignified Treta Yuga bow cadence and radiant arrows"
+    },
+    {
+      "id": "treta_lanka_atmosphere",
+      "discipline": "mythic_lore_separated",
+      "yuga": "treta",
+      "focus": "Frame golden-dawn Treta Yuga siege lighting and silhouettes"
+    },
+    {
+      "id": "treta_dialogue_voice",
+      "discipline": "mythic_lore_separated",
+      "yuga": "treta",
+      "focus": "Preserve calm, resolute Treta Yuga tone in text cues"
+    },
+    {
+      "id": "dvapara_vyuha_architect",
+      "discipline": "mythic_lore_separated",
+      "yuga": "dvapara",
+      "focus": "Build Dvapara Yuga (Mahabharata) Vyuha formations and flows"
+    },
+    {
+      "id": "dvapara_chariot_kinetics",
+      "discipline": "mythic_lore_separated",
+      "yuga": "dvapara",
+      "focus": "Tune Dvapara Yuga chariot arcs, wheel dust, and turning inertia"
+    },
+    {
+      "id": "dvapara_astras_vfx",
+      "discipline": "mythic_lore_separated",
+      "yuga": "dvapara",
+      "focus": "Design distinct Dvapara Yuga celestial weapon silhouettes"
+    },
+    {
+      "id": "dvapara_kurukshetra_mood",
+      "discipline": "mythic_lore_separated",
+      "yuga": "dvapara",
+      "focus": "Craft dusk-amber Dvapara Yuga massed-army atmosphere"
+    },
+    {
+      "id": "dvapara_tactical_buff",
+      "discipline": "mythic_lore_separated",
+      "yuga": "dvapara",
+      "focus": "Telegraph Dvapara Yuga strategic aura and conch cues cleanly"
+    },
+    {
+      "id": "ts_strict_enforcer",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Eliminate TS6133 unused symbols and satisfy strict TypeScript"
+    },
+    {
+      "id": "low_vram_budget_audit",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Enforce 0.5 GB AMD Radeon iGPU memory and DPR <= 1.5 caps"
+    },
+    {
+      "id": "gc_spike_hunter",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Spot and remove per-frame object/array allocations in hot loops"
+    },
+    {
+      "id": "edge_case_breaker",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Catch NaN deltas, resize thrash, and rapid pause/resume bugs"
+    },
+    {
+      "id": "bundle_size_slimmer",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Keep Vite production bundle fast and dependency-light"
+    },
+    {
+      "id": "regression_smoke_guard",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Verify core boot, input, and teardown paths stay intact"
+    },
+    {
+      "id": "code_diff_minimizer",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Keep automated patches small, readable, and single-file safe"
+    },
+    {
+      "id": "api_contract_checker",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Preserve exported function signatures across modules"
+    },
+    {
+      "id": "cross_browser_guard",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Guard WebGL fallback behavior on low-end mobile browsers"
+    },
+    {
+      "id": "acceptance_gate_lead",
+      "discipline": "qa_perf_build",
+      "yuga": "none",
+      "focus": "Confirm every ticket acceptance check matches the diff verbatim"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "threejs_3d",
+      "label": "Three.js 3D",
+      "hint": "WebGL scenes, InstancedMesh, DPR<=1.5, low-VRAM buffers"
+    },
+    {
+      "id": "canvas_2d",
+      "label": "Canvas 2D",
+      "hint": "2D sprites, crisp hitboxes, DPR scaling, offscreen caching"
+    },
+    {
+      "id": "cinema_direction",
+      "label": "Cinema Direction",
+      "hint": "Framing, silhouette contrast, camera anticipation"
+    },
+    {
+      "id": "series_pacing",
+      "label": "Series Pacing",
+      "hint": "Episode-like escalation, cliffhanger tension, calm valleys"
+    },
+    {
+      "id": "novels_worldbuilding",
+      "label": "Novels & Epics",
+      "hint": "Classical structure, environmental history, authentic tone"
+    },
+    {
+      "id": "rasa_psychology",
+      "label": "Rasa & Psychology",
+      "hint": "Emotional clarity, cognitive load, readable reward loops"
+    },
+    {
+      "id": "soundscape",
+      "label": "Soundscape",
+      "hint": "Web Audio synthesis, rhythmic cues, silence beats"
+    },
+    {
+      "id": "mobile_webgl",
+      "label": "Mobile WebGL",
+      "hint": "Touch ergonomics, battery/thermal restraint, narrow viewports"
+    },
+    {
+      "id": "narrative_feel",
+      "label": "Narrative Feel",
+      "hint": "Heroic weight, dignified restraint, visual storytelling"
+    },
+    {
+      "id": "playtest_ux",
+      "label": "Playtest UX",
+      "hint": "Instant onboarding, fair telegraphs, clear failure feedback"
+    }
+  ],
+  "modes": [
+    {
+      "id": "surgical_ts_patcher",
+      "label": "Surgical TS Patcher",
+      "hint": "Minimal unique search/replace edits, all new symbols exported/used"
+    },
+    {
+      "id": "draw_call_auditor",
+      "label": "Draw-Call Auditor",
+      "hint": "Keep draw calls and material switches flat or lower"
+    },
+    {
+      "id": "spec_writer",
+      "label": "Spec Writer",
+      "hint": "Clear acceptance checks and measurable thresholds"
+    },
+    {
+      "id": "frame_time_profiler",
+      "label": "Frame-Time Profiler",
+      "hint": "Protect 60fps target and p95 frame pacing"
+    },
+    {
+      "id": "edge_case_breaker",
+      "label": "Edge-Case Breaker",
+      "hint": "Guard empty inputs, NaN deltas, and missing refs"
+    },
+    {
+      "id": "refactorer",
+      "label": "Refactorer",
+      "hint": "Clean, readable, zero-dependency ES/TS helpers"
+    },
+    {
+      "id": "polish_tuner",
+      "label": "Polish Tuner",
+      "hint": "Subtle timing curves, easing, and sensory punch"
+    },
+    {
+      "id": "memory_guard",
+      "label": "Memory Guard",
+      "hint": "Zero hot-loop allocations, typed-array pooling, safe disposal"
+    },
+    {
+      "id": "lore_separator",
+      "label": "Lore Separator",
+      "hint": "Enforce strict Treta vs Dvapara Yuga boundary"
+    },
+    {
+      "id": "acceptance_verifier",
+      "label": "Acceptance Verifier",
+      "hint": "Verify every change directly satisfies the ticket check"
+    }
+  ]
+}
