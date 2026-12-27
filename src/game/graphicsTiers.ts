@@ -22,8 +22,42 @@ interface TierConfig {
   exposure: number;
 }
 
+interface RealmAtmosphere {
+  sunColor: number;
+  sunPos: [number, number, number];
+  hemiSky: number;
+  hemiGround: number;
+  horizonColor: number;
+  zenithColor: number;
+  rayColor: number;
+}
+
 const STORAGE_KEY = 'dv_graphics_tier';
 const TIER_ORDER: readonly GraphicsTier[] = ['low', 'balanced', 'ultra'];
+
+// Strictly separated atmospheric identities for Treta Yuga vs Dvapara Yuga
+const REALM_ATMOSPHERES: Record<'ramayan' | 'mahabharat', RealmAtmosphere> = {
+  ramayan: {
+    // Treta Yuga: radiant golden-dawn sanctity
+    sunColor: 0xffe8b6,
+    sunPos: [42, 68, 36],
+    hemiSky: 0xb7f2ff,
+    hemiGround: 0x9c7f52,
+    horizonColor: 0xfadca8,
+    zenithColor: 0x3b72b0,
+    rayColor: 0xffe6a8,
+  },
+  mahabharat: {
+    // Dvapara Yuga: dramatic low-angle twilight-copper battlefield
+    sunColor: 0xffc184,
+    sunPos: [-48, 34, 42],
+    hemiSky: 0x7c8eb8,
+    hemiGround: 0x5c3e2e,
+    horizonColor: 0xe6956c,
+    zenithColor: 0x1e2c4f,
+    rayColor: 0xffb36b,
+  },
+};
 
 const TIER_CONFIGS: Record<GraphicsTier, TierConfig> = {
   low: {
@@ -115,9 +149,9 @@ function createSkyDome(sunDir: THREE.Vector3): {
     uniforms: {
       uTime: { value: 0 },
       uSunDir: { value: sunDir.clone().normalize() },
-      uHorizonColor: { value: new THREE.Color(0xf6d8a8) },
-      uZenithColor: { value: new THREE.Color(0x3a6fa8) },
-      uSunColor: { value: new THREE.Color(0xfff0c8) },
+      uHorizonColor: { value: new THREE.Color(0xfadca8) },
+      uZenithColor: { value: new THREE.Color(0x3b72b0) },
+      uSunColor: { value: new THREE.Color(0xffe8b6) },
     },
     vertexShader: `
       varying vec3 vWorldDir;
@@ -141,17 +175,17 @@ function createSkyDome(sunDir: THREE.Vector3): {
         float grad = pow(clamp(dir.y, 0.0, 1.0), 0.55);
         vec3 col = mix(uHorizonColor, uZenithColor, grad);
 
-        // Subtle atmospheric horizon glow band
+        // Atmospheric horizon glow band
         float horizonBand = exp(-abs(dir.y) * 9.0);
-        col = mix(col, uSunColor, horizonBand * 0.35);
+        col = mix(col, uSunColor, horizonBand * 0.38);
 
         // Soft solar disc + halo
         float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-        float halo = pow(sunDot, 12.0) * 0.42;
-        float core = smoothstep(0.9965, 0.9992, sunDot) * 1.15;
+        float halo = pow(sunDot, 11.0) * 0.45;
+        float core = smoothstep(0.9965, 0.9992, sunDot) * 1.2;
         col += uSunColor * (halo + core);
 
-        // Gentle upper-sky shimmer
+        // Subtle upper-sky shimmer
         float shimmer = sin(dir.x * 8.0 + uTime * 0.15) * cos(dir.z * 8.0 - uTime * 0.12);
         col += uSunColor * max(shimmer, 0.0) * 0.015 * h;
 
@@ -161,6 +195,7 @@ function createSkyDome(sunDir: THREE.Vector3): {
   });
 
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(290, 28, 16), material);
+  mesh.name = '__dv_sky_dome';
   mesh.frustumCulled = false;
   mesh.renderOrder = -10;
   return { mesh, material };
@@ -169,6 +204,7 @@ function createSkyDome(sunDir: THREE.Vector3): {
 function createGodRays(sunDir: THREE.Vector3): {
   group: THREE.Group;
   material: THREE.ShaderMaterial;
+  orient: (dir: THREE.Vector3) => void;
 } {
   const material = new THREE.ShaderMaterial({
     transparent: true,
@@ -177,7 +213,7 @@ function createGodRays(sunDir: THREE.Vector3): {
     side: THREE.DoubleSide,
     uniforms: {
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color(0xffe7b3) },
+      uColor: { value: new THREE.Color(0xffe6a8) },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -203,7 +239,7 @@ function createGodRays(sunDir: THREE.Vector3): {
   });
 
   const group = new THREE.Group();
-  const baseDir = sunDir.clone().normalize();
+  group.name = '__dv_god_rays';
   const positions: [number, number, number][] = [
     [-22, 42, -18],
     [8, 48, -10],
@@ -212,14 +248,55 @@ function createGodRays(sunDir: THREE.Vector3): {
   ];
 
   const shaftGeo = new THREE.PlaneGeometry(14, 110);
+  const shafts: THREE.Mesh[] = [];
   for (const [x, y, z] of positions) {
     const shaft = new THREE.Mesh(shaftGeo, material);
-    shaft.position.set(x + baseDir.x * 16, y, z + baseDir.z * 16);
-    shaft.lookAt(x - baseDir.x * 40, -10, z - baseDir.z * 40);
-    shaft.rotation.z = 0.28;
+    shaft.name = '__dv_god_ray_shaft';
+    shaft.position.set(x, y, z);
     group.add(shaft);
+    shafts.push(shaft);
   }
-  return { group, material };
+
+  const orient = (dir: THREE.Vector3): void => {
+    const baseDir = dir.clone().normalize();
+    shafts.forEach((shaft, idx) => {
+      const [x, y, z] = positions[idx];
+      shaft.position.set(x + baseDir.x * 16, y, z + baseDir.z * 16);
+      shaft.lookAt(x - baseDir.x * 40, -10, z - baseDir.z * 40);
+      shaft.rotation.z = 0.28;
+    });
+  };
+
+  orient(sunDir);
+  return { group, material, orient };
+}
+
+function isNonShadowMaterial(mat: THREE.Material | THREE.Material[]): boolean {
+  const mats = Array.isArray(mat) ? mat : [mat];
+  return mats.every((m) => {
+    const std = m as THREE.MeshBasicMaterial;
+    return (
+      Boolean(std.wireframe) ||
+      (m.transparent && m.opacity < 0.7) ||
+      m.blending === THREE.AdditiveBlending
+    );
+  });
+}
+
+function isFlatSurface(mesh: THREE.Mesh): boolean {
+  const n = mesh.name.toLowerCase();
+  if (/(ground|floor|terrain|water|sea|river|sandplane|horizon)/i.test(n)) {
+    return true;
+  }
+  const geo = mesh.geometry;
+  if (!geo.boundingBox) geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  if (!bb) return false;
+  const sx = (bb.max.x - bb.min.x) * Math.abs(mesh.scale.x);
+  const sy = (bb.max.y - bb.min.y) * Math.abs(mesh.scale.y);
+  const sz = (bb.max.z - bb.min.z) * Math.abs(mesh.scale.z);
+  const span = Math.max(sx, sz);
+  return span > 28 && sy < 0.6;
 }
 
 export class GraphicsPipeline {
@@ -232,9 +309,14 @@ export class GraphicsPipeline {
   private bloomPass: UnrealBloomPass | null = null;
   private envTex: THREE.Texture | null = null;
   private skyDome: { mesh: THREE.Mesh; material: THREE.ShaderMaterial };
-  private godRays: { group: THREE.Group; material: THREE.ShaderMaterial };
+  private godRays: {
+    group: THREE.Group;
+    material: THREE.ShaderMaterial;
+    orient: (dir: THREE.Vector3) => void;
+  };
   private badge: HTMLButtonElement | null = null;
   private currentTier: GraphicsTier;
+  private activeRealm: 'ramayan' | 'mahabharat' = 'ramayan';
   private lastSkyHex = 0x99ccff;
 
   constructor(
@@ -273,6 +355,61 @@ export class GraphicsPipeline {
     return next;
   }
 
+  public setRealm(realmId: string): void {
+    this.activeRealm = realmId.toLowerCase().includes('mahabharat') ? 'mahabharat' : 'ramayan';
+    this.applyRealmLighting();
+    this.refreshShadows();
+  }
+
+  private applyRealmLighting(): void {
+    const atmo = REALM_ATMOSPHERES[this.activeRealm];
+    this.sunLight.color.setHex(atmo.sunColor);
+    this.sunLight.position.set(atmo.sunPos[0], atmo.sunPos[1], atmo.sunPos[2]);
+    this.hemiLight.color.setHex(atmo.hemiSky);
+    this.hemiLight.groundColor.setHex(atmo.hemiGround);
+
+    this.skyDome.material.uniforms.uHorizonColor.value.setHex(atmo.horizonColor);
+    this.skyDome.material.uniforms.uZenithColor.value.setHex(atmo.zenithColor);
+    this.skyDome.material.uniforms.uSunColor.value.setHex(atmo.sunColor);
+    this.skyDome.material.uniforms.uSunDir.value.copy(this.sunLight.position).normalize();
+
+    this.godRays.material.uniforms.uColor.value.setHex(atmo.rayColor);
+    this.godRays.orient(this.sunLight.position);
+
+    if (this.sunLight.castShadow) {
+      this.sunLight.shadow.camera.updateProjectionMatrix();
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+  }
+
+  public refreshShadows(): void {
+    const enable = TIER_CONFIGS[this.currentTier].shadows;
+    this.scene.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      if (obj.name.startsWith('__dv_')) {
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+        return;
+      }
+      if (!enable) {
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+        return;
+      }
+      if (isNonShadowMaterial(obj.material)) {
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+        return;
+      }
+      obj.receiveShadow = true;
+      obj.castShadow = !isFlatSurface(obj);
+    });
+
+    if (enable) {
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+  }
+
   public applyTier(tier: GraphicsTier, persist = true): void {
     this.currentTier = tier;
     const cfg = TIER_CONFIGS[tier];
@@ -299,15 +436,15 @@ export class GraphicsPipeline {
         this.sunLight.shadow.map = null;
         this.sunLight.shadow.mapSize.set(cfg.shadowSize, cfg.shadowSize);
       }
-      const d = 65;
+      const d = 72;
       this.sunLight.shadow.camera.left = -d;
       this.sunLight.shadow.camera.right = d;
       this.sunLight.shadow.camera.top = d;
       this.sunLight.shadow.camera.bottom = -d;
       this.sunLight.shadow.camera.near = 1;
-      this.sunLight.shadow.camera.far = 210;
+      this.sunLight.shadow.camera.far = 220;
       this.sunLight.shadow.bias = -0.0005;
-      this.sunLight.shadow.normalBias = 0.025;
+      this.sunLight.shadow.normalBias = 0.03;
       this.sunLight.shadow.camera.updateProjectionMatrix();
     } else {
       this.sunLight.castShadow = false;
@@ -315,9 +452,9 @@ export class GraphicsPipeline {
       this.sunLight.shadow.map = null;
     }
 
-    // Subtle light boost in higher tiers
-    this.hemiLight.intensity = tier === 'ultra' ? 1.05 : tier === 'balanced' ? 0.95 : 0.85;
-    this.sunLight.intensity = tier === 'ultra' ? 2.45 : tier === 'balanced' ? 2.3 : 2.2;
+    // Tier light intensity balance
+    this.hemiLight.intensity = tier === 'ultra' ? 1.02 : tier === 'balanced' ? 0.94 : 0.85;
+    this.sunLight.intensity = tier === 'ultra' ? 2.55 : tier === 'balanced' ? 2.35 : 2.2;
 
     // Procedural IBL reflections (makes gold / metallic props gleam)
     if (cfg.envMap) {
@@ -336,7 +473,8 @@ export class GraphicsPipeline {
     // Sky shader & god rays
     this.skyDome.mesh.visible = cfg.skyShader;
     this.godRays.group.visible = cfg.godRays;
-    this.syncAtmosphere(this.lastSkyHex);
+    this.applyRealmLighting();
+    this.refreshShadows();
 
     // Bloom composer
     if (cfg.bloom) {
@@ -365,16 +503,15 @@ export class GraphicsPipeline {
 
   public syncAtmosphere(skyHex: number): void {
     this.lastSkyHex = skyHex;
-    const base = new THREE.Color(skyHex);
-    const horizon = base.clone().lerp(new THREE.Color(0xffe1b0), 0.38);
-    const zenith = base.clone().multiplyScalar(0.55);
-    const sunCol = base.clone().lerp(new THREE.Color(0xfff4d6), 0.72);
-
-    this.skyDome.material.uniforms.uHorizonColor.value.copy(horizon);
-    this.skyDome.material.uniforms.uZenithColor.value.copy(zenith);
-    this.skyDome.material.uniforms.uSunColor.value.copy(sunCol);
-    this.skyDome.material.uniforms.uSunDir.value.copy(this.sunLight.position).normalize();
-    this.godRays.material.uniforms.uColor.value.copy(sunCol);
+    // Detect realm switch cleanly if called without setRealm()
+    const c = new THREE.Color(this.lastSkyHex);
+    const hsl = { h: 0, s: 0, l: 0 };
+    c.getHSL(hsl);
+    if (hsl.l < 0.36 && this.activeRealm !== 'mahabharat') {
+      this.activeRealm = 'mahabharat';
+    }
+    this.applyRealmLighting();
+    this.refreshShadows();
   }
 
   public resize(width: number, height: number): void {

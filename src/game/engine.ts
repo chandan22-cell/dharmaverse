@@ -560,7 +560,7 @@ export class DharmaVerseEngine {
     this.scene.add(this.realmAssets.group);
 
     this.scene.background = new THREE.Color(this.realmAssets.skyColor);
-    this.graphics?.syncAtmosphere(this.realmAssets.skyColor);
+    this.graphics?.setRealm(realm);
     this.scene.fog = new THREE.Fog(
       this.realmAssets.fogColor,
       this.realmAssets.fogNear,
