@@ -148,5 +148,39 @@
       "Malformed JSON from Gemini Vision: No number after minus sign in JSON at position 776 (line 17 column 6)"
     ],
     "topFixes": []
+  },
+  {
+    "date": "2026-12-27T07:16:28.533Z",
+    "sha": "39ada88",
+    "scores": {
+      "silhouette": 3.5,
+      "lightingContrast": 4,
+      "colorHarmony": 4.5,
+      "pbrDepth": 3,
+      "vfxPolish": 3.5,
+      "overall": 3.7
+    },
+    "toySignals": [
+      "Protagonist and companion models consist entirely of primitive low-poly cones, spheres, and basic cylinders resembling children's stacking toys.",
+      "Building blocks, pillars, and structural elements are raw untextured rectangular prisms lacking architectural detailing, corbels, or trims.",
+      "Flat, unshaded primary orange flags and stark solid-color banners break the mythic-fantasy immersion."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/characterBuilder.ts",
+        "title": "Replace Primitive Shapes with Sculpted GLB Models",
+        "spec": "Import actual .glb character and guard models from public/models/ to replace the primitive cone and sphere proxy meshes."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Add Architectural Relief and Trim Details",
+        "spec": "Replace bare rectangular blocks and plain pillars with stepped plinths, fluted shafts, and tarnished bronze collars."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enhance PBR Material Roughness and Normal Maps",
+        "spec": "Apply detailed roughness and normal maps to sandstone and wooden assets to eliminate the flat plastic look under ULTRA settings."
+      }
+    ]
   }
 ]
