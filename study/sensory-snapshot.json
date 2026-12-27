@@ -1,0 +1,18 @@
+{
+  "ears": {
+    "updatedAt": "2026-12-27T12:57:38.590Z",
+    "overall": 8.1,
+    "overallDelta": null,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "peakDb": -9.65,
+      "rmsDb": -28.07,
+      "crestFactorDb": 18.42,
+      "clippedSamples": 0,
+      "stereoWidth": 0.122
+    },
+    "curiosityAdded": 2,
+    "ticketsAdded": 1
+  },
+  "updatedAt": "2026-12-27T12:57:38.590Z"
+}

@@ -1,5 +1,18 @@
 [
   {
+    "id": "tkt-39376a3e",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Stereo Panning to route() and sound nodes",
+    "description": "Create a StereoPannerNode (or splitter/merger panner network) inside route() and randomize or offset pan values for spatial width enhancement.",
+    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "cloud-brain-ears",
+    "source": "ears",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T12:57:38.587Z"
+  },
+  {
     "id": "tkt-vis-qytd60",
     "track": "visual_art_direction",
     "targetFile": "src/game/worldBuilder.ts",

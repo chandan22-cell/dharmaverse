@@ -1,0 +1,43 @@
+[
+  {
+    "date": "2026-12-27T12:57:38.586Z",
+    "sha": "42d0a4e",
+    "scores": {
+      "warmth": 8.5,
+      "cinematicWeight": 8,
+      "clarity": 8.2,
+      "dynamics": 8.4,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.8,
+      "overall": 8.1
+    },
+    "overallDelta": null,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -9.65,
+      "rmsDb": -28.07,
+      "crestFactorDb": 18.42,
+      "clippedSamples": 0,
+      "stereoWidth": 0.122,
+      "spectralBalance": {
+        "subBass": 1,
+        "lowMid": 98.1,
+        "mid": 0.9,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow (0.122) as audio nodes route through mono/center summing without stereo panning or channel delay separation.",
+      "Spectral balance is heavily concentrated in the low-mid range (98.1%) with virtually zero air (0%) and high frequencies above presence."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Add Stereo Panning to route() and sound nodes",
+        "spec": "Create a StereoPannerNode (or splitter/merger panner network) inside route() and randomize or offset pan values for spatial width enhancement."
+      }
+    ]
+  }
+]

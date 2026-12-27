@@ -364,5 +364,27 @@
     "priority": 82,
     "status": "pending",
     "createdAt": "2026-12-27T08:46:30.043Z"
+  },
+  {
+    "id": "cur-57b5d63f",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow (0.122) as audio nodes route through mono/center summing without stereo panning or channel delay separation.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-27T12:57:38.587Z"
+  },
+  {
+    "id": "cur-0f0fd620",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid range (98.1%) with virtually zero air (0%) and high frequencies above presence.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-27T12:57:38.587Z"
   }
 ]
