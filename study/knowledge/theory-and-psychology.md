@@ -43,3 +43,17 @@ Update `src/game/lowVramShader.ts` to implement a dynamic distance-based alpha-f
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas projectile manager to implement layer-sorted rendering passes, grouping fast-moving minor projectiles into a single off-screen canvas composition layer to eliminate per-frame composite state changes during heavy Dvapara Yuga combat sequences.
+
+## 2026-12-27 08:46 UTC — Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat (curiosity d6 p90)
+
+1. **Core Insight**
+*Roudra Rasa* (fury/wrath) in Dvapara Yuga mass combat can be systematically harnessed to exploit temporal-judgment distortion—a psychological phenomenon where intense arousal compresses perceived input latency. By synchronizing audio-visual shockwaves (e.g., chariot wheels crushing earth and conch shells blaring) *fractionally before* actual hit-registration frames, the brain attributes the player's button press to the sensory explosion rather than the underlying hardware lag of an integrated AMD Radeon GPU (0.5 GB VRAM). This sensory pre-emption tricks the player into perceiving zero-frame responsiveness amidst chaotic chariot-and-infantry warfare.
+
+2. **Concrete Implementation Pattern**
+To execute this on 0.5 GB VRAM hardware without stuttering, tie input polling to a lightweight chromatic aberration and camera shake curve driven by an audio transient buffer. When the player executes a heavy melee strike during Dvapara Yuga close-quarters combat (e.g., Gada combat against Kaurava battalions), trigger a 2-frame screen-space displacement shader pass *before* the physics engine resolves the collision. The sudden surge of *Roudra Rasa* visual clutter completely masks any sub-30ms frame-pacing hiccups, shifting the player's focus from mechanical delay to visceral wrath.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/divineShaders.ts`, implement a low-cost chromatic aberration uniform update linked to player attack input timestamps to induce the *Roudra Rasa* latency-masking effect during high-density combat spikes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D combat loop, inject an instantaneous canvas scale pulse (1.02x) on exact touch-down coordinates during high-enemy-density phases to mask input-to-render delays via perceived tactile impact.

@@ -162,3 +162,19 @@ Implement a lightweight parametric Vyuha unit-position generator inside `src/gam
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Build a 2D canvas procedural rendering pass in the game loop that maps Dvapara Yuga Vyuha density curves to screen-space particle clusters, pulsing formation opacity and stroke width based on current tactical breach thresholds.
+
+## 2026-12-27 08:46 UTC — Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves (curiosity d5 p90)
+
+1. **Core Insight**
+To simulate the absolute, world-shaking kinetic trajectory of the *Brahmashirsha Astra* in Dvapara Yuga without exceeding 0.5 GB VRAM limits, we must deploy procedural parametric space-warping combined with a lightweight compute-equivalent CPU curve evaluator in TypeScript. Drawing from epic cinematic pacing—where time dilation precedes catastrophic impact—the motion curve shifts from an exponential acceleration arc into a localized gravitational singularity, driving visual tension while keeping vertex allocations minimal.
+
+2. **Concrete Implementation Pattern**
+- **Motion Math (TS):** Evaluate position via a piecewise parametric equation combining a high-velocity ballistic vector and a logarithmic spiral decay phase near target acquisition.
+- **Audio Pacing:** Layer a descending frequency sine wave drone with procedural low-pass frequency filtering that constricts auditory bandwidth until the moment of impact detonation.
+- **Low-VRAM Shader / Rendering (`divineShaders.ts`):** Instead of heavy particle systems, render the Astra trail via a procedural line geometry using dynamic instance matrices and additive blending, updating attributes CPU-side at fractional frame intervals to spare integrated GPU overhead.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement the parametric trajectory function and low-overhead instanced trail logic for the Brahmashirsha Astra within `src/game/divineShaders.ts` and ensure clean TypeScript integration.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Build a lightweight 2D canvas curve-interpolation function to render the celestial projectile trajectory and predictive arc targeting reticle on low-end mobile hardware without garbage collection spikes.

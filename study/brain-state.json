@@ -1,5 +1,5 @@
 {
-  "totalCycles": 35,
+  "totalCycles": 39,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T01:29:21.022Z",
+  "lastRun": "2026-12-27T08:46:30.043Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
-      "updated": "2026-12-27 01:28 UTC"
+      "topic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
+      "updated": "2026-12-27 08:45 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
-      "updated": "2026-12-27 01:29 UTC"
+      "topic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
+      "updated": "2026-12-27 08:46 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
-      "updated": "2026-12-27 01:29 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
+      "updated": "2026-12-27 08:46 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages",
-      "updated": "2026-12-27 01:28 UTC"
+      "topic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
+      "updated": "2026-12-27 08:46 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 14,
-    "curiosityTotal": 26,
-    "ticketsPending": 13,
-    "ticketsTotal": 13
+    "curiosityPending": 19,
+    "curiosityTotal": 35,
+    "ticketsPending": 14,
+    "ticketsTotal": 17
   }
 }

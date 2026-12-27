@@ -162,5 +162,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T01:29:21.022Z"
+  },
+  {
+    "id": "tkt-1596aba3",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Implement interleaved stride attribute layout for projectile trails",
+    "description": "Create a persistent 8-float stride ring-buffer (`Float32Array`) and corresponding interleaved `BufferAttribute` configuration in divineShaders.ts to handle dynamic Dvapara Yuga projectile trails with zero per-frame allocation.",
+    "acceptanceCheck": "Verify that projectile trail updates write directly into the pre-allocated interleaved array using pointer offsets and that `npx tsc --noEmit && npm run build` passes successfully.",
+    "sourceTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T08:45:59.308Z"
+  },
+  {
+    "id": "tkt-983244b5",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add lightweight parametric Brahmashirsha Astra trail shader and curve evaluator",
+    "description": "Introduce a low-VRAM procedural line shader and TypeScript parametric trajectory calculator for the Brahmashirsha Astra motion curve without heavy particle allocation.",
+    "acceptanceCheck": "Verify successful compilation and build with npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T08:46:10.929Z"
+  },
+  {
+    "id": "tkt-ac45b49d",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add Roudra Rasa chromatic aberration temporal pre-emption to combat shaders",
+    "description": "Expose a low-VRAM uniform for chromatic aberration intensity driven by player attack input states in src/game/divineShaders.ts, masking input latency perception during Dvapara Yuga mass combat.",
+    "acceptanceCheck": "Verify uniform compiles cleanly in divineShaders.ts and runs npx tsc --noEmit && npm run build without errors.",
+    "sourceTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T08:46:19.677Z"
+  },
+  {
+    "id": "tkt-194b5d81",
+    "track": "canvas2d_combat",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Pre-allocate Float32Array buffers for divine particle trails",
+    "description": "Replace dynamic vector allocations inside particle update loops with a static pre-allocated Float32Array buffer to eliminate runtime garbage collection overhead on low-end mobile devices.",
+    "acceptanceCheck": "Ensure all particle transformations read and write strictly to pre-allocated index ranges; verify clean compilation via npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T08:46:30.043Z"
   }
 ]

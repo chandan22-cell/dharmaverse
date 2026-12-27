@@ -254,3 +254,17 @@ Implement a pre-allocated interleaved `Float32Array` staging buffer in `src/game
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Build a recycled typed-array ring buffer for particle emission during Dvapara Yuga chariot maneuvers to prevent garbage collection pauses on mobile Canvas2D contexts.
+
+## 2026-12-27 08:45 UTC — Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails (curiosity d5 p95)
+
+1. **Core Insight**
+Moving past basic zero-allocation float packing, true low-VRAM performance for high-speed Dvapara Yuga celestial projectiles (such as the *Brahmashira* or divine arrows) requires **interleaved vertex attribute layouts stored in a persistent, ring-buffered InterleavedArray**. By interleaving position (3 floats), velocity/lifetime (4 floats), and celestial hue/glow intensity (1 float) into a single contiguous stride of 8 floats per vertex, we maximize CPU cache locality during updates and allow Three.js to stream attribute sub-ranges via `BufferAttribute.set()` without triggering GC spikes or memory fragmentation on our restricted 0.5 GB AMD VRAM budget.
+
+2. **Concrete Implementation Pattern**
+Drawing from the kinetic framing and oppressive visual density of the Kurukshetra war in the Mahabharata, projectile trail meshes should use a single dynamic `BufferGeometry` updated via ring-buffer pointer arithmetic. When a divine projectile fires, its history strip vertices are written sequentially into the pre-allocated buffer; when the write head hits the capacity ceiling, it wraps around. This mirrors the rhythmic, cyclical military formations (*Vyuhas*) of Dvapara Yuga—structured, predictable, and devoid of dynamic memory overhead, keeping frame times locked to 60fps on integrated graphics.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor the projectile trail vertex writing pipeline in `src/game/divineShaders.ts` or `src/game/engine.ts` to utilize an interleaved 8-float stride ring-buffer array, eliminating per-frame typed array slicing and GC churn.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a fixed-capacity pooled line-segment renderer in the 2D engine that reuses a single `Float32Array` for rendering projectile motion trails without triggering canvas garbage collection during heavy combat waves.

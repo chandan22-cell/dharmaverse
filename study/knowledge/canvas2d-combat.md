@@ -261,3 +261,17 @@ Audit `src/game/engine.ts` to ensure input pooling and matrix transformations fo
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Refactor the 2D touch controller polling loop in `src/game/engine.ts` to replace ad-hoc event listeners with a frame-synchronized state buffer for reliable Dvapara Yuga weapon art execution.
+
+## 2026-12-27 08:46 UTC — Zero-allocation touch pooling buffer design for low-memory Android webviews (curiosity d4 p90)
+
+1. **Core Insight**
+Garbage collection pauses in JavaScript are the silent killer of mobile browser responsiveness, frequently causing input jitter during high-intensity Dvapara Yuga chariot formations where touch counts spike. By pre-allocating a static object pool for touch points and recycling event structures in-place, we eliminate runtime allocations entirely, maintaining a deterministic 60fps frame budget on constrained 0.5GB VRAM Android webviews.
+
+2. **Concrete Implementation Pattern**
+Implement a fixed-size ring buffer array of touch state objects (`{ id, x, y, type, active }`) initialized at boot. Instead of instantiating new objects on `touchstart`/`touchmove` events, look up an inactive slot, mutate its primitive fields, and reference it by index during the input polling loop, completely bypassing the V8 garbage collector's generational sweep.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor dynamic particle emission in `src/game/divineShaders.ts` to use pre-allocated Float32Array attribute buffers instead of per-frame vector allocations during divine projectile volleys.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement the zero-allocation touch-pooling manager for mobile touch event coordinates in the 2D input handler to ensure frame-rate independent combat response without GC spikes.

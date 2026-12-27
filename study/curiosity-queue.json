@@ -198,8 +198,9 @@
     "parentTopic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
     "depth": 5,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-27T01:28:45.195Z"
+    "status": "done",
+    "createdAt": "2026-12-27T01:28:45.195Z",
+    "completedAt": "2026-12-27T08:45:59.308Z"
   },
   {
     "id": "cur-06cff55f",
@@ -208,8 +209,9 @@
     "parentTopic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
     "depth": 5,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T01:28:45.195Z"
+    "status": "done",
+    "createdAt": "2026-12-27T01:28:45.195Z",
+    "completedAt": "2026-12-27T08:46:10.929Z"
   },
   {
     "id": "cur-b5b89e6a",
@@ -218,8 +220,9 @@
     "parentTopic": "Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages",
     "depth": 6,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T01:28:56.970Z"
+    "status": "done",
+    "createdAt": "2026-12-27T01:28:56.970Z",
+    "completedAt": "2026-12-27T08:46:19.677Z"
   },
   {
     "id": "cur-d6e70e05",
@@ -258,8 +261,9 @@
     "parentTopic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
     "depth": 4,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T01:29:21.022Z"
+    "status": "done",
+    "createdAt": "2026-12-27T01:29:21.022Z",
+    "completedAt": "2026-12-27T08:46:30.043Z"
   },
   {
     "id": "cur-5fff5644",
@@ -270,5 +274,95 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T01:29:21.022Z"
+  },
+  {
+    "id": "cur-377f8295",
+    "track": "threejs_low_vram",
+    "topic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
+    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
+    "depth": 6,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:45:59.308Z"
+  },
+  {
+    "id": "cur-8ca7300e",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
+    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
+    "depth": 6,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:45:59.308Z"
+  },
+  {
+    "id": "cur-d688ec47",
+    "track": "theory_and_psychology",
+    "topic": "Cognitive load management through color temperature zoning in high-density projectile fields",
+    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
+    "depth": 6,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:45:59.308Z"
+  },
+  {
+    "id": "cur-4d278159",
+    "track": "threejs_low_vram",
+    "topic": "Procedural instanced mesh pooling for high-density Dvapara Yuga projectile trails within 0.5GB VRAM budgets",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
+    "depth": 6,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:10.929Z"
+  },
+  {
+    "id": "cur-724e5f1b",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory interaction and counter-astra deflection curves for Brahmashirsha vs Brahmastra clashes",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
+    "depth": 6,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:10.929Z"
+  },
+  {
+    "id": "cur-85d17ed5",
+    "track": "theory_and_psychology",
+    "topic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
+    "parentTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
+    "depth": 7,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:19.677Z"
+  },
+  {
+    "id": "cur-a7687680",
+    "track": "threejs_low_vram",
+    "topic": "Instanced mesh buffer management for Dvapara Yuga chariot wheel particle debris under 0.5 GB VRAM limits",
+    "parentTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
+    "depth": 7,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:19.677Z"
+  },
+  {
+    "id": "cur-5f8c2d87",
+    "track": "canvas2d_combat",
+    "topic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
+    "parentTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
+    "depth": 5,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:30.043Z"
+  },
+  {
+    "id": "cur-350512a8",
+    "track": "threejs_low_vram",
+    "topic": "TypedArray-backed object recycling strategies for high-frequency low-VRAM particle systems in Three.js",
+    "parentTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
+    "depth": 5,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-27T08:46:30.043Z"
   }
 ]
