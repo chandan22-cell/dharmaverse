@@ -413,5 +413,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T22:12:27.813Z"
+  },
+  {
+    "id": "tkt-5b51e576",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Add sub-range update helper for InstancedMesh formation matrices",
+    "description": "Implement a localized buffer update pattern using updateRange.offset and updateRange.count on instanceMatrix attributes to prevent full-buffer reallocation during Dvapara Yuga military formation movements, preserving memory bandwidth on integrated GPUs.",
+    "acceptanceCheck": "Verify that matrix updates on InstancedMesh use explicit sub-range offsets, npx tsc --noEmit passes, and npm run build succeeds cleanly.",
+    "sourceTopic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T22:40:49.070Z"
+  },
+  {
+    "id": "tkt-c869c471",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Expand stereo width and reallocate sub-bass energy for Shanta and Adbhuta Rasa soundscapes",
+    "description": "Refactor procedural audio routing in src/game/audio.ts to introduce a stereo spreader pass and shift frequency distribution away from the congested low-mid band (97.5%) toward clean low-frequency rumbles (<60Hz) and expansive high-frequency air, addressing the current 0.095 narrow stereo width.",
+    "acceptanceCheck": "Verify soundscape generation outputs stereo-panned nodes with measured width > 0.5, passes npx tsc --noEmit, and builds successfully with npm run build.",
+    "sourceTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T22:40:58.372Z"
   }
 ]

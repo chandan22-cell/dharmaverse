@@ -310,3 +310,17 @@ Refactor the instanced projectile lifecycle handler in `src/game/engine.ts` to u
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize canvas entity pooling arrays in the 2D projectile management loop by pre-allocating fixed-size typed arrays for particle velocities and lifespans, utilizing index pointers to prevent runtime `Array.push()` and `splice()` operations during heavy multi-touch combat combos.
+
+## 2026-12-27 22:40 UTC — Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming (curiosity d7 p90)
+
+1. **Core Insight**
+Rendering concentric military formations—such as the massive multi-tiered arrays of the Dvapara Yuga's Kurukshetra war formations—requires updating specific ring sub-ranges of an `InstancedMesh` buffer without triggering full array reallocation or garbage collection stalls on low-VRAM integrated AMD Radeon GPUs (0.5 GB VRAM target). By utilizing `Float32Array.set()` coupled with targeted `BufferAttribute.updateRange` offsets and counts, we restrict WebGL buffer data transfer strictly to the dynamic rows shifting position, maintaining stable frame rates under tight memory constraints.
+
+2. **Concrete Implementation Pattern**
+To prevent CPU-GPU synchronization bottlenecks during large-scale military repositioning, structure your instanced matrices into interleaved sub-blocks where ring radii and rotation speeds are calculated in a single flat Float32Array. When a specific formation ring updates its rotation or expansion state, mutate only the slice corresponding to that ring's index range (`attributes.instanceMatrix.updateRange.offset = startIdx * 16; attributes.instanceMatrix.updateRange.count = ringSize * 16;`), setting `needsUpdate = true` solely for that localized sub-range. This mirrors cinematic long-take tracking shots that pan across distinct tactical layers of an army without stuttering.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a sub-range matrix streaming helper in `src/game/engine.ts` or `src/game/worldBuilder.ts` that updates specific row slices of an `InstancedMesh` instance matrix buffer using `updateRange` offsets rather than rewriting the entire buffer per frame.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Optimize unit sprite batch rendering loops in the 2D canvas engine by pre-allocating typed array coordinate buffers for formation troop sprites, culling off-screen rows prior to the inner render loop to protect mobile browser frame rates.

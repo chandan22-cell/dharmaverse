@@ -1,5 +1,5 @@
 {
-  "totalCycles": 49,
+  "totalCycles": 51,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,15 +7,15 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T22:12:27.813Z",
+  "lastRun": "2026-12-27T22:40:58.372Z",
   "lastSummary": {
     "game_design": {
       "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
       "updated": "2026-12-26 03:51 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Ring-buffer interleaving strategies for dynamic velocity and lifetime attributes in Three.js InstancedMesh",
-      "updated": "2026-12-27 22:12 UTC"
+      "topic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
+      "updated": "2026-12-27 22:40 UTC"
     },
     "canvas2d_combat": {
       "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
@@ -26,14 +26,14 @@
       "updated": "2026-12-27 22:11 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
-      "updated": "2026-12-27 22:12 UTC"
+      "topic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
+      "updated": "2026-12-27 22:40 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 29,
-    "curiosityTotal": 55,
-    "ticketsPending": 25,
-    "ticketsTotal": 31
+    "curiosityPending": 33,
+    "curiosityTotal": 61,
+    "ticketsPending": 29,
+    "ticketsTotal": 35
   }
 }

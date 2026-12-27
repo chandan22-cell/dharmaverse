@@ -158,8 +158,9 @@
     "parentTopic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
     "depth": 5,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-26T21:45:39.036Z"
+    "status": "done",
+    "createdAt": "2026-12-26T21:45:39.036Z",
+    "completedAt": "2026-12-27T22:40:58.372Z"
   },
   {
     "id": "cur-2e0fe008",
@@ -431,8 +432,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
     "depth": 7,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T12:58:04.457Z"
+    "status": "done",
+    "createdAt": "2026-12-27T12:58:04.457Z",
+    "completedAt": "2026-12-27T22:40:49.070Z"
   },
   {
     "id": "cur-7cf252b0",
@@ -598,5 +600,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-27T22:40:29.451Z"
+  },
+  {
+    "id": "cur-b243e8ea",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations",
+    "parentTopic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
+    "depth": 8,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:40:49.070Z"
+  },
+  {
+    "id": "cur-09782705",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical layout of Akshauhini military formations and their spatial tracking in tactical engines",
+    "parentTopic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
+    "depth": 8,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:40:49.070Z"
+  },
+  {
+    "id": "cur-d4fb9076",
+    "track": "theory_and_psychology",
+    "topic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
+    "parentTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
+    "depth": 6,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:40:58.372Z"
+  },
+  {
+    "id": "cur-45544c23",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga ONLY: Acoustic and visual silence framing during structural transition phases inside tranquil ashrams prior to major council assemblies",
+    "parentTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
+    "depth": 6,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-27T22:40:58.372Z"
   }
 ]

@@ -91,3 +91,17 @@ In `src/game/audio.ts`, implement a `transitionToShantaRasa(durationMs)` method 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas rendering loop, introduce a post-processing color-grading step that desaturates blood-red and bile-yellow chromatic channels over a 3-second window, replacing them with cooling slate-blue and ash-grey tones while fading out active combat button HUD overlays to signal the onset of Shanta Rasa.
+
+## 2026-12-27 22:40 UTC — Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room (curiosity d5 p85)
+
+1. **Core Insight**
+Transitioning from post-war recovery to *Shanta Rasa* (Peace) and *Adbhuta Rasa* (Wonder) requires absolute low-clutter breathing room—contrasting against prior lessons on high-density chaos or raw post-battle disgust by systematically stripping away visual noise and widening acoustic stereo fields. Drawing from foundational cinematic composition and ambient soundscape theory, true awe is engineered by expanding scale through negative space, dropping ambient light uniformity to restore deep shadow contrast, and unmuting high-frequency stereo width so ambient whispers breathe across the soundstage rather than collapsing to mono.
+
+2. **Concrete Implementation Pattern**
+To achieve this in low-VRAM constraints without heavy assets, we decouple *Adbhuta Rasa* from particle clutter: scale is conveyed via stark, low-poly silhouette framing against a sweeping gradient horizon with high shadow contrast, avoiding flat uniform ambient lighting. Aurally, we widen the stereo field from the current 0.095 narrow span to 0.65+ using phase-offset procedural delay lines on high-frequency resonance, while shifting sub-bass energy away from the clogged 97.5% low-mid band down into true sub-bass rumbles (<60Hz) to give the landscape physical resonance.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a dedicated `playShantaAdbhutaSoundscape()` method utilizing a stereo spreader node (dual panner nodes with opposing azimuth offsets) and a low-frequency oscillator filter sweep that drops sub-bass concentration from the low-mid muddy spectrum into a clean <60Hz rumble when entering serene architectural sectors.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement an atmospheric canvas clearing pass in the 2D renderer that reduces active sprite draw calls by 70% during *Shanta Rasa* narrative interludes, substituting dense environmental clutter with slow-panning, high-contrast silhouette layers and wide-panned ambient oscillator frequencies to induce a psychological sense of vast, open calm.
