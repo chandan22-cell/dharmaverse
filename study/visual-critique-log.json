@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "date": "2026-12-27T06:57:27.747Z",
+    "sha": "c5d9e4a",
+    "scores": {
+      "silhouette": 4,
+      "lightingContrast": 3,
+      "colorHarmony": 5,
+      "pbrDepth": 3,
+      "vfxPolish": 4,
+      "overall": 4
+    },
+    "toySignals": [
+      "The background landmark silhouette reads as a generic medieval castle/box rather than a mythic Indian temple structure (shikhara/gopuram).",
+      "UI badge overlap ('REALM II - DAWN BATTLEFIELD' text container border overflows incorrectly).",
+      "Foreground palm/tree prop uses primitive low-poly green planes that look like a children's playset.",
+      "Graphics tier state indicator in UI consistently reads 'GFX: LOW (F8)' even during ULTRA captures, indicating a pipeline sync bug."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Generic Castle Silhouette with Mythic Shikhara Temple",
+        "spec": "Swap the primitive background box geometry for a stepped, corbeled temple shikhara model from public/models/ with an amalaka finial."
+      },
+      {
+        "targetFile": "src/game/uiManager.ts",
+        "title": "Fix Realm Badge CSS Overflow",
+        "spec": "Adjust flex container padding and line-height on the 'REALM II' card header to eliminate text border clipping."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Sync Graphics Tier UI Display State",
+        "spec": "Ensure the bottom-right HUD correctly updates its string representation when the active post-processing and shadow tiers are toggled via F8."
+      }
+    ]
+  }
+]
