@@ -252,5 +252,40 @@
         "spec": "Increase shadow intensity and lower ambient fill on ULTRA tier to create deep, cool shadows against warm directional sunlight."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T11:00:31.968Z",
+    "sha": "d43ee1e",
+    "scores": {
+      "silhouette": 4.5,
+      "lightingContrast": 3.5,
+      "colorHarmony": 4,
+      "pbrDepth": 3,
+      "vfxPolish": 4,
+      "overall": 3.8
+    },
+    "toySignals": [
+      "Raw standalone boxes and cylinders are used extensively for foreground barricades and guard units without proper stepped plinths or custom GLB silhouettes.",
+      "Bright, smooth untextured primitive spheres used for guard heads look like children's wooden toy beads.",
+      "Completely flat diffuse lighting across the temple exterior and ground planes lacks normal/roughness depth relief, reading like a low-poly browser game.",
+      "The Dvapara / Kurukshetra scene lacks distinct copper twilight shadows and suffers from washed-out atmospheric fog that kills deep indigo contrast."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive Barricades",
+        "spec": "Replace raw box meshes with weathered stone barrier GLB models featuring bronze collars and cracked relief textures."
+      },
+      {
+        "targetFile": "src/game/characterFactory.ts",
+        "title": "Upgrade Guard Head Geometry",
+        "spec": "Swap out plain sphere primitives for helmeted, sculpted guard head models with metallic sheen and normal maps."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enhance Dvapara Twilight Contrast",
+        "spec": "Adjust directional light angle and increase shadow darkness for Kurukshetra to create dramatic copper-and-indigo contrast."
+      }
+    ]
   }
 ]

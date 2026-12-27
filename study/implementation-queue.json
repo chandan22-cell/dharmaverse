@@ -1,5 +1,29 @@
 [
   {
+    "id": "tkt-vis-qlw7z1",
+    "track": "visual_art_direction",
+    "targetFile": "src/game/graphicsTiers.ts",
+    "title": "Enhance Dvapara Twilight Contrast",
+    "description": "Adjust directional light angle and increase shadow darkness for Kurukshetra to create dramatic copper-and-indigo contrast. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep Treta/Dvapara strictly separated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:00:31.967Z"
+  },
+  {
+    "id": "tkt-vis-qlw7z0",
+    "track": "visual_art_direction",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Replace Primitive Barricades",
+    "description": "Replace raw box meshes with weathered stone barrier GLB models featuring bronze collars and cracked relief textures. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep Treta/Dvapara strictly separated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:00:31.967Z"
+  },
+  {
     "id": "tkt-0fd510a3",
     "track": "threejs_low_vram",
     "targetFile": "src/game/worldBuilder.ts",
