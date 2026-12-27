@@ -33,5 +33,41 @@
         "spec": "Ensure the bottom-right HUD correctly updates its string representation when the active post-processing and shadow tiers are toggled via F8."
       }
     ]
+  },
+  {
+    "date": "2026-12-27T07:01:16.768Z",
+    "sha": "2195d13",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 6,
+      "pbrDepth": 4,
+      "vfxPolish": 4,
+      "overall": 4.6
+    },
+    "toySignals": [
+      "Foreground golden pillar and sphere asset on the left read with primitive toy-like smoothness lacking micro-surface roughness and wear detail",
+      "Background structures in the low and ultra captures exhibit plain blocky, unvaried geometric silhouettes rather than detailed architectural stonework",
+      "Lighting across ULTRA and LOW tiers appears nearly identical, failing to leverage RoomEnvironment IBL or screen-space shadow relief",
+      "Green propeller-like prop on the right features overly saturated primary green blades that break the weathered mythic-fantasy material palette",
+      "UI backdrop and scene depth lack volumetric atmosphere or god-ray separation, leaving distant elements flat and washed out"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Upgrade Landmark Silhouettes",
+        "spec": "Replace plain geometric primitives with multi-tiered stone plinths, corbeled brackets, and imported .glb architectural assets from public/models/"
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enforce ULTRA Lighting & Bloom",
+        "spec": "Activate PCFSoftShadowMap, RoomEnvironment reflections, and UnrealBloomPass on ULTRA tier to create sharp contrast against cool shadows"
+      },
+      {
+        "targetFile": "src/game/materialLibrary.ts",
+        "title": "Correct Prop and Stone PBR Shaders",
+        "spec": "Replace saturated primary green blades and banana-yellow gold with desaturated antique bronze, roughness maps, and dusty sandstone bump relief"
+      }
+    ]
   }
 ]
