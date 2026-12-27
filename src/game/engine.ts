@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GraphicsPipeline } from './graphicsTiers';
 import { SoundEngine } from './audio';
 import { REALM_QUESTS } from './quests';
 import { createProceduralTextures, type ProceduralTextures } from './textures';
@@ -86,6 +87,7 @@ export class DharmaVerseEngine {
   private camera: THREE.PerspectiveCamera;
   private sunLight: THREE.DirectionalLight;
   private hemiLight: THREE.HemisphereLight;
+  private graphics!: GraphicsPipeline;
   private textures: ProceduralTextures;
   private audio = new SoundEngine();
 
@@ -197,6 +199,8 @@ export class DharmaVerseEngine {
     this.sunLight.position.set(42, 68, 36);
     this.sunLight.castShadow = false;
     this.scene.add(this.sunLight);
+
+    this.graphics = new GraphicsPipeline(this.renderer, this.scene, this.camera, this.sunLight, this.hemiLight);
 
     this.textures = createProceduralTextures();
     this.blockMaterials = {
@@ -556,6 +560,7 @@ export class DharmaVerseEngine {
     this.scene.add(this.realmAssets.group);
 
     this.scene.background = new THREE.Color(this.realmAssets.skyColor);
+    this.graphics?.syncAtmosphere(this.realmAssets.skyColor);
     this.scene.fog = new THREE.Fog(
       this.realmAssets.fogColor,
       this.realmAssets.fogNear,
@@ -1587,7 +1592,7 @@ export class DharmaVerseEngine {
     this.lastTime = now;
 
     this.stepSimulation(dt);
-    this.renderer.render(this.scene, this.camera);
+    this.graphics.render();
 
     this.hudTimer += dt;
     if (this.hudTimer >= 0.05) {
@@ -1684,8 +1689,7 @@ export class DharmaVerseEngine {
   private onResize = (): void => {
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.graphics.resize(window.innerWidth, window.innerHeight);
   };
 
   private bindEvents(): void {
@@ -1718,6 +1722,7 @@ export class DharmaVerseEngine {
     Object.values(this.blockMaterials).forEach((m) => m.dispose());
     this.textures.dispose();
     this.audio.dispose();
+    this.graphics.dispose();
     this.renderer.dispose();
   }
 }
