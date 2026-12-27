@@ -707,41 +707,200 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     group.add(makePanchavatiShrine(24, 0, 24, textures));
     landmarks.push({ x: 0, z: 48 }, { x: -24, z: 24 }, { x: 24, z: 24 }, { x: 0, z: -54 });
 
-    // Golden Lanka Obsidian Citadel
+    // Golden Lanka Obsidian Citadel — Sculpted Dravida-Nagara Basalt & Antique-Bronze Fortress
     const citadelGroup = new THREE.Group();
     citadelGroup.position.set(0, 0.6, -54);
-    const obsMat = new THREE.MeshStandardMaterial({ map: textures.obsidian, bumpMap: textures.obsidianBump, bumpScale: 0.18, roughness: 0.72, metalness: 0.22 });
-    const goldMat = new THREE.MeshStandardMaterial({
-      map: textures.gold,
-      metalness: 0.7,
-      roughness: 0.25,
+    const obsMat = new THREE.MeshStandardMaterial({
+      map: textures.obsidian,
+      bumpMap: textures.obsidianBump,
+      bumpScale: 0.24,
+      roughness: 0.8,
+      metalness: 0.18,
     });
-    const mainKeep = new THREE.Mesh(new THREE.BoxGeometry(26, 14, 14), obsMat);
-    mainKeep.position.y = 7;
+    const obsDarkMat = new THREE.MeshStandardMaterial({
+      color: 0x262129,
+      map: textures.obsidian,
+      bumpMap: textures.obsidianBump,
+      bumpScale: 0.28,
+      roughness: 0.88,
+      metalness: 0.12,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xc29548,
+      map: textures.gold,
+      metalness: 0.78,
+      roughness: 0.42,
+    });
+    const emberMat = new THREE.MeshBasicMaterial({ color: 0xff7b28 });
+    const emberCoreMat = new THREE.MeshBasicMaterial({ color: 0xffc668 });
+
+    // Stepped foundation plinths with bronze cornice trims
+    const plinth1 = new THREE.Mesh(new THREE.BoxGeometry(36, 2.2, 22), obsDarkMat);
+    plinth1.position.y = 1.1;
+    plinth1.castShadow = true;
+    plinth1.receiveShadow = true;
+    citadelGroup.add(plinth1);
+
+    const plinth1Trim = new THREE.Mesh(new THREE.BoxGeometry(36.6, 0.42, 22.6), goldMat);
+    plinth1Trim.position.y = 2.2;
+    citadelGroup.add(plinth1Trim);
+
+    const plinth2 = new THREE.Mesh(new THREE.BoxGeometry(31, 2.0, 17.5), obsDarkMat);
+    plinth2.position.y = 3.2;
+    plinth2.castShadow = true;
+    plinth2.receiveShadow = true;
+    citadelGroup.add(plinth2);
+
+    const plinth2Trim = new THREE.Mesh(new THREE.BoxGeometry(31.5, 0.36, 18.0), goldMat);
+    plinth2Trim.position.y = 4.2;
+    citadelGroup.add(plinth2Trim);
+
+    // Grand approach steps
+    for (let st = 0; st < 4; st++) {
+      const step = new THREE.Mesh(
+        new THREE.BoxGeometry(10.5 - st * 0.4, 0.65, 2.0),
+        obsDarkMat,
+      );
+      step.position.set(0, 0.35 + st * 0.62, 12.2 - st * 1.1);
+      step.receiveShadow = true;
+      citadelGroup.add(step);
+    }
+
+    // Core fortress body + bronze parapet cornice
+    const mainKeep = new THREE.Mesh(new THREE.BoxGeometry(27, 11.2, 14), obsMat);
+    mainKeep.position.y = 9.8;
     mainKeep.castShadow = true;
     mainKeep.receiveShadow = true;
     citadelGroup.add(mainKeep);
 
-    for (const sx of [-13, 0, 13]) {
-      const h = sx === 0 ? 24 : 18;
-      const tower = new THREE.Mesh(new THREE.BoxGeometry(7, h, 7), obsMat);
-      tower.position.set(sx, h / 2, -2);
-      tower.castShadow = true;
-      citadelGroup.add(tower);
+    const keepCornice = new THREE.Mesh(new THREE.BoxGeometry(28.2, 0.75, 15.2), goldMat);
+    keepCornice.position.y = 15.5;
+    citadelGroup.add(keepCornice);
 
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(5.8, 7.2, 4), goldMat);
-      roof.position.set(sx, h + 3.6, -2);
-      roof.rotation.y = Math.PI / 4;
-      citadelGroup.add(roof);
+    // Sculpted facade buttresses / pilasters for dramatic shadow rhythm
+    for (const px of [-11.5, -6.8, 6.8, 11.5]) {
+      const pilaster = new THREE.Mesh(new THREE.BoxGeometry(1.5, 11.8, 1.5), obsDarkMat);
+      pilaster.position.set(px, 9.8, 7.1);
+      pilaster.castShadow = true;
+      citadelGroup.add(pilaster);
+      const collar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.45, 1.9), goldMat);
+      collar.position.set(px, 14.9, 7.1);
+      citadelGroup.add(collar);
     }
 
-    for (const bx of [-7, 7]) {
-      const glow = new THREE.Mesh(
-        new THREE.BoxGeometry(1.8, 3.6, 0.4),
-        new THREE.MeshBasicMaterial({ color: 0xff8a30 }),
+    // Grand central sanctum portal (jambs, corbeled lintel, ember recess)
+    for (const jx of [-3.1, 3.1]) {
+      const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.6, 8.2, 2.2), obsDarkMat);
+      jamb.position.set(jx, 8.3, 7.2);
+      jamb.castShadow = true;
+      citadelGroup.add(jamb);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.55, 2.6), goldMat);
+      cap.position.set(jx, 12.2, 7.2);
+      citadelGroup.add(cap);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(8.8, 1.15, 2.7), goldMat);
+    lintel.position.set(0, 12.9, 7.25);
+    citadelGroup.add(lintel);
+    const doorRecess = new THREE.Mesh(new THREE.BoxGeometry(4.6, 7.2, 0.5), emberMat);
+    doorRecess.position.set(0, 7.8, 7.08);
+    citadelGroup.add(doorRecess);
+    const doorInner = new THREE.Mesh(new THREE.BoxGeometry(2.6, 5.2, 0.58), emberCoreMat);
+    doorInner.position.set(0, 7.0, 7.12);
+    citadelGroup.add(doorInner);
+
+    // Helper: multi-tiered Nagara-Dravida shikhara tower with amalaka + kalasha finial
+    const addShikhara = (tx: number, tz: number, baseW: number, bodyH: number, tiers: number) => {
+      const towerBase = new THREE.Mesh(
+        new THREE.BoxGeometry(baseW, bodyH, baseW),
+        obsMat,
       );
-      glow.position.set(bx, 7, 7.05);
-      citadelGroup.add(glow);
+      towerBase.position.set(tx, 4.2 + bodyH * 0.5, tz);
+      towerBase.castShadow = true;
+      towerBase.receiveShadow = true;
+      citadelGroup.add(towerBase);
+
+      // Corner vertical ribs on tower shaft
+      for (const rx of [-1, 1]) {
+        for (const rz of [-1, 1]) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(1.1, bodyH + 0.4, 1.1), obsDarkMat);
+          rib.position.set(tx + rx * (baseW * 0.48), 4.2 + bodyH * 0.5, tz + rz * (baseW * 0.48));
+          citadelGroup.add(rib);
+        }
+      }
+
+      // Glowing narrow sanctum arrow slits on front face
+      const slit = new THREE.Mesh(new THREE.BoxGeometry(0.65, bodyH * 0.42, 0.35), emberMat);
+      slit.position.set(tx, 4.2 + bodyH * 0.62, tz + baseW * 0.51);
+      citadelGroup.add(slit);
+
+      // Stacked tapering shikhara tiers edged with antique bronze moldings
+      let curY = 4.2 + bodyH;
+      let curW = baseW * 1.06;
+      for (let t = 0; t < tiers; t++) {
+        const tierH = Math.max(1.15, 2.15 - t * 0.14);
+        const stone = new THREE.Mesh(
+          new THREE.BoxGeometry(curW, tierH * 0.78, curW),
+          t % 2 === 0 ? obsDarkMat : obsMat,
+        );
+        stone.position.set(tx, curY + tierH * 0.39, tz);
+        stone.castShadow = true;
+        citadelGroup.add(stone);
+
+        const trim = new THREE.Mesh(
+          new THREE.BoxGeometry(curW * 1.09, tierH * 0.24, curW * 1.09),
+          goldMat,
+        );
+        trim.position.set(tx, curY + tierH * 0.86, tz);
+        citadelGroup.add(trim);
+
+        curY += tierH;
+        curW *= 0.79;
+      }
+
+      // Fluted amalaka disc + kalasha spire finial
+      const amalaka = new THREE.Mesh(
+        new THREE.CylinderGeometry(curW * 0.62, curW * 0.74, 0.9, 12),
+        goldMat,
+      );
+      amalaka.position.set(tx, curY + 0.45, tz);
+      citadelGroup.add(amalaka);
+
+      const kalasha = new THREE.Mesh(
+        new THREE.ConeGeometry(curW * 0.38, 3.1, 8),
+        goldMat,
+      );
+      kalasha.position.set(tx, curY + 2.3, tz);
+      citadelGroup.add(kalasha);
+    };
+
+    // Grand central vimana + two flanking shikhara towers
+    addShikhara(0, -1.6, 10.6, 13.5, 6);
+    addShikhara(-12.2, -1.2, 6.8, 10.8, 4);
+    addShikhara(12.2, -1.2, 6.8, 10.8, 4);
+
+    // Outer flanking crenellated corner bastions
+    for (const bx of [-16.8, 16.8]) {
+      const bastion = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 12.2, 8), obsDarkMat);
+      bastion.position.set(bx, 6.1, 5.4);
+      bastion.castShadow = true;
+      bastion.receiveShadow = true;
+      citadelGroup.add(bastion);
+      const bBand = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 0.5, 8), goldMat);
+      bBand.position.set(bx, 11.4, 5.4);
+      citadelGroup.add(bBand);
+      const bCap = new THREE.Mesh(new THREE.ConeGeometry(2.7, 2.9, 8), goldMat);
+      bCap.position.set(bx, 13.8, 5.4);
+      citadelGroup.add(bCap);
+    }
+
+    // Twin flaming approach braziers
+    for (const fx of [-5.8, 5.8]) {
+      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.55, 1.4, 8), goldMat);
+      bowl.position.set(fx, 1.8, 11.8);
+      citadelGroup.add(bowl);
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.9, 7), emberMat);
+      flame.position.set(fx, 3.35, 11.8);
+      citadelGroup.add(flame);
     }
     group.add(citadelGroup);
 

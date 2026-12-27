@@ -167,6 +167,11 @@ body,
   padding: 3px 9px;
   border-radius: 999px;
   margin-bottom: 10px;
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .realm-card.ramayan .realm-badge {
@@ -238,6 +243,7 @@ body,
   flex-direction: column;
   gap: 8px;
   min-width: 245px;
+  max-width: min(320px, 42vw);
 }
 
 .hud-panel {
