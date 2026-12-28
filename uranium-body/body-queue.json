@@ -1,0 +1,42 @@
+[
+  {
+    "id": "body-001",
+    "targetFile": "uranium-body/public/index.html",
+    "title": "Add agent swarm filter bar and live search inside Command Deck",
+    "description": "Add a lightweight zero-dependency filter input and division dropdown in the Agent Swarm panel so users can search across unlimited dynamically spawned agents in real time.",
+    "acceptanceCheck": "Zero external CDN requests, clean responsive portrait mobile layout, and node --test scripts/uranium-body-builder.test.mjs passes.",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:30:00.000Z"
+  },
+  {
+    "id": "body-002",
+    "targetFile": "uranium-body/src/server.mjs",
+    "title": "Add GET /api/body/evolution endpoint returning EVOLUTION.md summary",
+    "description": "Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
+    "acceptanceCheck": "node --check uranium-body/src/server.mjs && node --test scripts/uranium-body-builder.test.mjs passes.",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:30:00.000Z"
+  },
+  {
+    "id": "body-003",
+    "targetFile": "uranium-body/public/index.html",
+    "title": "Add interactive 3D avatar orbit pulse mode synced to Ears stereo width",
+    "description": "Enhance the procedural 3D reactor core canvas so orbiting swarm rings subtly expand or tighten based on the live Ears stereoWidth metric while keeping DPR <= 1.5 and clamped dt <= 0.05.",
+    "acceptanceCheck": "Zero external CDN URLs, delta clamping intact, and node --test scripts/uranium-body-builder.test.mjs passes.",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:30:00.000Z"
+  },
+  {
+    "id": "body-004",
+    "targetFile": "uranium-body/src/cli.mjs",
+    "title": "Add spawn-preview CLI command forwarding to unlimited Agent Factory",
+    "description": "Support `node uranium-body/src/cli.mjs spawn-preview <count> <goal>` printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
+    "acceptanceCheck": "node --check uranium-body/src/cli.mjs && node --test scripts/uranium-body-builder.test.mjs passes.",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:30:00.000Z"
+  }
+]

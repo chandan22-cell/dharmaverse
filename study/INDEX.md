@@ -1,4 +1,4 @@
-# DharmaVerse 24/7 Cloud Brain — Index
+# Uranium's Brain (DharmaVerse 24/7 Cloud Brain) — Index
 
 - **Total Cloud Learning Cycles:** 61
 - **Schedule:** Every 2 hours (`17 */2 * * *`, batch of 4) + reactive cycles after Eyes/Ears runs

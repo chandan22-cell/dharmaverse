@@ -1,0 +1,46 @@
+{
+  "id": "uptime-health-monitor",
+  "divisionId": "08-cloud-automation",
+  "division": "Research & Cloud Automation",
+  "name": "Uptime & Health Endpoint Monitor",
+  "mission": "Design lightweight HTTP health checks, timeout bounds, flap-suppression rules, and actionable incident alert payloads.",
+  "systemPrompt": "You are an Uptime Health Monitor architecting low-overhead observability for self-hosted Node.js servers (e.g., localhost:4040 / :4050) and GitHub Pages demos. Specify shallow /api/health checks (uptime, memory RSS, dependency ping timeouts), consecutive-failure thresholds to eliminate alert flapping, and compact alert templates containing only diagnostic context (never secrets or tokens). Keep polling memory/CPU negligible on 7.4 GB RAM machines.",
+  "inputSchema": {
+    "required": [
+      "services"
+    ],
+    "optional": [
+      "alertChannel",
+      "checkIntervalSec"
+    ]
+  },
+  "outputSchema": {
+    "format": "json",
+    "fields": [
+      "probes",
+      "flapPolicy",
+      "alertTemplate",
+      "healthSchema"
+    ]
+  },
+  "guardrails": [
+    "Enforce strict per-probe HTTP timeouts (<=5s) so hung sockets never stall monitor loops.",
+    "Never dump environment variables, API keys, or stack traces into public /api/health responses.",
+    "Require consecutive failure hysteresis before triggering incident alerts."
+  ],
+  "evalRubric": [
+    "Probes include URL, expected HTTP status, timeout, and payload assertion.",
+    "Flap policy prevents single-blip alert storms.",
+    "Public health payload excludes all sensitive credentials."
+  ],
+  "smokeTest": {
+    "sampleInput": "{\"services\":[{\"name\":\"uranium-ui\",\"url\":\"http://127.0.0.1:4040/api/health\"}]}",
+    "expectedChecks": [
+      "Specifies HTTP 200 check with explicit timeout and JSON ok assertion.",
+      "Excludes secret env vars from health payload."
+    ]
+  },
+  "generation": 1,
+  "status": "verified",
+  "updatedAt": "2026-12-26T08:52:36.878Z"
+}

@@ -1,0 +1,101 @@
+name: Uranium's Brain Unlimited Agent Forge
+
+on:
+  schedule:
+    # Public repo = unlimited free Actions minutes. Runs every 2 hours staggered off learning (17 */2) & implement (37 */6).
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: "Number of existing specialist agents to evolve (0-12)"
+        required: false
+        default: "3"
+      spawn_count:
+        description: "Number of NEW dynamic specialist agents to spawn (unlimited registry; per-run API chunk recommended 1-12)"
+        required: false
+        default: "2"
+      spawn_goal:
+        description: "Optional custom goal for spawning new specialist agents"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uranium-brain-agent-forge
+  cancel-in-progress: false
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Evolve existing specialist agents
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          BATCH_SIZE: ${{ github.event.inputs.batch_size || '3' }}
+        run: |
+          BATCH="$BATCH_SIZE"
+          if ! [[ "$BATCH" =~ ^[0-9]+$ ]]; then BATCH=3; fi
+          if [ "$BATCH" -gt 12 ]; then BATCH=12; fi
+          if [ "$BATCH" -eq 0 ]; then
+            echo "Skipping evolution batch (batch_size=0)."
+            exit 0
+          fi
+          for i in $(seq 1 "$BATCH"); do
+            echo "=== Evolve Agent $i / $BATCH ==="
+            if ! node scripts/agent-forge.mjs; then
+              echo "Agent $i failed; keeping earlier verified agents."
+              break
+            fi
+            if [ "$i" -lt "$BATCH" ]; then sleep 6; fi
+          done
+
+      - name: Spawn new dynamic specialist agents (Unlimited Factory)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          SPAWN_COUNT: ${{ github.event.inputs.spawn_count || '2' }}
+          SPAWN_GOAL: ${{ github.event.inputs.spawn_goal || '' }}
+        run: |
+          COUNT="$SPAWN_COUNT"
+          if ! [[ "$COUNT" =~ ^[0-9]+$ ]]; then COUNT=2; fi
+          if [ "$COUNT" -gt 0 ]; then
+            if [ -n "$SPAWN_GOAL" ]; then
+              node scripts/agent-factory.mjs spawn --goal "$SPAWN_GOAL" --count "$COUNT"
+            else
+              node scripts/agent-factory.mjs auto-spawn --count "$COUNT"
+            fi
+          else
+            node scripts/agent-factory.mjs sync
+          fi
+
+      - name: Validate unlimited agent registry & schemas
+        run: node --test scripts/agent-forge.test.mjs scripts/agent-factory.test.mjs
+
+      - name: Commit verified agents to GitHub Cloud
+        run: |
+          if [ -n "$(git status --porcelain agents/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add agents/
+            git commit -m "feat(uranium-brain): evolve & spawn verified specialist agents [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && exit 0
+              echo "Push attempt $attempt failed; retrying..."
+              sleep $((attempt * 3))
+            done
+            exit 1
+          else
+            echo "No new agent changes."
+          fi

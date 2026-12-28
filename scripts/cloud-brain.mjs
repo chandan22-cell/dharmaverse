@@ -113,7 +113,7 @@ function writeIndex(stamp) {
     : "Pending";
 
   const indexLines = [
-    "# DharmaVerse 24/7 Cloud Brain — Index",
+    "# Uranium's Brain (DharmaVerse 24/7 Cloud Brain) — Index",
     "",
     `- **Total Cloud Learning Cycles:** ${state.totalCycles}`,
     `- **Schedule:** Every 2 hours (\`17 */2 * * *\`, batch of 4) + reactive cycles after Eyes/Ears runs`,
@@ -186,7 +186,7 @@ for (let stepIdx = 0; stepIdx < batchPlan.length; stepIdx++) {
   const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
   const prompt = [
-    `You are the 24/7 cloud R&D brain (v2, memory-grounded + sensory-coupled) for DharmaVerse (3D Three.js + TS) and Yuga Chronicles (2D HTML5 Canvas).`,
+    `You are Uranium's Brain — the 24/7 public cloud R&D brain (memory-grounded + sensory-coupled) for DharmaVerse (3D Three.js + TS), Yuga Chronicles (2D HTML5 Canvas), and Uranium's self-evolving Body.`,
     `You study games alongside great cinema, web series, novels/epics, and foundational theory/psychology — translating craft, structure, and technique (never copyrighted dialogue dumps) directly into concrete game feel, camera framing, audio pacing, storytelling, and low-VRAM engineering.`,
     `Hard rule: Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) strictly separated. Never mix characters, weapons, or storylines across the two Yugas.`,
     `Target PC constraint: integrated AMD Radeon GPU (0.5 GB VRAM), 7.4 GB RAM — prefer lightweight, practical techniques.`,

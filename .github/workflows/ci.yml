@@ -22,6 +22,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test Uranium's Brain, Unlimited Agent Factory & Body Builder
+        run: node --test scripts/cloud-brain.test.mjs scripts/agent-forge.test.mjs scripts/agent-factory.test.mjs scripts/specialist-router.test.mjs scripts/uranium-body-builder.test.mjs
+
       - name: Typecheck
         run: npm run typecheck
 

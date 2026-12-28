@@ -1,0 +1,16 @@
+{
+  "name": "Uranium Body — Uranium's Brain",
+  "short_name": "Uranium Body",
+  "description": "Self-evolving command deck, interactive 3D neural core avatar, and unlimited specialist agent swarm console.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060b14",
+  "theme_color": "#14f1b2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
