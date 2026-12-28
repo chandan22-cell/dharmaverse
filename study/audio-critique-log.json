@@ -85,5 +85,46 @@
         "spec": "Lower sub-oscillator and lowpass filter cutoff frequencies in playImpact and playAstra to boost true subBass energy from 1% to at least 15%."
       }
     ]
+  },
+  {
+    "date": "2026-12-28T07:26:26.115Z",
+    "sha": "1e7ad91",
+    "scores": {
+      "warmth": 7.8,
+      "cinematicWeight": 8.2,
+      "clarity": 8.5,
+      "dynamics": 7.9,
+      "spatialWidth": 4.2,
+      "harshnessControl": 8.8,
+      "overall": 8.1
+    },
+    "overallDelta": 0.8,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -9.88,
+      "rmsDb": -27.77,
+      "crestFactorDb": 17.89,
+      "clippedSamples": 0,
+      "stereoWidth": 0.165,
+      "spectralBalance": {
+        "subBass": 0.8,
+        "lowMid": 98.2,
+        "mid": 1,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.165 due to mono routing of oscillator and noise buses without stereo panner nodes.",
+      "Low-mid energy is dominant at 98.2 percent in spectral balance, causing slight boxiness in the tanpura drone."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Add Stereo Panning for Spatial Width",
+        "spec": "Introduce StereoPannerNode or dual splitter/merger nodes into route() to widen stereo image from 0.165 towards 0.65."
+      }
+    ]
   }
 ]

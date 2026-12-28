@@ -724,5 +724,27 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-28T02:07:27.169Z"
+  },
+  {
+    "id": "cur-9c93ae98",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.165 due to mono routing of oscillator and noise buses without stereo panner nodes.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T07:26:26.115Z"
+  },
+  {
+    "id": "cur-266e6df2",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy is dominant at 98.2 percent in spectral balance, causing slight boxiness in the tanpura drone.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T07:26:26.115Z"
   }
 ]

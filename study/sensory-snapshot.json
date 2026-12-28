@@ -1,18 +1,18 @@
 {
   "ears": {
-    "updatedAt": "2026-12-27T22:40:29.455Z",
-    "overall": 7.3,
-    "overallDelta": -0.8,
+    "updatedAt": "2026-12-28T07:26:26.118Z",
+    "overall": 8.1,
+    "overallDelta": 0.8,
     "metrics": {
       "captureMode": "offline-audio-context",
-      "peakDb": -9.99,
-      "rmsDb": -28.25,
-      "crestFactorDb": 18.26,
+      "peakDb": -9.88,
+      "rmsDb": -27.77,
+      "crestFactorDb": 17.89,
       "clippedSamples": 0,
-      "stereoWidth": 0.095
+      "stereoWidth": 0.165
     },
     "curiosityAdded": 2,
-    "ticketsAdded": 2
+    "ticketsAdded": 0
   },
-  "updatedAt": "2026-12-27T22:40:29.456Z"
+  "updatedAt": "2026-12-28T07:26:26.118Z"
 }
