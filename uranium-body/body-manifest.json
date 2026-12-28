@@ -78,6 +78,21 @@
       "status": "active",
       "path": "uranium-body/src/cli.mjs",
       "role": "Command-line body interface for PC and Android Termux"
+    },
+    {
+      "id": "owner-auth-gate",
+      "name": "Owner Authorization Gate",
+      "status": "active",
+      "path": "scripts/owner-auth.mjs",
+      "role": "Salted scrypt + timing-safe + lockout + GitHub actor owner verification (fail-closed, zero hardcoded secrets)"
+    },
+    {
+      "id": "limitless-mission-runner",
+      "name": "Owner-Only Limitless Mission Runner",
+      "status": "active",
+      "path": "scripts/limitless-runner.mjs",
+      "workflow": ".github/workflows/uranium-limitless-mission.yml",
+      "role": "Runs multi-wave resumable unlimited specialist jobs exclusively for the verified owner"
     }
   ],
   "gamesConnected": [
@@ -98,13 +113,13 @@
     }
   ],
   "telemetry": {
-    "brainCycles": 63,
+    "brainCycles": 65,
     "baseAgents": 80,
     "dynamicAgents": 0,
     "totalAddressable": 1600,
-    "eyesReady": false,
+    "eyesReady": true,
     "earsScore": 7.6,
     "pendingBodyUpgrades": 4,
-    "syncedAt": "2026-12-28T15:35:05.249Z"
+    "syncedAt": "2026-12-28T15:49:53.505Z"
   }
 }

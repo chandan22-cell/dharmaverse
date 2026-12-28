@@ -191,6 +191,27 @@
       </div>
     </section>
 
+    <section class="card" id="ownerGateCard" style="border-color: rgba(245, 201, 107, 0.42);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2 style="margin:0;">Owner Authorization Gate — Limitless Mission Core</h2>
+        <span class="badge warn" id="ownerStatusBadge">LOCKED · Owner Code Required</span>
+      </div>
+      <div class="controls" id="ownerUnlockRow">
+        <input id="ownerCodeInput" type="password" autocomplete="off" placeholder="Enter your private Owner Authorization Code (never stored in git)…" />
+        <button id="btnOwnerUnlock">Verify Owner</button>
+        <button id="btnOwnerLock" style="display:none;background:rgba(251,113,133,0.18);border:1px solid rgba(251,113,133,0.45);color:#fda4af;">Lock Core</button>
+      </div>
+      <div id="limitlessPanel" style="display:none;margin-top:8px;">
+        <div class="controls">
+          <input id="missionGoal" placeholder="Give Uranium a job/goal (runs owner-authorized Limitless Waves until done or checkpointed)…" />
+          <input id="missionAgents" type="number" min="1" max="50" value="4" style="max-width:96px;" title="Specialists spawned per wave" />
+          <button id="btnLaunchLimitless" style="background:linear-gradient(135deg,#f59e0b,#14b8a6);color:#041016;">Launch Limitless Job</button>
+          <button id="btnOwnerSpawn">Spawn Agents Now</button>
+        </div>
+      </div>
+      <pre id="ownerOut">Limitless execution and dynamic agent spawning are hard-locked to the verified owner only. Preview/read-only telemetry remains available.</pre>
+    </section>
+
     <section class="grid2">
       <div class="card">
         <h2>Body Organs & Self-Evolution</h2>
@@ -207,20 +228,70 @@
   <script>
     let swarmCount = 24;
     let earsScore = 8;
+    let ownerUnlocked = false;
 
-    async function api(url) {
-      const headers = {};
+    async function api(url, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
       const token = sessionStorage.getItem("uranium_token");
       if (token) headers["x-uranium-token"] = token;
-      const res = await fetch(url, { headers });
-      if (res.status === 401) {
+      const ownerSession = sessionStorage.getItem("uranium_owner_session");
+      if (ownerSession) headers["x-uranium-owner-session"] = ownerSession;
+      if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const res = await fetch(url, { ...opts, headers });
+      if (res.status === 401 && url !== "/api/owner/unlock") {
         const entered = prompt("Enter URANIUM_API_TOKEN for this Body server:");
         if (entered) {
           sessionStorage.setItem("uranium_token", entered);
-          return api(url);
+          return api(url, opts);
         }
       }
       return res.json();
+    }
+
+    function applyOwnerUi(unlocked, label) {
+      ownerUnlocked = Boolean(unlocked);
+      const badge = document.getElementById("ownerStatusBadge");
+      const panel = document.getElementById("limitlessPanel");
+      const lockBtn = document.getElementById("btnOwnerLock");
+      const unlockBtn = document.getElementById("btnOwnerUnlock");
+      const codeInput = document.getElementById("ownerCodeInput");
+      const card = document.getElementById("ownerGateCard");
+      const avatarStatus = document.getElementById("avatarStatus");
+      if (ownerUnlocked) {
+        badge.textContent = label || "UNLOCKED · Owner Verified (Limitless Mode)";
+        badge.className = "badge";
+        panel.style.display = "block";
+        lockBtn.style.display = "inline-block";
+        unlockBtn.style.display = "none";
+        codeInput.style.display = "none";
+        card.style.borderColor = "rgba(20, 241, 178, 0.75)";
+        avatarStatus.textContent = "Core Pulse: SOVEREIGN LIMITLESS";
+      } else {
+        badge.textContent = label || "LOCKED · Owner Code Required";
+        badge.className = "badge warn";
+        panel.style.display = "none";
+        lockBtn.style.display = "none";
+        unlockBtn.style.display = "inline-block";
+        codeInput.style.display = "";
+        card.style.borderColor = "rgba(245, 201, 107, 0.42)";
+        avatarStatus.textContent = "Core Pulse: Guarded (Read-Only)";
+      }
+    }
+
+    async function refreshOwnerStatus() {
+      try {
+        const st = await api("/api/owner/status");
+        if (st && st.unlocked) {
+          applyOwnerUi(true, "UNLOCKED · " + (st.ownerGithubLogin || "Owner"));
+        } else if (st && st.configured === false) {
+          applyOwnerUi(false, "LOCKED · Run owner-auth.mjs init");
+        } else {
+          sessionStorage.removeItem("uranium_owner_session");
+          applyOwnerUi(false, "LOCKED · Owner Code Required");
+        }
+      } catch {
+        applyOwnerUi(false, "LOCKED · Offline Preview");
+      }
     }
 
     function escapeHtml(s) {
@@ -279,6 +350,54 @@
       document.getElementById("actionOut").textContent = JSON.stringify(out, null, 2);
     });
 
+    document.getElementById("btnOwnerUnlock").addEventListener("click", async () => {
+      const input = document.getElementById("ownerCodeInput");
+      const code = input.value;
+      input.value = "";
+      const out = await api("/api/owner/unlock", {
+        method: "POST",
+        body: JSON.stringify({ ownerCode: code })
+      });
+      if (out.ok && out.sessionToken) {
+        sessionStorage.setItem("uranium_owner_session", out.sessionToken);
+        applyOwnerUi(true, "UNLOCKED · " + (out.ownerGithubLogin || "Owner"));
+        document.getElementById("ownerOut").textContent = "Owner verified. Limitless Mission Core unlocked until " + out.expiresAt + ".";
+      } else {
+        applyOwnerUi(false);
+        document.getElementById("ownerOut").textContent = "DENIED: " + (out.error || "Invalid owner code");
+      }
+    });
+
+    document.getElementById("btnOwnerLock").addEventListener("click", async () => {
+      await api("/api/owner/lock", { method: "POST" });
+      sessionStorage.removeItem("uranium_owner_session");
+      applyOwnerUi(false);
+      document.getElementById("ownerOut").textContent = "Core locked. Owner code required again to run Limitless jobs.";
+    });
+
+    document.getElementById("btnLaunchLimitless").addEventListener("click", async () => {
+      const goal = document.getElementById("missionGoal").value.trim();
+      const agentsPerWave = Number(document.getElementById("missionAgents").value || 4);
+      document.getElementById("ownerOut").textContent = "Executing owner-authorized Limitless Mission waves…";
+      const out = await api("/api/limitless/run", {
+        method: "POST",
+        body: JSON.stringify({ goal, waves: "unlimited", agentsPerWave })
+      });
+      document.getElementById("ownerOut").textContent = JSON.stringify(out, null, 2);
+      loadSnapshot();
+    });
+
+    document.getElementById("btnOwnerSpawn").addEventListener("click", async () => {
+      const goal = document.getElementById("missionGoal").value.trim();
+      const count = Number(document.getElementById("missionAgents").value || 4);
+      const out = await api("/api/limitless/spawn", {
+        method: "POST",
+        body: JSON.stringify({ goal, count })
+      });
+      document.getElementById("ownerOut").textContent = JSON.stringify(out, null, 2);
+      loadSnapshot();
+    });
+
     // Lightweight zero-CDN procedural 3D neural core avatar (clamped dt, DPR <= 1.5)
     const canvas = document.getElementById("uraniumCore");
     const ctx = canvas.getContext("2d");
@@ -309,11 +428,11 @@
       ctx.clearRect(0, 0, w, h);
 
       // Ambient reactor glow
-      const pulse = 1 + Math.sin(angle * 2.4) * 0.08;
-      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 1.45 * pulse);
-      grad.addColorStop(0, "rgba(220, 255, 246, 0.95)");
-      grad.addColorStop(0.28, "rgba(20, 241, 178, 0.62)");
-      grad.addColorStop(0.65, "rgba(56, 189, 248, 0.14)");
+      const pulse = 1 + Math.sin(angle * (ownerUnlocked ? 3.8 : 2.4)) * (ownerUnlocked ? 0.13 : 0.08);
+      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseR * (ownerUnlocked ? 1.65 : 1.45) * pulse);
+      grad.addColorStop(0, ownerUnlocked ? "rgba(255, 248, 210, 0.98)" : "rgba(220, 255, 246, 0.95)");
+      grad.addColorStop(0.28, ownerUnlocked ? "rgba(245, 201, 107, 0.78)" : "rgba(20, 241, 178, 0.62)");
+      grad.addColorStop(0.65, ownerUnlocked ? "rgba(20, 241, 178, 0.28)" : "rgba(56, 189, 248, 0.14)");
       grad.addColorStop(1, "rgba(5, 10, 18, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -368,6 +487,7 @@
     }
 
     loadSnapshot();
+    refreshOwnerStatus();
     requestAnimationFrame(draw);
   </script>
 </body>

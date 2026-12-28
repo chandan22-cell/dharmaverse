@@ -5,3 +5,6 @@ dist/
 Thumbs.db
 .env
 .env.*
+.uranium-owner.json
+.uranium-owner.lockout.json
+study/missions/*.tmp

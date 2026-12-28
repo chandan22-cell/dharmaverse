@@ -1,0 +1,128 @@
+name: Uranium Limitless Mission (Owner-Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      goal:
+        description: "Mission goal for Uranium to execute across dynamic specialist waves"
+        required: false
+        default: ""
+      mission_id:
+        description: "Optional mission ID (required when resuming a checkpointed mission)"
+        required: false
+        default: ""
+      resume:
+        description: "Resume an existing checkpointed mission"
+        type: boolean
+        required: false
+        default: false
+      waves:
+        description: "Number of waves or 'unlimited'"
+        required: false
+        default: "unlimited"
+      agents_per_wave:
+        description: "Specialist agents to spawn per wave"
+        required: false
+        default: "4"
+      auto_chain_remaining:
+        description: "Internal chain depth counter for resumable unlimited runs (0 stops auto-chaining)"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: uranium-limitless-mission
+  cancel-in-progress: false
+
+jobs:
+  execute-mission:
+    # Hardwired GitHub owner authentication — ONLY chandan22-cell can trigger Limitless Mode.
+    # Never type your private owner code into workflow_dispatch inputs on a public repo!
+    if: github.actor == 'chandan22-cell' && github.triggering_actor == 'chandan22-cell'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Owner Gate Secret is configured (fail-closed)
+        env:
+          URANIUM_OWNER_CODE_HASH: ${{ secrets.URANIUM_OWNER_CODE_HASH }}
+          URANIUM_OWNER_CODE: ${{ secrets.URANIUM_OWNER_CODE }}
+        run: |
+          node -e "
+            import('./scripts/owner-auth.mjs').then(({ getOwnerAuthStatus }) => {
+              const st = getOwnerAuthStatus();
+              if (!st.configured || !st.githubActorMatchesOwner) {
+                console.error('OWNER GATE DENIED:', JSON.stringify(st));
+                process.exit(1);
+              }
+              console.log('Owner Gate verified for', st.ownerGithubLogin, 'via', st.source);
+            });
+          "
+
+      - name: Execute Owner-Authorized Limitless Mission
+        id: mission
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          URANIUM_OWNER_CODE_HASH: ${{ secrets.URANIUM_OWNER_CODE_HASH }}
+          URANIUM_OWNER_CODE: ${{ secrets.URANIUM_OWNER_CODE }}
+          GOAL: ${{ inputs.goal }}
+          MISSION_ID: ${{ inputs.mission_id }}
+          RESUME_FLAG: ${{ inputs.resume }}
+          WAVES: ${{ inputs.waves || 'unlimited' }}
+          AGENTS_PER_WAVE: ${{ inputs.agents_per_wave || '4' }}
+        run: |
+          ARGS=("run" "--waves" "$WAVES" "--agents-per-wave" "$AGENTS_PER_WAVE" "--max-wall-minutes" "28")
+          if [ "$RESUME_FLAG" = "true" ] && [ -n "$MISSION_ID" ]; then
+            ARGS+=("--resume" "--id" "$MISSION_ID")
+          else
+            ARGS+=("--goal" "$GOAL")
+            if [ -n "$MISSION_ID" ]; then ARGS+=("--id" "$MISSION_ID"); fi
+          fi
+          node scripts/limitless-runner.mjs "${ARGS[@]}"
+
+      - name: Validate public-safety, agent schemas & Body invariants
+        run: node --test scripts/owner-auth.test.mjs scripts/agent-forge.test.mjs scripts/agent-factory.test.mjs scripts/uranium-body-builder.test.mjs
+
+      - name: Commit mission progress & spawned specialist fleet
+        run: |
+          if [ -n "$(git status --porcelain agents/ study/ uranium-body/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add agents/ study/ uranium-body/
+            git commit -m "feat(limitless): advance owner mission ${{ steps.mission.outputs.mission_id }} (waves=${{ steps.mission.outputs.waves_completed }}) [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && exit 0
+              sleep $((attempt * 3))
+            done
+            exit 1
+          fi
+
+      - name: Auto-chain next checkpoint wave if mission needs continuation
+        if: steps.mission.outputs.needs_continuation == 'true' && inputs.auto_chain_remaining != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_MISSION_ID: ${{ steps.mission.outputs.mission_id }}
+          WAVES: ${{ inputs.waves || 'unlimited' }}
+          AGENTS_PER_WAVE: ${{ inputs.agents_per_wave || '4' }}
+          CHAIN_LEFT: ${{ inputs.auto_chain_remaining || '3' }}
+        run: |
+          REMAIN=$((CHAIN_LEFT - 1))
+          if [ "$REMAIN" -lt 0 ]; then REMAIN=0; fi
+          gh workflow run uranium-limitless-mission.yml \
+            --ref main \
+            -f resume=true \
+            -f mission_id="$NEXT_MISSION_ID" \
+            -f waves="$WAVES" \
+            -f agents_per_wave="$AGENTS_PER_WAVE" \
+            -f auto_chain_remaining="$REMAIN"

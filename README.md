@@ -96,6 +96,16 @@ node scripts/agent-factory.mjs route --task "Optimize WebGL shadows on 0.5 GB VR
 node scripts/agent-factory.mjs spawn --goal "Connect Yuga Chronicles automated checks" --count 4 --dry-run
 ```
 
+### Owner-Only Limitless Mode (Hardwired Authorization Gate)
+Because this repository is public, **no secret code or PIN is ever hardcoded in git**. Limitless execution (`scripts/limitless-runner.mjs`, `/api/limitless/*`, `uranium-limitless-mission.yml`) fails closed unless verified as the owner:
+
+- **Local PC / Command Deck UI / CLI:** Initialize your private salted `scrypt` owner hash (stored only in gitignored `.uranium-owner.json`, with exponential lockout after 5 wrong attempts):
+```bash
+node scripts/owner-auth.mjs init
+node uranium-body/src/cli.mjs limitless "Your mission goal"
+```
+- **GitHub Cloud (`uranium-limitless-mission.yml`):** Never enter your secret code in public `workflow_dispatch` inputs. Instead, generate a salted hash locally (`node scripts/owner-auth.mjs hash`) and save it as GitHub Secret `URANIUM_OWNER_CODE_HASH`. The workflow enforces `github.actor == 'chandan22-cell'` AND checks that secret before running resumable multi-wave missions.
+
 ## Roadmap
 
 - Chunked terrain streaming and expanded landmarks (*Ayodhya*, *Panchavati*, *Kishkindha*, *Hastinapura*, *Indraprastha*)
