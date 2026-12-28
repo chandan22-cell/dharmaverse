@@ -719,8 +719,9 @@
     "parentTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
     "depth": 3,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-28T02:07:27.169Z"
+    "status": "done",
+    "createdAt": "2026-12-28T02:07:27.169Z",
+    "completedAt": "2026-12-28T20:49:15.575Z"
   },
   {
     "id": "cur-8574c071",
@@ -772,8 +773,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
     "depth": 8,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T07:26:54.037Z"
+    "status": "done",
+    "createdAt": "2026-12-28T07:26:54.037Z",
+    "completedAt": "2026-12-28T20:48:42.455Z"
   },
   {
     "id": "cur-a0ef3186",
@@ -823,8 +825,9 @@
     "parentTopic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
     "depth": 5,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T09:45:40.321Z"
+    "status": "done",
+    "createdAt": "2026-12-28T09:45:40.321Z",
+    "completedAt": "2026-12-28T20:48:51.685Z"
   },
   {
     "id": "cur-7c2bd2b2",
@@ -887,8 +890,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
     "depth": 11,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T15:30:41.493Z"
+    "status": "done",
+    "createdAt": "2026-12-28T15:30:41.493Z",
+    "completedAt": "2026-12-28T20:49:03.296Z"
   },
   {
     "id": "cur-cecfa508",
@@ -922,5 +926,65 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-28T15:39:18.932Z"
+  },
+  {
+    "id": "cur-fc609e73",
+    "track": "theory_and_psychology",
+    "topic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
+    "parentTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
+    "depth": 6,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:48:51.685Z"
+  },
+  {
+    "id": "cur-77e0a9e3",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) audio-spatial cues for differing divine bowstring vibrations (e.g., Gandiva vs regular iron bows)",
+    "parentTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
+    "depth": 6,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:48:51.685Z"
+  },
+  {
+    "id": "cur-e9538fef",
+    "track": "threejs_low_vram",
+    "topic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
+    "parentTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
+    "depth": 12,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:49:03.296Z"
+  },
+  {
+    "id": "cur-0864ee5b",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
+    "parentTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
+    "depth": 12,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:49:03.296Z"
+  },
+  {
+    "id": "cur-2dd89374",
+    "track": "game_design",
+    "topic": "Multi-band side-chain compression techniques for low-VRAM Web Audio DSP optimization",
+    "parentTopic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
+    "depth": 4,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:49:15.575Z"
+  },
+  {
+    "id": "cur-401b7418",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping ritual conch shell blast frequencies to dynamic low-pass audio filters during mass troop deployments",
+    "parentTopic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
+    "depth": 4,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-28T20:49:15.575Z"
   }
 ]

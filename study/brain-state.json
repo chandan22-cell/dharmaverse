@@ -1,5 +1,5 @@
 {
-  "totalCycles": 65,
+  "totalCycles": 69,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-28T15:39:51.244Z",
+  "lastRun": "2026-12-28T20:49:15.575Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
-      "updated": "2026-12-28 02:07 UTC"
+      "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
+      "updated": "2026-12-28 20:49 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Bypassing Three.js frustum culling entirely via custom compute shaders for massive Dvapara Yuga unit counts",
-      "updated": "2026-12-28 15:39 UTC"
+      "topic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
+      "updated": "2026-12-28 20:49 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing spatial audio distance attenuation models for high-velocity celestial projectile flybys",
-      "updated": "2026-12-28 15:39 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating Doppler frequency shifts with concentric Chakra Vyuha tier rotation rates for enhanced tactical sound cues",
+      "updated": "2026-12-28 20:48 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
-      "updated": "2026-12-28 09:45 UTC"
+      "topic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
+      "updated": "2026-12-28 20:48 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 45,
-    "curiosityTotal": 87,
-    "ticketsPending": 37,
-    "ticketsTotal": 46
+    "curiosityPending": 47,
+    "curiosityTotal": 93,
+    "ticketsPending": 40,
+    "ticketsTotal": 49
   }
 }

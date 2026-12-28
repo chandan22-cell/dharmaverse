@@ -300,3 +300,17 @@ Apply a static typed-array coordinate rotation ring-buffer for 2D projectile arc
 
 1. **Core Insight**
 High-velocity celestial projectile flybys in the Mahabharata (such as Brahmashirsha or Pashupatastra kinetic discharges) require a non-linear distance attenuation model that couples Doppler frequency shifting
+
+## 2026-12-28 20:48 UTC — Dvapara Yuga (Mahabharata) ONLY: Integrating Doppler frequency shifts with concentric Chakra Vyuha tier rotation rates for enhanced tactical sound cues (curiosity d8 p90)
+
+1. **Core Insight**
+To elevate tactical legibility in the Dvapara Yuga's multi-tiered Chakra Vyuha formation, we map true Doppler frequency shifting directly to the rotational angular velocity of each concentric martial ring. As outer tiers rotate at higher tangential speeds relative to the player's listening anchor, their acoustic emitters dynamically bend pitch via Web Audio playback rate modulation, creating an instinctive sonic compass of the array's shifting geometry. This bypasses the narrow 0.161 stereo width flaw by driving multi-channel panning alongside frequency-domain separation, preserving low-VRAM budgets without adding geometry or draw calls.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, calculate the relative radial velocity vector $\vec{v}_{rel}$ between the player camera and each ring tier's rotation center. Apply the classic Doppler equation scaling factor $f' = f \left(\frac{c}{c \pm v_{rel}}\right)$ directly to the Web Audio node's `playbackRate` or a biquad filter cutoff. Concurrently, widen the stereo position of each concentric tier based on its depth index to lift the 97.9% low-mid spectral dominance and inject much-needed upper presence air registers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to compute real-time Doppler frequency shifts and dynamic stereo panning for concentric Chakra Vyuha ring audio sources, ensuring all variables are actively consumed to prevent TypeScript compilation errors.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a canvas audio-cue visualizer in Yuga Chronicles that flashes directional shockwave rings matching the exact Doppler frequency pitch-bend telemetry of incoming Dvapara Yuga chariot charges

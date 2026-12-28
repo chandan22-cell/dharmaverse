@@ -573,5 +573,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T15:30:41.493Z"
+  },
+  {
+    "id": "tkt-60248f58",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Fix finalTarget unused variable and implement stereo-widened audio chunking for projectile barrages",
+    "description": "Clean up the unused 'finalTarget' declaration in src/game/audio.ts. Add a batch-routing helper that widens stereo separation past the current 0.161 narrow field and applies a high-shelf boost to clear out the 97.9 percent low-mid spectral dominance during Dvapara Yuga projectile volleys.",
+    "acceptanceCheck": "Verify src/game/audio.ts compiles cleanly with npx tsc --noEmit and npm run build succeeds without TS6133 errors.",
+    "sourceTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T20:48:51.685Z"
+  },
+  {
+    "id": "tkt-0433052c",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Optimize instanced projectile trail buffer updates using ring-buffer sliding offsets",
+    "description": "Implement a static Float32Array attribute buffer with a sliding writeHead index in divineShaders.ts to prevent per-frame full-buffer allocations for projectile trails on integrated AMD GPUs.",
+    "acceptanceCheck": "Verify trail animations render correctly without CPU-side buffer reallocation warnings, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T20:49:03.296Z"
+  },
+  {
+    "id": "tkt-3768a0b9",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic EQ side-chain ducking node for combat clarity against ambient swells",
+    "description": "In src/game/audio.ts, create a lightweight side-chain routing method that dynamically ducks low-mid frequencies on the ambient track when combat audio nodes fire, ensuring zero unused variable declarations and passing npx tsc --noEmit and npm run build.",
+    "acceptanceCheck": "Verify that ambient audio ducks cleanly during combat events without compilation errors from unused variables, and run npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T20:49:15.575Z"
   }
 ]

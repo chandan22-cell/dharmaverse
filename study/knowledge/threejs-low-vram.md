@@ -417,3 +417,17 @@ Standard Three.js CPU frustum culling iterates JavaScript object hierarchies, ca
 
 2. **Concrete Implementation Pattern**
 Instead of evaluating `camera.frustum.intersectsObject(mesh)` on the main thread, encode unit world
+
+## 2026-12-28 20:49 UTC — Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints (curiosity d11 p90)
+
+1. **Core Insight**
+Minimizing attribute buffer updates for instanced projectile trails on integrated AMD hardware (0.5GB VRAM) requires moving away from per-frame CPU-side matrix re-allocations to a zero-allocation circular ring-buffer mapped directly on GPU instance attributes. By treating projectile history as a static mesh slice updated via `gl.BufferSubData` only at the write-head index, we bypass full-buffer uploads and eliminate garbage collector spikes on memory-constrained devices. This principle draws from cinematic match-cutting and long-take tracking shots: rather than rendering a disjointed sequence of independent objects, we maintain continuous spatial persistence using minimal state transitions.
+
+2. **Concrete Implementation Pattern**
+Structure projectile trail instances as a flat `Float32Array` ring buffer allocated once at initialization. Instead of iterating over all active particles every frame, maintain a uniform integer pointer (`writeHead`) on the GPU material or a rolling attribute offset that shifts the start index of active geometry instances. When firing Dvapara Yuga celestial projectiles (such as Arjuna's arrow volleys), update only the active slice using `instanceMatrix.range.update()` or direct WebGL buffer sub-allocation, ensuring CPU-to-GPU bandwidth remains near zero and integrated AMD memory buses avoid saturation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor projectile trail update loops in `src/game/divineShaders.ts` or `src/game/engine.ts` to utilize a static pre-allocated instanced attribute buffer with a sliding offset pointer rather than mutating entire matrix arrays each frame.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a pooled particle history array on the HTML5 Canvas context for projectile motion trails, reusing pre-created coordinate objects to avoid garbage collection stutter during rapid multi-projectile combat sequences.

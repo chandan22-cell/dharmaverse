@@ -133,3 +133,17 @@ Implement a lightweight spatial culling loop in `src/engine.ts` that throttles n
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update touch-action event handling in the 2D input layer to bind virtual thumbstick coordinates with a strict circular deadzone, eliminating edge-of-screen swipe-out cancellations during multi-touch combat sequences on Android browsers.
+
+## 2026-12-28 20:48 UTC — Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages (curiosity d5 p90)
+
+1. **Core Insight**
+During high-density Dvapara Yuga projectile barrages—such as multi-tiered celestial arrow volleys—cognitive overload shatters player reaction times unless auditory chunking groups individual projectiles into rhythmic, macro-perceptual bursts. By mapping high-frequency transient hits into composite polyrhythmic clusters using Web Audio synthesis, the brain parses an overwhelming visual storm as a singular patterned threat rather than tracking dozens of chaotic data points. Building directly upon our prior work with Doppler frequency shifts and Chakra Vyuha rotation rates, this auditory grouping reduces working memory strain on low-RAM hardware without needing expensive particle physics or high-fidelity geometry.
+
+2. **Concrete Implementation Pattern**
+Instead of triggering an isolated sound effect for every incoming projectile during a Dvapara Yuga chariot clash, the audio engine aggregates projectiles into a spatialized sub-group (e.g., groups of four), firing a single composite sound event with a modulated harmonic filter sweep. In `src/game/audio.ts`, we expand our stereo panning and routing logic to dynamically widen the soundstage (addressing the current narrow 0.161 stereo width flaw) and introduce high-shelf air register boosts on impact nodes to pull players out of the muddy 97.9% low-mid spectral dominance zone.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Fix the unused variable compiler warning in `src/game/audio.ts` (where `finalTarget` caused a previous build failure) and add a lightweight grouping function that batches rapid-fire Dvapara Yuga projectile audio events into single synthesized polyrhythmic bursts with expanded stereo width.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight auditory manager in the 2D canvas architecture that throttles projectile sound triggers into rhythmic audio bursts during heavy on-screen enemy archer attacks, preventing audio buffer saturation and keeping player focus razor-sharp.

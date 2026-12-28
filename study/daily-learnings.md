@@ -179,3 +179,24 @@ Fix the TypeScript compilation error in `src/game/audio.ts` by utilizing or remo
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Inject dynamic stereo pan offsets based on a 2D sprite's horizontal screen position relative to the camera viewport center, widening side-scrolling combat impacts across the stereo field.
+
+## 2026-12-28 20:49 UTC — Dynamic EQ side-chaining for combat clarity against ambient orchestral swells (curiosity d3 p85)
+
+1. **Core Insight**
+When combat intensity peaks against dense orchestral swells, human hearing suffers from masking in the 200Hz–2kHz range, burying critical player feedback under wall-of-sound orchestration. By implementing dynamic EQ side-chaining via the Web Audio API—using real-time attack/release envelope followers driven by combat event triggers to dynamically notch the ambient bus—we preserve sonic clarity without permanently attenuating overall volume. This technique mirrors modern film mixing where dialogue and explosive transients automatically carve space out of sweeping scores, keeping low-VRAM Web Audio processing efficient and clean.
+
+2. **Concrete Implementation Pattern**
+To fix the current telemetry flaw showing 0% presence/air registers and a narrow stereo field (0.161 width), we route combat sound effects (like divine weapon impacts and parries) through an analyser node that modulates a BiquadFilterNode acting as a dynamic notch on the orchestral master bus. Simultaneously, we widen the master spatializer using decorrelated delay taps to expand the soundstage. 
+- *Audio Pacing*: Combat transients instantly trigger a -6dB dynamic dip at 400Hz–1.2kHz on the ambient track with a 10ms attack and 150ms release, restoring dialogue and combat feedback punch.
+- *Pseudo-Code*:
+```ts
+const sidechainCompressor = audioCtx.createDynamicsCompressor();
+// Use combat bus to duck ambient bus
+combatBus.connect(sidechainCompressor);
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a lightweight dynamic side-chain ducking node that attenuates background ambient frequencies when high-priority divine weapon impact sounds fire, resolving the current low-mid spectral crowding.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement an audio priority ducking scheduler in the 2D combat loop that lowers background chanting volume by 40% for 200ms whenever heavy divine projectile impacts occur, keeping combat state fully readable over looping score tracks.
