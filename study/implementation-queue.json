@@ -437,5 +437,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T22:40:58.372Z"
+  },
+  {
+    "id": "tkt-4f4f17f3",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Implement staggered frame-gated buffer updates for low-VRAM AMD driver optimization",
+    "description": "Add a frame counter gate inside divineShaders.ts dynamic buffer update loops to throttle glBufferSubData / updateRange calls to every second frame, preventing integrated AMD Radeon CPU stalls.",
+    "acceptanceCheck": "Verify smooth frame pacing without buffer stalls, and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T02:06:59.423Z"
+  },
+  {
+    "id": "tkt-8e32ca74",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add low-VRAM horizon atmospheric gradient shader for Adbhuta Rasa scale",
+    "description": "Inject a lightweight vertical fog/color ramp in divineShaders.ts to break up uniform ambient lighting across distant environment geometry without adding extra draw calls or geometry buffers.",
+    "acceptanceCheck": "Verify horizon gradient renders correctly across viewport resize, passes npx tsc --noEmit, and completes npm run build without VRAM regression.",
+    "sourceTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T02:07:08.481Z"
+  },
+  {
+    "id": "tkt-0ca2d4c8",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add GPU-driven multi-tier rotational particle shader for Chakra Vyuha simulation",
+    "description": "Implement a lightweight vertex shader modification in divineShaders.ts that calculates counter-rotating particle offsets based on uniform time and radial distance, avoiding CPU array recalculations.",
+    "acceptanceCheck": "Verify that particle rotation runs at 60fps on integrated AMD graphics and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T02:07:18.533Z"
+  },
+  {
+    "id": "tkt-a0dc40d7",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Fix unused finalTarget variable and implement functional stereo panning routing",
+    "description": "Clean up src/game/audio.ts by removing or correctly piping the unread finalTarget variable in the sound routing function so that stereo panner nodes correctly attach to the master gain node without triggering TypeScript TS6133 errors.",
+    "acceptanceCheck": "Verify src/game/audio.ts compiles cleanly with npx tsc --noEmit && npm run build and stereo panner nodes correctly route audio signals.",
+    "sourceTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T02:07:27.169Z"
   }
 ]

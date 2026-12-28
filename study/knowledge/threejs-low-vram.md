@@ -324,3 +324,17 @@ Implement a sub-range matrix streaming helper in `src/game/engine.ts` or `src/ga
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Optimize unit sprite batch rendering loops in the 2D canvas engine by pre-allocating typed array coordinate buffers for formation troop sprites, culling off-screen rows prior to the inner render loop to protect mobile browser frame rates.
+
+## 2026-12-28 02:06 UTC — Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers (curiosity d8 p90)
+
+1. **Core Insight**
+On integrated AMD Radeon drivers (0.5 GB VRAM), frequent uncoordinated calls to `glBufferSubData` across fragmented buffer regions trigger implicit driver synchronization barriers and CPU stalls. Building on prior sub-range streaming lessons, optimizing streaming frequency requires shifting from per-frame reactive updates to frame-budgeted, time-sliced buffer chunks using WebGL's `MAP_UNSYNCHRONIZED_BIT` semantics via Three.js dynamic attributes. By decoupling CPU-side attribute packing frequency from the rendering loop and locking updates to cadence intervals (e.g., every 2 frames), we eliminate the driver pipeline flush that flattens frame-rate consistency.
+
+2. **Concrete Implementation Pattern**
+To prevent CPU stalling while updating dynamic entity attributes on low-end integrated graphics, implement a double-buffered staging array combined with a modular update cadence flag. Instead of mutating vertex buffers on every `requestAnimationFrame`, accumulate telemetry changes in a persistent typed array and flush via `updateRange` only when the delta threshold or frame modulo condition is met. This mimics the disciplined staging cadence of classic cinematic dolly moves—pausing micro-adjustments during high-action cuts to preserve hardware throughput and maintain a locked 60 FPS floor.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Modify `src/game/divineShaders.ts` (or model loader pipeline) to introduce a staggered update frame-gate for dynamic attribute buffers, ensuring `needsUpdate = true` and `updateRange` writes occur on alternating frames to bypass AMD driver stall conditions.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Optimize the 2D particle system canvas context state changes by batching rendering calls and decoupling physics position updates from the draw loop cadence on lower-tier mobile browser runtimes.

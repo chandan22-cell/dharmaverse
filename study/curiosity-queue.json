@@ -296,8 +296,9 @@
     "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
     "depth": 6,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:45:59.308Z"
+    "status": "done",
+    "createdAt": "2026-12-27T08:45:59.308Z",
+    "completedAt": "2026-12-28T02:07:18.533Z"
   },
   {
     "id": "cur-d688ec47",
@@ -443,8 +444,9 @@
     "parentTopic": "cloud-brain-ears",
     "depth": 2,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-27T13:57:21.965Z"
+    "status": "done",
+    "createdAt": "2026-12-27T13:57:21.965Z",
+    "completedAt": "2026-12-28T02:07:27.169Z"
   },
   {
     "id": "cur-907d68ce",
@@ -453,8 +455,9 @@
     "parentTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
     "depth": 8,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:23.902Z"
+    "status": "done",
+    "createdAt": "2026-12-27T16:57:23.902Z",
+    "completedAt": "2026-12-28T02:06:59.423Z"
   },
   {
     "id": "cur-11f41e0f",
@@ -628,8 +631,9 @@
     "parentTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
     "depth": 6,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-27T22:40:58.372Z"
+    "status": "done",
+    "createdAt": "2026-12-27T22:40:58.372Z",
+    "completedAt": "2026-12-28T02:07:08.481Z"
   },
   {
     "id": "cur-45544c23",
@@ -640,5 +644,85 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T22:40:58.372Z"
+  },
+  {
+    "id": "cur-082c8726",
+    "track": "threejs_low_vram",
+    "topic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
+    "parentTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
+    "depth": 9,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:06:59.423Z"
+  },
+  {
+    "id": "cur-5c204556",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
+    "parentTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
+    "depth": 9,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:06:59.423Z"
+  },
+  {
+    "id": "cur-a1c09d39",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL draw-call batching for monumental Dvapara Yuga architectural elements under 0.5GB VRAM constraints",
+    "parentTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
+    "depth": 7,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:08.481Z"
+  },
+  {
+    "id": "cur-d69de94a",
+    "track": "theory_and_psychology",
+    "topic": "Modulating audio stereo width and phase-offset delays to correct narrow soundscapes during high-wonder atmospheric shifts",
+    "parentTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
+    "depth": 7,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:08.481Z"
+  },
+  {
+    "id": "cur-ddbe1c3c",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
+    "depth": 7,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:18.533Z"
+  },
+  {
+    "id": "cur-92def09f",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing instanced buffer attributes for multi-tier rotational formations under 0.5 GB VRAM constraints",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
+    "depth": 7,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:18.533Z"
+  },
+  {
+    "id": "cur-cf00b8f7",
+    "track": "game_design",
+    "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
+    "parentTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
+    "depth": 3,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:27.169Z"
+  },
+  {
+    "id": "cur-8574c071",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating conch shell frequencies (Panchajanya) into low-end sub-bass rumble design",
+    "parentTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
+    "depth": 3,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-28T02:07:27.169Z"
   }
 ]

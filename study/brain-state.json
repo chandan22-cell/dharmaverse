@@ -1,5 +1,5 @@
 {
-  "totalCycles": 51,
+  "totalCycles": 55,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-27T22:40:58.372Z",
+  "lastRun": "2026-12-28T02:07:27.169Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Battlefield 1 (Large-scale army atmosphere and dynamic audio escalation)",
-      "updated": "2026-12-26 03:51 UTC"
+      "topic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
+      "updated": "2026-12-28 02:07 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
-      "updated": "2026-12-27 22:40 UTC"
+      "topic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
+      "updated": "2026-12-28 02:06 UTC"
     },
     "canvas2d_combat": {
       "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
       "updated": "2026-12-27 22:12 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical modeling of Abhimanyu's entrapment state and acoustic spatial attenuation inside the collapsing Chakra Vyuha core",
-      "updated": "2026-12-27 22:11 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
+      "updated": "2026-12-28 02:07 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
-      "updated": "2026-12-27 22:40 UTC"
+      "topic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
+      "updated": "2026-12-28 02:07 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 33,
-    "curiosityTotal": 61,
-    "ticketsPending": 29,
-    "ticketsTotal": 35
+    "curiosityPending": 37,
+    "curiosityTotal": 69,
+    "ticketsPending": 33,
+    "ticketsTotal": 39
   }
 }

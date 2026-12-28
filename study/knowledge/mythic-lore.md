@@ -222,3 +222,17 @@ To simulate Abhimanyu's entrapment state inside the collapsing Chakra Vyuha core
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 - **Canvas 2D Entrapment Grid**: Implement a ring-sector distance check in the canvas render loop that scales background war drum volume and applies a high-frequency canvas composite filter (multiplicative vignette contraction) whenever the player avatar is bounded by three or more concentric enemy entity radii.
+
+## 2026-12-28 02:07 UTC — Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics (curiosity d6 p85)
+
+1. **Core Insight**
+Translating the multi-tiered, counter-rotating velocity vectors of the Dvapara Yuga's Chakra Vyuha into lightweight particle emitter dynamics requires mapping rotational angular velocity directly to particle centripetal force and radial drag. By driving Three.js instanced particle attributes via low-overhead trigonometric vertex shaders instead of CPU-bound matrix updates, we respect our 0.5 GB VRAM AMD target while preserving the oppressive claustrophobia of concentric military rings closing inward.
+
+2. **Concrete Implementation Pattern**
+Structure particle rings as three distinct concentric cylindrical shells inside `src/game/divineShaders.ts`, each bound to a varying angular speed scalar ($\omega_1, -\omega_2, \omega_3$). To address the sensory feedback of narrow stereo fields and flat lighting, tie the particle emitter's lateral spread directly to Web Audio panning offsets and high-frequency shimmer filters, ensuring visual rotation velocity translates cleanly into spatialized acoustic rotation cues.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight GPU-driven particle rotation function in `src/game/divineShaders.ts` that applies differential angular velocities to simulate the multi-tiered Chakra Vyuha formation without triggering CPU stall loops on integrated AMD drivers.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas battlefield layer to render concentric rotating arc primitives with staggered alpha and scale pulses, mirroring the multi-tier rotational pressure of the formation.

@@ -105,3 +105,17 @@ Update `src/game/audio.ts` to implement a dedicated `playShantaAdbhutaSoundscape
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement an atmospheric canvas clearing pass in the 2D renderer that reduces active sprite draw calls by 70% during *Shanta Rasa* narrative interludes, substituting dense environmental clutter with slow-panning, high-contrast silhouette layers and wide-panned ambient oscillator frequencies to induce a psychological sense of vast, open calm.
+
+## 2026-12-28 02:07 UTC — Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets (curiosity d6 p90)
+
+1. **Core Insight**
+Adbhuta Rasa (Wonder) in mythic scale fails on 0.5GB VRAM AMD integrated hardware when rendered via brute-force geometry or high-frequency full-screen post-processing overlays. By treating scale as a *framing and contrast problem* rather than a vertex-density problem—using low-frequency silhouette occlusion, minimalist fog-distance gradient stepping, and wide stereo acoustic expansion—we induce visceral awe while maintaining sub-15ms frame times. Moving past prior lessons on low-clutter breathing room, we now couple visual scale directly to the hardware's fill-rate limits by utilizing single-pass vertex-shader skybox/horizon warping instead of heavy multi-layered particle systems.
+
+2. **Concrete Implementation Pattern**
+To evoke cosmic grandeur without triggering VRAM thrashing or draw-call overhead, implement a lightweight procedural horizon-glow and fog gradient in `src/game/divineShaders.ts` that shifts the color temperature dynamically based on vertical camera pitch. Pair this visual openness with an immediate audio-spatial widening technique in `src/game/audio.ts`: un-sum the stereo field by injecting a phase-offset delay line across high-frequency procedural resonance tails, expanding stereo width from the current narrow 0.095 baseline out to 0.65. This simultaneous transition from flattened, uniform ambient lighting to vast chromatic depth mimics monumental epic architecture.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/divineShaders.ts` to implement a lightweight, low-VRAM horizon-gradient vertex shader that replaces uniform ambient flat-shading with a vertical atmospheric density ramp, providing massive scale contrast for Adbhuta Rasa vistas without adding geometry.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a dynamic layer-parallax scaling function on the 2D HTML5 Canvas renderer that separates distant divine monolithic backdrops from mid-ground action by shifting alpha gradients based on vertical scrolling velocity, reinforcing visual depth without consuming extra texture memory.

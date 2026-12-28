@@ -165,3 +165,17 @@ class BattlefieldDensityManager {
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Ticket YC-TR-01**: Build a Canvas-based multi-layered parallax dust and arrow-volley particle system for the Kishkindha or Lanka battlefield segments, keeping draw loops lightweight to prevent GC pauses on low-spec systems.
+
+## 2026-12-28 02:07 UTC — Why automated edit to src/game/audio.ts for "Add Stereo Panning to route() and sound nodes" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read. (curiosity d2 p85)
+
+1. **Core Insight**
+Translating spatial dimensionality from narrow mono-summed audio into a wide, cinematic soundscape requires treating Web Audio nodes like a film sound stage, using localized stereo panning (`StereoPannerNode` or `PannerNode`) to separate environmental cues from gameplay HUD alerts. In epic narrative design—drawing from the thunderous massed arrays of the Mahabharata's Kaurava host—spatial audio width creates psychological immersion without straining low-end integrated hardware. By fixing unused variable declarations (such as dead target nodes) during panning routing, we ensure zero-allocation Web Audio graphs that maintain pristine crest factors and dynamic headroom.
+
+2. **Concrete Implementation Pattern**
+To widen the stereo field from its current restricted state (0.095 width) up to a cinematic 0.6–0.8, construct a helper in `src/game/audio.ts` that instantiates a `StereoPannerNode` (or falls back to a dual-channel merger for older runtimes) connected directly between sound source generators and the destination master compressor. Ambient wind and divine conch echoes are hard-panned (-0.6 to +0.6), while core UI feedback and primary player strikes remain strictly center-locked (0.0). This instantly restores high crest-factor transients and separates the low-mid muddy frequencies from spatial atmosphere.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Fix the TypeScript compilation error in `src/game/audio.ts` by utilizing or removing the unused `finalTarget` constant at line 104, ensuring proper return of the panned audio node chain for spatialized sound effects.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Inject dynamic stereo pan offsets based on a 2D sprite's horizontal screen position relative to the camera viewport center, widening side-scrolling combat impacts across the stereo field.
