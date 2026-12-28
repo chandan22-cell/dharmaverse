@@ -93,18 +93,18 @@
       "name": "Yuga Chronicles 2D",
       "repo": "chandan22-cell/yuga-chronicles",
       "liveDemo": "https://chandan22-cell.github.io/yuga-chronicles/",
-      "autoPrEnabled": false,
-      "note": "Covered in Brain study notes; ready to connect via dedicated PR workflow."
+      "autoPrEnabled": true,
+      "note": "Wired with Uranium's Brain CI, asset/lore/PWA audit, and Playwright visual smoke QA (.github/workflows/uraniums-brain-qa.yml)."
     }
   ],
   "telemetry": {
-    "brainCycles": 61,
+    "brainCycles": 63,
     "baseAgents": 80,
     "dynamicAgents": 0,
     "totalAddressable": 1600,
     "eyesReady": false,
-    "earsScore": 8.1,
+    "earsScore": 7.6,
     "pendingBodyUpgrades": 4,
-    "syncedAt": "2026-12-28T15:27:14.013Z"
+    "syncedAt": "2026-12-28T15:35:05.249Z"
   }
 }

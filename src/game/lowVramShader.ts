@@ -273,6 +273,50 @@ export function setupProjectileInstancedAttributes(
   );
 }
 
+/**
+ * Pre-allocated static particle vertex attribute buffer pool for low-VRAM fill-rate optimization.
+ * Respects 0.5 GB AMD Radeon iGPU memory constraints by avoiding per-frame GC allocations.
+ */
+export function createPooledStaticParticleBuffer(maxParticles: number): {
+  geometry: THREE.BufferGeometry;
+  positions: Float32Array;
+  velocities: Float32Array;
+  update: (timeDelta: number) => void;
+} {
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(maxParticles * 3);
+  const velocities = new Float32Array(maxParticles * 3);
+
+  for (let i = 0; i < maxParticles * 3; i += 3) {
+    positions[i] = (Math.random() - 0.5) * 10.0;
+    positions[i + 1] = Math.random() * 5.0;
+    positions[i + 2] = (Math.random() - 0.5) * 10.0;
+
+    velocities[i] = (Math.random() - 0.5) * 0.2;
+    velocities[i + 1] = -Math.random() * 0.5 - 0.1;
+    velocities[i + 2] = (Math.random() - 0.5) * 0.2;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const update = (timeDelta: number) => {
+    const posAttr = geometry.attributes.position as THREE.BufferAttribute;
+    const arr = posAttr.array as Float32Array;
+    for (let i = 0; i < maxParticles * 3; i += 3) {
+      arr[i] += velocities[i] * timeDelta;
+      arr[i + 1] += velocities[i + 1] * timeDelta;
+      arr[i + 2] += velocities[i + 2] * timeDelta;
+
+      if (arr[i + 1] < 0.0) {
+        arr[i + 1] = 5.0;
+      }
+    }
+    posAttr.needsUpdate = true;
+  };
+
+  return { geometry, positions, velocities, update };
+}
+
 export function applyBakedAoToGroup(
   group: THREE.Group,
   preset: AoFogPreset,

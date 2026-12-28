@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cloud-brain-ears
+  group: uranium-brain-sensory-writer
   cancel-in-progress: false
 
 jobs:

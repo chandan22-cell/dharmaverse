@@ -8,9 +8,10 @@
     "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
     "sourceTopic": "cloud-brain-ears",
     "source": "ears",
-    "status": "pending",
+    "status": "merged",
     "attempts": 0,
-    "createdAt": "2026-12-27T22:40:29.451Z"
+    "createdAt": "2026-12-27T22:40:29.451Z",
+    "branch": "brain/auto-tkt-095d4cc7"
   },
   {
     "id": "tkt-084eb116",
@@ -48,9 +49,10 @@
     "description": "Replace generic block obstacles with stepped sandstone plinths and corbeled bracket assets from public/models/ (Auto-queued by Cloud Brain Eyes from sha 5d49646, overall 4.1/10).",
     "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
     "sourceTopic": "Cloud Brain Eyes critique (5d49646)",
-    "status": "pending",
+    "status": "merged",
     "attempts": 0,
-    "createdAt": "2026-12-27T11:10:34.794Z"
+    "createdAt": "2026-12-27T11:10:34.794Z",
+    "branch": "brain/auto-tkt-vis-qytd60"
   },
   {
     "id": "tkt-vis-qvy5s1",
@@ -158,9 +160,10 @@
     "description": "Replace dynamic particle instantiation with a pre-allocated Float32Array vertex attribute buffer inside lowVramShader.ts to eliminate GC pauses and respect the 0.5 GB AMD Radeon VRAM constraint.",
     "acceptanceCheck": "Particle system renders without memory allocations per frame; npx tsc --noEmit && npm run build passes successfully.",
     "sourceTopic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-    "status": "pending",
+    "status": "merged",
     "attempts": 0,
-    "createdAt": "2026-12-26T16:19:35.621Z"
+    "createdAt": "2026-12-26T16:19:35.621Z",
+    "branch": "brain/auto-tkt-4776625d"
   },
   {
     "id": "tkt-f00e8ef2",
