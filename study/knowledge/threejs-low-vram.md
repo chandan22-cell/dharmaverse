@@ -409,3 +409,11 @@ Refine multi-touch input tracking maps in the 2D canvas architecture to enforce 
     "targetFile": "src/game/lowVramShader.ts",
     "title": "Add procedural triplanar stone detailing to lowVramShader",
     "description": "Expand lowVramShader to generate procedural stone brick and edge-wear patterns via triplanar projection, eliminating flat untextured primitive
+
+## 2026-12-28 15:39 UTC — Bypassing Three.js frustum culling entirely via custom compute shaders for massive Dvapara Yuga unit counts (curiosity d9 p90)
+
+1. **Core Insight**
+Standard Three.js CPU frustum culling iterates JavaScript object hierarchies, causing massive garbage collection pressure and CPU-side bottlenecks when rendering hundreds of thousands of Dvapara Yuga infantry units on integrated AMD graphics. By bypassing CPU culling entirely and feeding raw transform matrices into a WebGLTransformFeedback or custom vertex compute pass using floating-point data textures, we shift all spatial rejection and matrix packing to the GPU pipeline. This maintains a locked 60 FPS under our 0.5 GB VRAM budget by eliminating per-frame matrix loops on the CPU.
+
+2. **Concrete Implementation Pattern**
+Instead of evaluating `camera.frustum.intersectsObject(mesh)` on the main thread, encode unit world

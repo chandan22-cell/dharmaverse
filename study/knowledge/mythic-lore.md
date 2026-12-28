@@ -295,3 +295,8 @@ Instantiate a shared static ring buffer inside `src/game/divineShaders.ts` or `s
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Apply a static typed-array coordinate rotation ring-buffer for 2D projectile arc casting in HTML5 Canvas to keep frame times locked at 60 FPS on low-power hardware.
+
+## 2026-12-28 15:39 UTC — Dvapara Yuga (Mahabharata) ONLY: Optimizing spatial audio distance attenuation models for high-velocity celestial projectile flybys (curiosity d11 p95)
+
+1. **Core Insight**
+High-velocity celestial projectile flybys in the Mahabharata (such as Brahmashirsha or Pashupatastra kinetic discharges) require a non-linear distance attenuation model that couples Doppler frequency shifting
