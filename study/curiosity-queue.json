@@ -934,8 +934,9 @@
     "parentTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
     "depth": 6,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-28T20:48:51.685Z"
+    "status": "done",
+    "createdAt": "2026-12-28T20:48:51.685Z",
+    "completedAt": "2026-12-28T23:00:33.171Z"
   },
   {
     "id": "cur-77e0a9e3",
@@ -954,8 +955,9 @@
     "parentTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
     "depth": 12,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-28T20:49:03.296Z"
+    "status": "done",
+    "createdAt": "2026-12-28T20:49:03.296Z",
+    "completedAt": "2026-12-28T23:00:41.764Z"
   },
   {
     "id": "cur-0864ee5b",
@@ -1019,5 +1021,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-28T23:00:16.480Z"
+  },
+  {
+    "id": "cur-f1dfce35",
+    "track": "theory_and_psychology",
+    "topic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
+    "parentTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
+    "depth": 7,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-28T23:00:33.171Z"
+  },
+  {
+    "id": "cur-ef8be40c",
+    "track": "game_design",
+    "topic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
+    "parentTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
+    "depth": 7,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-28T23:00:33.171Z"
+  },
+  {
+    "id": "cur-3b08aa05",
+    "track": "threejs_low_vram",
+    "topic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
+    "parentTopic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T23:00:41.764Z"
+  },
+  {
+    "id": "cur-fe941710",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating scale dynamics of Brahmashirsha Astra into low-VRAM particle field vertex offsets",
+    "parentTopic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
+    "depth": 13,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-28T23:00:41.764Z"
   }
 ]

@@ -622,5 +622,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T20:49:15.575Z"
+  },
+  {
+    "id": "tkt-54048b0d",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Insert micro-silence ducking gaps between projectile cluster bursts",
+    "description": "Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
+    "acceptanceCheck": "Verify audio buffer scheduler inserts attenuation frames without clicking or popping, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T23:00:33.171Z"
+  },
+  {
+    "id": "tkt-bbcf3283",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add vertex shader offset calculation for instanced projectile scaling",
+    "description": "Update lowVramShader.ts to multiply vertex positions by a static instanced scale attribute and a uniform scale multiplier, eliminating CPU matrix updates.",
+    "acceptanceCheck": "Verify shader compiles successfully and runs under 0.5GB VRAM constraints with npx tsc --noEmit && npm run build",
+    "sourceTopic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T23:00:41.764Z"
   }
 ]

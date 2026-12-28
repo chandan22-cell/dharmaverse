@@ -147,3 +147,17 @@ Fix the unused variable compiler warning in `src/game/audio.ts` (where `finalTar
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight auditory manager in the 2D canvas architecture that throttles projectile sound triggers into rhythmic audio bursts during heavy on-screen enemy archer attacks, preventing audio buffer saturation and keeping player focus razor-sharp.
+
+## 2026-12-28 23:00 UTC — Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency (curiosity d6 p95)
+
+1. **Core Insight**
+Building on auditory chunking, micro-silence gaps (20–50ms zero-amplitude attenuation frames) injected between rapid Dvapara Yuga projectile cluster bursts clear working memory registers without triggering sensory deprivation or breaking combat flow. By puncturing relentless auditory density with micro-pauses before high-velocity volleys, the human brain’s central executive network resets refractory reaction periods, mitigating input lag perception and decision paralysis under extreme visual clutter on 0.5 GB VRAM hardware.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, manage projectile cluster scheduling via a rhythmic envelope pattern where every 4th burst is succeeded by a 35ms master-gain ducking window to zero, aligning with a stark visual strobe frame in `src/game/divineShaders.ts`. This leverages psychological temporal framing—borrowed from suspense cinema editing cuts—allowing players to mentally catalogue incoming cluster vectors and execute precision defensive dodges rather than panic-spamming inputs.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a micro-silence scheduler inside the Web Audio synthesis loop that inserts 30ms attenuation intervals between Dvapara Yuga projectile barrages, reducing low-mid frequency masking to give room for spatial panning cues.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Update the 2D projectile burst emitter loop to drop audio volume to zero for exactly two frames between multi-shot volleys, updating the active touch state handler to clear buffered ghost inputs during this exact clearance window.

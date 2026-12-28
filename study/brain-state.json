@@ -1,5 +1,5 @@
 {
-  "totalCycles": 69,
+  "totalCycles": 71,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,15 +7,15 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-28T20:49:15.575Z",
+  "lastRun": "2026-12-28T23:00:41.764Z",
   "lastSummary": {
     "game_design": {
       "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
       "updated": "2026-12-28 20:49 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
-      "updated": "2026-12-28 20:49 UTC"
+      "topic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
+      "updated": "2026-12-28 23:00 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
@@ -26,14 +26,14 @@
       "updated": "2026-12-28 20:48 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
-      "updated": "2026-12-28 20:48 UTC"
+      "topic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
+      "updated": "2026-12-28 23:00 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 47,
-    "curiosityTotal": 93,
-    "ticketsPending": 40,
-    "ticketsTotal": 49
+    "curiosityPending": 52,
+    "curiosityTotal": 100,
+    "ticketsPending": 43,
+    "ticketsTotal": 52
   }
 }

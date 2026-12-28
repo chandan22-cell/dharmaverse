@@ -431,3 +431,17 @@ Refactor projectile trail update loops in `src/game/divineShaders.ts` or `src/ga
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a pooled particle history array on the HTML5 Canvas context for projectile motion trails, reusing pre-created coordinate objects to avoid garbage collection stutter during rapid multi-projectile combat sequences.
+
+## 2026-12-28 23:00 UTC — Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM (curiosity d12 p95)
+
+1. **Core Insight**
+Scaling instanced projectile meshes dynamically via CPU matrix decomposition causes severe memory thrashing and layout thrash on integrated AMD Radeon drivers (0.5 GB VRAM). By bypassing matrix scale modifications entirely and instead packing a static scaling factor into an extra vertex attribute or utilizing custom vertex shader offset calculations with a uniform time/scale parameter, we eliminate CPU overhead. This ensures smooth projectile growth (such as expanding celestial astras in Dvapara Yuga tactical sequences) while maintaining zero attribute buffer re-allocations.
+
+2. **Concrete Implementation Pattern**
+Instead of updating `Matrix4` scale vectors per frame on thousands of instanced projectiles, allocate a static `InstancedBufferAttribute` for initial base scale. In `src/game/lowVramShader.ts`, pass a global uniform scale multiplier and compute final vertex positions via vertex shader offset calculation: `transformed.xyz *= aInstanceScale * uGlobalScale;`. This shifts math from CPU to the GPU pipeline, keeping VRAM bandwidth pristine on low-spec hardware.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement vertex shader offset scaling for projectiles in `src/game/lowVramShader.ts` to replace per-frame CPU matrix scaling updates.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Optimize 2D projectile scaling on the HTML5 Canvas by pre-rendering scaled canvas patterns or reusing a static path scale factor rather than recalculating context transforms every frame.
