@@ -677,8 +677,9 @@
     "parentTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
     "depth": 7,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T02:07:08.481Z"
+    "status": "done",
+    "createdAt": "2026-12-28T02:07:08.481Z",
+    "completedAt": "2026-12-28T15:30:30.278Z"
   },
   {
     "id": "cur-d69de94a",
@@ -760,8 +761,9 @@
     "parentTopic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
     "depth": 10,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T07:26:45.482Z"
+    "status": "done",
+    "createdAt": "2026-12-28T07:26:45.482Z",
+    "completedAt": "2026-12-28T15:30:41.493Z"
   },
   {
     "id": "cur-e603affd",
@@ -865,5 +867,25 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-28T15:29:51.210Z"
+  },
+  {
+    "id": "cur-45160db9",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing spatial audio distance attenuation models for high-velocity celestial projectile flybys",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
+    "depth": 11,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-28T15:30:41.493Z"
+  },
+  {
+    "id": "cur-3dfce18a",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T15:30:41.493Z"
   }
 ]

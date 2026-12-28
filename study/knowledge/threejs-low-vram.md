@@ -376,3 +376,36 @@ Audit `src/game/worldBuilder.ts` to ensure all large-scale instanced unit arrays
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Optimize 2D sprite batch culling bounds in the canvas renderer by utilizing fixed spatial partition grid cells rather than recalculating bounding boxes for every active particle and archer unit per frame.
+
+## 2026-12-28 15:30 UTC — Optimizing WebGL draw-call batching for monumental Dvapara Yuga architectural elements under 0.5GB VRAM constraints (curiosity d7 p90)
+
+1. **Core Insight**
+Rendering monumental Dvapara Yuga structures—such as the massive multi-tiered gates and defensive bastions of Hastinapura—under a tight 0.5 GB VRAM constraint requires merging static architectural sub-meshes into a single geometry buffer while driving variations through custom vertex-attribute texture lookups rather than draw calls. By packing modular pillars, architraves, and corbels into a shared vertex pool and indexing them via a tiny instance-attribute data texture, we completely bypass CPU-side matrix re-allocations and maintain a locked 60 FPS on integrated AMD Radeon drivers. This cinematic geometry grouping evokes the overwhelming scale of the epic without triggering memory thrashing or garbage collection spikes.
+
+2. **Concrete Implementation Pattern**
+To eliminate the flat, untextured primitive look noted in recent telemetry, we apply a lightweight procedural detail shader in `src/game/lowVramShader.ts` that derives high-frequency brick and stone mortar lines using screen-space derivatives and triplanar noise. Camera framing for these monumental structures uses low-angle, wide-lens tracking shots that emphasize verticality, contrasting the microscopic movement of guard units against colossal masonry. Audio spatialization broadens the soundstage from its current narrow 0.16 width by introducing decorrelated stereo delays on stone impact reflections, restoring acoustic scale to match the visual architecture.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to incorporate procedural triplanar stone detailing and edge wear for monumental Dvapara Yuga gateway pillars, eliminating raw primitive untextured looks.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
+Refine multi-touch input tracking maps in the 2D canvas architecture to enforce strict touch identifier lifecycle unbinding, preventing ghost inputs during rapid weapon-swap gestures.
+
+```brain-json
+{
+  "followUps": [
+    {
+      "track": "threejs_low_vram",
+      "topic": "Implementing procedural triplanar detail mapping in lowVramShader.ts to eliminate untextured primitive block visuals under 0.5GB VRAM constraints",
+      "priority": 95
+    },
+    {
+      "track": "mythic_lore",
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating the architectural scale and structural defense mechanics of the Khandavaprastha expansion into optimized instanced modular meshes",
+      "priority": 88
+    }
+  ],
+  "ticket": {
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add procedural triplanar stone detailing to lowVramShader",
+    "description": "Expand lowVramShader to generate procedural stone brick and edge-wear patterns via triplanar projection, eliminating flat untextured primitive

@@ -264,3 +264,34 @@ Implement instanced mesh clustering for multi-tiered Dvapara Yuga formation ring
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Render concentric rotating canvas arc sectors in the 2D tactical HUD overlay to mirror the multi-tiered Dvapara Yuga array dynamics without exceeding 16.6ms frame budgets.
+
+## 2026-12-28 15:30 UTC — Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes (curiosity d10 p90)
+
+1. **Core Insight**
+Translating high-velocity celestial projectile trajectories from the Mahabharata into low-VRAM ring-buffer allocations prevents runtime garbage collection spikes under a 0.5 GB VRAM budget. By preallocating fixed typed arrays for divine astras (such as the Brahmashira or Pashupatastra variants belonging strictly to Dvapara Yuga's apex warriors), memory fragmentation is eliminated while maintaining deterministic tracking of parabolic and homing vector histories. This links high-stakes narrative tension directly to zero-allocation particle and mesh updates.
+
+2. **Concrete Implementation Pattern**
+Implement a fixed-size circular buffer class using `Float32Array` for weapon coordinate tracking, velocity vectors, and emission timestamps. When a celestial weapon is invoked, index pointers wrap around safely without triggering array reallocations, matching the cyclical, unyielding rhythm of epic warfare pacing.
+```typescript
+class AstraRingBuffer {
+  public positions: Float32Array;
+  public velocities: Float32Array;
+  private head = 0;
+  constructor(public capacity: number) {
+    this.positions = new Float32Array(capacity * 3);
+    this.velocities = new Float32Array(capacity * 3);
+  }
+  public push(x: number, y: number, z: number, vx: number, vy: number, vz: number) {
+    const idx = this.head * 3;
+    this.positions[idx] = x; this.positions[idx+1] = y; this.positions[idx+2] = z;
+    this.velocities[idx] = vx; this.velocities[idx+1] = vy; this.velocities[idx+2] = vz;
+    this.head = (this.head + 1) % this.capacity;
+  }
+}
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Instantiate a shared static ring buffer inside `src/game/divineShaders.ts` or `src/game/engine.ts` to manage projectile trail updates for Dvapara Yuga divine armaments, bypassing dynamic heap allocations during intense engagement frames.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Apply a static typed-array coordinate rotation ring-buffer for 2D projectile arc casting in HTML5 Canvas to keep frame times locked at 60 FPS on low-power hardware.

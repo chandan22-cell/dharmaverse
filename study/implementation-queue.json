@@ -545,5 +545,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T09:45:40.321Z"
+  },
+  {
+    "id": "tkt-33d6bfaa",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add preallocated ring-buffer structures for Dvapara Yuga projectile trajectory tracking",
+    "description": "Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
+    "acceptanceCheck": "Verify ring buffer handles wrap-around correctly without out-of-bounds errors, and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:30:41.493Z"
   }
 ]
