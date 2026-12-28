@@ -1,5 +1,18 @@
 [
   {
+    "id": "tkt-3172f6f7",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Stereo Panning Nodes for Spatial Width",
+    "description": "Introduce StereoPannerNode or dual GainNodes with channel separation in the route method to widen the soundstage from 0.165 towards an immersive 0.65+ stereo image.",
+    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "cloud-brain-ears",
+    "source": "ears",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T23:00:16.480Z"
+  },
+  {
     "id": "tkt-eb1bc095",
     "track": "threejs_low_vram",
     "targetFile": "src/game/worldBuilder.ts",

@@ -986,5 +986,38 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-28T20:49:15.575Z"
+  },
+  {
+    "id": "cur-a5751766",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.165, resulting in a nearly mono presentation that lacks immersive spatial separation across the temple hall and epic battlefield cues.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T23:00:16.480Z"
+  },
+  {
+    "id": "cur-c62b346b",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid frequencies (93.7%), with complete absence of high-frequency presence and air (0%) above 10kHz.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T23:00:16.480Z"
+  },
+  {
+    "id": "cur-5889338e",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Binaural or stereo channel panning is currently unused in the SoundEngine routing, reducing spatial dynamism.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T23:00:16.480Z"
   }
 ]

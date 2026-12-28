@@ -173,5 +173,52 @@
         "spec": "Insert a high shelf biquad filter set to +3dB at 8kHz before the master compressor to restore presence and air spectral balance"
       }
     ]
+  },
+  {
+    "date": "2026-12-28T23:00:16.479Z",
+    "sha": "c6f432a",
+    "scores": {
+      "warmth": 8.5,
+      "cinematicWeight": 7.8,
+      "clarity": 8.2,
+      "dynamics": 7.5,
+      "spatialWidth": 4.1,
+      "harshnessControl": 8,
+      "overall": 7.8
+    },
+    "overallDelta": 0.2,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -7.56,
+      "rmsDb": -27.58,
+      "crestFactorDb": 20.02,
+      "clippedSamples": 0,
+      "stereoWidth": 0.165,
+      "spectralBalance": {
+        "subBass": 5.4,
+        "lowMid": 93.7,
+        "mid": 0.9,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.165, resulting in a nearly mono presentation that lacks immersive spatial separation across the temple hall and epic battlefield cues.",
+      "Spectral balance is heavily concentrated in the low-mid frequencies (93.7%), with complete absence of high-frequency presence and air (0%) above 10kHz.",
+      "Binaural or stereo channel panning is currently unused in the SoundEngine routing, reducing spatial dynamism."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Add Stereo Panning Nodes for Spatial Width",
+        "spec": "Introduce StereoPannerNode or dual GainNodes with channel separation in the route method to widen the soundstage from 0.165 towards an immersive 0.65+ stereo image."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enhance Air and Presence Frequency Response",
+        "spec": "Add a high-shelf EQ filter peaking at 12kHz with +2.5dB boost on the master bus to inject missing air and high-end crispness into bells and astra bursts."
+      }
+    ]
   }
 ]
