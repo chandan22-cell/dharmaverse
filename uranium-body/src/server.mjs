@@ -12,6 +12,7 @@ import {
   searchAgents
 } from "../../scripts/agent-factory.mjs";
 import { abortMission, listMissions, runLimitlessMission } from "../../scripts/limitless-runner.mjs";
+import { decideWithAuthority, getAuthorityStatus, getCoreMindSummary } from "../../scripts/authority-router.mjs";
 import {
   createOwnerSession,
   getOwnerAuthStatus,
@@ -111,6 +112,8 @@ export function buildBodySnapshot(root = REPO_ROOT, { env = process.env } = {}) 
   const providers = getFreeAiStatus();
   const ownerAuth = getOwnerAuthStatus({ root, env });
   const missions = listMissions(root);
+  const authority = getAuthorityStatus(root);
+  const coreMinds = getCoreMindSummary(root);
 
   return {
     ok: true,
@@ -119,6 +122,10 @@ export function buildBodySnapshot(root = REPO_ROOT, { env = process.env } = {}) 
     ownerBrain: manifest.ownerBrain || "Uranium's Brain",
     privacyBoundary: manifest.privacyBoundary || "public-safe-no-trading-secrets",
     ownerAuth,
+    sovereignCore: {
+      ...authority,
+      minds: coreMinds
+    },
     organs: manifest.organs || [],
     gamesConnected: manifest.gamesConnected || [],
     missions: {
@@ -207,6 +214,24 @@ export function createUraniumBodyServer({ root = REPO_ROOT, apiToken = process.e
         return sendJson(res, 200, { ok: true, unlocked: false });
       }
 
+      if (pathname === "/api/core/status" && method === "GET") {
+        return sendJson(res, 200, {
+          ...getAuthorityStatus(root),
+          minds: getCoreMindSummary(root)
+        });
+      }
+      if (pathname === "/api/core/deliberate" && method === "POST") {
+        let body;
+        try {
+          body = await readJsonBody(req);
+        } catch (err) {
+          return sendJson(res, 400, { ok: false, error: err instanceof Error ? err.message : "Bad request" });
+        }
+        const task = String(body.task || "").trim();
+        if (!task) return sendJson(res, 400, { ok: false, error: "Task text is required." });
+        const geminiSuggestion = body.geminiSuggestion ? { action: body.geminiSuggestion.action || null, text: String(body.geminiSuggestion.text || "") } : null;
+        return sendJson(res, 200, decideWithAuthority({ task, geminiSuggestion, root }));
+      }
       if (pathname === "/api/limitless/missions" && method === "GET") {
         return sendJson(res, 200, { ok: true, missions: listMissions(root) });
       }

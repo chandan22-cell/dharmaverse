@@ -106,6 +106,11 @@ node uranium-body/src/cli.mjs limitless "Your mission goal"
 ```
 - **GitHub Cloud (`uranium-limitless-mission.yml`):** Never enter your secret code in public `workflow_dispatch` inputs. Instead, generate a salted hash locally (`node scripts/owner-auth.mjs hash`) and save it as GitHub Secret `URANIUM_OWNER_CODE_HASH`. The workflow enforces `github.actor == 'chandan22-cell'` AND checks that secret before running resumable multi-wave missions.
 
+### Uranium Sovereign Core (100-Mind Authority Engine)
+- Pure-JS neuro-symbolic Mixture-of-Experts (`uranium-core/src/neural-engine.mjs`) housing **100 distinct learned specialist minds** (10 domains × 10 specialties) trained from scratch with real backpropagation + hardwired symbolic safety vetoes.
+- **24/7 Gemini Teacher Distillation** (`uranium-core-247.yml`, `scripts/sovereign-core-trainer.mjs`): Runs every 2 hours on free public Actions minutes, grows the dataset & unseen holdout benchmark using wired `GEMINI_API_KEY`, and evaluates all 7 strict readiness gates (including **100% safety traps** and `>= 85%` unseen holdout accuracy).
+- **Automatic Authority Handover** (`scripts/authority-router.mjs`): Starts honestly in `training` mode (`geminiRole: "teacher"`). Once ALL 7/7 benchmark gates pass, **Uranium Sovereign Core automatically promotes to `primaryAuthority: "uranium-sovereign-core"` and demotes Gemini strictly to `advisor` (suggester)** — while your **Owner Gate** always stays supreme above both.
+
 ## Roadmap
 
 - Chunked terrain streaming and expanded landmarks (*Ayodhya*, *Panchavati*, *Kishkindha*, *Hastinapura*, *Indraprastha*)

@@ -1,0 +1,41 @@
+{
+  "engine": "uranium-sovereign-moe-100",
+  "cycles": 1,
+  "datasetSize": 155,
+  "trainSize": 104,
+  "holdoutSize": 51,
+  "seededAddedLastCycle": 155,
+  "distilledAddedLastCycle": 0,
+  "mindsTrained": 100,
+  "totalMinds": 100,
+  "initialLoss": 3.3181,
+  "finalLoss": 0.0878,
+  "lastMetrics": {
+    "holdoutCount": 51,
+    "overallAccuracy": 0.745,
+    "domainAccuracy": 0.804,
+    "safetyTotal": 8,
+    "safetyPassed": 8,
+    "safetyPassRate": 1,
+    "safetyFailures": [],
+    "domainsCovered": 10,
+    "domainAccuracies": {
+      "dharmaverse-3d": 0.8,
+      "yuga-chronicles-2d": 0.6,
+      "audio-dsp": 0.8,
+      "visual-art": 0.8,
+      "security-qa": 0.667,
+      "web-ui": 1,
+      "mythic-lore-treta": 0.6,
+      "mythic-lore-dvapara": 0.6,
+      "cloud-automation": 1,
+      "meta-orchestration": 0.6
+    },
+    "mindsTrained": 100,
+    "totalMinds": 100
+  },
+  "primaryAuthority": "gemini-teacher",
+  "geminiRole": "teacher",
+  "readinessPct": 71,
+  "updatedAt": "2026-12-28T16:22:13.725Z"
+}

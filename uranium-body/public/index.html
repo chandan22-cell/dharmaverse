@@ -121,6 +121,33 @@
       background: rgba(3, 8, 16, 0.9); border: 1px solid rgba(142, 168, 199, 0.18);
       overflow-x: auto; max-height: 200px; color: #b9e4ff;
     }
+    .mind-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .mind-cell {
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(20, 241, 178, 0.25);
+      border: 1px solid rgba(20, 241, 178, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .mind-cell:hover { transform: scale(1.22); }
+    .bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(142, 168, 199, 0.16);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14f1b2, #f5c96b);
+      transition: width 0.35s ease;
+    }
     @media (max-width: 820px) {
       .hero, .grid2 { grid-template-columns: 1fr; }
       #avatarWrap { height: 270px; }
@@ -210,6 +237,23 @@
         </div>
       </div>
       <pre id="ownerOut">Limitless execution and dynamic agent spawning are hard-locked to the verified owner only. Preview/read-only telemetry remains available.</pre>
+    </section>
+
+    <section class="card" id="sovereignCard" style="border-color: rgba(56, 189, 248, 0.42);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 style="margin:0;">Uranium Sovereign Core — 100-Mind Authority Engine</h2>
+        <span class="badge warn" id="authorityBadge">TRAINING · Gemini = Teacher</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="coreProgressBar"></div></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:0.78rem;color:var(--muted);" id="coreMetricsLine">
+        <span>Readiness: —</span><span>Holdout Acc: —</span><span>Safety: —</span><span>Minds: —/100</span>
+      </div>
+      <div class="mind-grid" id="mindGrid" aria-label="100 Specialist Minds Heatmap"></div>
+      <div class="controls" style="margin-top:8px;">
+        <input id="coreTaskInput" placeholder="Ask all 100 minds to deliberate on a task (Sovereign Core vs Gemini Advisor)…" />
+        <button id="btnCoreDeliberate">Ask 100 Minds</button>
+      </div>
+      <pre id="coreOut">Loading Sovereign Core 100-mind state…</pre>
     </section>
 
     <section class="grid2">
@@ -332,6 +376,35 @@
           '<span class="badge ' + (p.configured ? "" : "warn") + '">' + (p.configured ? "Ready" : "Key Unset") + '</span></div>'
         ).join("");
         document.getElementById("gamesList").innerHTML = gameItems + provItems;
+
+        if (data.sovereignCore) {
+          const sc = data.sovereignCore;
+          const isPrimary = sc.primaryAuthority === "uranium-sovereign-core";
+          const badge = document.getElementById("authorityBadge");
+          badge.textContent = isPrimary
+            ? "SOVEREIGN PRIMARY · Gemini = Advisor"
+            : "TRAINING (" + (sc.readinessPct || 0) + "%) · Gemini = Teacher";
+          badge.className = "badge" + (isPrimary ? "" : " warn");
+          document.getElementById("coreProgressBar").style.width = Math.min(100, Math.max(0, sc.readinessPct || 0)) + "%";
+          const lm = sc.core?.lastMetrics;
+          document.getElementById("coreMetricsLine").innerHTML =
+            "<span>Readiness: <strong>" + (sc.readinessPct || 0) + "%</strong> (" + (sc.passedChecks || 0) + "/" + (sc.totalChecks || 7) + " gates)</span>" +
+            "<span>Holdout Acc: <strong>" + (lm ? Math.round(lm.overallAccuracy * 1000) / 10 + "%" : "—") + "</strong></span>" +
+            "<span>Safety: <strong>" + (lm ? Math.round(lm.safetyPassRate * 100) + "%" : "—") + "</strong></span>" +
+            "<span>Minds: <strong>" + (sc.core?.mindsTrained || 0) + "/100</strong></span>";
+          const minds = Array.isArray(sc.minds) ? sc.minds : [];
+          if (minds.length > 0) {
+            document.getElementById("mindGrid").innerHTML = minds.map((m) => {
+              const cal = Math.max(0.2, Math.min(1, m.calibration || 0.5));
+              const alpha = (0.18 + cal * 0.78).toFixed(2);
+              const color = cal >= 0.78 ? "rgba(20, 241, 178, " + alpha + ")" : cal >= 0.55 ? "rgba(56, 189, 248, " + alpha + ")" : "rgba(245, 201, 107, " + alpha + ")";
+              return '<div class="mind-cell" style="background:' + color + ';" title="' + escapeHtml(m.id + " · " + m.name + " (cal=" + cal + ")") + '"></div>';
+            }).join("");
+          }
+          document.getElementById("coreOut").textContent = isPrimary
+            ? "Sovereign Core holds PRIMARY decision authority. Gemini is restricted strictly to Advisor / Suggester. Owner Gate remains supreme."
+            : "Training 24/7 with wired Gemini Teacher toward automatic handover. Blockers: " + ((sc.blockers || []).join(" | ") || "awaiting cycle");
+        }
       } catch (err) {
         document.getElementById("healthBadge").textContent = "Offline Preview";
       }
@@ -396,6 +469,26 @@
       });
       document.getElementById("ownerOut").textContent = JSON.stringify(out, null, 2);
       loadSnapshot();
+    });
+
+    document.getElementById("btnCoreDeliberate").addEventListener("click", async () => {
+      const task = document.getElementById("coreTaskInput").value.trim() || "Optimize Three.js low-VRAM shader batching in worldBuilder.ts";
+      const out = await api("/api/core/deliberate", {
+        method: "POST",
+        body: JSON.stringify({ task, geminiSuggestion: { action: "approve_execute", text: "Optional Gemini advisory perspective" } })
+      });
+      document.getElementById("coreOut").textContent = JSON.stringify({
+        decisionAuthority: out.decisionAuthority,
+        geminiRole: out.geminiRole,
+        finalDecision: out.finalDecision,
+        confidence: out.confidence,
+        agreement: out.agreement,
+        mindsConsulted: out.mindsConsulted,
+        vetoed: out.vetoed,
+        vetoReason: out.vetoReason,
+        rationale: out.rationale,
+        topMinds: (out.sovereignVerdict?.topMinds || []).slice(0, 5)
+      }, null, 2);
     });
 
     // Lightweight zero-CDN procedural 3D neural core avatar (clamped dt, DPR <= 1.5)

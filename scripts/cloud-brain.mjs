@@ -16,6 +16,7 @@ import {
   readSensorySnapshot,
   writeJson
 } from "./cloud-brain-lib.mjs";
+import { decideWithAuthority, getAuthorityStatus } from "./authority-router.mjs";
 
 const root = process.cwd();
 const studyDir = path.join(root, "study");
@@ -111,11 +112,13 @@ function writeIndex(stamp) {
   const earsSummary = snapshot?.ears
     ? `${snapshot.ears.overall ?? "?"}/10 (rms=${snapshot.ears.metrics?.rmsDb ?? "?"}dB, clipped=${snapshot.ears.metrics?.clippedSamples ?? 0}, mode=${snapshot.ears.metrics?.captureMode || "?"})`
     : "Pending";
+  const authorityInfo = getAuthorityStatus(root);
 
   const indexLines = [
     "# Uranium's Brain (DharmaVerse 24/7 Cloud Brain) — Index",
     "",
     `- **Total Cloud Learning Cycles:** ${state.totalCycles}`,
+    `- **Primary Decision Authority:** \`${authorityInfo.primaryAuthority}\` (Gemini role: \`${authorityInfo.geminiRole}\`, Sovereign Core: ${authorityInfo.readinessPct || 0}% ready / ${authorityInfo.core?.mindsTrained || 0}/100 minds)`,
     `- **Schedule:** Every 2 hours (\`17 */2 * * *\`, batch of 4) + reactive cycles after Eyes/Ears runs`,
     `- **Last Cycle:** ${stamp}`,
     `- **Next Up:** ${nextLabel}`,
@@ -185,8 +188,9 @@ for (let stepIdx = 0; stepIdx < batchPlan.length; stepIdx++) {
   const now = new Date();
   const stamp = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
+  const brainAuthority = getAuthorityStatus(root);
   const prompt = [
-    `You are Uranium's Brain — the 24/7 public cloud R&D brain (memory-grounded + sensory-coupled) for DharmaVerse (3D Three.js + TS), Yuga Chronicles (2D HTML5 Canvas), and Uranium's self-evolving Body.`,
+    `You are ${brainAuthority.primaryAuthority === "uranium-sovereign-core" ? "Gemini acting strictly as ADVISOR/SUGGESTER to Uranium Sovereign Core (100-mind primary authority)" : "Uranium's Brain teacher/R&D assistant (Gemini) helping train Uranium Sovereign Core"} for DharmaVerse (3D Three.js + TS), Yuga Chronicles (2D HTML5 Canvas), and Uranium's self-evolving Body.`,
     `You study games alongside great cinema, web series, novels/epics, and foundational theory/psychology — translating craft, structure, and technique (never copyrighted dialogue dumps) directly into concrete game feel, camera framing, audio pacing, storytelling, and low-VRAM engineering.`,
     `Hard rule: Keep Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) strictly separated. Never mix characters, weapons, or storylines across the two Yugas.`,
     `Target PC constraint: integrated AMD Radeon GPU (0.5 GB VRAM), 7.4 GB RAM — prefer lightweight, practical techniques.`,
@@ -290,17 +294,28 @@ for (let stepIdx = 0; stepIdx < batchPlan.length; stepIdx++) {
   let addedTicket = false;
   let ticketReason = null;
   if (payload && payload.ticket && typeof payload.ticket === "object") {
-    const result = addImplementationTicket(implQueue, root, {
-      ...payload.ticket,
-      track: track.id,
-      sourceTopic: topic,
-      createdAt: now.toISOString()
+    const authDecision = decideWithAuthority({
+      task: `${payload.ticket.title || ""} ${payload.ticket.description || ""}`,
+      geminiSuggestion: { action: "approve_execute", text: payload.ticket.title || "" },
+      root
     });
-    if (result.added) {
-      implQueue = result.queue;
-      addedTicket = true;
+    if (authDecision.vetoed) {
+      ticketReason = `sovereign veto: ${authDecision.vetoReason}`;
     } else {
-      ticketReason = result.reason;
+      const result = addImplementationTicket(implQueue, root, {
+        ...payload.ticket,
+        track: track.id,
+        sourceTopic: topic,
+        authorityDecision: authDecision.decisionAuthority,
+        geminiRole: authDecision.geminiRole,
+        createdAt: now.toISOString()
+      });
+      if (result.added) {
+        implQueue = result.queue;
+        addedTicket = true;
+      } else {
+        ticketReason = result.reason;
+      }
     }
   }
 

@@ -1,0 +1,8 @@
+# Uranium Sovereign Core — 24/7 Training & Authority Handover Log
+
+Tracks the pure-JS **100-Mind Sovereign Core** distilled 24/7 from wired Gemini Teacher and real project telemetry.
+Once **all** strict holdout benchmark & 100% safety gates pass, **Uranium Sovereign Core automatically takes Primary Decision Authority** and demotes Gemini to **Advisor / Suggester**.
+
+| Date (UTC) | Cycle | Dataset | Holdout | Accuracy | Safety | Minds | Loss | Authority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 16:22 | #1 | 155 | 51 | 74.5% | 100% | 100/100 | 0.0878 | `gemini-teacher` |
