@@ -338,3 +338,17 @@ Modify `src/game/divineShaders.ts` (or model loader pipeline) to introduce a sta
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Optimize the 2D particle system canvas context state changes by batching rendering calls and decoupling physics position updates from the draw loop cadence on lower-tier mobile browser runtimes.
+
+## 2026-12-28 07:26 UTC — Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems (curiosity d9 p95)
+
+1. **Core Insight**
+When streaming particle buffers on integrated AMD Radeon GPUs (0.5 GB VRAM), combining buffer orphan-streaming (`gl.bufferData` with `null`) with sub-range updates (`gl.bufferSubData`) creates dangerous driver synchronization hurdles. Instead of alternating between full reallocation and sub-ranges, leveraging a persistent, pre-allocated ring buffer with `MAP_WRITE | UNSYNCHRONIZED` semantics ensures the CPU never stalls waiting for the GPU pipeline to flush, maintaining stable 60 FPS under strict VRAM limits.
+
+2. **Concrete Implementation Pattern**
+In cinematic direction and particle choreography, use staggered ring-buffer write heads to distribute vertex data updates across multiple frames rather than pushing all active particles in a single batch. This eliminates micro-stutters during high-intensity Dvapara Yuga kinetic discharges while keeping driver overhead minimal on constrained hardware.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor particle stream updates in `src/game/divineShaders.ts` or `src/game/engine.ts` to utilize explicit sub-range byte offsets with pre-allocated Float32Array views, avoiding runtime buffer reallocation.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize canvas particle pool recycling arrays in the 2D layer to reuse pre-instantiated coordinate objects, preventing garbage collection spikes on low-RAM mobile/browser environments.

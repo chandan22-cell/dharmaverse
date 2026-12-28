@@ -485,5 +485,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T02:07:27.169Z"
+  },
+  {
+    "id": "tkt-72134d9f",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Optimize particle buffer sub-range updates for low VRAM",
+    "description": "Ensure particle attribute updates use pre-allocated Float32Array sub-ranges without triggering runtime buffer reallocations, targeting integrated AMD Radeon constraints.",
+    "acceptanceCheck": "Verify particle emitter runs without layout thrashing and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T07:26:45.482Z"
+  },
+  {
+    "id": "tkt-b4dc0a60",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Fix stereo width and implement dynamic Chakra Vyuha acoustic panning sweeps",
+    "description": "In src/game/audio.ts, add stereo panner node support to sound routing buses, fixing the narrow 0.165 stereo width by implementing a lightweight Haas-effect phase decoupling filter, and provide a helper function updateVyuhaAcousticSweep(tierIndex, time) to rotate audio panning azimuths according to Mahabharata Chakra Vyuha tier velocities without introducing unused variable warnings.",
+    "acceptanceCheck": "Verify src/game/audio.ts compiles cleanly with npx tsc --noEmit && npm run build and stereo width metrics exceed 0.5 in audio offline context tests.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T07:26:54.037Z"
   }
 ]

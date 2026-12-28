@@ -1,5 +1,5 @@
 {
-  "totalCycles": 55,
+  "totalCycles": 57,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-28T02:07:27.169Z",
+  "lastRun": "2026-12-28T07:26:54.037Z",
   "lastSummary": {
     "game_design": {
       "topic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
       "updated": "2026-12-28 02:07 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
-      "updated": "2026-12-28 02:06 UTC"
+      "topic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
+      "updated": "2026-12-28 07:26 UTC"
     },
     "canvas2d_combat": {
       "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
       "updated": "2026-12-27 22:12 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
-      "updated": "2026-12-28 02:07 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
+      "updated": "2026-12-28 07:26 UTC"
     },
     "theory_and_psychology": {
       "topic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
@@ -31,9 +31,9 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 37,
-    "curiosityTotal": 69,
-    "ticketsPending": 33,
-    "ticketsTotal": 39
+    "curiosityPending": 40,
+    "curiosityTotal": 74,
+    "ticketsPending": 35,
+    "ticketsTotal": 41
   }
 }

@@ -236,3 +236,17 @@ Implement a lightweight GPU-driven particle rotation function in `src/game/divin
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas battlefield layer to render concentric rotating arc primitives with staggered alpha and scale pulses, mirroring the multi-tier rotational pressure of the formation.
+
+## 2026-12-28 07:26 UTC — Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates (curiosity d7 p92)
+
+1. **Core Insight**
+Building directly upon our prior work on Abhimanyu’s acoustic attenuation and particle emitter dynamics inside the Mahabharata's Dvapara Yuga, we now synchronize Web Audio spatial panning sweep rates directly to the tiered rotational angular velocities of the multi-layered Chakra Vyuha formation. By mapping listener-relative audio panner azimuths to the concentric tiers' differential speeds ($v_i = \omega_i r_i$), the player's acoustic horizon naturally mirrors the geometric rotation of the formation. To fix our live audit flaw of a narrow 0.165 stereo width and boxy 98.2% low-mid tanpura energy on integrated AMD hardware, we introduce low-overhead delay-based Haas-effect phase decoupling alongside tiered binaural stereo panner nodes in `src/game/audio.ts`.
+
+2. **Concrete Implementation Pattern**
+To achieve an immersive, hardware-friendly spatial sweep without inflating VRAM or CPU overhead on integrated AMD graphics and audio pipelines, we instantiate a multi-tiered array of `StereoPannerNode` or `PannerNode` objects. Each tier ($i$) of the Chakra Vyuha updates its azimuthal angle $\theta_i(t) = (\omega_i \cdot t) \pmod{2\pi}$, updating the audio panner position dynamically per frame. Simultaneously, to widen the master mix from 0.165, we split the oscillator bus through a micro-delay feedback loop ($12\text{ms}$ left, $18\text{ms}$ right) with high-shelf EQ damping to eliminate boxy low-mid buildup.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement dynamic tiered stereo panning sweeps for formation nodes and fix the narrow stereo width bug by adding a lightweight stereo widening filter stage to the master routing graph, ensuring clean TypeScript compilation without unused variable warnings.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D spatial audio mixer in Yuga Chronicles to map canvas-relative enemy formation rotation angles to Web Audio panning values for the HTML5 Audio/WebAudio context.

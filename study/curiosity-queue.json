@@ -652,8 +652,9 @@
     "parentTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
     "depth": 9,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-28T02:06:59.423Z"
+    "status": "done",
+    "createdAt": "2026-12-28T02:06:59.423Z",
+    "completedAt": "2026-12-28T07:26:45.482Z"
   },
   {
     "id": "cur-5c204556",
@@ -692,8 +693,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
     "depth": 7,
     "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-28T02:07:18.533Z"
+    "status": "done",
+    "createdAt": "2026-12-28T02:07:18.533Z",
+    "completedAt": "2026-12-28T07:26:54.037Z"
   },
   {
     "id": "cur-92def09f",
@@ -746,5 +748,35 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-28T07:26:26.115Z"
+  },
+  {
+    "id": "cur-6c1c8ece",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
+    "parentTopic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
+    "depth": 10,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T07:26:45.482Z"
+  },
+  {
+    "id": "cur-e603affd",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating Doppler frequency shifts with concentric Chakra Vyuha tier rotation rates for enhanced tactical sound cues",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
+    "depth": 8,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-28T07:26:54.037Z"
+  },
+  {
+    "id": "cur-a0ef3186",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing Web Audio StereoPannerNode pooling across dynamic entity counts on integrated AMD mobile and desktop architectures",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
+    "depth": 8,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-28T07:26:54.037Z"
   }
 ]
