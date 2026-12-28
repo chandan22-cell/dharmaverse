@@ -126,5 +126,52 @@
         "spec": "Introduce StereoPannerNode or dual splitter/merger nodes into route() to widen stereo image from 0.165 towards 0.65."
       }
     ]
+  },
+  {
+    "date": "2026-12-28T15:29:51.209Z",
+    "sha": "20bf5f5",
+    "scores": {
+      "warmth": 7.8,
+      "cinematicWeight": 7.2,
+      "clarity": 8,
+      "dynamics": 7.5,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.5,
+      "overall": 7.6
+    },
+    "overallDelta": -0.5,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -9.9,
+      "rmsDb": -28.17,
+      "crestFactorDb": 18.27,
+      "clippedSamples": 0,
+      "stereoWidth": 0.161,
+      "spectralBalance": {
+        "subBass": 0.9,
+        "lowMid": 97.9,
+        "mid": 1.1,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is narrow at 0.161, collapsing the soundstage into a mono-like field",
+      "Low-mid energy dominates spectral balance at 97.9 percent, leaving sub-bass and presence underutilized",
+      "Presence and air registers read 0 percent in DSP telemetry, limiting upper harmonic sparkle on divine chimes and victory bells"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Add Stereo Panning to Sound Engine Routes",
+        "spec": "Create a StereoPannerNode or dual GainNodes for left/right channel separation in the route() method to widen stereo width from 0.161 to 0.65"
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Expand High-Frequency Air in Reverb and Master Chain",
+        "spec": "Insert a high shelf biquad filter set to +3dB at 8kHz before the master compressor to restore presence and air spectral balance"
+      }
+    ]
   }
 ]

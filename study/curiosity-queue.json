@@ -832,5 +832,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-28T09:45:40.321Z"
+  },
+  {
+    "id": "cur-f52857aa",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is narrow at 0.161, collapsing the soundstage into a mono-like field",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T15:29:51.210Z"
+  },
+  {
+    "id": "cur-22737b7f",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy dominates spectral balance at 97.9 percent, leaving sub-bass and presence underutilized",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T15:29:51.210Z"
+  },
+  {
+    "id": "cur-eb03afa3",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Presence and air registers read 0 percent in DSP telemetry, limiting upper harmonic sparkle on divine chimes and victory bells",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-28T15:29:51.210Z"
   }
 ]
