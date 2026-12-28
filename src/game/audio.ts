@@ -210,8 +210,8 @@ export class SoundEngine {
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(310, now);
       osc.frequency.exponentialRampToValueAtTime(76, now + 0.28);
-      sub.frequency.setValueAtTime(110, now);
-      sub.frequency.exponentialRampToValueAtTime(48, now + 0.26);
+      sub.frequency.setValueAtTime(55, now);
+      sub.frequency.exponentialRampToValueAtTime(24, now + 0.26);
       gain.gain.setValueAtTime(0.22, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       subGain.gain.setValueAtTime(0.24, now);
@@ -221,8 +221,8 @@ export class SoundEngine {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(520, now);
       osc.frequency.exponentialRampToValueAtTime(210, now + 0.24);
-      sub.frequency.setValueAtTime(160, now);
-      sub.frequency.exponentialRampToValueAtTime(80, now + 0.22);
+      sub.frequency.setValueAtTime(75, now);
+      sub.frequency.exponentialRampToValueAtTime(36, now + 0.22);
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
       subGain.gain.setValueAtTime(0.12, now);
@@ -233,20 +233,20 @@ export class SoundEngine {
       osc.frequency.setValueAtTime(160, now);
       osc.frequency.exponentialRampToValueAtTime(680, now + 0.16);
       osc.frequency.exponentialRampToValueAtTime(52, now + 0.72);
-      sub.frequency.setValueAtTime(92, now);
-      sub.frequency.exponentialRampToValueAtTime(34, now + 0.7);
+      sub.frequency.setValueAtTime(46, now);
+      sub.frequency.exponentialRampToValueAtTime(18, now + 0.7);
       gain.gain.setValueAtTime(0.3, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.76);
-      subGain.gain.setValueAtTime(0.36, now);
+      subGain.gain.setValueAtTime(0.48, now);
       subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
-      this.playNoiseBurst(now, 0.65, 'lowpass', 2400, 180, 0.22, 0.6);
+      this.playNoiseBurst(now, 0.65, 'lowpass', 2400, 75, 0.22, 0.6);
     } else {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(720, now);
       osc.frequency.exponentialRampToValueAtTime(1060, now + 0.11);
       osc.frequency.exponentialRampToValueAtTime(420, now + 0.38);
-      sub.frequency.setValueAtTime(360, now);
-      sub.frequency.exponentialRampToValueAtTime(210, now + 0.32);
+      sub.frequency.setValueAtTime(95, now);
+      sub.frequency.exponentialRampToValueAtTime(45, now + 0.32);
       gain.gain.setValueAtTime(0.22, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
       subGain.gain.setValueAtTime(0.14, now);
@@ -270,14 +270,14 @@ export class SoundEngine {
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
     osc.type = heavy ? 'triangle' : 'sine';
-    osc.frequency.setValueAtTime(heavy ? 115 : 190, now);
-    osc.frequency.exponentialRampToValueAtTime(heavy ? 32 : 52, now + (heavy ? 0.34 : 0.14));
-    gain.gain.setValueAtTime(heavy ? 0.4 : 0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.36 : 0.16));
+    osc.frequency.setValueAtTime(heavy ? 60 : 120, now);
+    osc.frequency.exponentialRampToValueAtTime(heavy ? 22 : 38, now + (heavy ? 0.4 : 0.18));
+    gain.gain.setValueAtTime(heavy ? 0.52 : 0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.42 : 0.2));
     osc.connect(gain);
-    this.route(gain, heavy ? 0.45 : 0.18);
+    this.route(gain, heavy ? 0.55 : 0.22);
     osc.start(now);
-    osc.stop(now + 0.4);
+    osc.stop(now + 0.45);
 
     // Crisp transient crack
     this.playNoiseBurst(
@@ -285,7 +285,7 @@ export class SoundEngine {
       heavy ? 0.22 : 0.08,
       'lowpass',
       heavy ? 1800 : 1200,
-      160,
+      70,
       heavy ? 0.24 : 0.12,
       heavy ? 0.42 : 0.15,
     );
