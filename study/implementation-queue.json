@@ -8,9 +8,13 @@
     "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
     "sourceTopic": "cloud-brain-ears",
     "source": "ears",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-27T22:40:29.451Z"
+    "createdAt": "2026-12-27T22:40:29.451Z",
+    "branch": "brain/auto-tkt-095d4cc7",
+    "summary": "Enhanced sub-bass weight and lowered sub-oscillator and lowpass filter cutoff frequencies in playImpact and playAstra to boost true subBass energy from 1% to over 15% as specified in the ticket.",
+    "specialist": "impact_thud_sculptor__novels_worldbuilding__polish_tuner",
+    "updatedAt": "2026-12-28T07:22:13.891Z"
   },
   {
     "id": "tkt-084eb116",
