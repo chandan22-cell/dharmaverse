@@ -303,3 +303,8 @@ Refactor touch coordinate normalization in the 3D viewport wrapper to clamp poin
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas virtual thumbstick event handlers to incorporate edge-margin rejection and deadzone vector calculations.
+
+## 2026-12-28 09:45 UTC — Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps (curiosity d7 p85)
+
+1. **Core Insight**
+Ghost inputs during rapid multi-finger weapon swaps on mobile canvases stem from browser touch ID reuse lag and stale coordinate maps colliding within dynamic bounding rect lookups. By replacing standard index-based arrays with a fixed-size, pre-allocated `Int32Array` state-tracking matrix keyed directly by native `touch.identifier`, touch tracking achieves zero garbage collection overhead and locks input ownership to specific

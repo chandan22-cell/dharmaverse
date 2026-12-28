@@ -119,3 +119,17 @@ Update `src/game/divineShaders.ts` to implement a lightweight, low-VRAM horizon-
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a dynamic layer-parallax scaling function on the 2D HTML5 Canvas renderer that separates distant divine monolithic backdrops from mid-ground action by shifting alpha gradients based on vertical scrolling velocity, reinforcing visual depth without consuming extra texture memory.
+
+## 2026-12-28 09:45 UTC — Cognitive load management during multi-touch combat sequences in low-RAM environments (curiosity d4 p85)
+
+1. **Core Insight**
+Managing cognitive load during multi-touch combat sequences in low-RAM environments requires offloading working memory from visual channels to temporal-auditory channels, preventing CPU/GPU pipeline saturation on 0.5 GB VRAM integrated hardware. By leveraging Gestalt grouping principles (proximity and similarity) combined with rhythmic auditory telegraphing (anchored in classical Indian Tala structures), the brain processes high-density threat clusters as unified macro-patterns rather than individual frantic sprites. This ensures that chaotic Dvapara Yuga mass engagements remain tactically readable without increasing draw calls or cluttering the low-resolution viewport.
+
+2. **Concrete Implementation Pattern**
+Translate multi-touch input and spatial threat data into structured rhythmic cues via the Web Audio API while dynamically culling non-essential particle updates. When multiple melee entities converge in a Dvapara Yuga skirmish, group their visual updates into staggered frame-slices using a lightweight requestAnimationFrame scheduler, while mapping incoming touch gestures to distinct pitch-shifted audio pulses that corroborate tactile feedback. This keeps the UI minimal, drops unnecessary DOM reflows, and replaces costly high-frequency visual flash alerts with low-overhead frequency modulation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight spatial culling loop in `src/engine.ts` that throttles non-active distance entity matrix updates to 15fps when active multi-touch input count exceeds 2, protecting the 0.5 GB VRAM budget during heavy tactical encounters.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update touch-action event handling in the 2D input layer to bind virtual thumbstick coordinates with a strict circular deadzone, eliminating edge-of-screen swipe-out cancellations during multi-touch combat sequences on Android browsers.

@@ -250,3 +250,17 @@ Update `src/game/audio.ts` to implement dynamic tiered stereo panning sweeps for
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D spatial audio mixer in Yuga Chronicles to map canvas-relative enemy formation rotation angles to Web Audio panning values for the HTML5 Audio/WebAudio context.
+
+## 2026-12-28 09:45 UTC — Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering (curiosity d9 p90)
+
+1. **Core Insight**
+Translating the Dronacharya Vyuhabhedan array into low-poly instanced mesh clustering requires mapping multi-tiered tactical sectors onto a single shared geometry with dynamic matrix streaming. By exploiting Three.js `InstancedMesh` with pre-allocated Float32Arrays and avoiding per-frame bounding sphere recalculations, we maintain 60+ FPS on integrated AMD Radeon 0.5 GB VRAM hardware while rendering thousands of distinct formation units. Visually framing this as concentric interlocking geometric gears evokes monumental epic scale without taxing rasterization pipelines.
+
+2. **Concrete Implementation Pattern**
+Structure the array as concentric ring layers in `worldBuilder.ts`, where each ring's rotation matrix is updated via trigonometry in a single low-overhead loop. To solve the low-VRAM and low-FPS bottleneck, disable automatic bounding sphere updates (`mesh.frustumCulled = false` or custom static bounds) and stream instance matrices directly via `setMatrixAt()`. Pair this visual rotation with spatial audio panning offsets calculated from each ring's angular velocity to preserve clarity across the acoustic soundscape.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement instanced mesh clustering for multi-tiered Dvapara Yuga formation rings inside `src/game/worldBuilder.ts`, ensuring zero per-frame garbage collection and static bounding sphere allocation.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Render concentric rotating canvas arc sectors in the 2D tactical HUD overlay to mirror the multi-tiered Dvapara Yuga array dynamics without exceeding 16.6ms frame budgets.

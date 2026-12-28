@@ -352,3 +352,27 @@ Refactor particle stream updates in `src/game/divineShaders.ts` or `src/game/eng
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize canvas particle pool recycling arrays in the 2D layer to reuse pre-instantiated coordinate objects, preventing garbage collection spikes on low-RAM mobile/browser environments.
+
+## 2026-12-28 09:44 UTC — Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations (curiosity d8 p90)
+
+1. **Core Insight**
+When streaming sub-ranges of `InstancedMesh` matrices for massive Dvapara Yuga military formations, calling `computeBoundingSphere()` on every update forces a CPU-side matrix traversal of thousands of elements, inducing heavy frame spikes on integrated AMD drivers. Instead of recomputing bounding spheres dynamically, bypass Three.js's auto-computation entirely by establishing a static, pre-allocated bounding sphere encompassing the formation's maximum spatial deployment envelope, and manually set `frustumCulled = true` with a static radius. This mirrors cinematic wide-angle framing technique—establishing a fixed horizon boundary so the camera engine never wastes CPU cycles recalculating geometry bounds during high-speed tactical maneuvers.
+
+2. **Concrete Implementation Pattern**
+To maintain 60 FPS on 0.5 GB VRAM hardware during large-scale Dvapara Yuga infantry shifts, instantiate the formation mesh once, disable auto-updates on geometry bounds, and override the bounding sphere explicitly.
+```ts
+// Static bounds injection for InstancedMesh formation to eliminate CPU stalls
+const formationMesh = new THREE.InstancedMesh(geometry, material, maxCount);
+formationMesh.frustumCulled = true;
+// Bypass CPU-side matrix traversal for bounding calculation
+formationMesh.geometry.boundingSphere = new THREE.Sphere(
+  new THREE.Vector3(0, 0, 0), 
+  1500.0 // Fixed maximum tactical radius for Dvapara Yuga deployment grid
+);
+```
+
+3. **Immediate Task for DharmaVerse (3D)**
+Audit `src/game/worldBuilder.ts` to ensure all large-scale instanced unit arrays bypass automatic bounding volume recomputations and utilize pre-cached static bounding spheres to protect integrated AMD frame rates.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Optimize 2D sprite batch culling bounds in the canvas renderer by utilizing fixed spatial partition grid cells rather than recalculating bounding boxes for every active particle and archer unit per frame.

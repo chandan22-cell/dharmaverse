@@ -1,5 +1,5 @@
 {
-  "totalCycles": 57,
+  "totalCycles": 61,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-28T07:26:54.037Z",
+  "lastRun": "2026-12-28T09:45:54.461Z",
   "lastSummary": {
     "game_design": {
       "topic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
       "updated": "2026-12-28 02:07 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
-      "updated": "2026-12-28 07:26 UTC"
+      "topic": "Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations",
+      "updated": "2026-12-28 09:44 UTC"
     },
     "canvas2d_combat": {
-      "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-      "updated": "2026-12-27 22:12 UTC"
+      "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
+      "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
-      "updated": "2026-12-28 07:26 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
+      "updated": "2026-12-28 09:45 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
-      "updated": "2026-12-28 02:07 UTC"
+      "topic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
+      "updated": "2026-12-28 09:45 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 40,
-    "curiosityTotal": 74,
-    "ticketsPending": 35,
-    "ticketsTotal": 41
+    "curiosityPending": 41,
+    "curiosityTotal": 79,
+    "ticketsPending": 38,
+    "ticketsTotal": 44
   }
 }

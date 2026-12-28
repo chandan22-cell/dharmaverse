@@ -509,5 +509,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T07:26:54.037Z"
+  },
+  {
+    "id": "tkt-26d4e940",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Bypass dynamic bounding sphere recalculation for instanced formations",
+    "description": "Disable auto-computation of bounding spheres on InstancedMesh instances within worldBuilder.ts by assigning a pre-allocated static THREE.Sphere to prevent CPU stalls on integrated AMD hardware during matrix streaming updates.",
+    "acceptanceCheck": "Verify that instanced meshes in worldBuilder.ts assign a static boundingSphere and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T09:44:59.585Z"
+  },
+  {
+    "id": "tkt-fc383d9a",
+    "track": "mythic_lore",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Add low-VRAM instanced mesh clustering for Dvapara Yuga formation rings",
+    "description": "Create a lightweight InstancedMesh setup in worldBuilder.ts for multi-tiered arrays with static bounding spheres and manual matrix updates to maintain 60 FPS on integrated AMD GPUs.",
+    "acceptanceCheck": "Verify instanced mesh generation runs without memory allocation spikes and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T09:45:15.503Z"
+  },
+  {
+    "id": "tkt-6a8f2a51",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/engine.ts",
+    "title": "Add frame-sliced entity matrix update throttling for low-VRAM memory management",
+    "description": "Introduce a lightweight tick-slicing mechanism in the engine loop to distribute non-render-critical entity updates across multiple frames, lowering CPU spikes during multi-entity encounters.",
+    "acceptanceCheck": "Verify engine loop maintains stable delta times and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T09:45:40.321Z"
   }
 ]
