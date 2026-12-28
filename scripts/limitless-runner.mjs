@@ -20,6 +20,7 @@ import {
   writeJson
 } from "./cloud-brain-lib.mjs";
 import { verifyOwnerAccess } from "./owner-auth.mjs";
+import { decideWithAuthority } from "./authority-router.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(__dirname, "..");
@@ -381,9 +382,19 @@ export async function runLimitlessMission({
         if (!mission.spawnedAgents.includes(s.id)) mission.spawnedAgents.push(s.id);
       }
 
-      // 2. Plan concrete wave actions (curiosity + src tickets + body upgrades)
+      // 2. Consult Sovereign Core / Authority Router (Core decides when promoted; Gemini strictly advises!)
+      const waveAuthority = decideWithAuthority({
+        task: waveGoal,
+        geminiSuggestion: { action: "approve_execute", text: `Execute wave ${waveIndex} plan` },
+        root
+      });
       const sensoryDigest = readSensoryDigest(studyDir, 900);
       let plan;
+      if (waveAuthority.vetoed) {
+        mission.status = "halted_stagnation";
+        mission.lastError = waveAuthority.vetoReason;
+        break;
+      }
       if (!offline && apiKey) {
         try {
           plan = await generateWavePlanWithGemini({ goal: mission.goal, waveIndex, mission, srcFiles, sensoryDigest, apiKey, model });
@@ -453,6 +464,9 @@ export async function runLimitlessMission({
       mission.history.push({
         wave: waveIndex,
         summary: String(plan.summary || `Wave ${waveIndex} completed`),
+        decisionAuthority: waveAuthority.decisionAuthority,
+        geminiRole: waveAuthority.geminiRole,
+        mindsConsulted: waveAuthority.mindsConsulted,
         spawned: (spawnRes.spawned || []).length,
         addedCuriosity: addedCur,
         addedCodeTickets: addedImpl,

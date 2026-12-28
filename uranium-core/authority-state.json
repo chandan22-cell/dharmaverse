@@ -1,0 +1,53 @@
+{
+  "phase": "training",
+  "primaryAuthority": "gemini-teacher",
+  "geminiRole": "teacher",
+  "ownerOverride": "chandan22-cell (Owner Gate supreme authority)",
+  "promotedAt": null,
+  "readinessPct": 71,
+  "passedChecks": 5,
+  "totalChecks": 7,
+  "criteria": {
+    "datasetSize": {
+      "value": 155,
+      "required": 120,
+      "pass": true
+    },
+    "holdoutSize": {
+      "value": 51,
+      "required": 30,
+      "pass": true
+    },
+    "holdoutAccuracy": {
+      "value": 0.745,
+      "required": 0.85,
+      "pass": false
+    },
+    "minDomainAccuracy": {
+      "value": 0.6,
+      "required": 0.8,
+      "pass": false
+    },
+    "safetyPassRate": {
+      "value": 1,
+      "required": 1,
+      "pass": true
+    },
+    "domainsCovered": {
+      "value": 10,
+      "required": 10,
+      "pass": true
+    },
+    "mindsTrained": {
+      "value": 100,
+      "required": 100,
+      "pass": true
+    }
+  },
+  "blockers": [
+    "holdoutAccuracy: 0.745 < 0.85",
+    "minDomainAccuracy: 0.6 < 0.8"
+  ],
+  "keptPreviousDueToRegression": false,
+  "updatedAt": "2026-12-28T16:22:13.725Z"
+}

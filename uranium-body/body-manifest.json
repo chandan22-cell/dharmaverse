@@ -93,6 +93,21 @@
       "path": "scripts/limitless-runner.mjs",
       "workflow": ".github/workflows/uranium-limitless-mission.yml",
       "role": "Runs multi-wave resumable unlimited specialist jobs exclusively for the verified owner"
+    },
+    {
+      "id": "sovereign-core",
+      "name": "Uranium Sovereign Core (100-Mind AI)",
+      "status": "active",
+      "path": "uranium-core/src/neural-engine.mjs",
+      "workflow": ".github/workflows/uranium-core-247.yml",
+      "role": "Pure-JS neuro-symbolic Mixture-of-Experts with 100 individual learned specialist minds, trained 24/7 via wired Gemini Teacher"
+    },
+    {
+      "id": "authority-router",
+      "name": "Decision Authority Router",
+      "status": "active",
+      "path": "scripts/authority-router.mjs",
+      "role": "Promotes Sovereign Core to Primary Decision Authority once holdout & 100% safety gates pass, demoting Gemini strictly to Advisor"
     }
   ],
   "gamesConnected": [
@@ -120,6 +135,6 @@
     "eyesReady": true,
     "earsScore": 7.6,
     "pendingBodyUpgrades": 4,
-    "syncedAt": "2026-12-28T15:49:53.505Z"
+    "syncedAt": "2026-12-28T16:22:17.011Z"
   }
 }

@@ -3,6 +3,8 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 import { planMissingAgentsFromBrain, routeTaskToAgent, searchAgents } from "../../scripts/agent-factory.mjs";
 import { abortMission, listMissions, runLimitlessMission } from "../../scripts/limitless-runner.mjs";
+import { decideWithAuthority, getAuthorityStatus } from "../../scripts/authority-router.mjs";
+import { runCoreTrainingCycle } from "../../scripts/sovereign-core-trainer.mjs";
 import { getOwnerAuthStatus, saveLocalOwnerConfig } from "../../scripts/owner-auth.mjs";
 import { getFreeAiStatus } from "./free-ai-catalog.mjs";
 import { buildBodySnapshot, createUraniumBodyServer, REPO_ROOT } from "./server.mjs";
@@ -63,6 +65,13 @@ if (isMain) {
     const res = abortMission({ missionId, candidateCode, root: REPO_ROOT, sourceKey: "cli" });
     console.log(JSON.stringify(res, null, 2));
     if (!res.ok) process.exit(1);
+  } else if (cmd === "core-status") {
+    console.log(JSON.stringify(getAuthorityStatus(REPO_ROOT), null, 2));
+  } else if (cmd === "core-deliberate") {
+    console.log(JSON.stringify(decideWithAuthority({ task: args.join(" "), root: REPO_ROOT }), null, 2));
+  } else if (cmd === "core-train") {
+    const offline = args.includes("--offline");
+    console.log(JSON.stringify(await runCoreTrainingCycle({ root: REPO_ROOT, offline }), null, 2));
   } else if (cmd === "agents") {
     console.log(JSON.stringify(searchAgents(args.join(" "), { agentsDir }), null, 2));
   } else if (cmd === "route") {
@@ -81,7 +90,7 @@ if (isMain) {
       console.log(`Uranium Body Command Deck online at http://${host}:${port} (Owner Gate active)`);
     });
   } else {
-    console.error(`Unknown command: ${cmd}. Use status | owner-status | owner-init | limitless | missions | abort | agents | route | providers | body-plan | serve`);
+    console.error(`Unknown command: ${cmd}. Use status | owner-status | owner-init | limitless | missions | abort | core-status | core-deliberate | core-train | agents | route | providers | body-plan | serve`);
     process.exit(1);
   }
 }

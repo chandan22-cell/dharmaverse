@@ -1,0 +1,62 @@
+name: Uranium Sovereign Core 24-7 Training
+
+on:
+  schedule:
+    # Public repo = unlimited free Actions minutes. Distills from wired Gemini Teacher every 2 hours.
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      distill_count:
+        description: "Number of fresh Gemini Teacher examples to distill this cycle (0-40)"
+        required: false
+        default: "16"
+      epochs:
+        description: "Backpropagation epochs over full dataset"
+        required: false
+        default: "45"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uranium-sovereign-core-trainer
+  cancel-in-progress: false
+
+jobs:
+  train-sovereign-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Distill from wired Gemini Teacher, train 100-mind Core & evaluate holdout gates
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          DISTILL_COUNT: ${{ github.event.inputs.distill_count || '16' }}
+          EPOCHS: ${{ github.event.inputs.epochs || '45' }}
+        run: node scripts/sovereign-core-trainer.mjs --distill "$DISTILL_COUNT" --epochs "$EPOCHS"
+
+      - name: Verify Sovereign Core, safety traps & Authority Router invariants
+        run: node --test scripts/sovereign-core.test.mjs
+
+      - name: Commit updated model, dataset, metrics & authority handover state
+        run: |
+          if [ -n "$(git status --porcelain uranium-core/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add uranium-core/
+            git commit -m "feat(sovereign-core): 24/7 100-mind training cycle & benchmark check [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && exit 0
+              echo "Push attempt $attempt failed; retrying..."
+              sleep $((attempt * 3))
+            done
+            exit 1
+          fi
