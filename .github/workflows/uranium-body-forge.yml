@@ -1,0 +1,97 @@
+name: Uranium's Brain Body Builder
+
+on:
+  schedule:
+    # Public repo = unlimited free Actions minutes. Evolves uranium-body/ every 6 hours via verified PRs.
+    - cron: "51 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview planned Uranium Body upgrade without editing uranium-body/ or opening a PR"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: uranium-body-builder
+  cancel-in-progress: false
+
+jobs:
+  evolve-body:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync Uranium Body manifest & execute self-upgrade step
+        id: body
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_IMPL_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+        run: |
+          ARGS=""
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN_INPUT" != "false" ]; then
+            ARGS="--dry-run"
+          fi
+          node scripts/uranium-body-builder.mjs $ARGS
+
+      - name: Open Pull Request for verified Uranium Body upgrade
+        if: steps.body.outputs.upgraded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ITEM_ID: ${{ steps.body.outputs.item_id }}
+          TARGET_FILE: ${{ steps.body.outputs.target_file }}
+          ITEM_TITLE: ${{ steps.body.outputs.title }}
+          BRANCH_NAME: ${{ steps.body.outputs.branch }}
+        run: |
+          if [ -z "$(git status --porcelain uranium-body/)" ]; then
+            echo "No verified uranium-body/ changes to open a PR for."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$BRANCH_NAME"
+          git add uranium-body/
+          git commit -m "feat(uranium-body): ${ITEM_TITLE} (${ITEM_ID})"
+          git push -u origin "$BRANCH_NAME"
+
+          BODY=$(printf "Automated self-upgrade built by **Uranium's Brain Body Builder** (\`scripts/uranium-body-builder.mjs\`).\n\n- **Upgrade:** \`%s\`\n- **Target File:** \`%s\`\n- **Verification:** \`node --check\` + \`node --test scripts/uranium-body-builder.test.mjs\` passed.\n- **Safety:** Strictly restricted to \`uranium-body/\`, zero trading leaks, zero external CDN dependencies.\n\nPlease review before merging into \`main\`." "$ITEM_ID" "$TARGET_FILE")
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH_NAME" \
+            --title "feat(uranium-body): ${ITEM_TITLE} (${ITEM_ID})" \
+            --body "$BODY"
+
+      - name: Persist body evolution queue & manifest telemetry
+        if: steps.body.outputs.upgraded != 'true' && (github.event_name == 'schedule' || inputs.dry_run == false)
+        run: |
+          if [ -z "$(git status --porcelain uranium-body/)" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uranium-body/body-queue.json uranium-body/body-manifest.json uranium-body/EVOLUTION.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(uranium-body): sync manifest telemetry and queue state [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && exit 0
+              echo "Push attempt $attempt failed; retrying..."
+              sleep $((attempt * 3))
+            done
+            exit 1
+          fi

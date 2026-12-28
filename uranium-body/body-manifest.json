@@ -1,0 +1,110 @@
+{
+  "name": "Uranium Body",
+  "codename": "uranium-body-v1",
+  "ownerBrain": "Uranium's Brain (chandan22-cell/dharmaverse)",
+  "version": "1.0.0",
+  "capacityMode": "unlimited-agents-public-cloud",
+  "privacyBoundary": "public-safe-no-trading-secrets",
+  "hardwareTarget": {
+    "gpu": "Integrated AMD Radeon (0.5 GB VRAM)",
+    "ram": "7.4 GB",
+    "zeroExternalCdn": true
+  },
+  "organs": [
+    {
+      "id": "brain-core",
+      "name": "Uranium's Brain Core",
+      "status": "active",
+      "path": "scripts/cloud-brain.mjs",
+      "workflow": ".github/workflows/cloud-brain-247.yml",
+      "role": "24/7 memory-grounded learning, curiosity expansion, and ticket generation"
+    },
+    {
+      "id": "eyes-cortex",
+      "name": "Visual Cortex (Eyes)",
+      "status": "active",
+      "path": "scripts/cloud-brain-eyes.mjs",
+      "workflow": ".github/workflows/cloud-brain-eyes.yml",
+      "role": "Playwright WebGL screenshots, WebM motion capture, and Gemini Vision art critique"
+    },
+    {
+      "id": "ears-cortex",
+      "name": "Auditory Cortex (Ears)",
+      "status": "active",
+      "path": "scripts/cloud-brain-ears.mjs",
+      "workflow": ".github/workflows/cloud-brain-ears.yml",
+      "role": "OfflineAudioContext capture, stereo/sub-bass DSP metrics, and Gemini Ears critique"
+    },
+    {
+      "id": "agent-factory",
+      "name": "Unlimited Agent Factory",
+      "status": "active",
+      "path": "scripts/agent-factory.mjs",
+      "workflow": ".github/workflows/agent-forge.yml",
+      "role": "Creates, verifies, composes, and routes unlimited specialist agents & dynamic divisions"
+    },
+    {
+      "id": "body-builder",
+      "name": "Autonomous Body Builder",
+      "status": "active",
+      "path": "scripts/uranium-body-builder.mjs",
+      "workflow": ".github/workflows/uranium-body-forge.yml",
+      "role": "Evolves uranium-body/ organs via verified PRs on unlimited public Actions minutes"
+    },
+    {
+      "id": "command-server",
+      "name": "HTTP Command API Server",
+      "status": "active",
+      "path": "uranium-body/src/server.mjs",
+      "role": "Zero-dependency local/LAN Node.js API serving telemetry, agent routing, and UI"
+    },
+    {
+      "id": "neural-avatar-ui",
+      "name": "Interactive 3D Neural Avatar Deck",
+      "status": "active",
+      "path": "uranium-body/public/index.html",
+      "role": "Zero-CDN PWA Command Deck with real-time procedural 3D reactor core & agent swarm ring"
+    },
+    {
+      "id": "free-ai-router",
+      "name": "Free AI Provider Catalog",
+      "status": "active",
+      "path": "uranium-body/src/free-ai-catalog.mjs",
+      "role": "13 zero-cost/free-tier AI providers status catalog (zero hardcoded secrets)"
+    },
+    {
+      "id": "portable-cli",
+      "name": "Portable CLI Shell",
+      "status": "active",
+      "path": "uranium-body/src/cli.mjs",
+      "role": "Command-line body interface for PC and Android Termux"
+    }
+  ],
+  "gamesConnected": [
+    {
+      "id": "dharmaverse",
+      "name": "DharmaVerse 3D",
+      "repo": "chandan22-cell/dharmaverse",
+      "liveDemo": "https://chandan22-cell.github.io/dharmaverse/",
+      "autoPrEnabled": true
+    },
+    {
+      "id": "yuga-chronicles",
+      "name": "Yuga Chronicles 2D",
+      "repo": "chandan22-cell/yuga-chronicles",
+      "liveDemo": "https://chandan22-cell.github.io/yuga-chronicles/",
+      "autoPrEnabled": false,
+      "note": "Covered in Brain study notes; ready to connect via dedicated PR workflow."
+    }
+  ],
+  "telemetry": {
+    "brainCycles": 61,
+    "baseAgents": 80,
+    "dynamicAgents": 0,
+    "totalAddressable": 1600,
+    "eyesReady": false,
+    "earsScore": 8.1,
+    "pendingBodyUpgrades": 4,
+    "syncedAt": "2026-12-28T15:27:14.013Z"
+  }
+}

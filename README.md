@@ -73,6 +73,29 @@ npm run build
 npm run preview
 ```
 
+## Uranium's Brain & Self-Evolving Body (Public Cloud)
+
+This public repository hosts **Uranium's Brain** — the unified, unlimited free-minute GitHub Cloud Brain merged with public-safe Uranium capabilities (**trading bots remain strictly private** in `chandan22-cell/uranium` and `chandan22-cell/my-trading-bot`):
+
+- **Uranium's Brain 24-7 Learning** (`cloud-brain-247.yml`): Memory-grounded & sensory-coupled R&D cycles every 2 hours (`17 */2 * * *`).
+- **Eyes (Visual Critic) & Ears (Audio Critic)** (`cloud-brain-eyes.yml`, `cloud-brain-ears.yml`): Live Playwright WebGL screenshot/WebM critique + OfflineAudioContext DSP critique.
+- **Auto-Implement** (`cloud-brain-implement.yml`): Opens verified single-file `src/` PRs for DharmaVerse.
+- **Unlimited Agent Factory** (`agent-forge.yml`, `scripts/agent-factory.mjs`): Evolves existing specialists and dynamically spawns **any number** of new verified agents and divisions on demand (`agents/registry.json`, 19+ composable profiles in `agents/profiles.json`, zero hard cap, zero private leaks, strict Treta/Dvapara Yuga separation).
+- **Uranium's Own Body** (`uranium-body/`, `uranium-body-forge.yml`, `scripts/uranium-body-builder.mjs`): Zero-CDN, offline-first Command Deck with interactive procedural 3D Neural Avatar Core, live swarm visualization, pure Node.js HTTP API server, portable CLI, and autonomous PR-based self-evolution.
+
+Run Uranium's Body locally (zero extra npm installs required):
+```bash
+node uranium-body/src/cli.mjs serve
+```
+Open `http://127.0.0.1:4040`.
+
+Inspect or spawn unlimited specialist agents:
+```bash
+node scripts/agent-factory.mjs status
+node scripts/agent-factory.mjs route --task "Optimize WebGL shadows on 0.5 GB VRAM"
+node scripts/agent-factory.mjs spawn --goal "Connect Yuga Chronicles automated checks" --count 4 --dry-run
+```
+
 ## Roadmap
 
 - Chunked terrain streaming and expanded landmarks (*Ayodhya*, *Panchavati*, *Kishkindha*, *Hastinapura*, *Indraprastha*)

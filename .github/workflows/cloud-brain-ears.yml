@@ -1,4 +1,4 @@
-name: Cloud Brain Ears (Audio Critic)
+name: Uranium's Brain Ears (Audio Critic)
 
 on:
   workflow_dispatch:

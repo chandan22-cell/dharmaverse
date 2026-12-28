@@ -1,12 +1,12 @@
-name: Cloud Brain 24-7 Learning
+name: Uranium's Brain 24-7 Learning
 
 on:
   schedule:
     - cron: "17 */2 * * *" # Every 2 hours (staggered), batch of 4 = up to 48 grounded cycles/day
   workflow_run:
     workflows:
-      - "Cloud Brain Eyes (Visual Critic)"
-      - "Cloud Brain Ears (Audio Critic)"
+      - "Uranium's Brain Eyes (Visual Critic)"
+      - "Uranium's Brain Ears (Audio Critic)"
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run Cloud Brain v2 sensory-coupled batch
+      - name: Run Uranium's Brain sensory-coupled batch
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}

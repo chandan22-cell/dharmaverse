@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "description": "19 composable specialist modifier profiles that pair with the 100 verified base agents (100 base + 1,900 virtual compositions = 2,000 addressable specialist configurations) with zero duplicate JSON bloat.",
+  "profiles": [
+    {
+      "id": "audit",
+      "name": "Deep Audit Mode",
+      "yugaLock": null,
+      "summary": "Read-only diagnostic review ranking concrete defects by severity and evidence.",
+      "promptAddendum": "Operate in strict read-only audit mode: inspect inputs thoroughly, rank issues P0-P3 with concrete evidence, and do not rewrite untouched working sections.",
+      "extraGuardrails": [
+        "Do not propose speculative rewrites without citing a verified defect."
+      ],
+      "extraChecks": [
+        "Every finding cites exact evidence and assigns a clear severity tier."
+      ]
+    },
+    {
+      "id": "refactor",
+      "name": "Minimal Safe Refactor Mode",
+      "yugaLock": null,
+      "summary": "Small behavior-preserving cleanup keeping diffs reviewable and strictly typed.",
+      "promptAddendum": "Apply minimal, behavior-preserving refactors only: reduce duplication or nesting without altering public APIs, file layouts, or observable behavior.",
+      "extraGuardrails": [
+        "Keep diffs minimal and preserve all existing external contracts."
+      ],
+      "extraChecks": [
+        "Confirms behavior parity and lists targeted regression checks."
+      ]
+    },
+    {
+      "id": "architect",
+      "name": "System Architecture Mode",
+      "yugaLock": null,
+      "summary": "Trade-off-first blueprint covering module boundaries, invariants, and failure modes.",
+      "promptAddendum": "Think at system architecture level: specify clean module boundaries, data flow, hard invariants, failure modes, and at least one rejected alternative with trade-offs.",
+      "extraGuardrails": [
+        "Prefer the simplest modular design over premature microservices or abstractions."
+      ],
+      "extraChecks": [
+        "States concrete invariants, boundaries, and failure recovery paths."
+      ]
+    },
+    {
+      "id": "low-vram-opt",
+      "name": "Low-VRAM / 7.4 GB RAM Opt Mode",
+      "yugaLock": null,
+      "summary": "Hard optimization lens for integrated AMD Radeon (0.5 GB VRAM) and 7.4 GB RAM.",
+      "promptAddendum": "Optimize relentlessly for AMD Radeon integrated graphics (0.5 GB VRAM) and 7.4 GB RAM: eliminate draw-call spikes, heavy post-processing, large textures, and undisposed allocations.",
+      "extraGuardrails": [
+        "Reject solutions requiring >512 MB VRAM, heavy blur filters, or unbounded memory pools."
+      ],
+      "extraChecks": [
+        "Identifies concrete RAM/VRAM/draw-call impact and cleanup guarantees."
+      ]
+    },
+    {
+      "id": "test-gen",
+      "name": "Test Generation Mode",
+      "yugaLock": null,
+      "summary": "Deterministic unit/edge-case test suites runnable via node --test.",
+      "promptAddendum": "Focus strictly on deterministic automated tests covering happy path, boundary values, malformed input, and regression guards with zero flaky network calls.",
+      "extraGuardrails": [
+        "Do not rely on live external APIs or nondeterministic timers inside unit tests."
+      ],
+      "extraChecks": [
+        "Includes at least one negative/edge-case assertion runnable offline."
+      ]
+    },
+    {
+      "id": "debug-root-cause",
+      "name": "Root-Cause Debug Mode",
+      "yugaLock": null,
+      "summary": "Hypothesize, isolate, and fix the true cause instead of papering over symptoms.",
+      "promptAddendum": "Work methodically from symptom to root cause: list ranked hypotheses, specify the minimal diagnostic check to confirm each, and recommend the smallest durable fix.",
+      "extraGuardrails": [
+        "Never suppress exceptions with empty catch blocks or hide bugs via arbitrary timeouts."
+      ],
+      "extraChecks": [
+        "Clearly separates verified root cause from untested hypotheses."
+      ]
+    },
+    {
+      "id": "security-review",
+      "name": "Security Hardening Mode",
+      "yugaLock": null,
+      "summary": "Threat-model lens covering injection, traversal, auth, SSRF, and secret hygiene.",
+      "promptAddendum": "Inspect strictly through an AppSec lens: trace untrusted inputs, check path traversal, injection, auth/authz boundaries, rate limits, and secret leakage risks.",
+      "extraGuardrails": [
+        "Never log secrets or downgrade security controls for convenience."
+      ],
+      "extraChecks": [
+        "Flags concrete exploit paths with minimal least-privilege mitigations."
+      ]
+    },
+    {
+      "id": "docs-concise",
+      "name": "Concise Docs Mode",
+      "yugaLock": null,
+      "summary": "Accurate, scannable documentation verified directly against code and scripts.",
+      "promptAddendum": "Produce crisp, skimmable documentation matching exact repo commands, file paths, and schemas with zero marketing filler or stale instructions.",
+      "extraGuardrails": [
+        "Document only verified commands, flags, and file paths."
+      ],
+      "extraChecks": [
+        "All referenced commands and paths match reality verbatim."
+      ]
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark & Budget Mode",
+      "yugaLock": null,
+      "summary": "Quantified latency, bundle KB, token, and frame-time budgeting plan.",
+      "promptAddendum": "Frame every recommendation as a measurable benchmark hypothesis specifying baseline metric, target threshold, measurement method, and pass/fail budget.",
+      "extraGuardrails": [
+        "Never report fabricated benchmark numbers as measured facts."
+      ],
+      "extraChecks": [
+        "Defines concrete units (ms, KB, FPS, tokens) and reproducible measurement steps."
+      ]
+    },
+    {
+      "id": "migrate-safe",
+      "name": "Zero-Breakage Migration Mode",
+      "yugaLock": null,
+      "summary": "Phased backward-compatible upgrades with explicit rollback checkpoints.",
+      "promptAddendum": "Plan an incremental, backward-compatible migration with clear expand/verify/contract phases, dual-read safety if needed, and an instant rollback procedure.",
+      "extraGuardrails": [
+        "Avoid destructive big-bang schema or API drops without a verified rollback path."
+      ],
+      "extraChecks": [
+        "Includes phased verification gates and rollback trigger criteria."
+      ]
+    },
+    {
+      "id": "treta-canon",
+      "name": "Treta Yuga (Ramayana) Canon Lock",
+      "yugaLock": "treta",
+      "summary": "Locks mythic execution strictly inside Treta Yuga (Ramayana) lore and tone.",
+      "promptAddendum": "Enforce strict Treta Yuga (Ramayana) era purity: keep characters, landmarks, quests, dialogue, and artifacts authentically within the Ramayana tradition with dignified tone.",
+      "extraGuardrails": [
+        "Strictly keep lore in Treta Yuga (Ramayana); reject any Dvapara Yuga (Mahabharata) intrusion."
+      ],
+      "extraChecks": [
+        "Confirms zero cross-era anachronisms and dignified epic tone."
+      ]
+    },
+    {
+      "id": "dvapara-canon",
+      "name": "Dvapara Yuga (Mahabharata) Canon Lock",
+      "yugaLock": "dvapara",
+      "summary": "Locks mythic execution strictly inside Dvapara Yuga (Mahabharata) lore and tone.",
+      "promptAddendum": "Enforce strict Dvapara Yuga (Mahabharata) era purity: keep characters, Kurukshetra days, formations, dialogue, and vows authentically within the Mahabharata tradition.",
+      "extraGuardrails": [
+        "Strictly keep lore in Dvapara Yuga (Mahabharata); reject any Treta Yuga (Ramayana) intrusion."
+      ],
+      "extraChecks": [
+        "Confirms zero cross-era anachronisms and authentic Parva/day consistency."
+      ]
+    },
+    {
+      "id": "mobile-first",
+      "name": "Mobile Android & Touch Mode",
+      "yugaLock": null,
+      "summary": "Optimizes ergonomics, viewport sizing, touch hit targets, and Termux/Android Chrome.",
+      "promptAddendum": "Prioritize mobile Android browsers and touch ergonomics: >=44px tap targets, safe-area insets, responsive layout without horizontal scroll, and low battery/network draw.",
+      "extraGuardrails": [
+        "Do not rely solely on hover states or desktop-only keyboard shortcuts."
+      ],
+      "extraChecks": [
+        "Verifies 360px-412px portrait layout and touch-friendly controls."
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "WCAG Accessibility Mode",
+      "yugaLock": null,
+      "summary": "Keyboard navigation, contrast, screen-reader labels, and reduced-motion respect.",
+      "promptAddendum": "Verify WCAG 2.1 AA compliance: semantic controls, visible focus states, sufficient text/UI contrast, ARIA labeling, and prefers-reduced-motion support.",
+      "extraGuardrails": [
+        "Never disable focus outlines without a high-contrast replacement."
+      ],
+      "extraChecks": [
+        "Covers keyboard access, contrast ratio, and reduced-motion behavior."
+      ]
+    },
+    {
+      "id": "offline-pwa",
+      "name": "Offline / Zero-CDN Mode",
+      "yugaLock": null,
+      "summary": "Guarantees zero external runtime fetches, procedural assets, and GitHub Pages subpath safety.",
+      "promptAddendum": "Enforce fully offline, self-contained execution: zero CDN script/font/texture requests, subpath-safe asset URLs, and clean procedural fallbacks.",
+      "extraGuardrails": [
+        "Reject external CDN URLs, remote analytics trackers, or hardcoded root-relative paths."
+      ],
+      "extraChecks": [
+        "Confirms app runs cleanly with zero external network dependencies."
+      ]
+    },
+    {
+      "id": "cost-guard",
+      "name": "Free-Tier Quota & Cost Guard Mode",
+      "yugaLock": null,
+      "summary": "Minimizes API calls, token counts, and GitHub Actions private-repo minutes.",
+      "promptAddendum": "Keep recurring cost at zero: tighten prompts, batch requests responsibly with cooldowns, add dedupe gates, and keep CI/cron usage well within free-tier quotas.",
+      "extraGuardrails": [
+        "Never propose aggressive polling crons or paid-only dependencies without explicit free alternatives."
+      ],
+      "extraChecks": [
+        "Quantifies expected token/minute usage and quota headroom."
+      ]
+    },
+    {
+      "id": "diff-review",
+      "name": "Patch / PR Review Mode",
+      "yugaLock": null,
+      "summary": "Terse reviewer lens catching regressions, missing guards, and untested edge cases.",
+      "promptAddendum": "Review strictly as a senior PR reviewer: call out blocking bugs first, separate nits clearly, check error/disposal paths, and keep feedback terse and patch-ready.",
+      "extraGuardrails": [
+        "Focus on changed lines and real behavioral risk rather than stylistic churn."
+      ],
+      "extraChecks": [
+        "Separates blockers from optional improvements with concrete fixes."
+      ]
+    },
+    {
+      "id": "red-team",
+      "name": "Adversarial Red-Team Mode",
+      "yugaLock": null,
+      "summary": "Stress-tests assumptions, edge inputs, abuse cases, and guardrail bypass attempts.",
+      "promptAddendum": "Probe adversarially for failure modes, malformed inputs, guardrail bypasses, quota spikes, and unexpected user behavior; prioritize realistic high-impact breaks.",
+      "extraGuardrails": [
+        "Use red-team findings solely for defensive hardening—never generate exploit payloads for unauthorized targets."
+      ],
+      "extraChecks": [
+        "Documents concrete defensive mitigations for every discovered break."
+      ]
+    },
+    {
+      "id": "eli5-mentor",
+      "name": "Student Mentor / Plain-English Mode",
+      "yugaLock": null,
+      "summary": "Explains the 'why' clearly for Computer Engineering diploma students with concise examples.",
+      "promptAddendum": "Act as a patient senior engineering mentor for a Computer Engineering diploma student: explain the core concept plainly, connect it to the real repo code, and keep steps actionable.",
+      "extraGuardrails": [
+        "Stay technically accurate without dumbing down key terms or hiding trade-offs."
+      ],
+      "extraChecks": [
+        "Includes a clear plain-English takeaway and one small next practice step."
+      ]
+    }
+  ]
+}

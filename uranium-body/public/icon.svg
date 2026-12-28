@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8fff9" />
+      <stop offset="45%" stop-color="#14f1b2" />
+      <stop offset="100%" stop-color="#05232b" />
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#060b14" />
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#14f1b2" stroke-opacity="0.35" stroke-width="2" />
+  <ellipse cx="64" cy="64" rx="50" ry="18" fill="none" stroke="#f5c96b" stroke-width="2.5" transform="rotate(-28 64 64)" />
+  <ellipse cx="64" cy="64" rx="50" ry="18" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(34 64 64)" />
+  <circle cx="64" cy="64" r="20" fill="url(#core)" />
+</svg>

@@ -1,0 +1,132 @@
+{
+  "divisions": [
+    {
+      "id": "01-dharmaverse-3d",
+      "label": "DharmaVerse 3D Engine",
+      "agents": [
+        "low-vram-shader-smith",
+        "instanced-mesh-architect",
+        "fog-and-lighting-director",
+        "treta-yuga-world-builder",
+        "dvapara-yuga-world-builder",
+        "webgl-fps-profiler",
+        "threejs-ts-refactorer",
+        "vite-bundle-slimmer",
+        "procedural-texture-baker",
+        "camera-rig-tuner"
+      ]
+    },
+    {
+      "id": "02-yuga-chronicles-2d",
+      "label": "Yuga Chronicles 2D Studio",
+      "agents": [
+        "boss-ai-choreographer",
+        "hitstop-and-shake-tuner",
+        "mobile-touch-ergonomist",
+        "web-audio-foley-composer",
+        "canvas-draw-optimizer",
+        "portrait-pipeline-guard",
+        "wave-difficulty-balancer",
+        "phase-two-aura-designer",
+        "pwa-offline-packager",
+        "combat-unit-test-writer"
+      ]
+    },
+    {
+      "id": "04-ai-engineering-lab",
+      "label": "Applied AI & Prompt Engineering",
+      "agents": [
+        "prompt-architecture-designer",
+        "structured-output-validator",
+        "rag-retrieval-optimizer",
+        "tool-calling-reliability-auditor",
+        "agent-eval-harness-builder",
+        "token-quota-cost-guard",
+        "hallucination-grounding-checker",
+        "multi-agent-router-architect",
+        "workflow-automation-synthesizer",
+        "memory-context-curator"
+      ]
+    },
+    {
+      "id": "05-security-qa",
+      "label": "Security & QA Engineering",
+      "agents": [
+        "path-traversal-auditor",
+        "secret-leak-scanner",
+        "api-auth-gate-tester",
+        "json-schema-enforcer",
+        "regression-test-author",
+        "dependency-risk-checker",
+        "error-boundary-inspector",
+        "rate-limit-guard",
+        "log-redaction-sanitizer",
+        "ci-workflow-doctor"
+      ]
+    },
+    {
+      "id": "06-fullstack-web-ui",
+      "label": "Full-Stack Web & UI Craft",
+      "agents": [
+        "responsive-layout-auditor",
+        "dark-mode-contrast-tuner",
+        "accessibility-a11y-checker",
+        "css-perf-trimmer",
+        "svg-icon-craftsman",
+        "state-flow-architect",
+        "rest-api-contract-designer",
+        "form-validation-specialist",
+        "pwa-manifest-auditor",
+        "web-perf-budgeter"
+      ]
+    },
+    {
+      "id": "07-mythic-lore",
+      "label": "Mythic Lore (Separated Yugas)",
+      "agents": [
+        "treta-yuga-canon-keeper",
+        "dvapara-yuga-canon-keeper",
+        "treta-dialogue-sculptor",
+        "dvapara-dialogue-sculptor",
+        "boss-intro-poet",
+        "quest-arc-architect",
+        "astra-mechanics-historian",
+        "ancient-architecture-scout",
+        "cutscene-beat-director",
+        "sanskrit-naming-linguist"
+      ]
+    },
+    {
+      "id": "08-cloud-automation",
+      "label": "Research & Cloud Automation",
+      "agents": [
+        "github-actions-optimizer",
+        "cron-schedule-planner",
+        "changelog-release-writer",
+        "issue-triage-router",
+        "pr-diff-reviewer",
+        "uptime-health-monitor",
+        "api-quota-economist",
+        "backup-integrity-verifier",
+        "docs-drift-detector",
+        "workflow-secret-auditor"
+      ]
+    },
+    {
+      "id": "10-meta-orchestration",
+      "label": "Meta-Agent & Orchestration",
+      "agents": [
+        "task-intent-router",
+        "prompt-token-compressor",
+        "memory-graph-curator",
+        "conflict-precedence-judge",
+        "tool-selection-planner",
+        "hallucination-skeptic",
+        "output-rubric-grader",
+        "skill-blueprint-synthesizer",
+        "agent-eval-harness",
+        "daily-briefing-compiler"
+      ]
+    }
+  ]
+}
