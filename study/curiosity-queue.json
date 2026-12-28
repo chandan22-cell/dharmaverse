@@ -887,5 +887,38 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-28T15:30:41.493Z"
+  },
+  {
+    "id": "cur-cecfa508",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Untextured primitive cylinder and sphere placeholders used for guard characters in the foreground.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-28T15:39:18.932Z"
+  },
+  {
+    "id": "cur-95cd7bf7",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Raw standalone rectangular boxes flanking the bridge entrance violating silhouette rules.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-28T15:39:18.932Z"
+  },
+  {
+    "id": "cur-55f8fc7e",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Bright, flat blue-cyan temple monoliths lacking sandstone texture relief and natural weathering.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-28T15:39:18.932Z"
   }
 ]

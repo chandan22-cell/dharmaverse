@@ -357,5 +357,53 @@
         "spec": "Replace primitive rounded head spheres with detailed helmet geometry and weathered armor texturing with roughness relief"
       }
     ]
+  },
+  {
+    "date": "2026-12-28T15:39:18.931Z",
+    "sha": "c223819",
+    "scores": {
+      "silhouette": 3,
+      "lightingContrast": 3,
+      "colorHarmony": 4,
+      "pbrDepth": 3,
+      "vfxPolish": 3,
+      "motionAndCamera": 2,
+      "uiReadability": 6,
+      "overall": 3
+    },
+    "overallDelta": -1.1,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 2.2,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Untextured primitive cylinder and sphere placeholders used for guard characters in the foreground.",
+      "Raw standalone rectangular boxes flanking the bridge entrance violating silhouette rules.",
+      "Bright, flat blue-cyan temple monoliths lacking sandstone texture relief and natural weathering.",
+      "Pure ungrounded white geometric mesh clusters sitting abruptly on the sand terrain."
+    ],
+    "motionSignals": [
+      "Severe frame pacing instability indicated by low telemetry FPS estimate.",
+      "Camera pan displays static object popping and lacks cinematic damping.",
+      "VFX burst triggers instantly without smooth particle emission curves or proper bloom decay."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive Boxes with Procedural Architecture",
+        "spec": "Inject detailed multi-tiered plinths, corbeled stone profiles, and bronze collars into the bridge entry towers instead of flat rectangular boxes."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Implement Weathered Sandstone and Basalt PBR Shaders",
+        "spec": "Add procedural normal and roughness maps to replace flat blue-cyan temple monolith colors with rugged coastal Treta sandstone."
+      },
+      {
+        "targetFile": "src/game/engine.ts",
+        "title": "Optimize Frame Pacing and Lighting Contrast",
+        "spec": "Ensure directional shadow maps are active and tweak ambient fill to boost deep shadow contrast against warm sunlight."
+      }
+    ]
   }
 ]

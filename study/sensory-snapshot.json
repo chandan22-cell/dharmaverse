@@ -14,5 +14,18 @@
     "curiosityAdded": 3,
     "ticketsAdded": 0
   },
-  "updatedAt": "2026-12-28T15:29:51.214Z"
+  "updatedAt": "2026-12-28T15:39:18.935Z",
+  "eyes": {
+    "updatedAt": "2026-12-28T15:39:18.935Z",
+    "overall": 3,
+    "overallDelta": -1.1,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 2.2,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "hudOverlapCount": 0,
+    "curiosityAdded": 3,
+    "ticketsAdded": 1
+  }
 }

@@ -1,5 +1,18 @@
 [
   {
+    "id": "tkt-eb1bc095",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/worldBuilder.ts",
+    "title": "Replace Primitive Boxes with Procedural Architecture",
+    "description": "Inject detailed multi-tiered plinths, corbeled stone profiles, and bronze collars into the bridge entry towers instead of flat rectangular boxes.",
+    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "cloud-brain-eyes",
+    "source": "eyes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:39:18.932Z"
+  },
+  {
     "id": "tkt-095d4cc7",
     "track": "game_design",
     "targetFile": "src/game/audio.ts",
