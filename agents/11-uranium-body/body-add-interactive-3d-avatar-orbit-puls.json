@@ -1,0 +1,38 @@
+{
+  "id": "body-add-interactive-3d-avatar-orbit-puls",
+  "name": "Uranium Body: Add interactive 3D avatar orbit pulse mode synced to Ears",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Design, build, and verify Uranium Body upgrade: Enhance the procedural 3D reactor core canvas so orbiting swarm rings subtly expand or tighten based on the live Ears stereoWidth metric while keeping DPR <= 1.5 and clamped dt <= 0.05.",
+  "systemPrompt": "You are the Uranium Body Specialist Agent. Strictly adhere to public-safe boundaries, AMD Radeon low-VRAM constraints, and strict separation between Treta Yuga and Dvapara Yuga mythologies when referenced.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Keep DPR <= 1.5 and clamped dt <= 0.05 for AMD Radeon 0.5 GB VRAM target",
+    "Zero trading accounts, broker credentials, API tokens, or personal lead-gen data",
+    "Strictly separate Treta Yuga and Dvapara Yuga mythologies"
+  ],
+  "evalRubric": [
+    "Orbiting swarm rings dynamically react to stereoWidth metric",
+    "Performance remains stable without exceeding hardware memory limits",
+    "Visuals avoid placeholder untextured primitive capsule guards"
+  ],
+  "smokeTest": {
+    "sampleInput": "Enable orbit pulse mode with live stereoWidth input of 0.11",
+    "expectedChecks": [
+      "Orbit rings successfully adjust radius based on input",
+      "Frame rate maintains acceptable performance above 1.5 fps target",
+      "No memory leaks or graphics pipeline crashes detected"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "uranium-body",
+    "embodiment"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "body-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T09:45:44.947Z"
+}

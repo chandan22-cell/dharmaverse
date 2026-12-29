@@ -134,7 +134,9 @@
       "dynamic": true,
       "agents": [
         "body-add-agent-swarm-filter-bar-and-live",
-        "body-add-get-api-body-evolution-endpoint"
+        "body-add-get-api-body-evolution-endpoint",
+        "body-add-interactive-3d-avatar-orbit-puls",
+        "body-add-spawn-preview-cli-command-forwar"
       ]
     }
   ]

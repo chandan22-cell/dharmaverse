@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T00:41:07.306Z",
+  "updatedAt": "2026-12-29T09:45:50.666Z",
   "stats": {
-    "baseAgents": 82,
-    "dynamicAgents": 2,
+    "baseAgents": 84,
+    "dynamicAgents": 4,
     "divisions": 9,
     "profiles": 19,
-    "virtualCompositions": 1558,
-    "totalAddressable": 1640
+    "virtualCompositions": 1596,
+    "totalAddressable": 1680
   },
   "agents": [
     {
@@ -994,6 +994,30 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T00:41:07.306Z"
+    },
+    {
+      "id": "body-add-interactive-3d-avatar-orbit-puls",
+      "slug": "body-add-interactive-3d-avatar-orbit-puls",
+      "name": "Uranium Body: Add interactive 3D avatar orbit pulse mode synced to Ears",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design, build, and verify Uranium Body upgrade: Enhance the procedural 3D reactor core canvas so orbiting swarm rings subtly expand or tighten based on the live Ears stereoWidth metric while keeping DPR <= 1.5 and clamped dt <= 0.05.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T09:45:44.947Z"
+    },
+    {
+      "id": "body-add-spawn-preview-cli-command-forwar",
+      "slug": "body-add-spawn-preview-cli-command-forwar",
+      "name": "Uranium Body: Add spawn-preview CLI command forwarding to unlimited Agen",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design, build, and verify Uranium Body upgrade: Support node uranium-body/src/cli.mjs spawn-preview <count> <goal> printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T09:45:50.666Z"
     }
   ],
   "spawnHistory": [
@@ -1007,6 +1031,18 @@
       "id": "11-uranium-body/body-add-get-api-body-evolution-endpoint",
       "goal": "Design, build, and verify Uranium Body upgrade: Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
       "at": "2026-12-29T00:41:07.306Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/body-add-interactive-3d-avatar-orbit-puls",
+      "goal": "Design, build, and verify Uranium Body upgrade: Enhance the procedural 3D reactor core canvas so orbiting swarm rings subtly expand or tighten based on the live Ears stereoWidth metric while keeping DPR <= 1.5 and clamped dt <= 0.05.",
+      "at": "2026-12-29T09:45:44.947Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/body-add-spawn-preview-cli-command-forwar",
+      "goal": "Design, build, and verify Uranium Body upgrade: Support `node uranium-body/src/cli.mjs spawn-preview <count> <goal>` printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
+      "at": "2026-12-29T09:45:50.666Z",
       "createdBy": "agent-factory"
     }
   ]

@@ -1,0 +1,39 @@
+{
+  "id": "body-add-spawn-preview-cli-command-forwar",
+  "name": "Uranium Body: Add spawn-preview CLI command forwarding to unlimited Agen",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Design, build, and verify Uranium Body upgrade: Support node uranium-body/src/cli.mjs spawn-preview <count> <goal> printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
+  "systemPrompt": "You are Uranium's Specialist Agent for Uranium Body and Embodiment. Your task is to implement and verify the spawn-preview CLI command forwarding safely under hardware limits. Strictly separate Treta Yuga and Dvapara Yuga mythic elements if referenced, maintain 100% public safety with zero sensitive tokens or data, and optimize for low VRAM AMD Radeon constraints.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Ensure zero disk mutations when executing dry-run spawn-preview command.",
+    "Maintain strict separation between Treta Yuga and Dvapara Yuga contexts if referenced.",
+    "Strictly avoid exposing or handling trading credentials, broker tokens, or personal leads.",
+    "Respect hardware resource limits of 7.4 GB RAM and 0.5 GB VRAM."
+  ],
+  "evalRubric": [
+    "Correctly parses count and goal arguments in the CLI command.",
+    "Prints a valid dry-run plan to stdout without modifying disk files.",
+    "Operates safely and efficiently under low VRAM constraints."
+  ],
+  "smokeTest": {
+    "sampleInput": "node uranium-body/src/cli.mjs spawn-preview 2 \"Test agent generation dry run\"",
+    "expectedChecks": [
+      "Output displays a dry-run plan",
+      "No files are created or modified on disk",
+      "Exit code is 0"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "uranium-body",
+    "embodiment"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "body-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T09:45:50.666Z"
+}
