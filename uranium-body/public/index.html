@@ -213,7 +213,17 @@
             <input id="spawnGoal" placeholder="Optional mission goal to preview unlimited agent spawning…" />
             <button id="btnPlan">Preview Swarm</button>
           </div>
-          <pre id="actionOut">Ready. Route any task or preview a dynamic swarm spawn plan.</pre>
+          <div class="controls" style="margin-top: 8px;">
+            <input id="swarmFilter" placeholder="Live search unlimited agents by name, skill or goal…" />
+            <select id="swarmDivision" style="font: inherit; font-size: 0.84rem; border-radius: 10px; padding: 9px 12px; border: 1px solid var(--border); background: rgba(5, 11, 22, 0.9); color: var(--text);">
+              <option value="all">All Divisions (∞)</option>
+              <option value="neural">Neural Specialists</option>
+              <option value="security">Security & Auth</option>
+              <option value="sensory">Sensory & Vision</option>
+              <option value="evolution">Body Evolution</option>
+            </select>
+          </div>
+          <pre id="actionOut">Ready. Route any task, filter the unlimited agent swarm, or preview dynamic spawns.</pre>
         </div>
       </div>
     </section>

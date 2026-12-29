@@ -128,13 +128,13 @@
     }
   ],
   "telemetry": {
-    "brainCycles": 65,
-    "baseAgents": 80,
-    "dynamicAgents": 0,
-    "totalAddressable": 1600,
+    "brainCycles": 73,
+    "baseAgents": 82,
+    "dynamicAgents": 2,
+    "totalAddressable": 1640,
     "eyesReady": true,
-    "earsScore": 7.6,
-    "pendingBodyUpgrades": 4,
-    "syncedAt": "2026-12-28T16:22:17.011Z"
+    "earsScore": 7.8,
+    "pendingBodyUpgrades": 3,
+    "syncedAt": "2026-12-29T02:06:12.027Z"
   }
 }
