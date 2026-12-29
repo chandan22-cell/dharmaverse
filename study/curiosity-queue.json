@@ -1061,5 +1061,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-28T23:00:41.764Z"
+  },
+  {
+    "id": "cur-97035c3f",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Untextured primitive capsule guards with glowing spherical heads appear toy-like and violate the mythic fantasy mandate",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T02:02:20.366Z"
+  },
+  {
+    "id": "cur-c145359a",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Floating raw brown boxes with simplistic repeating circle icons look placeholder and blocky",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T02:02:20.366Z"
+  },
+  {
+    "id": "cur-50c2e903",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Unblended white cube prop geometry near the chariot lacks textures and surface wear relief",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T02:02:20.366Z"
   }
 ]

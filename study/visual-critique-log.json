@@ -405,5 +405,52 @@
         "spec": "Ensure directional shadow maps are active and tweak ambient fill to boost deep shadow contrast against warm sunlight."
       }
     ]
+  },
+  {
+    "date": "2026-12-29T02:02:20.366Z",
+    "sha": "5c39eec",
+    "scores": {
+      "silhouette": 4.2,
+      "lightingContrast": 3.5,
+      "colorHarmony": 5,
+      "pbrDepth": 3,
+      "vfxPolish": 4.5,
+      "motionAndCamera": 2,
+      "uiReadability": 6.5,
+      "overall": 4.1
+    },
+    "overallDelta": 1.1,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.9,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Untextured primitive capsule guards with glowing spherical heads appear toy-like and violate the mythic fantasy mandate",
+      "Floating raw brown boxes with simplistic repeating circle icons look placeholder and blocky",
+      "Unblended white cube prop geometry near the chariot lacks textures and surface wear relief"
+    ],
+    "motionSignals": [
+      "Critically low FPS telemetry (1.9 fps estimate with 600ms frame times) indicates severe stuttering and blocked rendering loops",
+      "Camera rotation and pan passes suffer from heavy frame hitching and lack smooth damping",
+      "VFX astra bursts deploy instantly without sufficient particle buildup or windup scaling"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Fix Frame Rate and Render Loop Stutter",
+        "spec": "Optimize shadow map resolution and geometry instancing passes in the graphics tier configurations to elevate performance above 60fps."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive Guard and Box Meshes",
+        "spec": "Replace untextured capsule guards and floating brown box markers with procedurally detailed multi-layered stone and bronze architectural assets."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Enhance PBR Material Roughness and Relief",
+        "spec": "Add procedural normal map bump relief and roughness variation to sandstone pathways, chariot wood, and temple facades to eliminate flat plastic looks."
+      }
+    ]
   }
 ]
