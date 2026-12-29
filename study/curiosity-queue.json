@@ -142,39 +142,6 @@
     "createdAt": "2026-12-27T12:57:54.627Z"
   },
   {
-    "id": "cur-4235a09a",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
-    "depth": 7,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-27T12:58:04.457Z",
-    "completedAt": "2026-12-27T16:57:32.579Z"
-  },
-  {
-    "id": "cur-00125daf",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
-    "depth": 7,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T12:58:04.457Z",
-    "completedAt": "2026-12-27T22:40:49.070Z"
-  },
-  {
-    "id": "cur-7cf252b0",
-    "track": "game_design",
-    "topic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 2,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-27T13:57:21.965Z",
-    "completedAt": "2026-12-28T02:07:27.169Z"
-  },
-  {
     "id": "cur-907d68ce",
     "track": "threejs_low_vram",
     "topic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
@@ -1268,5 +1235,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-29T15:18:11.100Z"
+  },
+  {
+    "id": "cur-1358476f",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.134, making the mix sound nearly mono and lacking immersive spatial staging.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-29T20:29:38.851Z"
+  },
+  {
+    "id": "cur-a6552b9a",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid frequency band (95.6%), completely starving the presence and air bands (0%).",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-29T20:29:38.851Z"
+  },
+  {
+    "id": "cur-bb66cbca",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is very weak at 3.8%, starving heavier impacts and Brahmastra of their physical cinematic weight.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-29T20:29:38.851Z"
   }
 ]

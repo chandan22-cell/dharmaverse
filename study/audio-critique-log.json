@@ -267,5 +267,52 @@
         "spec": "Adjust EQ filter curves and noise burst frequency bands in playImpact() and playAstra() to boost sub-bass sub-harmonics below 50 Hz and introduce air band filtering above 8 kHz."
       }
     ]
+  },
+  {
+    "date": "2026-12-29T20:29:38.850Z",
+    "sha": "a141c91",
+    "scores": {
+      "warmth": 7.5,
+      "cinematicWeight": 6.8,
+      "clarity": 8,
+      "dynamics": 7.2,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.2,
+      "overall": 7
+    },
+    "overallDelta": 0.2,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.27,
+      "rmsDb": -29.37,
+      "crestFactorDb": 19.1,
+      "clippedSamples": 0,
+      "stereoWidth": 0.134,
+      "spectralBalance": {
+        "subBass": 3.8,
+        "lowMid": 95.6,
+        "mid": 0.6,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.134, making the mix sound nearly mono and lacking immersive spatial staging.",
+      "Spectral balance is heavily concentrated in the low-mid frequency band (95.6%), completely starving the presence and air bands (0%).",
+      "Sub-bass energy is very weak at 3.8%, starving heavier impacts and Brahmastra of their physical cinematic weight."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Upgrade Stereo Panning and Spatial Dispersion",
+        "spec": "Modify the route method in SoundEngine to utilize createStereoPanner with dynamic pan offsets derived from cue type or randomized subtle values instead of defaulting close to center, bringing stereoWidth above 0.5."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enhance Air and Presence EQ Filtering",
+        "spec": "Add a high-shelf or high-pass boost filter stage on master or wetBus in audio.ts to introduce high-frequency sparkle and air, correcting the 0% air telemetry."
+      }
+    ]
   }
 ]
