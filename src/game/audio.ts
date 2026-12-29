@@ -99,13 +99,20 @@ export class SoundEngine {
     this.droneFifth.start();
   }
 
-  private route(node: AudioNode, sendAmount = 0.25): void {
+  private route(node: AudioNode, sendAmount = 0.25, pan = 0.0): void {
     if (!this.masterGain || !this.wetBus) return;
-    node.connect(this.masterGain);
+    let targetNode: AudioNode = node;
+    if (this.ctx && typeof this.ctx.createStereoPanner === 'function') {
+      const panner = this.ctx.createStereoPanner();
+      panner.pan.value = Math.max(-1, Math.min(1, pan));
+      node.connect(panner);
+      targetNode = panner;
+    }
+    targetNode.connect(this.masterGain);
     if (sendAmount > 0 && this.ctx) {
       const send = this.ctx.createGain();
       send.gain.value = sendAmount;
-      node.connect(send);
+      targetNode.connect(send);
       send.connect(this.wetBus);
     }
   }

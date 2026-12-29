@@ -8,9 +8,13 @@
     "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
     "sourceTopic": "cloud-brain-ears",
     "source": "ears",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T23:00:16.480Z"
+    "createdAt": "2026-12-28T23:00:16.480Z",
+    "branch": "brain/auto-tkt-3172f6f7",
+    "summary": "Implement StereoPannerNode routing to expand soundstage width towards 0.65+ while strictly maintaining Yuga realm separation and strict TypeScript compliance.",
+    "specialist": "spatial_pan_mixer__novels_worldbuilding__lore_separator",
+    "updatedAt": "2026-12-29T07:39:39.516Z"
   },
   {
     "id": "tkt-eb1bc095",
