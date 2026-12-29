@@ -220,5 +220,52 @@
         "spec": "Add a high-shelf EQ filter peaking at 12kHz with +2.5dB boost on the master bus to inject missing air and high-end crispness into bells and astra bursts."
       }
     ]
+  },
+  {
+    "date": "2026-12-29T07:41:24.585Z",
+    "sha": "d1cf8ee",
+    "scores": {
+      "warmth": 7.5,
+      "cinematicWeight": 6.8,
+      "clarity": 8,
+      "dynamics": 7.2,
+      "spatialWidth": 3,
+      "harshnessControl": 8.5,
+      "overall": 6.8
+    },
+    "overallDelta": -1,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -7.96,
+      "rmsDb": -27.65,
+      "crestFactorDb": 19.69,
+      "clippedSamples": 0,
+      "stereoWidth": 0.11,
+      "spectralBalance": {
+        "subBass": 6.2,
+        "lowMid": 92.8,
+        "mid": 0.9,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.11, making the mix sound nearly mono and lacking immersive spatial staging.",
+      "Sub-bass energy is relatively low (6.2%) compared to low-mid dominance (92.8%), reducing the visceral weight of heavy impacts and the Brahmastra.",
+      "Absence of high-frequency presence and air bands (0%) results in a muted, slightly boxy upper frequency response."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Introduce Stereo Panning Spatilization",
+        "spec": "Add stereo panner nodes or dual-channel delay offsets to route() and individual cue generators to widen the stereoWidth telemetry from 0.11 toward 0.65."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enhance Sub-Bass and Air Frequency Response",
+        "spec": "Adjust EQ filter curves and noise burst frequency bands in playImpact() and playAstra() to boost sub-bass sub-harmonics below 50 Hz and introduce air band filtering above 8 kHz."
+      }
+    ]
   }
 ]
