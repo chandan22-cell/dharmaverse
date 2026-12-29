@@ -15,7 +15,8 @@
         "procedural-texture-baker",
         "camera-rig-tuner",
         "ears-stereo-field-specialist",
-        "tkt-add-true-stereo-convolver-and-panner-s"
+        "tkt-add-true-stereo-convolver-and-panner-s",
+        "tkt-replace-raw-cubes-with-sculpted-stone"
       ]
     },
     {
@@ -151,6 +152,14 @@
         "go-limitless-on-dharmaverse-3d-optimizer-2",
         "go-limitless-on-dharmaverse-3d-auditor-2",
         "go-limitless-on-dharmaverse-3d-docs-2"
+      ]
+    },
+    {
+      "id": "12-dynamic-specialists",
+      "label": "Dynamic Mission Specialists",
+      "dynamic": true,
+      "agents": [
+        "tkt-enhance-pbr-material-roughness-and-nor"
       ]
     }
   ]

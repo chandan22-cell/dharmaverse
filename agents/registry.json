@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T12:47:20.523Z",
+  "updatedAt": "2026-12-29T18:09:46.582Z",
   "stats": {
-    "baseAgents": 98,
-    "dynamicAgents": 18,
-    "divisions": 9,
+    "baseAgents": 100,
+    "dynamicAgents": 20,
+    "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 1862,
-    "totalAddressable": 1960
+    "virtualCompositions": 1900,
+    "totalAddressable": 2000
   },
   "agents": [
     {
@@ -118,6 +118,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T12:39:32.892Z"
+    },
+    {
+      "id": "tkt-replace-raw-cubes-with-sculpted-stone",
+      "slug": "tkt-replace-raw-cubes-with-sculpted-stone",
+      "name": "Ticket Specialist: Replace Raw Cubes with Sculpted Stone Barriers",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-vis-qvy5s0) on src/game/worldBuilder.ts: Swap out floating brown cube barriers for weathered basalt or sandstone modular .glb pillar assets with stepped plinths and normal map relief. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T18:09:46.582Z"
     },
     {
       "id": "treta-yuga-world-builder",
@@ -1186,6 +1198,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T12:46:09.596Z"
+    },
+    {
+      "id": "tkt-enhance-pbr-material-roughness-and-nor",
+      "slug": "tkt-enhance-pbr-material-roughness-and-nor",
+      "name": "Ticket Specialist: Enhance PBR Material Roughness and Normal Maps",
+      "divisionId": "12-dynamic-specialists",
+      "division": "Dynamic Mission Specialists",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-vis-qvy5s1) on src/game/graphicsTiers.ts: Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10). Strictly respect Treta Yuga and Dvapara Yuga separation and target AMD Radeon integrated GPU with 0.5 GB VRAM constraints.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T18:09:31.533Z"
     }
   ],
   "spawnHistory": [
@@ -1295,6 +1319,18 @@
       "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-docs-2",
       "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
       "at": "2026-12-29T12:47:20.523Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "12-dynamic-specialists/tkt-enhance-pbr-material-roughness-and-nor",
+      "goal": "Solve verified ticket (tkt-vis-qvy5s1) on src/game/graphicsTiers.ts: Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
+      "at": "2026-12-29T18:09:31.533Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-replace-raw-cubes-with-sculpted-stone",
+      "goal": "Solve verified ticket (tkt-vis-qvy5s0) on src/game/worldBuilder.ts: Swap out floating brown cube barriers for weathered basalt or sandstone modular `.glb` pillar assets with stepped plinths and normal map relief. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
+      "at": "2026-12-29T18:09:46.582Z",
       "createdBy": "agent-factory"
     }
   ]
