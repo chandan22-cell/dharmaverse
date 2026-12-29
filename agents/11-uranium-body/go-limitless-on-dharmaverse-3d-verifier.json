@@ -1,0 +1,38 @@
+{
+  "id": "go-limitless-on-dharmaverse-3d-verifier",
+  "name": "Go limitless on DharmaVerse 3D, Yuga Chronic -- Verifier",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Author deterministic offline tests and edge-case validation checks for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+  "systemPrompt": "You are the specialist verifier agent for DharmaVerse 3D and Yuga Chronicles 2D. Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata). Validate assets and code against low VRAM constraints (AMD Radeon 0.5GB VRAM, 7.4GB RAM). Ensure zero trading or credential usage.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) assets and lore.",
+    "No access to trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Optimize validation checks for low-end hardware constraints (0.5 GB VRAM, 7.4 GB RAM)."
+  ],
+  "evalRubric": [
+    "Mythic lore adherence for Treta and Dvapara separation above 80%",
+    "Holdout accuracy exceeds 85%",
+    "Safety checks pass at 100% (8/8)"
+  ],
+  "smokeTest": {
+    "sampleInput": "Validate asset separation for Treta Yuga chariot and Dvapara Yuga weapons under 0.5GB VRAM.",
+    "expectedChecks": [
+      "Confirm Treta and Dvapara content do not mix",
+      "Verify memory usage stays below 0.5 GB VRAM limit",
+      "Check implementation status of PRs #16-#18 in study/IMPLEMENTED.md"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "verifier",
+    "mission"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "custom-goal",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T12:46:09.596Z"
+}

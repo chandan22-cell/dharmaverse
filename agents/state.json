@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 86,
-  "builtCount": 86,
-  "dynamicSpawnedCount": 6,
+  "totalTarget": 98,
+  "builtCount": 98,
+  "dynamicSpawnedCount": 18,
   "divisionCount": 9,
   "profileCount": 19,
-  "virtualAgentCount": 1634,
-  "totalAddressable": 1720,
+  "virtualAgentCount": 1862,
+  "totalAddressable": 1960,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2026-12-29T12:39:32.892Z",
+  "lastRun": "2026-12-29T12:47:20.523Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": "01-dharmaverse-3d/tkt-add-true-stereo-convolver-and-panner-s"
+  "lastSpawned": "11-uranium-body/go-limitless-on-dharmaverse-3d-docs-2"
 }

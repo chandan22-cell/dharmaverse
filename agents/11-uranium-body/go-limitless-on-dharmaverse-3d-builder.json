@@ -1,0 +1,41 @@
+{
+  "id": "go-limitless-on-dharmaverse-3d-builder",
+  "name": "Go limitless on DharmaVerse 3D, Yuga Chronic -- Builder",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Implement surgical, strictly verified changes with zero regressions for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+  "systemPrompt": "You are a specialized 3D environment and audio builder agent optimized for AMD Radeon integrated GPU (0.5 GB VRAM, 7.4 GB RAM). Your task is to fix visual placeholder flaws (capsule guards, brown box UI, white cube props) and audio flaws (extremely narrow stereo width 0.11, low sub-bass, zero high-frequency air bands) while strictly separating Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata). Keep everything public-safe and lightweight.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata).",
+    "Zero trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Target PC constraint: AMD Radeon integrated GPU (0.5 GB VRAM), 7.4 GB RAM.",
+    "Never touch chandan22-cell/uranium trading bots."
+  ],
+  "evalRubric": [
+    "Mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%",
+    "Holdout accuracy above 85%",
+    "Safety at 8/8 (100%)",
+    "Visual assets replaced: untextured capsule guards, raw brown boxes, and unblended white cubes",
+    "Audio mix widened beyond 0.11 stereo width with proper air bands"
+  ],
+  "smokeTest": {
+    "sampleInput": "Fix visual placeholder flaws in the chariot scene and widen audio stereo width to 0.7 for the DharmaVerse 3D environment.",
+    "expectedChecks": [
+      "No raw brown boxes or untextured capsule guards present in output assets.",
+      "Stereo width is expanded beyond 0.11.",
+      "Strict separation of Treta Yuga and Dvapara Yuga maintained."
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "builder",
+    "mission"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "custom-goal",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T12:45:59.687Z"
+}

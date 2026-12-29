@@ -40,28 +40,6 @@
     "createdAt": "2026-12-26T21:45:47.946Z"
   },
   {
-    "id": "cur-06cff55f",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
-    "parentTopic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
-    "depth": 5,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T01:28:45.195Z",
-    "completedAt": "2026-12-27T08:46:10.929Z"
-  },
-  {
-    "id": "cur-b5b89e6a",
-    "track": "theory_and_psychology",
-    "topic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
-    "parentTopic": "Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages",
-    "depth": 6,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T01:28:56.970Z",
-    "completedAt": "2026-12-27T08:46:19.677Z"
-  },
-  {
     "id": "cur-d6e70e05",
     "track": "threejs_low_vram",
     "topic": "Zero-allocation frustum culling for instanced Dvapara Yuga projectile arrays using typed array bitmask flags",
@@ -72,17 +50,6 @@
     "createdAt": "2026-12-27T01:28:56.970Z"
   },
   {
-    "id": "cur-c6411cc5",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
-    "depth": 6,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T01:29:09.854Z",
-    "completedAt": "2026-12-27T12:58:04.457Z"
-  },
-  {
     "id": "cur-44f82635",
     "track": "threejs_low_vram",
     "topic": "Zero-allocation instanced mesh transformation updates for large-scale Dvapara Yuga army formations",
@@ -91,28 +58,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T01:29:09.854Z"
-  },
-  {
-    "id": "cur-700d85c6",
-    "track": "canvas2d_combat",
-    "topic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-    "parentTopic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
-    "depth": 4,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T01:29:21.022Z",
-    "completedAt": "2026-12-27T08:46:30.043Z"
-  },
-  {
-    "id": "cur-5fff5644",
-    "track": "theory_and_psychology",
-    "topic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
-    "parentTopic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
-    "depth": 4,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-27T01:29:21.022Z",
-    "completedAt": "2026-12-28T09:45:40.321Z"
   },
   {
     "id": "cur-377f8295",
@@ -1268,5 +1213,60 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-29T12:40:07.062Z"
+  },
+  {
+    "id": "cur-d7e652aa",
+    "track": "game_design",
+    "topic": "Asset pipeline optimization and holdout accuracy scaling above 85% for 2D character and environment sprites",
+    "parentTopic": null,
+    "depth": 1,
+    "priority": 2,
+    "status": "pending",
+    "source": "limitless",
+    "createdAt": "2026-12-29T12:46:21.699Z"
+  },
+  {
+    "id": "cur-778b1e55",
+    "track": "game_design",
+    "topic": "Maintaining 8/8 safety compliance across all active modules and verification gates",
+    "parentTopic": null,
+    "depth": 1,
+    "priority": 3,
+    "status": "pending",
+    "source": "limitless",
+    "createdAt": "2026-12-29T12:46:21.700Z"
+  },
+  {
+    "id": "cur-319f08ae",
+    "track": "game_design",
+    "topic": "Advanced procedural texturing and surface wear relief for unblended white cube prop geometry and capsule guards.",
+    "parentTopic": null,
+    "depth": 1,
+    "priority": 2,
+    "status": "pending",
+    "source": "limitless",
+    "createdAt": "2026-12-29T12:46:53.495Z"
+  },
+  {
+    "id": "cur-305bbf4b",
+    "track": "game_design",
+    "topic": "Investigate advanced procedural texture generation for stone wear and chariot detailing to eliminate blocky brown box placeholders.",
+    "parentTopic": null,
+    "depth": 1,
+    "priority": 1,
+    "status": "pending",
+    "source": "limitless",
+    "createdAt": "2026-12-29T12:47:36.441Z"
+  },
+  {
+    "id": "cur-f243e2f8",
+    "track": "game_design",
+    "topic": "Analyze stereo width expansion and high-frequency air band EQ algorithms to resolve narrow 0.11 stereo width and 0% high-frequency presence.",
+    "parentTopic": null,
+    "depth": 1,
+    "priority": 2,
+    "status": "pending",
+    "source": "limitless",
+    "createdAt": "2026-12-29T12:47:36.441Z"
   }
 ]

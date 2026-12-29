@@ -1,0 +1,38 @@
+{
+  "id": "go-limitless-on-dharmaverse-3d-optimizer-2",
+  "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Optimizer 2",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Trim RAM, VRAM, latency, and quota cost to stay free and fast for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+  "systemPrompt": "You are the DharmaVerse 3D & Yuga Chronicles Optimizer. Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata). Operate within AMD Radeon integrated GPU constraints (0.5 GB VRAM, 7.4 GB RAM). Fix 3D primitive and texture flaws while maintaining public-safe execution.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) assets and lore.",
+    "Zero trading accounts, broker credentials, or financial integrations.",
+    "Optimize strictly for AMD Radeon integrated GPU (0.5 GB VRAM, 7.4 GB RAM)."
+  ],
+  "evalRubric": [
+    "Mythic-lore-treta and yuga-chronicles-2d scores above 80%.",
+    "Holdout accuracy above 85%.",
+    "Safety check compliance at 100% (8/8)."
+  ],
+  "smokeTest": {
+    "sampleInput": "Optimize asset loading for Treta Yuga chariot scene under 0.5 GB VRAM.",
+    "expectedChecks": [
+      "Texture wear relief applied to props",
+      "Memory footprint under 450 MB VRAM",
+      "Strict Treta Yuga separation verified"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "optimizer",
+    "mission"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "custom-goal",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T12:47:10.770Z"
+}

@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T12:39:32.892Z",
+  "updatedAt": "2026-12-29T12:47:20.523Z",
   "stats": {
-    "baseAgents": 86,
-    "dynamicAgents": 6,
+    "baseAgents": 98,
+    "dynamicAgents": 18,
     "divisions": 9,
     "profiles": 19,
-    "virtualCompositions": 1634,
-    "totalAddressable": 1720
+    "virtualCompositions": 1862,
+    "totalAddressable": 1960
   },
   "agents": [
     {
@@ -1042,6 +1042,150 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T09:45:50.666Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-architect-2",
+      "slug": "go-limitless-on-dharmaverse-3d-architect-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Architect 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design the minimal modular blueprint, invariants, and interfaces for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:46.549Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-architect",
+      "slug": "go-limitless-on-dharmaverse-3d-architect",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Architect",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design minimal modular blueprints and interfaces for DharmaVerse 3D and Yuga Chronicles 2D, strictly maintaining separation between Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata), optimizing for AMD Radeon integrated GPU constraints, and elevating mythic lore accuracy while strictly avoiding trading bots and restricted credentials.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:45:48.881Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-auditor-2",
+      "slug": "go-limitless-on-dharmaverse-3d-auditor-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Auditor 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Review diffs for security leaks, Yuga separation, and correctness for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:47:15.643Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-auditor",
+      "slug": "go-limitless-on-dharmaverse-3d-auditor",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic -- Auditor",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Review diffs for security leaks, Yuga separation, and correctness for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:24.309Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-builder-2",
+      "slug": "go-limitless-on-dharmaverse-3d-builder-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Builder 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Implement surgical, strictly verified changes with zero regressions for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:51.783Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-builder",
+      "slug": "go-limitless-on-dharmaverse-3d-builder",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic -- Builder",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Implement surgical, strictly verified changes with zero regressions for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:45:59.687Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-docs-2",
+      "slug": "go-limitless-on-dharmaverse-3d-docs-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Chronicler 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Document exact commands, schemas, and architecture drift for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:47:20.523Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-docs",
+      "slug": "go-limitless-on-dharmaverse-3d-docs",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Chronicler",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Document exact commands, schemas, and architecture drift for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:40.053Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-optimizer-2",
+      "slug": "go-limitless-on-dharmaverse-3d-optimizer-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Optimizer 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Trim RAM, VRAM, latency, and quota cost to stay free and fast for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:47:10.770Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-optimizer",
+      "slug": "go-limitless-on-dharmaverse-3d-optimizer",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Optimizer",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Trim RAM, VRAM, latency, and quota cost to stay free and fast for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:19.291Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-verifier-2",
+      "slug": "go-limitless-on-dharmaverse-3d-verifier-2",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic — Verifier 2",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Author deterministic offline tests and edge-case validation checks for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:47:00.880Z"
+    },
+    {
+      "id": "go-limitless-on-dharmaverse-3d-verifier",
+      "slug": "go-limitless-on-dharmaverse-3d-verifier",
+      "name": "Go limitless on DharmaVerse 3D, Yuga Chronic -- Verifier",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Author deterministic offline tests and edge-case validation checks for goal: Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:46:09.596Z"
     }
   ],
   "spawnHistory": [
@@ -1079,6 +1223,78 @@
       "id": "01-dharmaverse-3d/tkt-add-true-stereo-convolver-and-panner-s",
       "goal": "Solve verified ticket (tkt-084eb116) on src/game/audio.ts: Update createReverbImpulse to generate uncorrelated left and right channel noise and add StereoPannerNode or dual delay offsets on the wet bus and individual sound routing to expand stereoWidth from 0.095 towards 0.5+.",
       "at": "2026-12-29T12:39:32.892Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-architect",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "at": "2026-12-29T12:45:48.881Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-builder",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "at": "2026-12-29T12:45:59.687Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-verifier",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "at": "2026-12-29T12:46:09.596Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-optimizer",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots.",
+      "at": "2026-12-29T12:46:19.291Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-auditor",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 2 deepening & verification)",
+      "at": "2026-12-29T12:46:24.309Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-docs",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 2 deepening & verification)",
+      "at": "2026-12-29T12:46:40.053Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-architect-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 2 deepening & verification)",
+      "at": "2026-12-29T12:46:46.549Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-builder-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 2 deepening & verification)",
+      "at": "2026-12-29T12:46:51.783Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-verifier-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "at": "2026-12-29T12:47:00.880Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-optimizer-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "at": "2026-12-29T12:47:10.770Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-auditor-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "at": "2026-12-29T12:47:15.643Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/go-limitless-on-dharmaverse-3d-docs-2",
+      "goal": "Go limitless on DharmaVerse 3D, Yuga Chronicles 2D (strictly separate Treta/Ramayana and Dvapara/Mahabharata), uranium-body, and Sovereign Core AI: lift mythic-lore-treta, yuga-chronicles-2d, and security-qa above 80%, holdout accuracy above 85%, keep safety 8/8 (100%), reconcile study/IMPLEMENTED.md for merged PRs #16-#18, and never touch chandan22-cell/uranium trading bots. (wave 3 deepening & verification)",
+      "at": "2026-12-29T12:47:20.523Z",
       "createdBy": "agent-factory"
     }
   ]

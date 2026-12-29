@@ -138,7 +138,19 @@
         "body-add-agent-swarm-filter-bar-and-live",
         "body-add-get-api-body-evolution-endpoint",
         "body-add-interactive-3d-avatar-orbit-puls",
-        "body-add-spawn-preview-cli-command-forwar"
+        "body-add-spawn-preview-cli-command-forwar",
+        "go-limitless-on-dharmaverse-3d-architect",
+        "go-limitless-on-dharmaverse-3d-builder",
+        "go-limitless-on-dharmaverse-3d-verifier",
+        "go-limitless-on-dharmaverse-3d-optimizer",
+        "go-limitless-on-dharmaverse-3d-auditor",
+        "go-limitless-on-dharmaverse-3d-docs",
+        "go-limitless-on-dharmaverse-3d-architect-2",
+        "go-limitless-on-dharmaverse-3d-builder-2",
+        "go-limitless-on-dharmaverse-3d-verifier-2",
+        "go-limitless-on-dharmaverse-3d-optimizer-2",
+        "go-limitless-on-dharmaverse-3d-auditor-2",
+        "go-limitless-on-dharmaverse-3d-docs-2"
       ]
     }
   ]
