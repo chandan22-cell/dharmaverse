@@ -10,3 +10,4 @@ Audit log of verified single-file `src/` tickets implemented by `scripts/cloud-b
 | 2026-12-27 06:31 UTC | `tkt-4776625d` | `src/game/lowVramShader.ts` | Implement pooled static particle buffer for low-VRAM fill-rate optimization | `brain/auto-tkt-4776625d` | merged |
 | 2026-12-27 22:38 UTC | `tkt-vis-qytd60` | `src/game/worldBuilder.ts` | Replace Raw Cubes with Sculpted Plinths | `brain/auto-tkt-vis-qytd60` | merged |
 | 2026-12-28 07:22 UTC | `tkt-095d4cc7` | `src/game/audio.ts` | Enhance Sub-Bass Weight for Impacts and Brahmastra | `brain/auto-tkt-095d4cc7` | merged |
+| 2026-12-29 07:39 UTC | `tkt-3172f6f7` | `src/game/audio.ts` | Add Stereo Panning Nodes for Spatial Width | `brain/auto-tkt-3172f6f7` | pr_opened |
