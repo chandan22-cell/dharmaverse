@@ -646,5 +646,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T23:00:41.764Z"
+  },
+  {
+    "id": "tkt-a68b28bf",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add spatial stereo panning and high-frequency attenuation for Dvapara ranged projectiles",
+    "description": "Modify audio routing in src/game/audio.ts to calculate stereo panning (-1.0 to 1.0) and apply a dynamic high-frequency filter sweep to incoming Dvapara Yuga projectile sounds based on their relative screen position, resolving the mono spatial width limitation.",
+    "acceptanceCheck": "Verify stereo pan changes dynamically during projectile flight, check that audio nodes do not leak, and ensure npx tsc --noEmit && npm run build pass cleanly.",
+    "sourceTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T02:03:00.890Z"
+  },
+  {
+    "id": "tkt-211e23f2",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Synchronize Chakra Vyuha Tier Rotation with Panning Azimuths",
+    "description": "Add spatial audio panner updates inside the animation loop in src/game/audio.ts or src/game/engine.ts, mapping concentric military ring rotation angles to Web Audio PannerNode coordinates to widen stereo separation from 0.165 to 0.8.",
+    "acceptanceCheck": "Verify stereo width expands during rotation updates without runtime audio artifacts, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T02:03:10.483Z"
   }
 ]

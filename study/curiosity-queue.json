@@ -815,8 +815,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
     "depth": 10,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T09:45:15.503Z"
+    "status": "done",
+    "createdAt": "2026-12-28T09:45:15.503Z",
+    "completedAt": "2026-12-29T02:03:10.483Z"
   },
   {
     "id": "cur-baeeaa39",
@@ -1029,8 +1030,9 @@
     "parentTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
     "depth": 7,
     "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-28T23:00:33.171Z"
+    "status": "done",
+    "createdAt": "2026-12-28T23:00:33.171Z",
+    "completedAt": "2026-12-29T02:03:00.890Z"
   },
   {
     "id": "cur-ef8be40c",
@@ -1094,5 +1096,45 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-29T02:02:20.366Z"
+  },
+  {
+    "id": "cur-46f05f24",
+    "track": "theory_and_psychology",
+    "topic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
+    "parentTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
+    "depth": 8,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-29T02:03:00.890Z"
+  },
+  {
+    "id": "cur-c7ffd4fa",
+    "track": "game_design",
+    "topic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
+    "parentTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
+    "depth": 8,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T02:03:00.890Z"
+  },
+  {
+    "id": "cur-448726d0",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
+    "depth": 11,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T02:03:10.483Z"
+  },
+  {
+    "id": "cur-8e2f1d07",
+    "track": "threejs_low_vram",
+    "topic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T02:03:10.483Z"
   }
 ]

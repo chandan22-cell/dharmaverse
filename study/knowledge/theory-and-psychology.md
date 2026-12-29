@@ -161,3 +161,17 @@ Implement a micro-silence scheduler inside the Web Audio synthesis loop that ins
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Update the 2D projectile burst emitter loop to drop audio volume to zero for exactly two frames between multi-shot volleys, updating the active touch state handler to clear buffered ghost inputs during this exact clearance window.
+
+## 2026-12-29 02:03 UTC — Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters (curiosity d7 p92)
+
+1. **Core Insight**
+Psychological refraction windows in multi-stage Dvapara Yuga ranged combat (such as complex archer duels or celestial astras) exploit the cognitive refractory period—the brief neurological delay during which the player's brain processes high-velocity visual trajectories before being able to issue a motor response. By introducing micro-oscillations in projectile tracking speed *just* inside this threshold, we force a perceptual double-take, heightening tactical tension without inflating VRAM draw calls or breaking low-end frame pacing.
+
+2. **Concrete Implementation Pattern**
+Translate this cognitive refraction window into an audio-visual cadence: as a ranged projectile enters the final 30% of its trajectory toward the player's chariot, subtly notch down the audio high-mids while introducing a sharp, 15ms stereo pan shift. This acts as an acoustic prism, separating the incoming threat vector from ambient battle din and giving the player's auditory cortex a clean spatial anchor to execute a split-second dodge or parry decision.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement spatial panning and high-frequency filtering inside `src/game/audio.ts` for incoming Dvapara Yuga ranged projectiles, mapping stereo coordinates directly to relative projectile positions without exceeding the 0.5GB VRAM budget or spawning heavy audio nodes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Add a visual "refraction flash"—a single-frame color inversion or chromatic aberration ripple on the canvas context—whenever a multi-stage ranged projectile transitions between acceleration phases, signaling the cognitive window to the player.

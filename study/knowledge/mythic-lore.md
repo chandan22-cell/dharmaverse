@@ -314,3 +314,17 @@ Update `src/game/audio.ts` to compute real-time Doppler frequency shifts and dyn
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a canvas audio-cue visualizer in Yuga Chronicles that flashes directional shockwave rings matching the exact Doppler frequency pitch-bend telemetry of incoming Dvapara Yuga chariot charges
+
+## 2026-12-29 02:03 UTC — Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates (curiosity d10 p90)
+
+1. **Core Insight**
+Building directly upon prior concentric Chakra Vyuha tier rotation rates and Doppler frequency shifts, we now synchronize multi-tiered acoustic panning sweeps with instanced mesh rotation matrices by driving Web Audio `PannerNode` azimuth offsets directly from the vertex shader's per-instance transformation matrix updates. By calculating spatial audio coordinates on the CPU from the exact angular velocity vector of each military formation tier (Dvapara Yuga's Dronacharya array), we eliminate audio-visual latency under 0.5 GB VRAM constraints. This deepens tactical immersion, allowing the player to aurally track enemy phalanx rotation speeds purely through wide stereo panning sweeps.
+
+2. **Concrete Implementation Pattern**
+To resolve the live telemetry flaw of an exceptionally narrow stereo width (0.165) and absence of channel panning in `src/game/audio.ts`, we map the relative angle of each instanced Chakra Vyuha tier to a dynamic `StereoPannerNode` or `PannerNode` azimuth parameter. In `src/game/engine.ts`, as the concentric rings rotate at differential speeds (e.g., Tier 1 at $\omega$, Tier 2 at $-1.5\omega$), we compute each ring's centroid position in world space and update its dedicated audio node's position vector, widening the soundstage from near-mono to an expansive 180-degree panoramic battle audio sweep.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` and `src/game/engine.ts` to hook into the Chakra Vyuha tier rotation loop, dynamically updating spatial `PannerNode` coordinates for each concentric military ring to broaden the stereo width past 0.7.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a multi-channel Web Audio panning manager in the 2D canvas layer that shifts sound effects left or right based on the player's relative distance from scrolling formation barriers.

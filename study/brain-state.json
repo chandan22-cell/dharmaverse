@@ -1,5 +1,5 @@
 {
-  "totalCycles": 71,
+  "totalCycles": 73,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,7 +7,7 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-28T23:00:41.764Z",
+  "lastRun": "2026-12-29T02:03:10.483Z",
   "lastSummary": {
     "game_design": {
       "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
@@ -22,18 +22,18 @@
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating Doppler frequency shifts with concentric Chakra Vyuha tier rotation rates for enhanced tactical sound cues",
-      "updated": "2026-12-28 20:48 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
+      "updated": "2026-12-29 02:03 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
-      "updated": "2026-12-28 23:00 UTC"
+      "topic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
+      "updated": "2026-12-29 02:03 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 52,
-    "curiosityTotal": 100,
-    "ticketsPending": 43,
-    "ticketsTotal": 52
+    "curiosityPending": 57,
+    "curiosityTotal": 107,
+    "ticketsPending": 45,
+    "ticketsTotal": 54
   }
 }
