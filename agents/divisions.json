@@ -127,6 +127,15 @@
         "agent-eval-harness",
         "daily-briefing-compiler"
       ]
+    },
+    {
+      "id": "11-uranium-body",
+      "label": "Uranium Body & Embodiment",
+      "dynamic": true,
+      "agents": [
+        "body-add-agent-swarm-filter-bar-and-live",
+        "body-add-get-api-body-evolution-endpoint"
+      ]
     }
   ]
 }

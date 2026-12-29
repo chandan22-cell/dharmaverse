@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-28T15:05:00.000Z",
+  "updatedAt": "2026-12-29T00:41:07.306Z",
   "stats": {
-    "baseAgents": 80,
-    "dynamicAgents": 0,
-    "divisions": 8,
+    "baseAgents": 82,
+    "dynamicAgents": 2,
+    "divisions": 9,
     "profiles": 19,
-    "virtualCompositions": 1520,
-    "totalAddressable": 1600
+    "virtualCompositions": 1558,
+    "totalAddressable": 1640
   },
   "agents": [
     {
@@ -970,7 +970,44 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-26T08:52:36.990Z"
+    },
+    {
+      "id": "body-add-agent-swarm-filter-bar-and-live",
+      "slug": "body-add-agent-swarm-filter-bar-and-live",
+      "name": "Uranium Body: Add agent swarm filter bar and live search inside Command",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design, build, and verify Uranium Body upgrade: Add a lightweight zero-dependency filter input and division dropdown in the Agent Swarm panel so users can search across unlimited dynamically spawned agents in real time.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T00:40:58.184Z"
+    },
+    {
+      "id": "body-add-get-api-body-evolution-endpoint",
+      "slug": "body-add-get-api-body-evolution-endpoint",
+      "name": "Uranium Body: Add GET /api/body/evolution endpoint returning EVOLUTION.m",
+      "divisionId": "11-uranium-body",
+      "division": "Uranium Body & Embodiment",
+      "generation": 1,
+      "mission": "Design, build, and verify Uranium Body upgrade: Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T00:41:07.306Z"
     }
   ],
-  "spawnHistory": []
+  "spawnHistory": [
+    {
+      "id": "11-uranium-body/body-add-agent-swarm-filter-bar-and-live",
+      "goal": "Design, build, and verify Uranium Body upgrade: Add a lightweight zero-dependency filter input and division dropdown in the Agent Swarm panel so users can search across unlimited dynamically spawned agents in real time.",
+      "at": "2026-12-29T00:40:58.184Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "11-uranium-body/body-add-get-api-body-evolution-endpoint",
+      "goal": "Design, build, and verify Uranium Body upgrade: Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
+      "at": "2026-12-29T00:41:07.306Z",
+      "createdBy": "agent-factory"
+    }
+  ]
 }

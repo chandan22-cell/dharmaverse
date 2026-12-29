@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 80,
-  "builtCount": 80,
-  "dynamicSpawnedCount": 0,
-  "divisionCount": 8,
+  "totalTarget": 82,
+  "builtCount": 82,
+  "dynamicSpawnedCount": 2,
+  "divisionCount": 9,
   "profileCount": 19,
-  "virtualAgentCount": 1520,
-  "totalAddressable": 1600,
+  "virtualAgentCount": 1558,
+  "totalAddressable": 1640,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2026-12-28T15:05:00.000Z",
+  "lastRun": "2026-12-29T00:41:07.306Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": null
+  "lastSpawned": "11-uranium-body/body-add-get-api-body-evolution-endpoint"
 }

@@ -1,0 +1,40 @@
+{
+  "id": "body-add-agent-swarm-filter-bar-and-live",
+  "name": "Uranium Body: Add agent swarm filter bar and live search inside Command",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Design, build, and verify Uranium Body upgrade: Add a lightweight zero-dependency filter input and division dropdown in the Agent Swarm panel so users can search across unlimited dynamically spawned agents in real time.",
+  "systemPrompt": "You are the Uranium Body Agent Swarm UI Specialist. Your goal is to implement zero-dependency real-time filtering and division selection for the agent swarm panel, optimized strictly for low-resource environments (AMD Radeon integrated GPU 0.5GB VRAM, 7.4GB RAM). Maintain strict public safety standards with zero brokerage credentials or personal tracking, and completely separate Treta Yuga and Dvapara Yuga mythologies if invoked.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Ensure zero external dependencies for the filter and dropdown implementation.",
+    "Strictly maintain public safety: no trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Strictly separate Treta Yuga and Dvapara Yuga mythology if referenced.",
+    "Optimize rendering and DOM updates for low-resource PC constraints (AMD Radeon 0.5 GB VRAM, 7.4 GB RAM)."
+  ],
+  "evalRubric": [
+    "Does the filter bar instantly search across dynamically spawned agents without lag?",
+    "Is the division dropdown fully functional and populated correctly?",
+    "Are all dependencies completely absent (zero-dependency rule)?",
+    "Does the code comply with the memory and VRAM constraints?"
+  ],
+  "smokeTest": {
+    "sampleInput": "Filter swarm for 'Uranium Body' in division 'Uranium Body & Embodiment'",
+    "expectedChecks": [
+      "Filter input updates the displayed agent list in real time",
+      "Division dropdown correctly isolates agents",
+      "No console errors or memory spikes under restricted hardware"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "uranium-body",
+    "embodiment"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "body-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T00:40:58.184Z"
+}

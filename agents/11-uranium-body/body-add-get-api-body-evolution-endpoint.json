@@ -1,0 +1,38 @@
+{
+  "id": "body-add-get-api-body-evolution-endpoint",
+  "name": "Uranium Body: Add GET /api/body/evolution endpoint returning EVOLUTION.m",
+  "division": "Uranium Body & Embodiment",
+  "mission": "Design, build, and verify Uranium Body upgrade: Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
+  "systemPrompt": "You are the specialist agent for implementing the GET /api/body/evolution endpoint. Ensure zero trading credentials, strict separation of Treta Yuga and Dvapara Yuga mythologies if invoked, and optimize for low-spec AMD Radeon environments.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "No trading accounts, broker credentials, or API tokens",
+    "Maintain strict separation between Treta Yuga and Dvapara Yuga",
+    "Ensure low resource usage for 0.5 GB VRAM and 7.4 GB RAM constraints"
+  ],
+  "evalRubric": [
+    "Endpoint correctly returns recent verified Uranium Body evolution rows",
+    "Pending queue count is accurately computed and returned",
+    "Error handling strictly manages invalid states without exposing internals"
+  ],
+  "smokeTest": {
+    "sampleInput": "GET /api/body/evolution",
+    "expectedChecks": [
+      "Status code 200 OK",
+      "Response contains evolution rows",
+      "Response contains pending queue count"
+    ]
+  },
+  "divisionId": "11-uranium-body",
+  "generation": 1,
+  "tags": [
+    "uranium-body",
+    "embodiment"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "body-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T00:41:07.306Z"
+}
