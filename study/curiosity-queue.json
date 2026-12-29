@@ -10,39 +10,6 @@
     "createdAt": "2026-12-26T16:19:55.464Z"
   },
   {
-    "id": "cur-cdbf050c",
-    "track": "threejs_low_vram",
-    "topic": "Ring-buffer interleaving strategies for dynamic velocity and lifetime attributes in Three.js InstancedMesh",
-    "parentTopic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
-    "depth": 5,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-26T21:45:21.278Z",
-    "completedAt": "2026-12-27T22:12:06.015Z"
-  },
-  {
-    "id": "cur-405d8d7c",
-    "track": "theory_and_psychology",
-    "topic": "Visual pacing and cognitive load management during high-density Dvapara Yuga projectile barrages",
-    "parentTopic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
-    "depth": 5,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T21:45:21.278Z",
-    "completedAt": "2026-12-27T01:28:56.970Z"
-  },
-  {
-    "id": "cur-912eb1b8",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves",
-    "depth": 5,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T21:45:30.014Z",
-    "completedAt": "2026-12-27T01:29:09.854Z"
-  },
-  {
     "id": "cur-50017241",
     "track": "threejs_low_vram",
     "topic": "Optimizing parametric trajectory calculations in Three.js using typed arrays and zero-allocation updates",
@@ -51,17 +18,6 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-26T21:45:30.014Z"
-  },
-  {
-    "id": "cur-65ee0c68",
-    "track": "theory_and_psychology",
-    "topic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
-    "parentTopic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
-    "depth": 5,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T21:45:39.036Z",
-    "completedAt": "2026-12-27T22:40:58.372Z"
   },
   {
     "id": "cur-2e0fe008",
@@ -74,17 +30,6 @@
     "createdAt": "2026-12-26T21:45:39.036Z"
   },
   {
-    "id": "cur-94d50102",
-    "track": "canvas2d_combat",
-    "topic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
-    "parentTopic": "Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs",
-    "depth": 3,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T21:45:47.946Z",
-    "completedAt": "2026-12-27T01:29:21.022Z"
-  },
-  {
     "id": "cur-72184eab",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating multi-button tactical wheel formations into touch HUD layouts",
@@ -93,17 +38,6 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-26T21:45:47.946Z"
-  },
-  {
-    "id": "cur-27accbad",
-    "track": "threejs_low_vram",
-    "topic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-    "parentTopic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
-    "depth": 5,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-27T01:28:45.195Z",
-    "completedAt": "2026-12-27T08:45:59.308Z"
   },
   {
     "id": "cur-06cff55f",
@@ -399,8 +333,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
     "depth": 8,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:32.579Z"
+    "status": "done",
+    "createdAt": "2026-12-27T16:57:32.579Z",
+    "completedAt": "2026-12-29T12:40:07.062Z"
   },
   {
     "id": "cur-e5402a83",
@@ -1019,8 +954,9 @@
     "parentTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
     "depth": 8,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-29T02:03:00.890Z"
+    "status": "done",
+    "createdAt": "2026-12-29T02:03:00.890Z",
+    "completedAt": "2026-12-29T12:39:47.055Z"
   },
   {
     "id": "cur-448726d0",
@@ -1167,8 +1103,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
     "depth": 13,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T07:41:44.370Z"
+    "status": "done",
+    "createdAt": "2026-12-29T07:41:44.370Z",
+    "completedAt": "2026-12-29T12:39:28.567Z"
   },
   {
     "id": "cur-7b9f53bb",
@@ -1228,8 +1165,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
     "depth": 13,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:29:38.896Z"
+    "status": "done",
+    "createdAt": "2026-12-29T12:29:38.896Z",
+    "completedAt": "2026-12-29T12:39:37.524Z"
   },
   {
     "id": "cur-49f9f1ad",
@@ -1270,5 +1208,65 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-29T12:29:48.391Z"
+  },
+  {
+    "id": "cur-75acb35f",
+    "track": "threejs_low_vram",
+    "topic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
+    "parentTopic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
+    "depth": 14,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:39:28.567Z"
+  },
+  {
+    "id": "cur-fdd89c8d",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating multi-tiered chariot formation geometry into spatial audio occlusion filters",
+    "parentTopic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
+    "depth": 14,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:39:28.567Z"
+  },
+  {
+    "id": "cur-b91185b5",
+    "track": "game_design",
+    "topic": "Transient shaper multi-band integration for enhancing Dvapara Yuga heavy weapon impact snaps under tight CPU constraints",
+    "parentTopic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
+    "depth": 9,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:39:47.055Z"
+  },
+  {
+    "id": "cur-bc4cab4a",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic decay tails to mimic bronze chariot armor resonance in open-field formations",
+    "parentTopic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
+    "depth": 9,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:39:47.055Z"
+  },
+  {
+    "id": "cur-61cf6ea9",
+    "track": "theory_and_psychology",
+    "topic": "Modulating binaural phase offsets during Dvapara Yuga chariot wheel grinding to heighten speed perception without increasing frame rate",
+    "parentTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
+    "depth": 9,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:40:07.062Z"
+  },
+  {
+    "id": "cur-ab0df7ef",
+    "track": "game_design",
+    "topic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
+    "parentTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
+    "depth": 9,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:40:07.062Z"
   }
 ]

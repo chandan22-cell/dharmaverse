@@ -1,36 +1,5 @@
 [
   {
-    "id": "tkt-eb1bc095",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Replace Primitive Boxes with Procedural Architecture",
-    "description": "Inject detailed multi-tiered plinths, corbeled stone profiles, and bronze collars into the bridge entry towers instead of flat rectangular boxes.",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "cloud-brain-eyes",
-    "source": "eyes",
-    "status": "pr_opened",
-    "attempts": 0,
-    "createdAt": "2026-12-28T15:39:18.932Z",
-    "branch": "brain/auto-tkt-eb1bc095",
-    "summary": "Replace the untextured primitive foreground guard cylinders and spherical placeholders as well as standalone rectangular entrance boxes in src/game/worldBuilder.ts with detailed procedural multi-tiered sandstone plinths, corbeled stone architectural profiles, and weathered bronze collars adhering to silhouette and graphics tier guidelines.",
-    "specialist": "dvapara_vyuha_architect__canvas_2d__draw_call_auditor",
-    "updatedAt": "2026-12-28T22:58:00.671Z"
-  },
-  {
-    "id": "tkt-095d4cc7",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Enhance Sub-Bass Weight for Impacts and Brahmastra",
-    "description": "Lower sub-oscillator and lowpass filter cutoff frequencies in playImpact and playAstra to boost true subBass energy from 1% to at least 15%.",
-    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "cloud-brain-ears",
-    "source": "ears",
-    "status": "merged",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:40:29.451Z",
-    "branch": "brain/auto-tkt-095d4cc7"
-  },
-  {
     "id": "tkt-084eb116",
     "track": "game_design",
     "targetFile": "src/game/audio.ts",
@@ -121,22 +90,6 @@
     "attempts": 0,
     "createdAt": "2026-12-26T04:14:51.097Z",
     "note": "Skipped after repeated TS6133 unused function failure (attachDvaparaWeaponGlow); unblocking queue."
-  },
-  {
-    "id": "tkt-a3b1096e",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Add instanced attribute helper for celestial projectile animation packing",
-    "description": "Implement a lightweight helper in lowVramShader.ts that appends custom instanced buffer attributes for phase offsets and flight durations, enabling low-VRAM GPU-side trajectory calculation for Dvapara Yuga projectile salvos.",
-    "acceptanceCheck": "Functions compile without type errors; npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-    "status": "pr_opened",
-    "attempts": 0,
-    "createdAt": "2026-12-26T16:19:26.961Z",
-    "branch": "brain/auto-tkt-a3b1096e",
-    "summary": "Implement setupProjectileInstancedAttributes helper to pack phase offsets and flight durations for Dvapara Yuga projectile salvos.",
-    "specialist": "dvapara_vyuha_architect__threejs_3d__lore_separator",
-    "updatedAt": "2026-12-27T05:21:10.104Z"
   },
   {
     "id": "tkt-4776625d",
@@ -738,5 +691,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T12:29:48.391Z"
+  },
+  {
+    "id": "tkt-ca30e6cd",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add packed vec4 uniform rotation matrix calculation for instanced tiers",
+    "description": "Implement vertex shader logic in lowVramShader.ts that unpacks a vec4 uniform array into rotation matrices for multi-tiered instanced rendering without increasing attribute buffer size.",
+    "acceptanceCheck": "Shader compiles without warnings, maintains 60fps on integrated Radeon GPU, and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:39:28.567Z"
+  },
+  {
+    "id": "tkt-36e78a22",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic stereo width expansion and ensure zero unused variables",
+    "description": "Modify src/game/audio.ts to dynamically scale stereo panning width for combat audio nodes based on active tension flags, ensuring every declared variable and constant is strictly utilized to pass npx tsc --noEmit cleanly.",
+    "acceptanceCheck": "Verify that audio node routing expands stereo separation during high tension events and that npx tsc --noEmit && npm run build passes with zero errors.",
+    "sourceTopic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:39:47.055Z"
+  },
+  {
+    "id": "tkt-c8a5f231",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement dynamic stereo field expansion for Dvapara Yuga encirclement events",
+    "description": "Add runtime logic to audio.ts that maps active hostile proximity metrics to a stereo width multiplier, scaling spatial spread from 0.122 to 0.85 during high-stakes multi-vector encirclement without exceeding Web Audio API resource budgets.",
+    "acceptanceCheck": "Verify stereo width scales correctly between 0.122 and 0.85 during combat state changes, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:40:07.062Z"
   }
 ]

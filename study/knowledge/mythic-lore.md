@@ -383,3 +383,11 @@ Update `src/game/audio.ts` to map active Astra projectile velocity decay factors
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a canvas particle velocity decay scalar in the 2D projectile update loop that dynamically scales canvas composite shadow blur and alpha fade-outs, ensuring slow-moving divine arrows cleanly shed their render overhead without garbage collection spikes.
+
+## 2026-12-29 12:39 UTC — Dvapara Yuga (Mahabharata) ONLY: Integrating sub-bass frequency boosts with Astra impact frames to correct low-end energy deficiencies (curiosity d13 p95)
+
+1. **Core Insight**
+Addressing the 6.2% sub-bass energy deficit revealed in recent telemetry, we synthesize epic Mahabharata Astra impact frames with a real-time Web Audio WebAssembly-friendly low-end saturation and gain-staging impulse. When a divine kinetic weapon (such as the Brahmashirsha Astra) strikes, it demands visceral chest-hit weight. By coupling the 3D impact animation frame (hit-stop freeze frame) with a dynamically triggered sub-bass sine generator (30-50Hz) and transient-shaper envelope, we transform visual kinetic shock into somatic low-end audio immersion without violating our 0.5 GB VRAM or low-power CPU constraints.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, maintain a low-overhead `BiquadFilterNode` configured as a steep low-pass filter at 80Hz paired with an `AudioNode` custom waveshaper for asymmetric soft-

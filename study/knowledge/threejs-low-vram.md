@@ -473,3 +473,17 @@ Update `src/game/lowVramShader.ts` to add a vertex shader discard/clip routine f
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update `src/game/engine.ts` (or relevant 2D render loop) to implement object pooling for projectile entities, eliminating runtime garbage collection stutter during high-density multi-projectile volleys.
+
+## 2026-12-29 12:39 UTC — Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM (curiosity d13 p95)
+
+1. **Core Insight**
+To render complex multi-tiered instanced rotation matrices (such as rotating celestial chariot formations or interlocking divine shields) without inflating attribute bandwidth on a 0.5GB VRAM AMD budget, we pack hierarchical quaternions or rotation angle vectors directly into `vec4` custom vertex shader uniforms and instance-indexed texture lookups. By decoupling local tier rotation from global world translation via compact matrix composition on the GPU, we bypass expensive CPU-side matrix buffer uploads entirely while avoiding attribute-stride memory bloat.
+
+2. **Concrete Implementation Pattern**
+Instead of sending a full $4 \times 4$ matrix per instance attribute, pass a single `vec4` encoding axis-angle or dual-quaternion components per tier into a uniform array. In `src/game/lowVramShader.ts`, construct the rotation matrix directly in the vertex shader using Rodrigues' rotation formula or quaternion multiplication. This keeps attribute buffers slim (under 16 bytes per instance), prevents driver-side memory pressure on integrated Radeon graphics, and achieves buttery-smooth 60fps transform hierarchies for complex Dvapara Yuga military formations.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to implement a custom vertex shader utilizing packed `vec4` uniform arrays for multi-tiered instanced rotation matrices, avoiding heavy attribute allocations.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight 2D affine transformation matrix stack using a single Float32Array cache in `src/game/engine.ts` to batch multi-tiered sprite rotations without garbage collection spikes.

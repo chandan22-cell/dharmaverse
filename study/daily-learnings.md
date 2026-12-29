@@ -228,3 +228,17 @@ In `src/game/engine.ts`, implement a lightweight global time-dilation/stutter ho
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas combat loop, add a predictive frame-skipping ghost trail during divine weapon wind-ups that matches the micro-pause cadence, drawing trailing wireframe silhouettes in low-VRAM memory to anchor player spatial awareness during dense projectile sweeps.
+
+## 2026-12-29 12:39 UTC — Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation (curiosity d8 p88)
+
+1. **Core Insight**
+Dynamic stereo width expansion leverages psychoacoustic Haas effect and mid-side (M/S) processing manipulation to decouple heavy Dvapara Yuga kinetic impacts from a cramped, mono-like 0.165 soundstage. By algorithmically widening the high-frequency air and mid-tier reflection pans only when combat tension (measured by active projectile density and rapid input cadences) spikes, the player's perceptual audio horizon expands outward, mimicking the vast, chaotic theater of Kurukshetra without inflating memory or VRAM footprints.
+
+2. **Concrete Implementation Pattern**
+To achieve this within a 0.5GB VRAM and low-CPU budget, we implement a lightweight Web Audio `StereoPannerNode` coupled with an automated Mid-Side gain matrix inside `src/game/audio.ts`. During normal exploration, stereo spread remains intimate at `0.15`. When a high-tension Dvapara Yuga combat trigger fires (e.g., heavy projectile volley or chariot wheel clash), an interpolator smoothly ramps the pan separation width to `0.85` over 120ms, feeding delayed side-channel reflections to simulate spatial acoustic depth without requiring multi-channel asset streaming.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to introduce a lightweight dynamic stereo width expander node that listens to combat tension metrics and scales sound node pan coordinates between 0.15 and 0.85 during heavy Dvapara Yuga engagements, ensuring all variables are strictly read to prevent TypeScript compilation errors.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a Canvas-side audio cue manager in 2D combat loops that dynamically shifts the pan coordinate of impact sound effects based on the enemy's horizontal screen offset relative to the player's chariot, instantly widening the soundstage during multi-angle spear thrusts.

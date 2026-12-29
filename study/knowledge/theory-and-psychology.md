@@ -208,3 +208,17 @@ Implement a canvas-space parallax velocity filter that accelerates background ti
 
 1. **Core Insight**
 When navigating high
+
+## 2026-12-29 12:40 UTC — Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events (curiosity d8 p85)
+
+1. **Core Insight**
+Mapping stereo field width expansion dynamically from 0.122 to 0.85 during high-stakes Dvapara Yuga encirclement events leverages psychoacoustic startle responses and spatial disorientation to simulate cognitive overload. As enemy density and threat vectors converge on the player's chariot, widening the stereo panorama forces the auditory cortex to track peripheral sound sources across a broader binaural arc, replicating the hyper-vigilant tunnel-vision-to-panic transition described in epic combat accounts. This technique bypasses intellectual processing by weaponizing phase correlation shifts to induce visceral claustrophobia followed by sudden spatial exposure.
+
+2. **Concrete Implementation Pattern**
+To execute this under strict 0.5 GB VRAM and lightweight Web Audio constraints, tie the master stereo panner's width parameter directly to the normalized proximity vector of surrounding hostile combatants in `src/game/audio.ts`. When encirclement pressure crosses a threshold ($>0.7$), interpolate the panning spread from a centered $0.122$ box to a wide $0.85$ field, simultaneously dropping mid-frequency reverb tails to isolate dry, threatening spatial cues. Complement this audio widening with a subtle chromatic aberration pulse and HUD vignette constriction in `src/ui/hud.ts`, creating a synchronized sensory convergence that forces the player to rely on spatial audio cues rather than visual clutter.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a dynamic stereo width expansion function that scales the separation of multi-vector combat audio cues from 0.122 to 0.85 based on active enemy proximity metrics.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a dynamic canvas audio-visual flash filter in Yuga Chronicles that scales screen-edge vignette intensity inversely with simulated stereo field expansion during multi-directional projectile encirclement.
