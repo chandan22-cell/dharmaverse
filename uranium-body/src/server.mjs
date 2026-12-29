@@ -307,6 +307,27 @@ export function createUraniumBodyServer({ root = REPO_ROOT, apiToken = process.e
       if (pathname === "/api/body/status" || pathname === "/api/brain/status") {
         return sendJson(res, 200, buildBodySnapshot(root, { env }));
       }
+      if (pathname === "/api/body/evolution" && method === "GET") {
+        const evolutionPath = path.join(root, "EVOLUTION.md");
+        const bodyQueuePath = path.join(root, "uranium-body", "body-queue.json");
+        let content = "";
+        try {
+          if (fs.existsSync(evolutionPath)) {
+            content = fs.readFileSync(evolutionPath, "utf8");
+          }
+        } catch {}
+        const bodyQueue = readJsonSafe(bodyQueuePath, []);
+        const pendingCount = Array.isArray(bodyQueue) ? bodyQueue.filter((i) => i && i.status === "pending").length : 0;
+        const lines = content ? content.split("\n") : [];
+        return sendJson(res, 200, {
+          ok: true,
+          evolutionFileExists: Boolean(content),
+          pendingQueueCount: pendingCount,
+          totalLines: lines.length,
+          summarySnippet: lines.slice(0, 30).join("\n"),
+          timestamp: new Date().toISOString()
+        });
+      }
       if (pathname === "/api/agents") {
         const q = reqUrl.searchParams.get("q") || "";
         const division = reqUrl.searchParams.get("division") || "";
