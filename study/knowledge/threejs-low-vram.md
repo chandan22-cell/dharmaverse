@@ -459,3 +459,17 @@ Update `src/game/lowVramShader.ts` to pack instance birth timestamps and lifespa
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a typed Float32Array object pooling system for 2D projectile position and age tracking on the Canvas context to eliminate runtime memory allocation overhead during heavy projectile salvos.
+
+## 2026-12-29 12:29 UTC — Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM (curiosity d14 p95)
+
+1. **Core Insight**
+To eliminate visual clutter and prevent fill-rate saturation on a 0.5 GB AMD Radeon VRAM budget during intense Dvapara Yuga warfare, we implement GPU-side clip-distance discard patterns via custom vertex shaders. By evaluating cumulative projectile survival time against a packed uniform float array directly in the vertex stage, dead or expired instanced projectiles trigger `gl_Position.w = -1.0` or custom clipping flags, completely bypassing fragment rasterization without touching CPU buffer allocations. This pairs with structural vestibular entrainment in audio design, using transient sub-bass impulses to anchor the player's spatial awareness when massive formations shift on screen.
+
+2. **Concrete Implementation Pattern**
+In `src/game/lowVramShader.ts`, inject a vertex shader modifier that reads an instanced attribute (`aInstanceLifetime`) and compares it against a global uniform time (`uTime`). If the elapsed lifetime exceeds the threshold, force the vertex position outside the normalized device coordinates clip space (`gl_Position = vec4(0.0, 0.0, -2.0, 1.0);`), nullifying the fragment shader cost entirely. For visual weight to counter untextured low-poly placeholders reported in telemetry, use procedural noise-based displacement in the same vertex shader to simulate thermal distortion along projectile paths.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to add a vertex shader discard/clip routine for instanced projectile meshes, ensuring expired instances collapse to degenerate clip coordinates without CPU matrix removal overhead.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update `src/game/engine.ts` (or relevant 2D render loop) to implement object pooling for projectile entities, eliminating runtime garbage collection stutter during high-density multi-projectile volleys.

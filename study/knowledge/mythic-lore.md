@@ -356,3 +356,30 @@ Implement distance-based tier velocity LOD culling in `src/game/worldBuilder.ts`
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Optimize multi-tier circular rotation coordinate mapping on the HTML5 Canvas to batch rendering operations for outer weapon arrays, cutting per-frame arc-tan calculations.
+
+## 2026-12-29 12:29 UTC — Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges (curiosity d12 p90)
+
+1. **Core Insight**
+When an Astra projectile (such as an *Aindra* or *Agneya* divine missile from the Mahabharata) undergoes velocity decay over distance, its kinetic deceleration directly maps to a non-linear low-pass spatial audio filter drop-off and a shrinking pre-allocated ring-buffer draw range. By coupling the physics deceleration rate to Web Audio biquad filter frequency cutoffs and buffer allocation bounds, we eliminate VRAM thrashing on our 0.5 GB target while amplifying the visceral sensation of mass and drag in high-speed celestial artillery. This mirrors cinematic framing techniques where depth-of-field rack-focus isolates slowing projectiles, driving high-frequency air bands down to zero as kinetic energy dissipates.
+
+2. **Concrete Implementation Pattern**
+Translate projectile velocity decay into audio-visual telemetry using a lightweight per-frame calculation loop that feeds both the Three.js instanced buffer ranges and Web Audio filter nodes:
+```typescript
+// Dvapara Yuga Astra Deceleration to Audio/VRAM Ring-Buffer Mapping
+const velocityRatio = currentSpeed / initialSpeed; // [0, 1]
+// Map velocity decay to biquad filter cutoff (restoring missing high-frequency air bands)
+audioNode.biquadFilter.frequency.setValueAtTime(
+  Math.max(200, velocityRatio * 18000), 
+  audioContext.currentTime
+);
+// Bind ring-buffer draw range to velocity threshold to save 0.5 GB VRAM
+const activeRingBufferCount = Math.floor(maxRingBufferSlots * Math.max(0.1, velocityRatio));
+instancedMesh.count = activeRingBufferCount;
+```
+For HUD and audio staging, widen the ultra-narrow stereo width (currently at 0.11) by panning decaying projectiles across the soundfield based on their angle relative to the chariot camera.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to map active Astra projectile velocity decay factors directly to biquad filter frequency modulation and dynamic stereo panning width expansion, pushing spatial width up from 0.11 toward an immersive 0.85 staging.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a canvas particle velocity decay scalar in the 2D projectile update loop that dynamically scales canvas composite shadow blur and alpha fade-outs, ensuring slow-moving divine arrows cleanly shed their render overhead without garbage collection spikes.

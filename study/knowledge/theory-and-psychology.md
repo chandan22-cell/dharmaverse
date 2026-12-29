@@ -203,3 +203,8 @@ Update `src/game/divineShaders.ts` or `src/game/engine.ts` to inject a lightweig
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a canvas-space parallax velocity filter that accelerates background tile strips non-linearly during rapid dash states, paired with an instantaneous screen-shake decay curve that mirrors acute vestibular acceleration.
+
+## 2026-12-29 12:29 UTC — Psychological framing of speed vs control during Arjuna's chariot navigation under multi-vector projectile pressure (curiosity d10 p95)
+
+1. **Core Insight**
+When navigating high

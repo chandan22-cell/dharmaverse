@@ -1,22 +1,5 @@
 [
   {
-    "id": "tkt-3172f6f7",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add Stereo Panning Nodes for Spatial Width",
-    "description": "Introduce StereoPannerNode or dual GainNodes with channel separation in the route method to widen the soundstage from 0.165 towards an immersive 0.65+ stereo image.",
-    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "cloud-brain-ears",
-    "source": "ears",
-    "status": "pr_opened",
-    "attempts": 0,
-    "createdAt": "2026-12-28T23:00:16.480Z",
-    "branch": "brain/auto-tkt-3172f6f7",
-    "summary": "Implement StereoPannerNode routing to expand soundstage width towards 0.65+ while strictly maintaining Yuga realm separation and strict TypeScript compliance.",
-    "specialist": "spatial_pan_mixer__novels_worldbuilding__lore_separator",
-    "updatedAt": "2026-12-29T07:39:39.516Z"
-  },
-  {
     "id": "tkt-eb1bc095",
     "track": "threejs_low_vram",
     "targetFile": "src/game/worldBuilder.ts",
@@ -123,22 +106,6 @@
     "updatedAt": "2026-12-27T11:03:41.882Z"
   },
   {
-    "id": "tkt-vis-qlw7z0",
-    "track": "visual_art_direction",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Replace Primitive Barricades",
-    "description": "Replace raw box meshes with weathered stone barrier GLB models featuring bronze collars and cracked relief textures. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
-    "status": "pr_opened",
-    "attempts": 0,
-    "createdAt": "2026-12-27T11:00:31.967Z",
-    "branch": "brain/auto-tkt-vis-qlw7z0",
-    "summary": "Replace primitive box barricades with weathered stone barrier GLB models featuring bronze collars and cracked relief textures in Dvapara Yuga realm",
-    "specialist": "dvapara_vyuha_architect__threejs_3d__draw_call_auditor",
-    "updatedAt": "2026-12-27T11:07:04.837Z"
-  },
-  {
     "id": "tkt-0fd510a3",
     "track": "threejs_low_vram",
     "targetFile": "src/game/worldBuilder.ts",
@@ -150,21 +117,6 @@
     "attempts": 0,
     "createdAt": "2026-12-26T04:14:51.097Z",
     "note": "Skipped after repeated TS6133 unused function failure (attachDvaparaWeaponGlow); unblocking queue."
-  },
-  {
-    "id": "tkt-ed87817f",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/textures.ts",
-    "title": "Create low-VRAM procedural divine sprite atlas",
-    "description": "Implement a helper in src/game/textures.ts that renders procedural divine spark and flame sprites onto an offscreen 1024x1024 HTMLCanvasElement, returning a clean THREE.CanvasTexture configured with nearest-neighbor filtering and mipmaps disabled to conserve 0.5 GB VRAM budget.",
-    "acceptanceCheck": "Texture successfully generates without errors and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
-    "status": "pr_opened",
-    "attempts": 0,
-    "createdAt": "2026-12-26T04:51:13.634Z",
-    "branch": "brain/auto-tkt-ed87817f",
-    "summary": "Add procedural divine sprite atlas to procedural textures with 1024x1024 canvas and nearest-neighbor filtering",
-    "updatedAt": "2026-12-27T05:08:41.649Z"
   },
   {
     "id": "tkt-a3b1096e",
@@ -746,5 +698,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T07:41:55.418Z"
+  },
+  {
+    "id": "tkt-dd5f0964",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Implement vertex-level clip-space rejection for expired instanced projectiles",
+    "description": "Add custom vertex shader logic in lowVramShader.ts to check instance lifetime uniforms and push expired projectile vertices into degenerate clip space (gl_Position.w = -1.0) to bypass fragment rasterization on 0.5GB VRAM.",
+    "acceptanceCheck": "Verify instanced projectiles disappear cleanly upon expiration without CPU-side buffer manipulation; run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:29:01.388Z"
+  },
+  {
+    "id": "tkt-5e862c29",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Map Astra projectile velocity decay to spatial audio biquad filters and widen stereo stage",
+    "description": "In src/game/audio.ts, expand spatial audio calculation methods to accept projectile velocity decay ratios, modulating biquad filter frequencies dynamically and widening stereo separation from 0.11 to 0.85 for high-velocity celestial flybys.",
+    "acceptanceCheck": "Verify stereo width and filter frequency updates execute cleanly without audio context stalling, followed by passing npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:29:38.896Z"
+  },
+  {
+    "id": "tkt-beca19bc",
+    "track": "game_design",
+    "targetFile": "src/game/engine.ts",
+    "title": "Add lightweight micro-pause time-dilation hook to engine loop",
+    "description": "Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
+    "acceptanceCheck": "Function triggerMicroPause exists in engine.ts, integrates with the main update loop without dropping frame budget, and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T12:29:48.391Z"
   }
 ]

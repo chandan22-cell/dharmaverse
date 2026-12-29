@@ -1,5 +1,5 @@
 {
-  "totalCycles": 79,
+  "totalCycles": 83,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-29T07:41:55.418Z",
+  "lastRun": "2026-12-29T12:29:48.391Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
-      "updated": "2026-12-29 04:13 UTC"
+      "topic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+      "updated": "2026-12-29 12:29 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
-      "updated": "2026-12-29 04:13 UTC"
+      "topic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
+      "updated": "2026-12-29 12:29 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
-      "updated": "2026-12-29 07:41 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
+      "updated": "2026-12-29 12:29 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
-      "updated": "2026-12-29 07:41 UTC"
+      "topic": "Psychological framing of speed vs control during Arjuna's chariot navigation under multi-vector projectile pressure",
+      "updated": "2026-12-29 12:29 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 66,
+    "curiosityPending": 69,
     "curiosityTotal": 120,
-    "ticketsPending": 51,
+    "ticketsPending": 53,
     "ticketsTotal": 60
   }
 }

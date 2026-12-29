@@ -1,82 +1,5 @@
 [
   {
-    "id": "cur-98d56737",
-    "track": "threejs_low_vram",
-    "topic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-    "parentTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
-    "depth": 3,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-26T04:51:13.634Z",
-    "completedAt": "2026-12-26T16:19:26.961Z"
-  },
-  {
-    "id": "cur-4a484405",
-    "track": "theory_and_psychology",
-    "topic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-    "parentTopic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
-    "depth": 3,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T04:51:13.634Z",
-    "completedAt": "2026-12-26T16:19:35.621Z"
-  },
-  {
-    "id": "cur-23ea8d78",
-    "track": "threejs_low_vram",
-    "topic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
-    "parentTopic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-    "depth": 4,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-26T16:19:26.961Z",
-    "completedAt": "2026-12-26T21:45:21.278Z"
-  },
-  {
-    "id": "cur-41500f02",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves",
-    "parentTopic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
-    "depth": 4,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T16:19:26.961Z",
-    "completedAt": "2026-12-26T21:45:30.014Z"
-  },
-  {
-    "id": "cur-56a6320d",
-    "track": "theory_and_psychology",
-    "topic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
-    "parentTopic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-    "depth": 4,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T16:19:35.621Z",
-    "completedAt": "2026-12-26T21:45:39.036Z"
-  },
-  {
-    "id": "cur-261538e7",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation Float32Array vertex attribute packing for Dvapara Yuga celestial projectiles",
-    "parentTopic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-    "depth": 4,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-26T16:19:35.621Z",
-    "completedAt": "2026-12-27T01:28:45.195Z"
-  },
-  {
-    "id": "cur-83d0c092",
-    "track": "canvas2d_combat",
-    "topic": "Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs",
-    "parentTopic": "Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs",
-    "depth": 2,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T16:19:55.464Z",
-    "completedAt": "2026-12-26T21:45:47.946Z"
-  },
-  {
     "id": "cur-0212dac2",
     "track": "theory_and_psychology",
     "topic": "Ergonomic cognitive load management during high-intensity boss encounters on mobile viewports",
@@ -945,8 +868,9 @@
     "parentTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
     "depth": 12,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T20:49:03.296Z"
+    "status": "done",
+    "createdAt": "2026-12-28T20:49:03.296Z",
+    "completedAt": "2026-12-29T12:29:38.896Z"
   },
   {
     "id": "cur-2dd89374",
@@ -1168,8 +1092,9 @@
     "parentTopic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
     "depth": 14,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T04:13:43.288Z"
+    "status": "done",
+    "createdAt": "2026-12-29T04:13:43.288Z",
+    "completedAt": "2026-12-29T12:29:01.388Z"
   },
   {
     "id": "cur-ac13ae5f",
@@ -1188,8 +1113,9 @@
     "parentTopic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
     "depth": 8,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T04:13:54.398Z"
+    "status": "done",
+    "createdAt": "2026-12-29T04:13:54.398Z",
+    "completedAt": "2026-12-29T12:29:48.391Z"
   },
   {
     "id": "cur-897826b1",
@@ -1261,8 +1187,9 @@
     "parentTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
     "depth": 10,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T07:41:55.418Z"
+    "status": "done",
+    "createdAt": "2026-12-29T07:41:55.418Z",
+    "completedAt": "2026-12-29T12:29:10.916Z"
   },
   {
     "id": "cur-7cca84bc",
@@ -1273,5 +1200,75 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-29T07:41:55.418Z"
+  },
+  {
+    "id": "cur-07997322",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
+    "parentTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
+    "depth": 15,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:01.388Z"
+  },
+  {
+    "id": "cur-01dad25b",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing massive projectile volleys during the Kurukshetra war using instanced low-VRAM shaders",
+    "parentTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
+    "depth": 15,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:01.388Z"
+  },
+  {
+    "id": "cur-371bade4",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating sub-bass frequency boosts with Astra impact frames to correct low-end energy deficiencies",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
+    "depth": 13,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:38.896Z"
+  },
+  {
+    "id": "cur-49f9f1ad",
+    "track": "threejs_low_vram",
+    "topic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:38.896Z"
+  },
+  {
+    "id": "cur-29f52599",
+    "track": "game_design",
+    "topic": "Combining multi-frame input buffer freezes with dynamic stereo-panning sweeps for off-screen divine attack warnings",
+    "parentTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+    "depth": 9,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:48.391Z"
+  },
+  {
+    "id": "cur-cd6aa856",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing canvas screen-shake and chromatic aberration post-processing passes under 0.5GB VRAM constraints",
+    "parentTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+    "depth": 9,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:48.391Z"
+  },
+  {
+    "id": "cur-7d5adc35",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating single-target celestial Astra impact frames into localized screen-stutter cadences",
+    "parentTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+    "depth": 9,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T12:29:48.391Z"
   }
 ]

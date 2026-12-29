@@ -214,3 +214,17 @@ Integrate a projectile-density listener into `src/game/audio.ts` that dynamicall
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 Implement a canvas-level update throttle loop in the 2D projectile manager that applies a 1-frame input and rendering micro-pause whenever projectile density exceeds 50 concurrent entities on screen, preserving readability on low-end touch devices.
+
+## 2026-12-29 12:29 UTC — Micro-pauses and frame-stutter cadence for ultimate attack readability (curiosity d8 p90)
+
+1. **Core Insight**
+Building on prior micro-pause gain-staging, ultimate attack readability requires a **staggered multi-frame input buffer freeze** coupled with chromatic aberration and audio pitch-shifting. Instead of a uniform game freeze that feels like a glitch, a 3-frame micro-stutter cadence (1 frame full stop, 1 frame low-speed follow-through blur, 1 frame explosive release) exploits the human visual system's saccadic masking to make mythic divine strikes feel catastrophically heavy without dropping rendering throughput on 0.5 GB VRAM targets.
+
+2. **Concrete Implementation Pattern**
+Translate this into a lightweight engine state manager inside TypeScript. When a high-tier celestial discharge is triggered, the game loop suspends delta time calculation for $N$ milliseconds while scaling down background audio bus playback rate by 50% and driving a custom 2D canvas screen-shake offset. This creates an immediate sensory contraction—a "bellows inhalation"—before the audio transient hits at full volume, solving the low-mid boxiness and narrow stereo staging by letting high-impact transients cut cleanly through the mix without compression mud.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/engine.ts`, implement a lightweight global time-dilation/stutter hook (`triggerMicroPause(durationMs, timeScale)`) that temporarily clamps `requestAnimationFrame` delta accumulator and injects a 3-frame stillness cadence on heavy attack impact events without touching heavy shaders.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas combat loop, add a predictive frame-skipping ghost trail during divine weapon wind-ups that matches the micro-pause cadence, drawing trailing wireframe silhouettes in low-VRAM memory to anchor player spatial awareness during dense projectile sweeps.
