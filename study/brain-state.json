@@ -1,5 +1,5 @@
 {
-  "totalCycles": 95,
+  "totalCycles": 97,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-29T21:11:57.784Z",
+  "lastRun": "2026-12-29T23:50:07.652Z",
   "lastSummary": {
     "game_design": {
       "topic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
       "updated": "2026-12-29 21:11 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
-      "updated": "2026-12-29 21:11 UTC"
+      "topic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
+      "updated": "2026-12-29 23:49 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
-      "updated": "2026-12-29 21:11 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
+      "updated": "2026-12-29 23:50 UTC"
     },
     "theory_and_psychology": {
       "topic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
@@ -31,9 +31,9 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 87,
+    "curiosityPending": 92,
     "curiosityTotal": 120,
-    "ticketsPending": 59,
+    "ticketsPending": 60,
     "ticketsTotal": 60
   }
 }

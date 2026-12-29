@@ -529,3 +529,17 @@ Refactor `src/game/lowVramShader.ts` to implement single-row flat texture lookup
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Update `src/game/engine.ts` to pre-allocate static typed arrays for particle skeletal transforms, avoiding dynamic garbage collection spikes during dense 2D sprite rotations.
+
+## 2026-12-29 23:49 UTC — Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs (curiosity d16 p95)
+
+1. **Core Insight**
+Minimizing WebGL2 state changes during skeletal texture binding cycles on an integrated AMD Radeon 0.5 GB VRAM GPU requires grouping animation texture units and caching sampler states to bypass redundant `gl.activeTexture()` and `gl.bindTexture()` driver overhead. By sorting draw calls by skeletal texture atlases rather than material sub-meshes, we drastically reduce pipeline flush states and keep frame execution times stable above 60 FPS.
+
+2. **Concrete Implementation Pattern**
+Structure the model loading pipeline to assign static texture index offsets into a shared global skeletal data texture array, ensuring consecutive unit draws bind the same GL texture target. Pair this with a low-pass spatial audio side-chain to duck high-frequency ambient noise during heavy unit movement, preserving acoustic clarity on integrated hardware without extra memory allocations.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/modelLoader.ts` to cache active skeletal texture bindings, preventing duplicate WebGL2 unit activations across sequential entity render passes.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas sprite batcher in `Yuga Chronicles` to sort rendering sprites by texture source atlas, mirroring the state-reduction strategy used for 3D skeletal binding cycles.

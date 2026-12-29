@@ -296,28 +296,6 @@
     "createdAt": "2026-12-28T07:26:26.115Z"
   },
   {
-    "id": "cur-6c1c8ece",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
-    "parentTopic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
-    "depth": 10,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T07:26:45.482Z",
-    "completedAt": "2026-12-28T15:30:41.493Z"
-  },
-  {
-    "id": "cur-e603affd",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating Doppler frequency shifts with concentric Chakra Vyuha tier rotation rates for enhanced tactical sound cues",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
-    "depth": 8,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T07:26:54.037Z",
-    "completedAt": "2026-12-28T20:48:42.455Z"
-  },
-  {
     "id": "cur-a0ef3186",
     "track": "threejs_low_vram",
     "topic": "Optimizing Web Audio StereoPannerNode pooling across dynamic entity counts on integrated AMD mobile and desktop architectures",
@@ -328,17 +306,6 @@
     "createdAt": "2026-12-28T07:26:54.037Z"
   },
   {
-    "id": "cur-689fd479",
-    "track": "threejs_low_vram",
-    "topic": "Bypassing Three.js frustum culling entirely via custom compute shaders for massive Dvapara Yuga unit counts",
-    "parentTopic": "Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations",
-    "depth": 9,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T09:44:59.585Z",
-    "completedAt": "2026-12-28T15:39:51.244Z"
-  },
-  {
     "id": "cur-f97cde4c",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating formation radius constraints into tactical acoustic spatial panning sweeps",
@@ -347,17 +314,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-28T09:44:59.585Z"
-  },
-  {
-    "id": "cur-23eb95c1",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
-    "depth": 10,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T09:45:15.503Z",
-    "completedAt": "2026-12-29T02:03:10.483Z"
   },
   {
     "id": "cur-baeeaa39",
@@ -1158,8 +1114,9 @@
     "parentTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
     "depth": 16,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:20.835Z"
+    "status": "done",
+    "createdAt": "2026-12-29T21:11:20.835Z",
+    "completedAt": "2026-12-29T23:49:59.271Z"
   },
   {
     "id": "cur-555aa9b7",
@@ -1178,8 +1135,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
     "depth": 15,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:30.433Z"
+    "status": "done",
+    "createdAt": "2026-12-29T21:11:30.433Z",
+    "completedAt": "2026-12-29T23:50:07.652Z"
   },
   {
     "id": "cur-bbbdf71f",
@@ -1263,5 +1221,45 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-29T23:49:40.072Z"
+  },
+  {
+    "id": "cur-24b5d435",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
+    "parentTopic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
+    "depth": 17,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T23:49:59.271Z"
+  },
+  {
+    "id": "cur-d5bf63e4",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Structuring dynamic audio occlusion zones for Kaurava formation marches",
+    "parentTopic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
+    "depth": 17,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T23:49:59.271Z"
+  },
+  {
+    "id": "cur-777973af",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
+    "depth": 16,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T23:50:07.652Z"
+  },
+  {
+    "id": "cur-db25ac7d",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing WebGL2 state changes during real-time BiquadFilter and convolver node updates on 0.5GB VRAM integrated GPUs",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
+    "depth": 16,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T23:50:07.652Z"
   }
 ]

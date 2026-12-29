@@ -1,30 +1,5 @@
 [
   {
-    "id": "tkt-4776625d",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Implement pooled static particle buffer for low-VRAM fill-rate optimization",
-    "description": "Replace dynamic particle instantiation with a pre-allocated Float32Array vertex attribute buffer inside lowVramShader.ts to eliminate GC pauses and respect the 0.5 GB AMD Radeon VRAM constraint.",
-    "acceptanceCheck": "Particle system renders without memory allocations per frame; npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Visual rhythm and cognitive load management in dense low-VRAM particle effects",
-    "status": "merged",
-    "attempts": 0,
-    "createdAt": "2026-12-26T16:19:35.621Z",
-    "branch": "brain/auto-tkt-4776625d"
-  },
-  {
-    "id": "tkt-f00e8ef2",
-    "track": "canvas2d_combat",
-    "targetFile": "src/ui/hud.ts",
-    "title": "Add mobile virtual thumbstick and action button overlay rendering",
-    "description": "Implement lightweight Canvas2D rendering and touch listeners in hud.ts for a dynamic floating virtual thumbstick on the left half and action buttons on the right half, respecting the 0.5 GB VRAM footprint.",
-    "acceptanceCheck": "Virtual controls render cleanly on touch events without dropping frame budget; npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-26T16:19:55.464Z"
-  },
-  {
     "id": "tkt-2752292f",
     "track": "threejs_low_vram",
     "targetFile": "src/game/engine.ts",
@@ -719,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T21:11:57.784Z"
+  },
+  {
+    "id": "tkt-3932f1e1",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/modelLoader.ts",
+    "title": "Cache skeletal texture bindings to minimize WebGL2 state changes",
+    "description": "Implement a local binding tracker inside modelLoader.ts to skip redundant gl.bindTexture calls when consecutive meshes share the same animation data texture.",
+    "acceptanceCheck": "Verify that repeated skeletal mesh rendering calls do not re-bind already active texture units, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T23:49:59.271Z"
+  },
+  {
+    "id": "tkt-6b8121fe",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add high-shelf presence modulation and stereo widening on Astra release",
+    "description": "Implement a real-time Web Audio high-shelf boost and stereo panner spread adjustment inside audio.ts when an Astra is fired in Dvapara Yuga, cleaning up low-mid frequency crowding.",
+    "acceptanceCheck": "Verify audio.ts compiles cleanly with dynamic shelf filters and npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T23:50:07.652Z"
   }
 ]

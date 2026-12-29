@@ -419,3 +419,17 @@ Update `src/game/audio.ts` to implement a dynamic high-shelf presence filter and
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 Implement a lightweight canvas audio-visual flash sync in `Yuga Chronicles` that scales particle spread and high-frequency synth filter cutoffs matching rapid multi-tier rotation inputs during formation shifts.
+
+## 2026-12-29 23:50 UTC — Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding (curiosity d15 p95)
+
+1. **Core Insight**
+To conquer extreme low-mid spectral crowding (95.6% concentration) and a nearly mono stereo width (0.134) during high-velocity Dvapara Yuga Astra releases (such as the Brahmashira or Narayanastra), we must couple high-shelf presence modulation (+6dB at 4kHz–8kHz) directly with instantaneous Haas-effect inter-channel delay spreads. By carving a dynamic notch in the 300Hz–600Hz mud zone concurrently with rapid Astra spawn triggers, the mix regains cinematic clarity, allowing mythic weapon trajectories to slice through dense battlefield soundscapes without clipping or masking dialogue and impacts.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, implement an automated DSP routine that listens to Astra release events, instantly applying a sharp BiquadFilter high-shelf boost while dynamically widening the stereo panner's azimuth spread. Simultaneously, translate this sonic separation into visual feedback: pair the high-frequency presence sweep with a sharp chromatic aberration pulse and rapid camera FOV snap in `src/game/engine.ts` to ground the auditory clarity in physical screen space.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to add a dynamic high-shelf presence filter and stereo panner spread modulation triggered upon Dvapara Yuga Astra release events, mitigating low-mid spectral masking.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas audio manager in Yuga Chronicles to mirror the high-shelf presence boost and pan offset during multi-projectile Astra volleys, ensuring cohesive cross-platform sonic clarity on low-spec hardware.
