@@ -18,9 +18,12 @@
     "title": "Add GET /api/body/evolution endpoint returning EVOLUTION.md summary",
     "description": "Expose a read-only GET /api/body/evolution endpoint returning recent verified Uranium Body evolution rows and pending queue count with strict error handling.",
     "acceptanceCheck": "node --check uranium-body/src/server.mjs && node --test scripts/uranium-body-builder.test.mjs passes.",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T15:30:00.000Z"
+    "createdAt": "2026-12-28T15:30:00.000Z",
+    "branch": "brain/body-body-002",
+    "summary": "Add GET /api/body/evolution endpoint returning EVOLUTION.md summary and pending queue count",
+    "updatedAt": "2026-12-29T15:29:16.776Z"
   },
   {
     "id": "body-003",
