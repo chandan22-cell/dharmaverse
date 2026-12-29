@@ -391,3 +391,17 @@ Addressing the 6.2% sub-bass energy deficit revealed in recent telemetry, we syn
 
 2. **Concrete Implementation Pattern**
 In `src/game/audio.ts`, maintain a low-overhead `BiquadFilterNode` configured as a steep low-pass filter at 80Hz paired with an `AudioNode` custom waveshaper for asymmetric soft-
+
+## 2026-12-29 20:30 UTC — Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts (curiosity d13 p90)
+
+1. **Core Insight**
+Building on prior acoustic panning and side-chain compression for the *Mahabharata*, our audio telemetry reveals a critically narrow stereo width (0.134) and extreme low-mid spectral concentration (95.6%). To translate the suffocating tactical claustrophobia of a rapidly shifting *Chakra Vyuha* formation into immersive sound, we must dynamically expand the stereo field using real-time delay spreads (Haas effect) and phase inversion matrices mapped directly to the angular velocity delta of rotating military tiers, widening the acoustic horizon without increasing VRAM or channel count.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, capture the rotational speed difference between adjacent *Chakra Vyuha* rings and map it to an `StereoPannerNode` paired with dual `DelayNode` instances configured with asymmetrical millisecond offsets (e.g., left channel 0ms, right channel 15-35ms scaled by velocity). As rotation speed spikes during tactical breakthroughs, widen the pan spread coefficient from 0.15 (mono-like) to 0.85, creating a sweeping acoustic panorama that physically disorients the player just as the formation closes its ranks.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement dynamic stereo width expansion in `src/game/audio.ts` by introducing a method that adjusts `PannerNode` / `StereoPannerNode` azimuth offsets and delay line spreads based on active *Chakra Vyuha* tier rotation telemetry.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas audio manager, bind the panning spread of enemy chariot wheel audio nodes to the relative screen-space horizontal velocity of multi-tiered formation sprites to mimic spatial width expansion during high-speed tactical sweeps.

@@ -1,33 +1,5 @@
 [
   {
-    "id": "tkt-39376a3e",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add Stereo Panning to route() and sound nodes",
-    "description": "Create a StereoPannerNode (or splitter/merger panner network) inside route() and randomize or offset pan values for spatial width enhancement.",
-    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "cloud-brain-ears",
-    "source": "ears",
-    "status": "failed_requeued",
-    "attempts": 1,
-    "createdAt": "2026-12-27T12:57:38.587Z",
-    "lastError": "Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
-    "updatedAt": "2026-12-27T13:57:21.965Z"
-  },
-  {
-    "id": "tkt-vis-qytd60",
-    "track": "visual_art_direction",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Replace Raw Cubes with Sculpted Plinths",
-    "description": "Replace generic block obstacles with stepped sandstone plinths and corbeled bracket assets from public/models/ (Auto-queued by Cloud Brain Eyes from sha 5d49646, overall 4.1/10).",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Cloud Brain Eyes critique (5d49646)",
-    "status": "merged",
-    "attempts": 0,
-    "createdAt": "2026-12-27T11:10:34.794Z",
-    "branch": "brain/auto-tkt-vis-qytd60"
-  },
-  {
     "id": "tkt-vis-qvy5s1",
     "track": "visual_art_direction",
     "targetFile": "src/game/graphicsTiers.ts",
@@ -726,5 +698,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T15:18:11.100Z"
+  },
+  {
+    "id": "tkt-88d9af85",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/textures.ts",
+    "title": "Add skeletal animation DataTexture packing for WebGL2 skinning",
+    "description": "Implement a lightweight function to pack 4x4 bone matrices into a Float32Array DataTexture for WebGL2 vertex texture fetching, keeping Dvapara Yuga unit rendering fully GPU-side under 0.5GB VRAM constraints.",
+    "acceptanceCheck": "DataTexture initializes correctly as RGBA32F, passes to shader without layout errors, and npx tsc --noEmit && npm run build succeeds cleanly.",
+    "sourceTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T20:29:57.547Z"
+  },
+  {
+    "id": "tkt-4889b005",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic stereo width expansion mapped to Chakra Vyuha rotation velocity",
+    "description": "Extend audio.ts to compute asymmetric delay and pan spreads driven by Chakra Vyuha tier rotation delta, widening the stereo field from mono-like (0.13) to immersive tactical width (0.8) during high-speed shifts.",
+    "acceptanceCheck": "Verify that audio stereo width dynamically scales with Vyuha velocity without throwing Web Audio errors, and npx tsc --noEmit && npm run build passes clean.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T20:30:06.595Z"
   }
 ]

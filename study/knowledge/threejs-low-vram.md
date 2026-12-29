@@ -501,3 +501,17 @@ Refactor the custom material discard logic in `src/game/divineShaders.ts` to rep
 
 4. **Immediate Task for Yuga Chronicles (2D HTML5 Canvas)**
 Optimize entity batch rendering in the 2D canvas pipeline by implementing a pre-calculation bounding box check that skips off-screen sprite draw calls entirely, mirroring the efficiency of vertex-level clip-space rejection in low-resource environments.
+
+## 2026-12-29 20:29 UTC — Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering (curiosity d14 p92)
+
+1. **Core Insight**
+Moving beyond per-frame CPU matrix multiplication and uniform buffer thrashing, Dvapara Yuga unit rendering on integrated AMD Radeon GPUs (0.5 GB VRAM) demands packing hierarchical skeletal animation matrices into WebGL2 float texture buffers (DataTextures). By encoding bone transformations as RGBA32F texels where each 4x4 matrix spans four consecutive pixels, we bypass CPU skinning overhead, eliminate attribute buffer reallocation bottlenecks, and keep data entirely on the GPU side. This architectural pivot enables rendering hundreds of distinct Mahabharata warriors simultaneously without choking memory bandwidth or triggering garbage collection spikes.
+
+2. **Concrete Implementation Pattern**
+To achieve maximum vertex-shader skinning throughput without exceeding 0.5 GB VRAM, structure your animation texture as a dynamic `Float32Array` of size `(MaxBones * 4) * 4 * MaxUnits`. In your custom `lowVramShader.ts`, fetch individual bone matrices using `texelFetch()` indexed by the vertex's bone indices and weights attributes. Pair this lightweight skinning pipeline with a cinematic low-frequency audio trigger for heavy mace impacts (such as Duryodhana or Bhima striking the earth), injecting a momentary sub-bass transient to compensate for narrow 0.134 stereo imaging while keeping compute load negligible.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a skeletal texture generation utility in `src/game/textures.ts` that packs hierarchical bone matrices into a WebGL2 `DataTexture`, and wire it up to `src/game/lowVramShader.ts` to perform GPU-side vertex skinning for Dvapara Yuga combat units.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize 2D skeletal sprite sheet frame-blending loops on HTML5 Canvas by pre-calculating and caching transformation matrix lookup tables into TypedArrays during asset initialization, eliminating per-frame runtime allocations during intense multi-character skirmishes.

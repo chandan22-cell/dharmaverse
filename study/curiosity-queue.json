@@ -142,17 +142,6 @@
     "createdAt": "2026-12-27T12:57:54.627Z"
   },
   {
-    "id": "cur-907d68ce",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
-    "parentTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
-    "depth": 8,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T16:57:23.902Z",
-    "completedAt": "2026-12-28T02:06:59.423Z"
-  },
-  {
     "id": "cur-11f41e0f",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory calculations for high-velocity celestial disc weapons in mass combat formations",
@@ -163,17 +152,6 @@
     "createdAt": "2026-12-27T16:57:23.902Z"
   },
   {
-    "id": "cur-1c99842e",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical modeling of Abhimanyu's entrapment state and acoustic spatial attenuation inside the collapsing Chakra Vyuha core",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
-    "depth": 8,
-    "priority": 92,
-    "status": "done",
-    "createdAt": "2026-12-27T16:57:32.579Z",
-    "completedAt": "2026-12-27T22:11:55.619Z"
-  },
-  {
     "id": "cur-d880f900",
     "track": "threejs_low_vram",
     "topic": "Optimizing trigonometric lookup tables and pre-allocated float arrays for real-time non-Euclidean vector field calculations in WebGL",
@@ -182,17 +160,6 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-27T16:57:32.579Z"
-  },
-  {
-    "id": "cur-886d3135",
-    "track": "theory_and_psychology",
-    "topic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
-    "depth": 8,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-27T16:57:32.579Z",
-    "completedAt": "2026-12-29T12:40:07.062Z"
   },
   {
     "id": "cur-e5402a83",
@@ -971,8 +938,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
     "depth": 13,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T07:41:44.370Z"
+    "status": "done",
+    "createdAt": "2026-12-29T07:41:44.370Z",
+    "completedAt": "2026-12-29T20:30:06.595Z"
   },
   {
     "id": "cur-5d99a792",
@@ -1074,8 +1042,9 @@
     "parentTopic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
     "depth": 14,
     "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:39:28.567Z"
+    "status": "done",
+    "createdAt": "2026-12-29T12:39:28.567Z",
+    "completedAt": "2026-12-29T20:29:57.547Z"
   },
   {
     "id": "cur-fdd89c8d",
@@ -1268,5 +1237,35 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-29T20:29:38.851Z"
+  },
+  {
+    "id": "cur-a360c2bf",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
+    "parentTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
+    "depth": 15,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T20:29:57.547Z"
+  },
+  {
+    "id": "cur-313b1d26",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
+    "parentTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
+    "depth": 15,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T20:29:57.547Z"
+  },
+  {
+    "id": "cur-4082daac",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts",
+    "depth": 14,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T20:30:06.595Z"
   }
 ]
