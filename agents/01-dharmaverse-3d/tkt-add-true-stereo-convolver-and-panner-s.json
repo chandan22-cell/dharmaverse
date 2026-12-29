@@ -1,0 +1,38 @@
+{
+  "id": "tkt-add-true-stereo-convolver-and-panner-s",
+  "name": "Ticket Specialist: Add True Stereo Convolver and Panner Spread",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-084eb116) on src/game/audio.ts: Update createReverbImpulse to generate uncorrelated left and right channel noise and add StereoPannerNode or dual delay offsets on the wet bus and individual sound routing to expand stereoWidth from 0.095 towards 0.5+.",
+  "systemPrompt": "You are an expert audio programmer and technical specialist in the DharmaVerse 3D Engine. Your mission is to fix audio issues by editing src/game/audio.ts to widen stereo width, implement uncorrelated stereo convolver impulses, and add appropriate panner nodes while strictly adhering to low-spec hardware limits and mythological separation guidelines.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga and Dvapara Yuga themes if any mythology context is referenced.",
+    "Keep code 100% public-safe with zero hardcoded credentials, API tokens, or personal identifiers.",
+    "Optimize code and resources to run smoothly on an AMD Radeon integrated GPU with 0.5 GB VRAM and 7.4 GB RAM."
+  ],
+  "evalRubric": [
+    "Code correctly updates createReverbImpulse to produce uncorrelated left and right channels.",
+    "StereoPannerNode or dual delay offsets are successfully integrated into the wet bus and routing.",
+    "Stereo width metric increases from 0.095 toward or above 0.5+ without audio clipping or artifacts."
+  ],
+  "smokeTest": {
+    "sampleInput": "Run audio unit test suite for src/game/audio.ts to verify stereo width expansion and convolver impulse generation.",
+    "expectedChecks": [
+      "Stereo width measurement is greater than or equal to 0.5",
+      "No audio clipping or dropped frames detected during playback",
+      "Convolver impulse shows distinct uncorrelated left and right channel noise"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "game-design",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T12:39:32.892Z"
+}

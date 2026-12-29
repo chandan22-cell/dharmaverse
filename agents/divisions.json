@@ -13,7 +13,9 @@
         "threejs-ts-refactorer",
         "vite-bundle-slimmer",
         "procedural-texture-baker",
-        "camera-rig-tuner"
+        "camera-rig-tuner",
+        "ears-stereo-field-specialist",
+        "tkt-add-true-stereo-convolver-and-panner-s"
       ]
     },
     {

@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T09:45:50.666Z",
+  "updatedAt": "2026-12-29T12:39:32.892Z",
   "stats": {
-    "baseAgents": 84,
-    "dynamicAgents": 4,
+    "baseAgents": 86,
+    "dynamicAgents": 6,
     "divisions": 9,
     "profiles": 19,
-    "virtualCompositions": 1596,
-    "totalAddressable": 1680
+    "virtualCompositions": 1634,
+    "totalAddressable": 1720
   },
   "agents": [
     {
@@ -34,6 +34,18 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-26T12:43:26.946Z"
+    },
+    {
+      "id": "ears-stereo-field-specialist",
+      "slug": "ears-stereo-field-specialist",
+      "name": "Stereo Field & Sub-Bass Audio Engineer",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Lift DharmaVerse Web Audio stereo width from 0.11 toward >0.5 and balance sub-bass headroom without clipping.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:39:27.168Z"
     },
     {
       "id": "fog-and-lighting-director",
@@ -94,6 +106,18 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-26T18:42:27.349Z"
+    },
+    {
+      "id": "tkt-add-true-stereo-convolver-and-panner-s",
+      "slug": "tkt-add-true-stereo-convolver-and-panner-s",
+      "name": "Ticket Specialist: Add True Stereo Convolver and Panner Spread",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-084eb116) on src/game/audio.ts: Update createReverbImpulse to generate uncorrelated left and right channel noise and add StereoPannerNode or dual delay offsets on the wet bus and individual sound routing to expand stereoWidth from 0.095 towards 0.5+.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T12:39:32.892Z"
     },
     {
       "id": "treta-yuga-world-builder",
@@ -1043,6 +1067,18 @@
       "id": "11-uranium-body/body-add-spawn-preview-cli-command-forwar",
       "goal": "Design, build, and verify Uranium Body upgrade: Support `node uranium-body/src/cli.mjs spawn-preview <count> <goal>` printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
       "at": "2026-12-29T09:45:50.666Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/ears-stereo-field-specialist",
+      "goal": "Lift DharmaVerse Web Audio stereo width from 0.11 toward >0.5 and balance sub-bass headroom without clipping.",
+      "at": "2026-12-29T12:39:27.168Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-true-stereo-convolver-and-panner-s",
+      "goal": "Solve verified ticket (tkt-084eb116) on src/game/audio.ts: Update createReverbImpulse to generate uncorrelated left and right channel noise and add StereoPannerNode or dual delay offsets on the wet bus and individual sound routing to expand stereoWidth from 0.095 towards 0.5+.",
+      "at": "2026-12-29T12:39:32.892Z",
       "createdBy": "agent-factory"
     }
   ]
