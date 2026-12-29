@@ -200,3 +200,17 @@ Update `src/game/audio.ts` to implement a lightweight dynamic side-chain ducking
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement an audio priority ducking scheduler in the 2D combat loop that lowers background chanting volume by 40% for 200ms whenever heavy divine projectile impacts occur, keeping combat state fully readable over looping score tracks.
+
+## 2026-12-29 04:13 UTC — Dynamic gain-staging micro-pauses for high-density projectile combat readability (curiosity d7 p88)
+
+### 1. Core Insight
+When dense projectile lattices fill the screen, human visual and auditory processing saturates instantly, flattening game feel into chaotic visual noise. By implementing dynamic gain-staging micro-pauses—subtle, sub-frame amplitude ducking synchronized with micro-stutters in projectile velocity matrices—we create perceptual breathing room that heightens combat readability without sacrificing screen-fill density. Building upon our previous work with dynamic EQ side-chaining, this technique leverages temporal contrast: momentarily compressing the audio mix and projectile step rate makes high-velocity impacts punch through the sonic and visual clutter on constrained 0.5 GB VRAM hardware.
+
+### 2. Concrete Implementation Pattern
+Translate high-density projectile pressure into an orchestrated rhythm of tension and release. In the Web Audio DSP graph (`src/game/audio.ts`), track active projectile counts; when density crosses a safety threshold, trigger a transient-preserving gain reduction of 3–4 dB across non-critical audio channels alongside a 1-frame timestep throttle. Visually, synchronize this with a localized screen-space radial blur or camera micro-shake via `src/game/engine.ts`, framing the chaos as concentrated kinetic weight rather than unreadable clutter.
+
+### 3. Immediate Task for DharmaVerse (3D)
+Integrate a projectile-density listener into `src/game/audio.ts` that dynamically adjusts master bus gain staging and triggers spatial ducking when active particle counts exceed low-VRAM performance thresholds.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+Implement a canvas-level update throttle loop in the 2D projectile manager that applies a 1-frame input and rendering micro-pause whenever projectile density exceeds 50 concurrent entities on screen, preserving readability on low-end touch devices.

@@ -328,3 +328,17 @@ Update `src/game/audio.ts` and `src/game/engine.ts` to hook into the Chakra Vyuh
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a multi-channel Web Audio panning manager in the 2D canvas layer that shifts sound effects left or right based on the player's relative distance from scrolling formation barriers.
+
+## 2026-12-29 04:13 UTC — Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes (curiosity d11 p95)
+
+1. **Core Insight**
+To simulate the suffocating tactical density of the Dvapara Yuga's Chakra Vyuha without starving our 0.5 GB VRAM budget or muddying the audio mix, we implement a side-chain dynamic compression pipeline. As the concentric formation tiers accelerate their rotational velocity spikes, a Web Audio `DynamicsCompressorNode` ducks the ambient low-mid battle drones (currently congesting 93.7% of the spectrum) in real-time. This psychoacoustic contrast carves out a pristine frequency window for high-velocity celestial projectiles and spatial panning cues without allocating new memory buffers or increasing polygon counts.
+
+2. **Concrete Implementation Pattern**
+Translate the narrative claustrophobia of entering Dronacharya's spiral formation into an audio-visual compression sweep. When rotation velocity variables of inner tiers exceed critical thresholds, clamp the ambient drone bus gain by `-12dB` via side-chain tracking while introducing a high-frequency excitation filter pass. In Three.js, bind this audio threshold directly to vertex shader displacement uniforms to subtly pulse instanced capsule guards, turning mechanical audio ducking into synchronized visual tension.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Wire up Web Audio side-chain compression nodes in `src/game/audio.ts` linked to Chakra Vyuha tier rotation speeds from `src/game/engine.ts` to dynamically duck ambient drone frequencies during velocity spikes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight canvas post-processing vignette and screen-shake intensity curve in `Yuga Chronicles` keyed to the same Chakra Vyuha rotation velocity triggers to visually mirror the audio compression pressure drops.

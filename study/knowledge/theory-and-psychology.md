@@ -175,3 +175,17 @@ Implement spatial panning and high-frequency filtering inside `src/game/audio.ts
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Add a visual "refraction flash"—a single-frame color inversion or chromatic aberration ripple on the canvas context—whenever a multi-stage ranged projectile transitions between acceleration phases, signaling the cognitive window to the player.
+
+## 2026-12-29 04:13 UTC — Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals (curiosity d8 p92)
+
+1. **Core Insight**
+By tying the angular velocity of Dvapara Yuga chariot wheel rotation directly to projectile attack cadence and rhythmic audio triggers, the player's vestibular and visual systems naturally synchronize with the combat tempo. This subconscious pacing meter bypasses cognitive load by transforming physical motion into an intuitive predictive cue for ranged engagement windows. Advancing beyond static multi-stage refraction, this dynamic wheel-speed entrainment conditions the player to anticipate attack bursts purely through rotational inertia and sound-wave frequency shifting.
+
+2. **Concrete Implementation Pattern**
+Map the chariot wheel's angular rotation speed ($\omega$) inside `engine.ts` to both the visual spin animation rate and a Web Audio pitch/tempo modulator in `audio.ts`. As $\omega$ accelerates during tactical maneuvers, scale the frequency of low-mid rolling rumble effects and shorten the time interval between auto-fired ranged projectiles. To counteract our current narrow stereo width (0.165) and low-mid spectral congestion (93.7%), pan the wheel audio subtly across the stereo field based on lateral screen coordinates, freeing up high-frequency headroom for crisp projectile release transients.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to accept a chariot wheel rotation velocity parameter, dynamically modulating playback rate and panning for rolling sound effects to establish a subconscious spatial pacing meter for ranged attacks.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a canvas-based rotating chariot wheel sprite in the 2D render loop whose angular velocity visually dictates the telegraphing flash duration for upcoming enemy projectile barrages.

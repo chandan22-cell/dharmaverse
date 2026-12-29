@@ -1,5 +1,5 @@
 {
-  "totalCycles": 73,
+  "totalCycles": 77,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,33 +7,33 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-29T02:03:10.483Z",
+  "lastRun": "2026-12-29T04:13:54.398Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
-      "updated": "2026-12-28 20:49 UTC"
+      "topic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
+      "updated": "2026-12-29 04:13 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
-      "updated": "2026-12-28 23:00 UTC"
+      "topic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
+      "updated": "2026-12-29 04:13 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
-      "updated": "2026-12-29 02:03 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
+      "updated": "2026-12-29 04:13 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
-      "updated": "2026-12-29 02:03 UTC"
+      "topic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
+      "updated": "2026-12-29 04:13 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 57,
-    "curiosityTotal": 107,
-    "ticketsPending": 45,
-    "ticketsTotal": 54
+    "curiosityPending": 61,
+    "curiosityTotal": 115,
+    "ticketsPending": 49,
+    "ticketsTotal": 58
   }
 }

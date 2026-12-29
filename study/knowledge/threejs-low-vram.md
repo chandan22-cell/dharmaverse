@@ -445,3 +445,17 @@ Implement vertex shader offset scaling for projectiles in `src/game/lowVramShade
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Optimize 2D projectile scaling on the HTML5 Canvas by pre-rendering scaled canvas patterns or reusing a static path scale factor rather than recalculating context transforms every frame.
+
+## 2026-12-29 04:13 UTC — Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM (curiosity d13 p90)
+
+1. **Core Insight**
+To maintain buttery-smooth performance under a restrictive 0.5 GB VRAM budget on integrated AMD Radeon hardware, we can eliminate per-frame JavaScript CPU-to-GPU uniform updates for instanced projectiles by packing birth time, maximum lifetime, and initial velocity vectors directly into unused vertex attribute channels of a static instanced buffer. By evaluating elapsed time purely in the vertex shader via a shared global clock uniform, thousands of celestial or terrestrial projectiles (such as Dvapara Yuga divine astras) self-terminate and scale without triggering costly buffer re-allocations or JS garbage collection spikes.
+
+2. **Concrete Implementation Pattern**
+Instead of streaming dynamic matrices or custom position buffers every frame, we assign an interleaved `instanceLifetime` attribute (`vec2(spawnTime, maxLife)`) alongside the transformation matrices. The vertex shader samples `uTime` (a single float uniform updated once per frame), computes normalized progress $t = (\text{uTime} - \text{spawnTime}) / \text{maxLife}$, and evaluates parabolic trajectory offsets and fade-out scalings locally. This shifts all animation math from CPU loops to parallel GPU vertex pipelines while keeping VRAM footprint minimal.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to pack instance birth timestamps and lifespans into a vec2 vertex attribute buffer, enabling GPU-side projectile lifecycle termination.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a typed Float32Array object pooling system for 2D projectile position and age tracking on the Canvas context to eliminate runtime memory allocation overhead during heavy projectile salvos.

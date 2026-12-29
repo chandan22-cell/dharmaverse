@@ -1041,8 +1041,9 @@
     "parentTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
     "depth": 7,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-28T23:00:33.171Z"
+    "status": "done",
+    "createdAt": "2026-12-28T23:00:33.171Z",
+    "completedAt": "2026-12-29T04:13:54.398Z"
   },
   {
     "id": "cur-3b08aa05",
@@ -1051,8 +1052,9 @@
     "parentTopic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
     "depth": 13,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-28T23:00:41.764Z"
+    "status": "done",
+    "createdAt": "2026-12-28T23:00:41.764Z",
+    "completedAt": "2026-12-29T04:13:43.288Z"
   },
   {
     "id": "cur-fe941710",
@@ -1104,8 +1106,9 @@
     "parentTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
     "depth": 8,
     "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-29T02:03:00.890Z"
+    "status": "done",
+    "createdAt": "2026-12-29T02:03:00.890Z",
+    "completedAt": "2026-12-29T04:13:31.173Z"
   },
   {
     "id": "cur-c7ffd4fa",
@@ -1124,8 +1127,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
     "depth": 11,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T02:03:10.483Z"
+    "status": "done",
+    "createdAt": "2026-12-29T02:03:10.483Z",
+    "completedAt": "2026-12-29T04:13:16.748Z"
   },
   {
     "id": "cur-8e2f1d07",
@@ -1136,5 +1140,85 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-29T02:03:10.483Z"
+  },
+  {
+    "id": "cur-73281c15",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
+    "depth": 12,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:16.748Z"
+  },
+  {
+    "id": "cur-afb9ea33",
+    "track": "game_design",
+    "topic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
+    "depth": 12,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:16.748Z"
+  },
+  {
+    "id": "cur-ce39d5f7",
+    "track": "theory_and_psychology",
+    "topic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
+    "parentTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
+    "depth": 9,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:31.173Z"
+  },
+  {
+    "id": "cur-b876e04c",
+    "track": "game_design",
+    "topic": "Dynamic stereo panning algorithms for localized combat audio cues under restricted CPU overhead",
+    "parentTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
+    "depth": 9,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:31.173Z"
+  },
+  {
+    "id": "cur-70e7d06b",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
+    "parentTopic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
+    "depth": 14,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:43.288Z"
+  },
+  {
+    "id": "cur-ac13ae5f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Aligning projectile visual scale and velocity curves with cinematic descriptions of celestial astras",
+    "parentTopic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
+    "depth": 14,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:43.288Z"
+  },
+  {
+    "id": "cur-83175f22",
+    "track": "game_design",
+    "topic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
+    "parentTopic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
+    "depth": 8,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:54.398Z"
+  },
+  {
+    "id": "cur-897826b1",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing Web Audio analyser node update frequencies for low-overhead gain ducking",
+    "parentTopic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
+    "depth": 8,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T04:13:54.398Z"
   }
 ]
