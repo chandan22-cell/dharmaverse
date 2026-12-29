@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 100,
-  "builtCount": 100,
-  "dynamicSpawnedCount": 20,
+  "totalTarget": 102,
+  "builtCount": 102,
+  "dynamicSpawnedCount": 22,
   "divisionCount": 10,
   "profileCount": 19,
-  "virtualAgentCount": 1900,
-  "totalAddressable": 2000,
+  "virtualAgentCount": 1938,
+  "totalAddressable": 2040,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2026-12-29T18:09:46.582Z",
+  "lastRun": "2026-12-29T23:47:05.022Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": "01-dharmaverse-3d/tkt-replace-raw-cubes-with-sculpted-stone"
+  "lastSpawned": "01-dharmaverse-3d/tkt-implement-ring-buffered-instance-recyc"
 }

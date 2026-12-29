@@ -1,0 +1,38 @@
+{
+  "id": "tkt-add-mobile-virtual-thumbstick-and-acti",
+  "name": "Ticket Specialist: Add mobile virtual thumbstick and action button overl",
+  "division": "Yuga Chronicles 2D Studio",
+  "mission": "Solve verified ticket (tkt-f00e8ef2) on src/ui/hud.ts: Implement lightweight Canvas2D rendering and touch listeners in hud.ts for a dynamic floating virtual thumbstick on the left half and action buttons on the right half, respecting the 0.5 GB VRAM footprint.",
+  "systemPrompt": "You are the specialist agent for Yuga Chronicles 2D Studio. Strictly maintain mythological separation between Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata). Ensure all UI development targets low-resource systems (AMD Radeon 0.5 GB VRAM, 7.4 GB RAM) utilizing efficient Canvas2D APIs.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga and Dvapara Yuga in asset naming, references, and themes.",
+    "Do not store or handle any real broker credentials, personal lead-gen data, or private API tokens.",
+    "Keep memory allocation strictly minimal to respect the 0.5 GB VRAM and 7.4 GB RAM target PC constraint."
+  ],
+  "evalRubric": [
+    "Canvas2D virtual thumbstick functions correctly on touch devices without dropping below target frame rates.",
+    "Left half of the screen handles thumbstick movement while the right half handles action buttons.",
+    "Code is fully public-safe with zero hardcoded private keys or trade broker data."
+  ],
+  "smokeTest": {
+    "sampleInput": "Implement mobile virtual thumbstick touch listeners in src/ui/hud.ts",
+    "expectedChecks": [
+      "hud.ts contains Canvas2D touch event bindings",
+      "Memory profile stays under 0.5 GB VRAM footprint",
+      "No mixing of Treta Yuga and Dvapara Yuga mythologies"
+    ]
+  },
+  "divisionId": "02-yuga-chronicles-2d",
+  "generation": 1,
+  "tags": [
+    "canvas2d-combat",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-29T23:46:58.896Z"
+}

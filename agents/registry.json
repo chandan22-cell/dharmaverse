@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T18:09:46.582Z",
+  "updatedAt": "2026-12-29T23:47:05.022Z",
   "stats": {
-    "baseAgents": 100,
-    "dynamicAgents": 20,
+    "baseAgents": 102,
+    "dynamicAgents": 22,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 1900,
-    "totalAddressable": 2000
+    "virtualCompositions": 1938,
+    "totalAddressable": 2040
   },
   "agents": [
     {
@@ -118,6 +118,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T12:39:32.892Z"
+    },
+    {
+      "id": "tkt-implement-ring-buffered-instance-recyc",
+      "slug": "tkt-implement-ring-buffered-instance-recyc",
+      "name": "Ticket Specialist: Implement ring-buffered instance recycling for Dvapara",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-2752292f) on src/game/engine.ts: Add a pre-allocated TypedArray recycling pool for InstancedMesh transformations in src/game/engine.ts. Avoid reallocation during runtime volleys by tracking active head/tail pointers and selectively setting instanceMatrix.needsUpdate to true only for modified indices, ensuring strict Dvapara Yuga separation from Treta Yuga assets.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T23:47:05.022Z"
     },
     {
       "id": "tkt-replace-raw-cubes-with-sculpted-stone",
@@ -262,6 +274,18 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-27T05:05:53.878Z"
+    },
+    {
+      "id": "tkt-add-mobile-virtual-thumbstick-and-acti",
+      "slug": "tkt-add-mobile-virtual-thumbstick-and-acti",
+      "name": "Ticket Specialist: Add mobile virtual thumbstick and action button overl",
+      "divisionId": "02-yuga-chronicles-2d",
+      "division": "Yuga Chronicles 2D Studio",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-f00e8ef2) on src/ui/hud.ts: Implement lightweight Canvas2D rendering and touch listeners in hud.ts for a dynamic floating virtual thumbstick on the left half and action buttons on the right half, respecting the 0.5 GB VRAM footprint.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-29T23:46:58.896Z"
     },
     {
       "id": "wave-difficulty-balancer",
@@ -1331,6 +1355,18 @@
       "id": "01-dharmaverse-3d/tkt-replace-raw-cubes-with-sculpted-stone",
       "goal": "Solve verified ticket (tkt-vis-qvy5s0) on src/game/worldBuilder.ts: Swap out floating brown cube barriers for weathered basalt or sandstone modular `.glb` pillar assets with stepped plinths and normal map relief. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
       "at": "2026-12-29T18:09:46.582Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "02-yuga-chronicles-2d/tkt-add-mobile-virtual-thumbstick-and-acti",
+      "goal": "Solve verified ticket (tkt-f00e8ef2) on src/ui/hud.ts: Implement lightweight Canvas2D rendering and touch listeners in hud.ts for a dynamic floating virtual thumbstick on the left half and action buttons on the right half, respecting the 0.5 GB VRAM footprint.",
+      "at": "2026-12-29T23:46:58.896Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-implement-ring-buffered-instance-recyc",
+      "goal": "Solve verified ticket (tkt-2752292f) on src/game/engine.ts: Add a pre-allocated TypedArray recycling pool for InstancedMesh transformations in src/game/engine.ts. Avoid reallocation during runtime volleys by tracking active head/tail pointers and selectively setting instanceMatrix.needsUpdate to true only for modified indices.",
+      "at": "2026-12-29T23:47:05.022Z",
       "createdBy": "agent-factory"
     }
   ]

@@ -16,7 +16,8 @@
         "camera-rig-tuner",
         "ears-stereo-field-specialist",
         "tkt-add-true-stereo-convolver-and-panner-s",
-        "tkt-replace-raw-cubes-with-sculpted-stone"
+        "tkt-replace-raw-cubes-with-sculpted-stone",
+        "tkt-implement-ring-buffered-instance-recyc"
       ]
     },
     {
@@ -32,7 +33,8 @@
         "wave-difficulty-balancer",
         "phase-two-aura-designer",
         "pwa-offline-packager",
-        "combat-unit-test-writer"
+        "combat-unit-test-writer",
+        "tkt-add-mobile-virtual-thumbstick-and-acti"
       ]
     },
     {
