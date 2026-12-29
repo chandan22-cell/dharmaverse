@@ -8,9 +8,13 @@
     "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
     "sourceTopic": "cloud-brain-eyes",
     "source": "eyes",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T15:39:18.932Z"
+    "createdAt": "2026-12-28T15:39:18.932Z",
+    "branch": "brain/auto-tkt-eb1bc095",
+    "summary": "Replace the untextured primitive foreground guard cylinders and spherical placeholders as well as standalone rectangular entrance boxes in src/game/worldBuilder.ts with detailed procedural multi-tiered sandstone plinths, corbeled stone architectural profiles, and weathered bronze collars adhering to silhouette and graphics tier guidelines.",
+    "specialist": "dvapara_vyuha_architect__canvas_2d__draw_call_auditor",
+    "updatedAt": "2026-12-28T22:58:00.671Z"
   },
   {
     "id": "tkt-095d4cc7",

@@ -1188,53 +1188,80 @@ export function buildRealm(realm: RealmId, textures: ProceduralTextures): RealmA
     questBeacons.set(q.id, beacon);
   }
 
-  // Sculpted stepped sandstone plinth and corbeled bracket assets
-  function makeSculptedPlinth(bx: number, by: number, bz: number, tex: ProceduralTextures): THREE.Group {
+  // Sculpted multi-tiered bridge entrance pylons, corbeled stone profiles, and bronze collars
+  function makeBridgeTowerPylon(bx: number, by: number, bz: number, tex: ProceduralTextures): THREE.Group {
     const bg = new THREE.Group();
     bg.position.set(bx, by, bz);
-    const sandstoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.24, color: 0x9c8666, roughness: 0.9 });
-    const darkStoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.2, color: 0x6e6252, roughness: 0.94 });
-    const goldMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.14, color: 0xc29548, metalness: 0.78, roughness: 0.42 });
+    const sandstoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.26, color: 0x907c62, roughness: 0.88 });
+    const darkStoneMat = new THREE.MeshStandardMaterial({ map: tex.limestone, bumpMap: tex.limestoneBump, bumpScale: 0.22, color: 0x5e5245, roughness: 0.94 });
+    const bronzeMat = new THREE.MeshStandardMaterial({ map: tex.gold, bumpMap: tex.goldBump, bumpScale: 0.14, color: 0xa67c3c, metalness: 0.78, roughness: 0.44 });
+    const emberMat = new THREE.MeshStandardMaterial({ color: 0xff8030, emissive: 0xff5010, emissiveIntensity: 2.1, roughness: 0.35 });
 
-    // Multi-tiered stepped sandstone base plinth
-    const base1 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.5, 2.2), darkStoneMat);
-    base1.position.y = 0.25;
+    // Stepped plinth base tiers
+    const base1 = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.6, 4.8), darkStoneMat);
+    base1.position.y = 0.3;
     base1.castShadow = true;
     base1.receiveShadow = true;
     bg.add(base1);
 
-    const base2 = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.6, 1.8), sandstoneMat);
-    base2.position.y = 0.8;
+    const base2 = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.7, 4.0), sandstoneMat);
+    base2.position.y = 0.95;
     base2.castShadow = true;
     base2.receiveShadow = true;
     bg.add(base2);
 
-    const cornice = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.25, 2.0), goldMat);
-    cornice.position.y = 1.22;
-    bg.add(cornice);
+    const collar1 = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.32, 4.3), bronzeMat);
+    collar1.position.y = 1.48;
+    bg.add(collar1);
 
-    // Corbeled bracket supports flanking the top plinth
-    for (const sx of [-1.2, 1.2]) {
-      const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 1.4), darkStoneMat);
-      bracket.position.set(sx, 1.85, 0);
-      bracket.castShadow = true;
-      bg.add(bracket);
+    // Main weathered tower shaft with fluted corner pilasters
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(3.2, 5.4, 3.2), sandstoneMat);
+    shaft.position.y = 4.35;
+    shaft.castShadow = true;
+    shaft.receiveShadow = true;
+    bg.add(shaft);
 
-      const capPlate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 1.6), goldMat);
-      capPlate.position.set(sx, 2.45, 0);
-      bg.add(capPlate);
+    for (const dx of [-1.55, 1.55]) {
+      for (const dz of [-1.55, 1.55]) {
+        const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.55, 5.4, 0.55), darkStoneMat);
+        pilaster.position.set(dx, 4.35, dz);
+        pilaster.castShadow = true;
+        bg.add(pilaster);
+      }
     }
 
-    const topSlab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.4, 1.5), sandstoneMat);
-    topSlab.position.y = 2.1;
-    topSlab.castShadow = true;
-    bg.add(topSlab);
+    const collar2 = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.32, 3.55), bronzeMat);
+    collar2.position.y = 7.2;
+    bg.add(collar2);
+
+    // Glowing niche with sentinel flame relic
+    const niche = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 0.4), darkStoneMat);
+    niche.position.set(0, 4.2, 1.62);
+    bg.add(niche);
+
+    const flame = new THREE.Mesh(new THREE.OctahedronGeometry(0.35, 0), emberMat);
+    flame.position.set(0, 4.2, 1.82);
+    bg.add(flame);
+
+    // Corbeled kapota cornice & crowning Amalaka + Kalasha spire
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.7, 4.2), darkStoneMat);
+    cornice.position.y = 7.45;
+    cornice.castShadow = true;
+    bg.add(cornice);
+
+    const amalaka = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.55, 8), bronzeMat);
+    amalaka.position.y = 7.95;
+    bg.add(amalaka);
+
+    const spires = new THREE.Mesh(new THREE.ConeGeometry(0.65, 2.1, 8), bronzeMat);
+    spires.position.y = 9.3;
+    bg.add(spires);
 
     return bg;
   }
 
   for (const bx of [-12, -4, 4, 12]) {
-    group.add(makeSculptedPlinth(bx, getGroundHeight(bx, 18), 18, textures));
+    group.add(makeBridgeTowerPylon(bx, getGroundHeight(bx, 18), 18, textures));
   }
   starterBlocks.push({ x: -8, y: 1.0, z: 18, type: 'gold' });
   starterBlocks.push({ x: 8, y: 1.0, z: 18, type: 'gold' });
