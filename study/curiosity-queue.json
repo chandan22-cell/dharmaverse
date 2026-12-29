@@ -244,17 +244,6 @@
     "createdAt": "2026-12-27T22:40:58.372Z"
   },
   {
-    "id": "cur-a1c09d39",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing WebGL draw-call batching for monumental Dvapara Yuga architectural elements under 0.5GB VRAM constraints",
-    "parentTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
-    "depth": 7,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T02:07:08.481Z",
-    "completedAt": "2026-12-28T15:30:30.278Z"
-  },
-  {
     "id": "cur-d69de94a",
     "track": "theory_and_psychology",
     "topic": "Modulating audio stereo width and phase-offset delays to correct narrow soundscapes during high-wonder atmospheric shifts",
@@ -265,17 +254,6 @@
     "createdAt": "2026-12-28T02:07:08.481Z"
   },
   {
-    "id": "cur-ddbe1c3c",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial panning sweeps to multi-tiered Chakra Vyuha rotation rates",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
-    "depth": 7,
-    "priority": 92,
-    "status": "done",
-    "createdAt": "2026-12-28T02:07:18.533Z",
-    "completedAt": "2026-12-28T07:26:54.037Z"
-  },
-  {
     "id": "cur-92def09f",
     "track": "threejs_low_vram",
     "topic": "Optimizing instanced buffer attributes for multi-tier rotational formations under 0.5 GB VRAM constraints",
@@ -284,17 +262,6 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-28T02:07:18.533Z"
-  },
-  {
-    "id": "cur-cf00b8f7",
-    "track": "game_design",
-    "topic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
-    "parentTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
-    "depth": 3,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-28T02:07:27.169Z",
-    "completedAt": "2026-12-28T20:49:15.575Z"
   },
   {
     "id": "cur-8574c071",
@@ -1263,5 +1230,38 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-29T21:11:57.784Z"
+  },
+  {
+    "id": "cur-e4a51f59",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: floating geometric wooden boxes serving as bridge obstacles lack structural geometry or stepped plinths",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T23:49:40.072Z"
+  },
+  {
+    "id": "cur-4ca110cb",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: pure bright untextured yellow-sphere headwear on foreground guard models reads like plastic toys",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T23:49:40.072Z"
+  },
+  {
+    "id": "cur-47d227db",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: unshaded flat cylinders and naked primitives used for NPC formations violate the non-negotiable silhouette rule",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T23:49:40.072Z"
   }
 ]

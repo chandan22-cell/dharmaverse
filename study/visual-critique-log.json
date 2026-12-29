@@ -499,5 +499,51 @@
         "spec": "Update custom GLSL materials to separate Treta Yuga coastal sandstone and Lanka volcanic basalt from Dvapara copper twilight aesthetics."
       }
     ]
+  },
+  {
+    "date": "2026-12-29T23:49:40.071Z",
+    "sha": "9420b1d",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4.5,
+      "colorHarmony": 5.5,
+      "pbrDepth": 4,
+      "vfxPolish": 4.5,
+      "motionAndCamera": 2,
+      "uiReadability": 6,
+      "overall": 4.5
+    },
+    "overallDelta": 0,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.3,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "floating geometric wooden boxes serving as bridge obstacles lack structural geometry or stepped plinths",
+      "pure bright untextured yellow-sphere headwear on foreground guard models reads like plastic toys",
+      "unshaded flat cylinders and naked primitives used for NPC formations violate the non-negotiable silhouette rule"
+    ],
+    "motionSignals": [
+      "crippling performance with 1.3 FPS estimate and 1499.9ms P95 frame time causes severe stuttering and frozen visual inspection frames",
+      "camera pan exhibits extreme stutter and hitching due to heavy geometry batching or unoptimized draw calls in world building"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Optimize Low-VRAM Pipeline and Shadow Maps",
+        "spec": "Reduce shadow map resolution and disable heavy full-screen passes on low-end profiles to recover acceptable frame rates above 30fps"
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Blocky Obstacle Cubes with Sculpted Plinths",
+        "spec": "Replace plain standalone floating boxes with procedural multi-tiered stone plinths featuring bronze collars and fluted architectural profiles"
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Add Normal and Roughness Variation to Character Materials",
+        "spec": "Inject procedural bump mapping and roughness variation into guard headwear and armor shaders to eliminate the flat plastic toy aesthetic"
+      }
+    ]
   }
 ]
