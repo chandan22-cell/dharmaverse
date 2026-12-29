@@ -342,3 +342,17 @@ Wire up Web Audio side-chain compression nodes in `src/game/audio.ts` linked to 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight canvas post-processing vignette and screen-shake intensity curve in `Yuga Chronicles` keyed to the same Chakra Vyuha rotation velocity triggers to visually mirror the audio compression pressure drops.
+
+## 2026-12-29 07:41 UTC — Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes (curiosity d12 p95)
+
+1. **Core Insight**
+To simulate the terrifying tactical complexity of the *Chakra Vyuha* without crushing our 0.5 GB VRAM budget or dropping below 60 FPS, we must implement a hierarchical, distance-tiered frustum culling pipeline inside a custom Three.js vertex shader (`src/game/divineShaders.ts`). By baking multi-speed rotational velocity vectors directly into packed instanced attribute buffers, outer tiers rotating at high velocity transition their update frequency from per-frame matrix multiplication to low-frequency interpolation, eliminating CPU-GPU bottlenecking while preserving the optical illusion of relentless, revolving military architecture.
+
+2. **Concrete Implementation Pattern**
+Translate tactical velocity extremes into visual readability and auditory staging: outer tiers of the formation move at hyper-velocity, triggering wider stereo acoustic panning (addressing our 0.11 narrow stereo width flaw by utilizing hard-pan Web Audio Panner nodes) while inner tiers remain dense and steady. In terms of game feel and framing, use tight tracking camera focal length compression when the player breaches a high-velocity tier, contrasting the chaotic peripheral blur with a stable, high-contrast focal reticle to anchor the player's cognitive load.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement distance-based tier velocity LOD culling in `src/game/worldBuilder.ts` to skip matrix updates for outer Chakra Vyuha rings exceeding low-VRAM threshold distances.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Optimize multi-tier circular rotation coordinate mapping on the HTML5 Canvas to batch rendering operations for outer weapon arrays, cutting per-frame arc-tan calculations.

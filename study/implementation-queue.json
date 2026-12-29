@@ -718,5 +718,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T04:13:54.398Z"
+  },
+  {
+    "id": "tkt-2df6cb85",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add instanced rotation velocity tier culling uniforms for Chakra Vyuha formation",
+    "description": "Extend divineShaders.ts to accept packed tier velocity attributes and skip full matrix recomputations for out-of-range instances, reducing CPU overhead for the 0.5GB VRAM target.",
+    "acceptanceCheck": "Verify instanced mesh generation renders multi-tiered rings correctly and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T07:41:44.370Z"
+  },
+  {
+    "id": "tkt-3793b418",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add lightweight vertex-level speed stretch uniform for vestibular entrainment",
+    "description": "Inject a lightweight velocity-based vertex displacement into divineShaders.ts to warp world geometry slightly along the movement vector during high-speed chariot maneuvers, enhancing perceived speed without extra render passes.",
+    "acceptanceCheck": "Verify that vertex shader compiles without errors, uniforms update correctly from engine speed state, and npx tsc --noEmit && npm run build pass cleanly.",
+    "sourceTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T07:41:55.418Z"
   }
 ]

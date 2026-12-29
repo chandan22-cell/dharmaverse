@@ -189,3 +189,17 @@ Update `src/game/audio.ts` to accept a chariot wheel rotation velocity parameter
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a canvas-based rotating chariot wheel sprite in the 2D render loop whose angular velocity visually dictates the telegraphing flash duration for upcoming enemy projectile barrages.
+
+## 2026-12-29 07:41 UTC — Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers (curiosity d9 p95)
+
+1. **Core Insight**
+Vestibular entrainment during high-speed Dvapara Yuga chariot maneuvers relies on rhythmic optical flow and micro-stutter temporal anchoring to compress player reaction times without inducing motion sickness. By synchronizing peripheral motion vectors with periodic low-frequency audio transients (avoiding mono constraints), the brain anticipates lateral G-force shifts, narrowing the cognitive window required to execute defensive or offensive timing inputs.
+
+2. **Concrete Implementation Pattern**
+To simulate visceral velocity on an integrated AMD Radeon (0.5 GB VRAM) without heavy post-processing pipelines, we apply a lightweight chromatic aberration and dynamic field-of-view pulse driven by chariot speed uniforms. Simultaneously, we map audio panners to wide stereo channels (pushing away from the current 0.11 narrow width) to establish spatial lateralization of wheels tearing across the Kurukshetra terrain, using brief psychoacoustic frequency sweeps in the upper-mid range to cue impending directional turns.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/divineShaders.ts` or `src/game/engine.ts` to inject a lightweight vertex-level radial stretch uniform tied to chariot velocity vectors, simulating high-speed vestibular tunnel vision without multi-pass render targets.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a canvas-space parallax velocity filter that accelerates background tile strips non-linearly during rapid dash states, paired with an instantaneous screen-shake decay curve that mirrors acute vestibular acceleration.

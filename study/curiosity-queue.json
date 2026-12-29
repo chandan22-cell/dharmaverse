@@ -1,27 +1,5 @@
 [
   {
-    "id": "cur-6d5c0efc",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing texture atlases for divine particle sprites to minimize draw calls",
-    "parentTopic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
-    "depth": 2,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-26T04:14:51.097Z",
-    "completedAt": "2026-12-26T04:51:13.634Z"
-  },
-  {
-    "id": "cur-26a41d2f",
-    "track": "mythic_lore",
-    "topic": "Proper celestial weapon categorization for Dvapara Yuga (Mahabharata)",
-    "parentTopic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
-    "depth": 2,
-    "priority": 75,
-    "status": "done",
-    "createdAt": "2026-12-26T04:14:51.097Z",
-    "completedAt": "2026-12-26T16:19:44.945Z"
-  },
-  {
     "id": "cur-98d56737",
     "track": "threejs_low_vram",
     "topic": "Instanced attribute animation packing for Dvapara Yuga celestial projectiles",
@@ -1148,8 +1126,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
     "depth": 12,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T04:13:16.748Z"
+    "status": "done",
+    "createdAt": "2026-12-29T04:13:16.748Z",
+    "completedAt": "2026-12-29T07:41:44.370Z"
   },
   {
     "id": "cur-afb9ea33",
@@ -1168,8 +1147,9 @@
     "parentTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
     "depth": 9,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T04:13:31.173Z"
+    "status": "done",
+    "createdAt": "2026-12-29T04:13:31.173Z",
+    "completedAt": "2026-12-29T07:41:55.418Z"
   },
   {
     "id": "cur-b876e04c",
@@ -1253,5 +1233,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-29T07:41:24.592Z"
+  },
+  {
+    "id": "cur-899d59a3",
+    "track": "threejs_low_vram",
+    "topic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
+    "depth": 13,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T07:41:44.370Z"
+  },
+  {
+    "id": "cur-7b9f53bb",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T07:41:44.370Z"
+  },
+  {
+    "id": "cur-5d99a792",
+    "track": "theory_and_psychology",
+    "topic": "Psychological framing of speed vs control during Arjuna's chariot navigation under multi-vector projectile pressure",
+    "parentTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
+    "depth": 10,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T07:41:55.418Z"
+  },
+  {
+    "id": "cur-7cca84bc",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing instanced particle debris matrices for high-velocity ground displacement under 0.5GB VRAM constraints",
+    "parentTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
+    "depth": 10,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T07:41:55.418Z"
   }
 ]
