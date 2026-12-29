@@ -5,9 +5,12 @@
     "title": "Add agent swarm filter bar and live search inside Command Deck",
     "description": "Add a lightweight zero-dependency filter input and division dropdown in the Agent Swarm panel so users can search across unlimited dynamically spawned agents in real time.",
     "acceptanceCheck": "Zero external CDN requests, clean responsive portrait mobile layout, and node --test scripts/uranium-body-builder.test.mjs passes.",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T15:30:00.000Z"
+    "createdAt": "2026-12-28T15:30:00.000Z",
+    "branch": "brain/body-body-001",
+    "summary": "Add lightweight zero-dependency live search filter input and division dropdown inside Command Deck Agent Swarm panel.",
+    "updatedAt": "2026-12-29T02:06:11.993Z"
   },
   {
     "id": "body-002",
