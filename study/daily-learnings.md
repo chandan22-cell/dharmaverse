@@ -242,3 +242,17 @@ Update `src/game/audio.ts` to introduce a lightweight dynamic stereo width expan
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a Canvas-side audio cue manager in 2D combat loops that dynamically shifts the pan coordinate of impact sound effects based on the enemy's horizontal screen offset relative to the player's chariot, instantly widening the soundstage during multi-angle spear thrusts.
+
+## 2026-12-29 21:11 UTC — Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells (curiosity d12 p88)
+
+1. **Core Insight**
+To elevate combat clarity over dense ambient orchestral swells without washing out the mix, we must implement frequency-band specific side-chaining via Web Audio `BiquadFilterNode` nodes rather than broad-band compression. By carving a dynamic, transient-responsive notch (2kHz–4kHz presence zone) in the master orchestral bus strictly when weapon impacts or divine projectiles fire, we preserve the emotional weight of the epic score while letting crucial audio cues pierce the mix on low-VRAM integrated hardware.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, set up an offline-safe side-chain node topology where combat event triggers momentarily sweep down the gain of a peaked mid-band filter on the ambient music bus by `-4.5dB` with a 15ms attack and 120ms release. This mimics the cinematic mixing technique of frequency masking avoidance, ensuring the score swells around the action rather than drowning out rapid combat feedback.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to attach dynamic biquad side-chain filters to the ambient orchestral bus, controlled by combat event triggers from weapon strikes.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight canvas audio-ducker that scales down background track gain dynamically when multiple projectile sound effects fire simultaneously within a 200ms window.

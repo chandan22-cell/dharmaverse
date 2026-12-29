@@ -405,3 +405,17 @@ Implement dynamic stereo width expansion in `src/game/audio.ts` by introducing a
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas audio manager, bind the panning spread of enemy chariot wheel audio nodes to the relative screen-space horizontal velocity of multi-tiered formation sprites to mimic spatial width expansion during high-speed tactical sweeps.
+
+## 2026-12-29 21:11 UTC — Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts (curiosity d14 p95)
+
+### 1. Core Insight
+To break out of the excessively narrow stereo field (0.134 width) and overcome the 95.6% low-mid spectral congestion during multi-tiered Chakra Vyuha maneuvers in the Mahabharata track, we must dynamically modulate high-frequency presence filters in tandem with stereo panning spreads. By applying a real-time high-shelf boost (4kHz–10kHz) proportional to the rotational angular velocity of the formation layers, we simulate the acoustic Doppler shift and air absorption of high-velocity chariot wheels and rotating ranks. This directly pairs cinematic spatial immersion with psychological tension, transforming a muddy mono presentation into an expansive, tactile Dvapara Yuga battlefield.
+
+### 2. Concrete Implementation Pattern
+In `src/game/audio.ts`, maintain a Web Audio API `BiquadFilterNode` configured as a high-shelf filter whose `gain` and `frequency` scale dynamically with the Chakra Vyuha's rotation delta. Simultaneously, expand the stereo `PannerNode` azimuth coordinates or multi-tap delay feedback based on active layer velocity spikes. This instantly lifts air frequencies out of the 95.6% low-mid trap without allocating heavy garbage-collected objects, preserving frames on 0.5 GB VRAM integrated AMD Radeon hardware.
+
+### 3. Immediate Task for DharmaVerse (3D)
+Update `src/game/audio.ts` to implement a dynamic high-shelf presence filter and automated stereo width expansion tied to Chakra Vyuha rotation velocity ticks, eliminating the 0.134 mono bottleneck.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+Implement a lightweight canvas audio-visual flash sync in `Yuga Chronicles` that scales particle spread and high-frequency synth filter cutoffs matching rapid multi-tier rotation inputs during formation shifts.

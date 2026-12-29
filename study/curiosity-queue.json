@@ -162,17 +162,6 @@
     "createdAt": "2026-12-27T16:57:32.579Z"
   },
   {
-    "id": "cur-e5402a83",
-    "track": "theory_and_psychology",
-    "topic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
-    "parentTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
-    "depth": 8,
-    "priority": 88,
-    "status": "done",
-    "createdAt": "2026-12-27T16:57:42.029Z",
-    "completedAt": "2026-12-27T22:12:27.813Z"
-  },
-  {
     "id": "cur-d308d98e",
     "track": "cinema_direction",
     "topic": "Using low-angle static framing to convey existential insignificance during aftermath sequences in low-VRAM 3D environments",
@@ -181,17 +170,6 @@
     "priority": 82,
     "status": "pending",
     "createdAt": "2026-12-27T16:57:42.029Z"
-  },
-  {
-    "id": "cur-bff5dfac",
-    "track": "canvas2d_combat",
-    "topic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-    "parentTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
-    "depth": 6,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T16:57:53.731Z",
-    "completedAt": "2026-12-27T22:12:17.077Z"
   },
   {
     "id": "cur-e7108bb7",
@@ -204,17 +182,6 @@
     "createdAt": "2026-12-27T16:57:53.731Z"
   },
   {
-    "id": "cur-3f7586c8",
-    "track": "canvas2d_combat",
-    "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
-    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-    "depth": 7,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-27T22:12:17.077Z",
-    "completedAt": "2026-12-28T09:45:54.461Z"
-  },
-  {
     "id": "cur-c3999284",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping touch-action input cadence to the rhythmic pressure of Arjuna's Gandiva draw-weight mechanics",
@@ -223,16 +190,6 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-27T22:12:17.077Z"
-  },
-  {
-    "id": "cur-c68ba918",
-    "track": "theory_and_psychology",
-    "topic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
-    "parentTopic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
-    "depth": 9,
-    "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-27T22:12:27.813Z"
   },
   {
     "id": "cur-dbd8b27a",
@@ -267,17 +224,6 @@
     "createdAt": "2026-12-27T22:40:29.451Z"
   },
   {
-    "id": "cur-b243e8ea",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing InstancedMesh bounding sphere recalculation overhead during sub-range matrix streaming for large formations",
-    "parentTopic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
-    "depth": 8,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T22:40:49.070Z",
-    "completedAt": "2026-12-28T09:44:59.585Z"
-  },
-  {
     "id": "cur-09782705",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical layout of Akshauhini military formations and their spatial tracking in tactical engines",
@@ -288,17 +234,6 @@
     "createdAt": "2026-12-27T22:40:49.070Z"
   },
   {
-    "id": "cur-d4fb9076",
-    "track": "theory_and_psychology",
-    "topic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
-    "parentTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
-    "depth": 6,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-27T22:40:58.372Z",
-    "completedAt": "2026-12-28T02:07:08.481Z"
-  },
-  {
     "id": "cur-45544c23",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga ONLY: Acoustic and visual silence framing during structural transition phases inside tranquil ashrams prior to major council assemblies",
@@ -307,28 +242,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T22:40:58.372Z"
-  },
-  {
-    "id": "cur-082c8726",
-    "track": "threejs_low_vram",
-    "topic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
-    "parentTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
-    "depth": 9,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-28T02:06:59.423Z",
-    "completedAt": "2026-12-28T07:26:45.482Z"
-  },
-  {
-    "id": "cur-5c204556",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
-    "parentTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
-    "depth": 9,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T02:06:59.423Z",
-    "completedAt": "2026-12-28T09:45:15.503Z"
   },
   {
     "id": "cur-a1c09d39",
@@ -821,8 +734,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
     "depth": 12,
     "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-29T04:13:16.748Z"
+    "status": "done",
+    "createdAt": "2026-12-29T04:13:16.748Z",
+    "completedAt": "2026-12-29T21:11:42.467Z"
   },
   {
     "id": "cur-ce39d5f7",
@@ -1245,8 +1159,9 @@
     "parentTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
     "depth": 15,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T20:29:57.547Z"
+    "status": "done",
+    "createdAt": "2026-12-29T20:29:57.547Z",
+    "completedAt": "2026-12-29T21:11:20.835Z"
   },
   {
     "id": "cur-313b1d26",
@@ -1265,7 +1180,88 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts",
     "depth": 14,
     "priority": 95,
+    "status": "done",
+    "createdAt": "2026-12-29T20:30:06.595Z",
+    "completedAt": "2026-12-29T21:11:30.433Z"
+  },
+  {
+    "id": "cur-a182865a",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
+    "parentTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
+    "depth": 16,
+    "priority": 95,
     "status": "pending",
-    "createdAt": "2026-12-29T20:30:06.595Z"
+    "createdAt": "2026-12-29T21:11:20.835Z"
+  },
+  {
+    "id": "cur-555aa9b7",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
+    "parentTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:20.835Z"
+  },
+  {
+    "id": "cur-332525c6",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
+    "depth": 15,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:30.433Z"
+  },
+  {
+    "id": "cur-bbbdf71f",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
+    "depth": 15,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:30.433Z"
+  },
+  {
+    "id": "cur-c6a6199c",
+    "track": "game_design",
+    "topic": "Multi-band dynamic side-chain release curves for high-density Treta Yuga battle sequences",
+    "parentTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:42.467Z"
+  },
+  {
+    "id": "cur-accf1cbc",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga (Ramayana) ONLY: Aligning ambient orchestral swell frequencies with divine bowstring tension acoustics (Kodanda)",
+    "parentTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
+    "depth": 13,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:42.467Z"
+  },
+  {
+    "id": "cur-a1942f4d",
+    "track": "theory_and_psychology",
+    "topic": "Neurological gating of cognitive load during the shift from Shanta Rasa to tactical decision-making in Dvapara Yuga",
+    "parentTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
+    "depth": 10,
+    "priority": 94,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:57.784Z"
+  },
+  {
+    "id": "cur-e89caae1",
+    "track": "game_design",
+    "topic": "Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes",
+    "parentTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
+    "depth": 10,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-29T21:11:57.784Z"
   }
 ]

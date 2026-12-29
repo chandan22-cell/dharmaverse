@@ -1,56 +1,5 @@
 [
   {
-    "id": "tkt-vis-qvy5s1",
-    "track": "visual_art_direction",
-    "targetFile": "src/game/graphicsTiers.ts",
-    "title": "Enhance PBR Material Roughness and Normal Maps",
-    "description": "Add procedural noise and high-contrast roughness maps to ground planes and wooden chariot surfaces to eliminate the toy-like matte plastic look. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Cloud Brain Eyes critique (7793fc2)",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T11:08:21.040Z"
-  },
-  {
-    "id": "tkt-vis-qvy5s0",
-    "track": "visual_art_direction",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Replace Raw Cubes with Sculpted Stone Barriers",
-    "description": "Swap out floating brown cube barriers for weathered basalt or sandstone modular `.glb` pillar assets with stepped plinths and normal map relief. (Auto-queued by Cloud Brain Eyes from sha 7793fc2, overall 4.5/10).",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Cloud Brain Eyes critique (7793fc2)",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T11:08:21.040Z"
-  },
-  {
-    "id": "tkt-vis-qlw7z1",
-    "track": "visual_art_direction",
-    "targetFile": "src/game/graphicsTiers.ts",
-    "title": "Enhance Dvapara Twilight Contrast",
-    "description": "Adjust directional light angle and increase shadow darkness for Kurukshetra to create dramatic copper-and-indigo contrast. (Auto-queued by Cloud Brain Eyes from sha d43ee1e, overall 3.8/10).",
-    "acceptanceCheck": "Respect graphicsTiers.ts (keep LOW smooth for 0.5 GB iGPU, push craft in BALANCED/ULTRA), keep each Yuga realm strictly isolated, and pass npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Cloud Brain Eyes critique (d43ee1e)",
-    "status": "failed_requeued",
-    "attempts": 1,
-    "createdAt": "2026-12-27T11:00:31.967Z",
-    "lastError": "Yuga separation guard rejected: Mixed Treta Yuga (Treta) and Dvapara Yuga (Dvapara, Kurukshetra)",
-    "updatedAt": "2026-12-27T11:03:41.882Z"
-  },
-  {
-    "id": "tkt-0fd510a3",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Attach lightweight additive glow sprite to Dvapara Yuga weapons",
-    "description": "In src/game/worldBuilder.ts, create a helper function that generates an additive blend sprite with a canvas-drawn radial gradient texture and attaches it as a child to Dvapara Yuga weapon entities.",
-    "acceptanceCheck": "Weapon entities display a soft additive glow without creating EffectComposer passes, and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Efficient post-processing alternatives: bloom sprites and additive halo meshes",
-    "status": "skipped",
-    "attempts": 0,
-    "createdAt": "2026-12-26T04:14:51.097Z",
-    "note": "Skipped after repeated TS6133 unused function failure (attachDvaparaWeaponGlow); unblocking queue."
-  },
-  {
     "id": "tkt-4776625d",
     "track": "theory_and_psychology",
     "targetFile": "src/game/lowVramShader.ts",
@@ -722,5 +671,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T20:30:06.595Z"
+  },
+  {
+    "id": "tkt-ec55c5f1",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Optimize WebGL2 skeletal texture fetch via flat single-row RGBA32F layout",
+    "description": "Refactor the skeletal vertex shader logic inside lowVramShader.ts to fetch bone matrices using flat single-row texelFetch offsets, eliminating vertical cache misses on integrated AMD Radeon GPUs.",
+    "acceptanceCheck": "Verify skeletal animations render smoothly without texture fetch stalls; run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T21:11:20.835Z"
+  },
+  {
+    "id": "tkt-ea117d90",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic high-shelf presence filtering and stereo width expansion for Chakra Vyuha shifts",
+    "description": "Inject a high-shelf BiquadFilterNode and dynamic stereo spreader into audio.ts that scales with Chakra Vyuha rotation velocity to lift air frequencies out of the low-mid spectral trap.",
+    "acceptanceCheck": "Verify stereo width expands past 0.4 during rapid shifts, check high-shelf gain modulation works without audio dropouts, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T21:11:30.433Z"
+  },
+  {
+    "id": "tkt-1c0e5aa9",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add frequency-band side-chaining for combat clarity against orchestral swells",
+    "description": "Introduce a side-chain biquad filter node on the ambient music bus in src/game/audio.ts that ducks the 2kHz-4kHz presence band dynamically on weapon impact triggers.",
+    "acceptanceCheck": "Verify sound nodes duck cleanly during combat events without master bus clipping; run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T21:11:42.467Z"
+  },
+  {
+    "id": "tkt-a350d477",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement graduated stereo width expansion for Shanta-to-Combat transitions",
+    "description": "Add an audio transition helper in src/game/audio.ts that interpolates panner stereo width from 0.15 to 0.75 over 1.2 seconds when transitioning from passive/serene states to active Dvapara Yuga combat, correcting the ultra-narrow live mix flaw.",
+    "acceptanceCheck": "Verify stereo width property interpolates smoothly without audio artifacts; npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T21:11:57.784Z"
   }
 ]

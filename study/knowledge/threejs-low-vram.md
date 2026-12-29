@@ -515,3 +515,17 @@ Implement a skeletal texture generation utility in `src/game/textures.ts` that p
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize 2D skeletal sprite sheet frame-blending loops on HTML5 Canvas by pre-calculating and caching transformation matrix lookup tables into TypedArrays during asset initialization, eliminating per-frame runtime allocations during intense multi-character skirmishes.
+
+## 2026-12-29 21:11 UTC — Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures (curiosity d15 p95)
+
+1. **Core Insight**
+Building directly upon our prior work packing skeletal matrices into WebGL2 texture buffers, integrated AMD Radeon architectures (0.5GB VRAM) suffer severe pipeline stalls when texture lookups (`texelFetch`) for bone transforms incur cache thrashing across non-contiguous vertex attributes. By interleaving bone index attributes directly into structured `RGBA32F` texture lookups via a single-pass flat layout instead of multi-row matrix groupings, we eliminate vertical texture cache misses. This technique mirrors the cinematic editing principle of *match-cutting on action*: keeping data streams aligned sequentially in memory prevents frame-rate stutter during intense Dvapara Yuga mass-unit engagements.
+
+2. **Concrete Implementation Pattern**
+To optimize texture fetch performance without triggering VRAM reallocation faults on 0.5GB hardware, we structure our skeletal texture as a $4 \times N$ pixel row per bone (where $N$ is the number of bones) and index it via a custom vertex attribute integer pointer. In TypeScript and GLSL, pass the bone indices (`uvec4`) and weights (`vec4`) as flat vertex attributes, bypassing heavy uniform matrix arrays. Pair this with audio spatialization expansion (boosting stereo width from our current 0.134 mono-trap up to 0.65) during Dvapara Yuga chariot maneuvers so that the visual matrix updates synchronize cleanly with wide positional audio cues.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/lowVramShader.ts` to implement single-row flat texture lookup for skeletal bone matrices, replacing multi-row matrix sampling to optimize cache locality on AMD integrated graphics.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Update `src/game/engine.ts` to pre-allocate static typed arrays for particle skeletal transforms, avoiding dynamic garbage collection spikes during dense 2D sprite rotations.

@@ -227,3 +227,17 @@ Implement a dynamic canvas audio-visual flash filter in Yuga Chronicles that sca
 
 1. **Core Insight**
 Building upon prior vestibular entrainment and pitch-speed cueing work, we exploit the auditory *precedence
+
+## 2026-12-29 21:11 UTC — Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga (curiosity d9 p85)
+
+1. **Core Insight**
+Transitioning player focus from *Shanta Rasa* (profound serenity, post-conflict equilibrium, or contemplative stillness) back to tactical *Rudra* or *Veera Rasa* (operational fury/heroism) in Dvapara Yuga requires a calculated cognitive "re-anchoring." If the shift is instantaneous, it induces sensory whiplash and player disorientation; if too sluggish, it breaks engagement. By utilizing graduated audio-visual pacing—specifically widening the ultra-narrow stereo field (currently stuck at ~0.134) in tandem with a deliberate sub-bass frequency sweep—we safely guide the player's working memory out of deep meditative stillness and back into the rigorous tactical calculations required on the Kurukshetra battlefield.
+
+2. **Concrete Implementation Pattern**
+To engineer this cognitive transition without exceeding our 0.5 GB VRAM target on AMD Radeon hardware, we manipulate the Web Audio API and HUD element opacity simultaneously. Over a 1.2-second window (matching cinematic cut-to-action framing), we interpolate the master stereo width from a mono-like 0.15 up to a combat-ready 0.75, while injecting a low-pass filter sweep on the ambient channel to restore presence frequencies (starved at 95.6% low-mids). Simultaneously, the UI fades in tactical indicators via lightweight CSS/Canvas class transformations, ensuring the player's prefrontal cortex re-engages with threat assessment rather than static contemplation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a smooth transition function in `src/game/audio.ts` that scales the stereo width and adjusts EQ filter cutoff coefficients over time when shifting state from *Shanta* meditation zones to active Dvapara Yuga chariot combat.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Build a lightweight Canvas HUD state-transition manager that gracefully slides tactical cooldown counters into view over 30 frames when breaking out of resting inventory/dialogue screens.
