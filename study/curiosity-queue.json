@@ -100,17 +100,6 @@
     "createdAt": "2026-12-27T08:46:19.677Z"
   },
   {
-    "id": "cur-5f8c2d87",
-    "track": "canvas2d_combat",
-    "topic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
-    "parentTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-    "depth": 5,
-    "priority": 88,
-    "status": "done",
-    "createdAt": "2026-12-27T08:46:30.043Z",
-    "completedAt": "2026-12-27T16:57:53.731Z"
-  },
-  {
     "id": "cur-350512a8",
     "track": "threejs_low_vram",
     "topic": "TypedArray-backed object recycling strategies for high-frequency low-VRAM particle systems in Three.js",
@@ -141,17 +130,6 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-27T12:57:38.587Z"
-  },
-  {
-    "id": "cur-60437127",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
-    "parentTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
-    "depth": 7,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-27T12:57:54.627Z",
-    "completedAt": "2026-12-27T16:57:23.902Z"
   },
   {
     "id": "cur-ddd158f1",
@@ -1057,8 +1035,9 @@
     "parentTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
     "depth": 15,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:29:01.388Z"
+    "status": "done",
+    "createdAt": "2026-12-29T12:29:01.388Z",
+    "completedAt": "2026-12-29T15:18:11.100Z"
   },
   {
     "id": "cur-01dad25b",
@@ -1168,8 +1147,9 @@
     "parentTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
     "depth": 9,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:40:07.062Z"
+    "status": "done",
+    "createdAt": "2026-12-29T12:40:07.062Z",
+    "completedAt": "2026-12-29T15:18:20.315Z"
   },
   {
     "id": "cur-ab0df7ef",
@@ -1268,5 +1248,25 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-29T15:17:48.854Z"
+  },
+  {
+    "id": "cur-11cfc618",
+    "track": "threejs_low_vram",
+    "topic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
+    "parentTopic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-29T15:18:11.100Z"
+  },
+  {
+    "id": "cur-d65713b4",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga (Ramayana) ONLY: Optimizing low-VRAM asset representation for ancient structural ruins versus pristine divine citadels",
+    "parentTopic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
+    "depth": 16,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-29T15:18:11.100Z"
   }
 ]

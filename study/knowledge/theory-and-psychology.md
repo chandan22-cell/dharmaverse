@@ -222,3 +222,8 @@ Update `src/game/audio.ts` to implement a dynamic stereo width expansion functio
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a dynamic canvas audio-visual flash filter in Yuga Chronicles that scales screen-edge vignette intensity inversely with simulated stereo field expansion during multi-directional projectile encirclement.
+
+## 2026-12-29 15:18 UTC — Modulating binaural phase offsets during Dvapara Yuga chariot wheel grinding to heighten speed perception without increasing frame rate (curiosity d9 p95)
+
+1. **Core Insight**
+Building upon prior vestibular entrainment and pitch-speed cueing work, we exploit the auditory *precedence

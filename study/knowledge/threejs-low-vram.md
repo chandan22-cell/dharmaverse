@@ -487,3 +487,17 @@ Update `src/game/lowVramShader.ts` to implement a custom vertex shader utilizing
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight 2D affine transformation matrix stack using a single Float32Array cache in `src/game/engine.ts` to batch multi-tiered sprite rotations without garbage collection spikes.
+
+## 2026-12-29 15:18 UTC — Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs (curiosity d15 p95)
+
+1. **Core Insight**
+Relying on fragment-level `discard;` operations within custom GLSL shaders forces modern GPUs (particularly integrated AMD architectures with restricted VRAM bandwidth) to abandon early-z culling and incur heavy pixel-shader re-evaluations over geometry margins. By instead shifting transparency and boundary rejection entirely into the vertex shader via clip-space coordinate manipulation (`gl_Position.w = -1.0;`), we bypass the fragment pipeline completely for culled fragments. This maintains pipeline efficiency and prevents the fill-rate bottlenecks observed during dense Treta Yuga battlefield rendering.
+
+2. **Concrete Implementation Pattern**
+To eliminate expensive fragment-level discards on proxy geometry and particle boundaries, evaluate conditions inside the vertex shader or via instance attribute flags before rasterization. If an instanced asset or particle falls outside the active bounding threshold, assign invalid clip coordinates directly in GLSL (`gl_Position = vec4(0.0, 0.0, -2.0, 0.0);`), causing the hardware rasterizer to discard the primitive before generating any fragment-shader threads. This preserves fill-rate headroom on 0.5 GB VRAM systems without altering material pipeline states.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor the custom material discard logic in `src/game/divineShaders.ts` to replace fragment-level `if (alpha < 0.1) discard;` with vertex-level clip-space rejection vectors for non-visible instanced structural proxies.
+
+4. **Immediate Task for Yuga Chronicles (2D HTML5 Canvas)**
+Optimize entity batch rendering in the 2D canvas pipeline by implementing a pre-calculation bounding box check that skips off-screen sprite draw calls entirely, mirroring the efficiency of vertex-level clip-space rejection in low-resource environments.

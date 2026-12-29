@@ -1,5 +1,5 @@
 {
-  "totalCycles": 87,
+  "totalCycles": 89,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,15 +7,15 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-29T12:40:07.062Z",
+  "lastRun": "2026-12-29T15:18:20.315Z",
   "lastSummary": {
     "game_design": {
       "topic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
       "updated": "2026-12-29 12:39 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
-      "updated": "2026-12-29 12:39 UTC"
+      "topic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
+      "updated": "2026-12-29 15:18 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
@@ -26,12 +26,12 @@
       "updated": "2026-12-29 12:39 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
-      "updated": "2026-12-29 12:40 UTC"
+      "topic": "Modulating binaural phase offsets during Dvapara Yuga chariot wheel grinding to heighten speed perception without increasing frame rate",
+      "updated": "2026-12-29 15:18 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 71,
+    "curiosityPending": 79,
     "curiosityTotal": 120,
     "ticketsPending": 55,
     "ticketsTotal": 60

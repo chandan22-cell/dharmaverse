@@ -1,18 +1,5 @@
 [
   {
-    "id": "tkt-084eb116",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add True Stereo Convolver and Panner Spread",
-    "description": "Update createReverbImpulse to generate uncorrelated left and right channel noise and add StereoPannerNode or dual delay offsets on the wet bus and individual sound routing to expand stereoWidth from 0.095 towards 0.5+.",
-    "acceptanceCheck": "Addresses latest Cloud Brain EARS finding cleanly while keeping each Yuga realm isolated; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "cloud-brain-ears",
-    "source": "ears",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:40:29.451Z"
-  },
-  {
     "id": "tkt-39376a3e",
     "track": "game_design",
     "targetFile": "src/game/audio.ts",
@@ -727,5 +714,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T12:40:07.062Z"
+  },
+  {
+    "id": "tkt-fe1160eb",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Replace fragment discard with vertex clip-space rejection for low-VRAM optimization",
+    "description": "Update the custom shader implementation in divineShaders.ts to handle visibility flags at the vertex shader stage, driving out-of-bounds instanced geometry directly to degenerate clip coordinates instead of using fragment-level discard.",
+    "acceptanceCheck": "Verify vertex shader sets invalid clip coordinates for culled instances, ensure zero visual regression on architectural assets, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-29T15:18:11.100Z"
   }
 ]
