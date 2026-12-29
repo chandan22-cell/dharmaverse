@@ -452,5 +452,52 @@
         "spec": "Add procedural normal map bump relief and roughness variation to sandstone pathways, chariot wood, and temple facades to eliminate flat plastic looks."
       }
     ]
+  },
+  {
+    "date": "2026-12-29T15:17:48.853Z",
+    "sha": "f698d63",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 5,
+      "pbrDepth": 4,
+      "vfxPolish": 5,
+      "motionAndCamera": 3,
+      "uiReadability": 6,
+      "overall": 4.5
+    },
+    "overallDelta": 0.4,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.4,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Unshaded flat primitive yellow spheres used for character/guard heads lack normal mapping and feel like children's wooden toys.",
+      "Unlit pure white rectangular boxes near the chariot break material grounding and look like placeholder geometry.",
+      "Lanka temple asset features a uniform cyan-teal tone with low shadow occlusion, stripping away the gritty volcanic basalt aesthetic."
+    ],
+    "motionSignals": [
+      "Severe frame pacing instability indicated by 1.4 FPS estimate and 1199.9ms P95 frame time in telemetry.",
+      "Static camera positioning and lack of motion blur during camera pans freeze the cinematic feel.",
+      "Astra activation trigger shows no recoil, screen shake, or smooth particle dissipation."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Enforce Shadow Mapping and HDR Bloom on ULTRA",
+        "spec": "Configure PCFSoftShadowMap and UnrealBloomPass parameters to ensure dramatic value and shadow contrast in ULTRA tier."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Placeholder Primitives with Grounded Procedural Geometry",
+        "spec": "Replace untextured white guard head spheres and floating white cubes with weathered sandstone and bronze-trimmed procedural meshes."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Implement Treta Volcanic Basalt and Dvapara Copper Twilight Shaders",
+        "spec": "Update custom GLSL materials to separate Treta Yuga coastal sandstone and Lanka volcanic basalt from Dvapara copper twilight aesthetics."
+      }
+    ]
   }
 ]

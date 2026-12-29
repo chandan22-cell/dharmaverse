@@ -60,28 +60,6 @@
     "createdAt": "2026-12-27T01:29:09.854Z"
   },
   {
-    "id": "cur-377f8295",
-    "track": "threejs_low_vram",
-    "topic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
-    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-    "depth": 6,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-27T08:45:59.308Z",
-    "completedAt": "2026-12-27T12:57:54.627Z"
-  },
-  {
-    "id": "cur-8ca7300e",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
-    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-    "depth": 6,
-    "priority": 85,
-    "status": "done",
-    "createdAt": "2026-12-27T08:45:59.308Z",
-    "completedAt": "2026-12-28T02:07:18.533Z"
-  },
-  {
     "id": "cur-d688ec47",
     "track": "theory_and_psychology",
     "topic": "Cognitive load management through color temperature zoning in high-density projectile fields",
@@ -110,17 +88,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T08:46:10.929Z"
-  },
-  {
-    "id": "cur-85d17ed5",
-    "track": "theory_and_psychology",
-    "topic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
-    "parentTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
-    "depth": 7,
-    "priority": 88,
-    "status": "done",
-    "createdAt": "2026-12-27T08:46:19.677Z",
-    "completedAt": "2026-12-27T16:57:42.029Z"
   },
   {
     "id": "cur-a7687680",
@@ -1268,5 +1235,38 @@
     "status": "pending",
     "source": "limitless",
     "createdAt": "2026-12-29T12:47:36.441Z"
+  },
+  {
+    "id": "cur-d336e16d",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Unshaded flat primitive yellow spheres used for character/guard heads lack normal mapping and feel like children's wooden toys.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T15:17:48.854Z"
+  },
+  {
+    "id": "cur-cba2ec5b",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Unlit pure white rectangular boxes near the chariot break material grounding and look like placeholder geometry.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T15:17:48.854Z"
+  },
+  {
+    "id": "cur-cf8ad10c",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Lanka temple asset features a uniform cyan-teal tone with low shadow occlusion, stripping away the gritty volcanic basalt aesthetic.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-29T15:17:48.854Z"
   }
 ]
