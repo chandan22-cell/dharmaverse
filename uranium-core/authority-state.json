@@ -9,22 +9,22 @@
   "totalChecks": 7,
   "criteria": {
     "datasetSize": {
-      "value": 207,
+      "value": 223,
       "required": 120,
       "pass": true
     },
     "holdoutSize": {
-      "value": 64,
+      "value": 68,
       "required": 30,
       "pass": true
     },
     "holdoutAccuracy": {
-      "value": 0.766,
+      "value": 0.706,
       "required": 0.85,
       "pass": false
     },
     "minDomainAccuracy": {
-      "value": 0.625,
+      "value": 0.444,
       "required": 0.8,
       "pass": false
     },
@@ -45,9 +45,9 @@
     }
   },
   "blockers": [
-    "holdoutAccuracy: 0.766 < 0.85",
-    "minDomainAccuracy: 0.625 < 0.8"
+    "holdoutAccuracy: 0.706 < 0.85",
+    "minDomainAccuracy: 0.444 < 0.8"
   ],
   "keptPreviousDueToRegression": false,
-  "updatedAt": "2026-12-29T09:25:27.328Z"
+  "updatedAt": "2026-12-29T12:39:30.577Z"
 }
