@@ -1,5 +1,5 @@
 {
-  "totalCycles": 101,
+  "totalCycles": 103,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-30T02:41:17.757Z",
+  "lastRun": "2026-12-30T06:56:28.949Z",
   "lastSummary": {
     "game_design": {
       "topic": "Multi-band dynamic side-chain release curves for high-density Treta Yuga battle sequences",
       "updated": "2026-12-30 02:41 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
-      "updated": "2026-12-30 02:41 UTC"
+      "topic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
+      "updated": "2026-12-30 06:56 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
-      "updated": "2026-12-30 02:40 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Side-chaining high-gain chariot wheel impact transients against the 400Hz mud zone during close-quarters cavalry charges",
+      "updated": "2026-12-30 06:56 UTC"
     },
     "theory_and_psychology": {
       "topic": "Neurological gating of cognitive load during the shift from Shanta Rasa to tactical decision-making in Dvapara Yuga",
@@ -31,7 +31,7 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 92,
+    "curiosityPending": 97,
     "curiosityTotal": 120,
     "ticketsPending": 60,
     "ticketsTotal": 60

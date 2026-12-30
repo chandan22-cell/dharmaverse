@@ -557,3 +557,17 @@ In `src/game/divineShaders.ts`, define a shared UBO layout combining instanced t
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D audio spatial mapper, pre-allocate a Float32Array coordinate ring buffer to eliminate GC pressure during rapid multi-target projectile and chariot audio panning events on mobile or low-spec canvas runtimes.
+
+## 2026-12-30 06:56 UTC — Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM (curiosity d12 p95)
+
+1. **Core Insight**
+Dynamic instanced particle systems on integrated AMD Radeon GPUs (0.5GB VRAM) choke when reallocating WebGL2 Uniform Buffer Objects (UBOs) per-frame due to driver-side buffer staging stalls. By implementing a ring-buffered sub-allocation strategy with a static, pre-allocated persistent mapping (`gl.DYNAMIC_DRAW` with `gl.BufferSubData`), we bypass memory churn entirely. Translating this cinematic weight to epic narrative pacing, a stable 60 FPS particle emitter density allows us to simulate massive Dvapara Yuga chariot-wheel dust plumes and infantry formations without triggering garbage collection spikes or memory fragmentation.
+
+2. **Concrete Implementation Pattern**
+Pre-allocate a single massive UBO stride (e.g., 256KB) containing aligned blocks for transformation matrices and particle lifetime parameters. Each frame, write your active dynamic instanced particle transforms into a rolling offset index using `gl.bindBufferRange()`, completely avoiding reallocation calls. For camera framing during intense Dvapara Yuga mass combat sequences, pair this zero-allocation particle pipeline with low-pass filtered sub-bass impacts (side-chained to heavy cavalry footfalls) to preserve processing overhead for the fragment shader while reinforcing cinematic physical scale.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/divineShaders.ts` or `src/game/lowVramShader.ts` to implement a static UBO ring-buffer manager for instanced particle transforms, removing per-frame `bufferData` re-allocations and targeting zero garbage collection stutter under 0.5GB VRAM constraints.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize 2D Canvas particle pooling in Yuga Chronicles by replacing dynamic array `splice`/`push` operations with a fixed-size typed array ring buffer for projectile and impact particle coordinates, preventing frame drops during multi-unit Dvapara Yuga skirmishes.

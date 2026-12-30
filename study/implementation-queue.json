@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-f1f60bb9",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Add Rasa-based clutter scaling and particle density throttling",
-    "description": "Expose a lightweight function in lowVramShader.ts that accepts a Rasa state identifier and adjusts global particle emission caps and vertex shader displacement intensity to maintain 60 FPS on 0.5 GB VRAM hardware.",
-    "acceptanceCheck": "Verify function compiles cleanly and integrates into the main render loop without dropping below target frame rates; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-26T21:45:39.036Z"
-  },
-  {
-    "id": "tkt-bf6a5640",
-    "track": "canvas2d_combat",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add multi-touch chord buffering and slide-off cancellation for mobile inputs",
-    "description": "Implement a 60ms temporal chord buffer and vector slip-angle tracking for touch events on action buttons to prevent accidental input cancellation during high-intensity Dvapara Yuga combat.",
-    "acceptanceCheck": "Touch interactions handle multi-finger chording without dropping frames; npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-26T21:45:47.946Z"
-  },
-  {
     "id": "tkt-042ade45",
     "track": "threejs_low_vram",
     "targetFile": "src/game/lowVramShader.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T02:41:08.873Z"
+  },
+  {
+    "id": "tkt-cd98230a",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add side-chain ducking for 400Hz mud zone during chariot impacts",
+    "description": "Create an audio utility in audio.ts that applies dynamic gain reduction around the 400Hz mud zone whenever high-gain chariot wheel impact transients fire during Dvapara Yuga cavalry sequences.",
+    "acceptanceCheck": "Verify side-chain node topology compiles cleanly, audio functions without regressions, and npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Side-chaining high-gain chariot wheel impact transients against the 400Hz mud zone during close-quarters cavalry charges",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T06:56:19.640Z"
+  },
+  {
+    "id": "tkt-20e780ea",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Implement UBO ring-buffer sub-allocation for low-VRAM instanced particle matrices",
+    "description": "Replace per-frame buffer reallocation logic with a persistent pre-allocated UBO ring buffer using gl.bindBufferRange to eliminate driver staging stalls on 0.5GB AMD integrated GPUs.",
+    "acceptanceCheck": "Verify particle systems render without buffer reallocation warnings or frame drops, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T06:56:28.949Z"
   }
 ]

@@ -447,3 +447,17 @@ Implement a dynamic 300Hz-600Hz notch filter updater in `src/game/audio.ts` tied
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Map touch-release transient bursts in 2D canvas particle collisions to a lightweight gain-ducking envelope on mid-range audio assets to prevent muddy overlapping in mobile web contexts.
+
+## 2026-12-30 06:56 UTC — Dvapara Yuga (Mahabharata) ONLY: Side-chaining high-gain chariot wheel impact transients against the 400Hz mud zone during close-quarters cavalry charges (curiosity d17 p95)
+
+1. **Core Insight**
+Building on previous dynamic notch filtering in the 300Hz–600Hz mud zone, true sonic clarity during a Dvapara Yuga close-quarters cavalry charge requires an aggressive side-chain compression pipeline. By driving a fast-acting side-chain compressor via high-gain chariot wheel impact transients, we automatically duck the 400Hz muddy frequency bucket of massed infantry and hooves. This preserves the transient punch of bronze-shod wooden wheels without requiring CPU-heavy real-time EQ automation loops, perfectly fitting our 0.5 GB VRAM and low-overhead audio thread constraints.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, instantiate an offline-capable Web Audio `DynamicsCompressorNode` where the side-chain input is fed directly from the impulse generator of the chariot-earth collision envelope. Set a rapid attack (~2ms) and medium release (~120ms) targeted specifically at a peaking filter centered around 400Hz. Cinematically, this correlates with close-up tracking shots of Arjuna's or Bhishma's chariot tearing through Kurukshetra mud, where the physical weight of the impact dynamically carves out headroom in the mix so the audio feels heavy rather than congested.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, implement a side-chain ducking helper function that links high-gain chariot wheel impact events to a dynamic gain reduction node on the 400Hz frequency band, ensuring low-mid mud buildup is suppressed during chaotic cavalry engagements.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D Yuga Chronicles combat loop, tie screen-shake intensity and audio volume scaling of cavalry charge sound effects to a lightweight canvas particle impact counter, preventing audio clipping when multiple chariot sprites collide simultaneously.
