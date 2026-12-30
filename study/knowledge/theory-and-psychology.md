@@ -245,3 +245,17 @@ Build a lightweight Canvas HUD state-transition manager that gracefully slides t
 ## 2026-12-30 02:40 UTC — Neurological gating of cognitive load during the shift from Shanta Rasa to tactical decision-making in Dvapara Yuga (curiosity d10 p94)
 
 1. **Core Insight**
+
+## 2026-12-30 11:50 UTC — Modulating audio stereo width and phase-offset delays to correct narrow soundscapes during high-wonder atmospheric shifts (curiosity d7 p85)
+
+1. **Core Insight**
+To cure the identified narrow stereo collapse (0.121 width) during *Adbhuta Rasa* (wonder) atmospheric shifts in Dvapara Yuga, we must dynamically decouple psychoacoustic phase-offset delays from static pan nodes. By applying a Haas-effect micro-delay (15–35ms) paired with decorrelated mid-side stereo widening on temple bells and divine *Astra* activation cues, we trick the auditory cortex into perceiving an expansive, cavernous acoustic space without allocating extra CPU or VRAM overhead. This preserves precious cycles on the integrated AMD Radeon GPU while satisfying the listener's innate neurological expectation of architectural vastness.
+
+2. **Concrete Implementation Pattern**
+Translate this into a lightweight Web Audio DSP routine inside `src/game/audio.ts`: split the mono divine sound source into Mid and Side components using simple summing/differencing, attenuate the Side channel dynamically based on player wonder states, and route them through asymmetrical delay nodes. Pair this audio expansion visually with a subtle cinematic camera FOV pulse (expanding from 60 to 63 degrees over 400ms) to synchronize vestibular and auditory expansion during critical Dvapara Yuga revelatory moments.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a dynamic stereo width multiplier and micro-delay stage inside `src/game/audio.ts` that scales with active *Adbhuta Rasa* environmental triggers, forcing the active stereo field out of its 0.121 mono collapse toward a rich 0.75 spatial width.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D audio manager, map player proximity to divine artifacts to an exponential stereo-panning function using balanced balance-nodes, ensuring off-screen *Astra* activations cue directional spatial awareness across mobile/desktop stereo outputs.

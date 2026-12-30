@@ -1,41 +1,5 @@
 [
   {
-    "id": "tkt-aa4816b3",
-    "track": "mythic_lore",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add zero-allocation Vyuha parametric position update loop",
-    "description": "Create a reusable Float32Array buffer and update function in engine.ts that calculates dynamic circular and spiral formation coordinates analytically per frame, keeping memory overhead minimal for AMD 0.5GB VRAM targets.",
-    "acceptanceCheck": "Verify that Vyuha position vectors update smoothly at 60 FPS without memory allocation spikes, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Vyuhas (military formations) and dynamic unit flow curves",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T01:29:09.854Z"
-  },
-  {
-    "id": "tkt-a942c7fc",
-    "track": "canvas2d_combat",
-    "targetFile": "src/game/engine.ts",
-    "title": "Implement frame-rate independent touch polling buffer",
-    "description": "Replace reactive touch event handlers with a synchronous polling map in engine.ts to eliminate GC overhead and ensure deterministic input sampling for Dvapara Yuga combat actions on low-end mobile hardware.",
-    "acceptanceCheck": "Touch coordinates update synchronously per frame without throwing errors; npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Frame-rate independent touch input polling versus native touch event listeners on low-end Android browsers",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T01:29:21.022Z"
-  },
-  {
-    "id": "tkt-1596aba3",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Implement interleaved stride attribute layout for projectile trails",
-    "description": "Create a persistent 8-float stride ring-buffer (`Float32Array`) and corresponding interleaved `BufferAttribute` configuration in divineShaders.ts to handle dynamic Dvapara Yuga projectile trails with zero per-frame allocation.",
-    "acceptanceCheck": "Verify that projectile trail updates write directly into the pre-allocated interleaved array using pointer offsets and that `npx tsc --noEmit && npm run build` passes successfully.",
-    "sourceTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T08:45:59.308Z"
-  },
-  {
     "id": "tkt-983244b5",
     "track": "mythic_lore",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +682,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T07:20:04.462Z"
+  },
+  {
+    "id": "tkt-86dd343d",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Gada-Elephant Armor Resonant Frequency Filter",
+    "description": "Implement a lightweight biquad notch filter and procedural 180Hz decay modulator in audio.ts for Dvapara Yuga heavy armor impacts, keeping allocations minimal for 0.5 GB VRAM hardware.",
+    "acceptanceCheck": "Verify sound effect plays with targeted low-frequency harmonic resonance without audio clipping, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Resonant frequency tuning of Gada impact plates against opposing elephant armor harmonics",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T11:50:10.319Z"
+  },
+  {
+    "id": "tkt-a45ff382",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Migrate dynamic particle UBO updates to ring-buffered persistent staging arrays",
+    "description": "Replace per-emitter uniform buffer sub-allocations in divineShaders.ts with a static pre-allocated UBO block and ring-buffered index offsets to eliminate driver synchronization stalls on 0.5GB VRAM AMD GPUs.",
+    "acceptanceCheck": "Verify particle emitter batching executes without GL synchronization warnings, and ensure npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Optimizing uniform buffer binding updates frequency during high-density particle emitter spawning on integrated AMD GPUs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T11:50:21.085Z"
+  },
+  {
+    "id": "tkt-0168a1d9",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Haas-effect stereo widening and mid-side processing to cure audio collapse",
+    "description": "Introduce a lightweight stereo widening helper function in audio.ts that applies asymmetrical micro-delays and side-channel gain adjustments to divine sound cues, expanding stereo width from 0.121 toward 0.75 during Adbhuta Rasa moments.",
+    "acceptanceCheck": "Verify stereo width metric increases past 0.5 in diagnostic logs and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Modulating audio stereo width and phase-offset delays to correct narrow soundscapes during high-wonder atmospheric shifts",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T11:50:44.742Z"
   }
 ]

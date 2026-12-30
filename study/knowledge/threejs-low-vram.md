@@ -585,3 +585,17 @@ Audit and refactor particle UBO block declarations inside `src/game/lowVramShade
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize the 2D particle pool allocation arrays in Yuga Chronicles by pre-allocating typed Float32Arrays with fixed strides, preventing garbage collection stutter during high-density projectile impacts.
+
+## 2026-12-30 11:50 UTC — Optimizing uniform buffer binding updates frequency during high-density particle emitter spawning on integrated AMD GPUs (curiosity d14 p92)
+
+1. **Core Insight**
+When high-density particle emitters spawn during divine manifestations on integrated AMD GPUs, uniform buffer object (UBO) update frequency becomes the primary pipeline stall. Rather than updating buffer ranges per-emitter or per-frame via `glBufferSubData` during peak particle bursts—which triggers memory bus synchronization stalls on 0.5GB VRAM architectures—we decouple emission lifecycle staging by writing directly to a pre-allocated ring-buffered texture or a static mapped persistent staging buffer updated only on structural boundary changes. By batching particle spawn parameters into sparse structural buckets, we eliminate redundant state validation checks and keep driver overhead flat during intense Treta Yuga celestial barrage sequences.
+
+2. **Concrete Implementation Pattern**
+Translate this low-VRAM memory-bus protection into cinematic rhythm and audio coordination: when a high-density astra strike triggers mass particle spawning, the camera's FOV pulses outward by 1.2 degrees while the master side-chain compressor ducks low-mid frequencies by 4dB, clearing acoustic headroom for high-frequency divine bell shimmers. In code, replace per-emitter `gl.bufferSubData` calls with a modular index-offset uniform buffer ring where spawn matrices are written via typed-array set views once per batch, completely bypassing dynamic buffer reallocation overhead.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor particle emitter uniform binding updates in `src/game/divineShaders.ts` and `src/game/lowVramShader.ts` to utilize a static pre-allocated UBO staging layout with ring-buffered offsets, eliminating per-frame dynamic buffer sub-allocation during high-density particle spawning.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
+Implement a batched canvas render queue for Treta Yuga projectile and particle sprites in Yuga Chronicles that pools ImageData transformations, cutting redundant context state changes down to a single batch flush per frame.

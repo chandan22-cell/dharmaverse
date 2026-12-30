@@ -475,3 +475,17 @@ Implement a lightweight multi-stage lookahead limiter structure inside `src/game
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Create a canvas-side screen-space impact-frame flash manager in `src/game/engine.ts` that syncs visual white-out frames with the multi-stage audio limiter's peak detection trigger, ensuring synchronous kinetic feedback during 2D Kurukshetra heavy weapon clashes.
+
+## 2026-12-30 11:50 UTC — Dvapara Yuga (Mahabharata) ONLY: Resonant frequency tuning of Gada impact plates against opposing elephant armor harmonics (curiosity d19 p95)
+
+1. **Core Insight**
+Resonant frequency tuning of *Gada* (mace) impact plates against opposing elephant armor harmonics requires targeting narrow structural anti-nodes in the 120Hz–250Hz sub-harmonic band rather than broad-spectrum compression. By mapping the kinetic transfer coefficient of heavy iron-plated war-elephants to precise parametric EQ dips, we prevent acoustic masking of lower-register shockwaves on integrated AMD GPUs without increasing VRAM footprints. This produces a visceral sense of crushing structural mass during Dvapara Yuga elephant-unit engagements.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, implement a lightweight Web Audio biquad filter chain that dynamically sweeps a tight Q-factor notch filter whenever a heavy *Gada* impact event intersects an elephant armor bounding volume. Rather than allocating heavy impulse responses, procedurally synthesize the structural ring-out by modulating a 180Hz sine wave decay matched to the armor's resonant frequency, keeping CPU/GPU overhead negligible for our 0.5 GB VRAM target.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to add a dedicated Dvapara Yuga *Gada*-versus-elephant harmonic resonance filter function that dynamically shapes impact transients in the low-frequency register.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a canvas-space visual shockwave displacement loop in `Yuga Chronicles` that scales ring geometry inversely with the audio envelope's 180Hz decay curve during heavy mace strikes.

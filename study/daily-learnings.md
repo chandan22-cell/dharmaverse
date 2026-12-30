@@ -261,3 +261,11 @@ Implement a lightweight canvas audio-ducker that scales down background track ga
 
 1. **Core Insight**
 High-density Treta Yuga battle sequences—such as volleys of divine celestial arrows impacting an advancing Rakshasa
+
+## 2026-12-30 11:50 UTC — Dynamic stereo panning algorithms for localized combat audio cues under restricted CPU overhead (curiosity d9 p88)
+
+1. **Core Insight**
+To conquer the narrow 0.121 stereo width and lack of spatial localization on restricted hardware (AMD Radeon 0.5 GB VRAM), we must implement a lightweight, zero-allocation **Haas-effect binaural precedence filter** combined with low-cost mid-side (M/S) panning curves inside `src/game/audio.ts`. By bypassing heavy Web Audio `PannerNode` overhead and instead modulating direct-path delay lines (< 15ms) alongside phase-inverted side-band attenuation, we isolate combat audio cues (like Dvapara Yuga chariot wheel clatters or bowstring releases) without taxing the CPU or violating our strict Yuga separation rules.
+
+2. **Concrete Implementation Pattern**
+Translate cinematic spatial staging—such as Kurosawa’s off-screen tension framing—into audio tracking:
