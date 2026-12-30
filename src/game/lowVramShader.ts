@@ -273,6 +273,27 @@ export function setupProjectileInstancedAttributes(
   );
 }
 
+export function updateProjectileAttributesSlice(
+  instancedMesh: THREE.InstancedMesh,
+  phaseOffsets: Float32Array,
+  flightDurations: Float32Array,
+  startIndex: number,
+  count: number
+): void {
+  const phaseAttr = instancedMesh.geometry.getAttribute('aDvPhaseOffset') as THREE.InstancedBufferAttribute;
+  const flightAttr = instancedMesh.geometry.getAttribute('aDvFlightDuration') as THREE.InstancedBufferAttribute;
+  if (!phaseAttr || !flightAttr) return;
+
+  const phaseDest = phaseAttr.array as Float32Array;
+  const flightDest = flightAttr.array as Float32Array;
+
+  phaseDest.set(phaseOffsets.subarray(startIndex, startIndex + count), startIndex);
+  flightDest.set(flightDurations.subarray(startIndex, startIndex + count), startIndex);
+
+  phaseAttr.needsUpdate = true;
+  flightAttr.needsUpdate = true;
+}
+
 /**
  * Pre-allocated static particle vertex attribute buffer pool for low-VRAM fill-rate optimization.
  * Respects 0.5 GB AMD Radeon iGPU memory constraints by avoiding per-frame GC allocations.
