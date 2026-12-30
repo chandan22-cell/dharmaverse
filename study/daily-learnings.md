@@ -269,3 +269,17 @@ To conquer the narrow 0.121 stereo width and lack of spatial localization on res
 
 2. **Concrete Implementation Pattern**
 Translate cinematic spatial staging—such as Kurosawa’s off-screen tension framing—into audio tracking:
+
+## 2026-12-30 19:28 UTC — Combining multi-frame input buffer freezes with dynamic stereo-panning sweeps for off-screen divine attack warnings (curiosity d9 p88)
+
+1. **Core Insight**
+Combining multi-frame input buffer freezes (hit-stops) with rapid stereo-panning sweeps creates a visceral, spatialized threat-vector warning for off-screen divine strikes without inflating CPU/VRAM overhead. By locking player command buffers for 3–5 frames while simultaneously sweeping an oscillator-modulated panning filter from center to the off-screen angle of the incoming projectile, we exploit vestibular-auditory synchronicity—forcing the player's brain to instantly locate and psychologically brace for impact before visual assets even resolve on the 0.5 GB VRAM integrated Radeon pipeline.
+
+2. **Concrete Implementation Pattern**
+Trigger a 4-frame micro-freeze (`engine.ts` state lock) alongside an audio trigger in `audio.ts` that instantly ramps the Web Audio API stereo panner from `0.0` to the target azimuth (-1.0 left / +1.0 right) over 12ms. Simultaneously flash a high-contrast procedural radial gradient warning marker along the corresponding screen edge in `hud.ts`. This leverages cinematic off-screen framing techniques from epic chase sequences, translating claustrophobic spatial tension into crisp, low-overhead mechanical readability.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Integrate a lightweight frame-freeze check and stereo pan interpolation function into the global event loop to sync off-screen projectile warnings with audio panning.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a Canvas-edge radar pulse handler that matches stereo audio sweep coordinates to off-screen 2D sprite projectile vectors during intense combat sequences.

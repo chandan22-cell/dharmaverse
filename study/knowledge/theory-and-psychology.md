@@ -259,3 +259,17 @@ Implement a dynamic stereo width multiplier and micro-delay stage inside `src/ga
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D audio manager, map player proximity to divine artifacts to an exponential stereo-panning function using balanced balance-nodes, ensuring off-screen *Astra* activations cue directional spatial awareness across mobile/desktop stereo outputs.
+
+## 2026-12-30 19:28 UTC — Balancing upper harmonic shimmer and air bands (0% to 15%) in Web Audio biquad filters to prevent ear fatigue during extended Dvapara Yuga temple sequences (curiosity d8 p92)
+
+1. **Core Insight**
+To eliminate listener ear fatigue during prolonged Dvapara Yuga temple or assembly hall sequences (such as strategic councils in Hastinapura), high-frequency air bands (12kHz–20kHz) must be dynamically managed via a high-shelf biquad filter rather than left statically unpopulated or excessively bright. Prolonged exposure to raw upper harmonic shimmer overstimulates the cochlea's basal membrane, inducing psychological exhaustion that contradicts the contemplative, measured weight of *Shanta* and *Vira Rasa*. By applying a gentle, context-aware attenuation (capping upper-band energy at 5–12% relative total spectral weight) coupled with subtle psychoacoustic saturation, we preserve the ethereal resonance of sanctum bells and conches without triggering auditory overload on integrated hardware.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, instantiate a Web Audio `BiquadFilterNode` set to `highshelf` with its frequency mapped between 10kHz and 14kHz, and gain dynamically adjusted from -3dB to +1.5dB depending on the active spatial geometry (wider stone halls vs. intimate chambers). Pair this with a low-overhead runtime envelope follower that eases high-frequency gain changes over 400ms during audio state transitions, preventing abrupt high-end pops that pierce player focus during extended tactical dialogue sequences.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement dynamic high-shelf biquad filtering in `src/game/audio.ts` to tame upper harmonic shimmer in temple environments, ensuring air-band energy remains safely capped to prevent auditory fatigue during long strategic sessions.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Update the 2D audio mixer loop in Yuga Chronicles to apply a parallel gentle high-frequency roll-off on ambient temple tracks when UI menus or council screens are active, maintaining a clear separation between crisp UI feedback blips and lush background soundscapes.

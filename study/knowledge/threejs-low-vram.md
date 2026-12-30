@@ -599,3 +599,8 @@ Refactor particle emitter uniform binding updates in `src/game/divineShaders.ts`
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
 Implement a batched canvas render queue for Treta Yuga projectile and particle sprites in Yuga Chronicles that pools ImageData transformations, cutting redundant context state changes down to a single batch flush per frame.
+
+## 2026-12-30 19:28 UTC — Implementing persistent mapped buffers for dynamic particle attribute streams on integrated AMD hardware (curiosity d15 p95)
+
+1. **Core Insight**
+To bypass CPU-GPU synchronization stalls and driver upload bottlenecks on 0.5 GB VRAM integrated AMD architectures during massive particle bursts, we replace frequent `bufferSubData` calls with `

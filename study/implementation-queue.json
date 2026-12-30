@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-983244b5",
-    "track": "mythic_lore",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add lightweight parametric Brahmashirsha Astra trail shader and curve evaluator",
-    "description": "Introduce a low-VRAM procedural line shader and TypeScript parametric trajectory calculator for the Brahmashirsha Astra motion curve without heavy particle allocation.",
-    "acceptanceCheck": "Verify successful compilation and build with npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical trajectory modeling for Brahmashirsha Astra motion curves",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T08:46:10.929Z"
-  },
-  {
-    "id": "tkt-ac45b49d",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add Roudra Rasa chromatic aberration temporal pre-emption to combat shaders",
-    "description": "Expose a low-VRAM uniform for chromatic aberration intensity driven by player attack input states in src/game/divineShaders.ts, masking input latency perception during Dvapara Yuga mass combat.",
-    "acceptanceCheck": "Verify uniform compiles cleanly in divineShaders.ts and runs npx tsc --noEmit && npm run build without errors.",
-    "sourceTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T08:46:19.677Z"
-  },
-  {
     "id": "tkt-194b5d81",
     "track": "canvas2d_combat",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T11:50:44.742Z"
+  },
+  {
+    "id": "tkt-353e6ce4",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add highshelf biquad filter for temple air-band control",
+    "description": "Configure a highshelf BiquadFilterNode in audio.ts targeting 12kHz with a controlled gain range to cap upper harmonic shimmer and prevent ear fatigue during extended Dvapara Yuga temple sequences.",
+    "acceptanceCheck": "Verify that high-shelf filter node is instantiated, connected cleanly in the Web Audio graph, and passes npx tsc --noEmit && npm run build without errors.",
+    "sourceTopic": "Balancing upper harmonic shimmer and air bands (0% to 15%) in Web Audio biquad filters to prevent ear fatigue during extended Dvapara Yuga temple sequences",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T19:28:43.764Z"
+  },
+  {
+    "id": "tkt-b1ebb809",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add multi-frame synchronized stereo panning sweeps for off-screen combat cues",
+    "description": "Expose a lightweight audio sweep function in audio.ts that takes an azimuth angle and interpolates the stereo panner value over a 12ms window to coincide with input buffer freezes.",
+    "acceptanceCheck": "Verify stereo panner shifts correctly on off-screen audio events and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Combining multi-frame input buffer freezes with dynamic stereo-panning sweeps for off-screen divine attack warnings",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T19:28:53.265Z"
   }
 ]

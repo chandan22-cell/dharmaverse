@@ -489,3 +489,8 @@ Update `src/game/audio.ts` to add a dedicated Dvapara Yuga *Gada*-versus-elephan
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a canvas-space visual shockwave displacement loop in `Yuga Chronicles` that scales ring geometry inversely with the audio envelope's 180Hz decay curve during heavy mace strikes.
+
+## 2026-12-30 19:28 UTC — Dvapara Yuga (Mahabharata) ONLY: Sub-bass transient alignment for chariot axle stress fractures during high-speed Kurukshetra maneuvers (curiosity d20 p95)
+
+1. **Core Insight**
+When high-speed chariots execute aggressive
