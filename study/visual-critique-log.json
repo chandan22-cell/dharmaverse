@@ -592,5 +592,52 @@
         "spec": "Inject detailed roughness variation and normal map bump relief into sandstone and basalt shaders to eliminate plastic sheen."
       }
     ]
+  },
+  {
+    "date": "2026-12-30T19:48:18.910Z",
+    "sha": "e368f9f",
+    "scores": {
+      "silhouette": 4,
+      "lightingContrast": 3,
+      "colorHarmony": 4,
+      "pbrDepth": 3,
+      "vfxPolish": 4,
+      "motionAndCamera": 3,
+      "uiReadability": 7,
+      "overall": 4
+    },
+    "overallDelta": -0.6,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.4,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "floating raw untextured brown rectangular pillars flanking the bridge entrance look extremely primitive and blocky",
+      "pure bright unshaded yellow spheres on top of the foreground characters resemble children's plastic toys",
+      "unshaded plain white geometry blocks sitting near the chariot destroy the grounded mythic atmosphere"
+    ],
+    "motionSignals": [
+      "extremely low framerate at 1.4 fps with high frame time p95 of 900ms indicating severe performance bottleneck",
+      "camera pan reveals lack of depth layering and static unreactive environment elements",
+      "vfx burst during Vayu Astra lacks fluid particle emission and feels abrupt"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Raw Primitives with Mythic Architecture",
+        "spec": "Replace floating raw rectangular pillar boxes with multi-tiered stone plinths, carved basalt pedestals, and detailed archways."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Upgrade Character Head and Prop Shaders",
+        "spec": "Replace unshaded bright yellow sphere toy heads with procedural weathered bronze and terracotta helmet shaders featuring normal mapping."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Optimize Render Pipeline for Target Framerate",
+        "spec": "Tune shadow map resolutions and post-processing passes in ULTRA tier to eliminate the 900ms frame time spike and restore 60fps."
+      }
+    ]
   }
 ]
