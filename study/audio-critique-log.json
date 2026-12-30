@@ -361,5 +361,52 @@
         "spec": "Adjust EQ filter cutoffs and add a dedicated ultra-low sine sub-oscillator layer to heavy impacts and Brahmastra to elevate subBass spectral balance from 3.2% toward 15%."
       }
     ]
+  },
+  {
+    "date": "2026-12-30T19:55:48.758Z",
+    "sha": "ee77e7a",
+    "scores": {
+      "warmth": 6.8,
+      "cinematicWeight": 7.2,
+      "clarity": 8,
+      "dynamics": 7.5,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.5,
+      "overall": 7.1
+    },
+    "overallDelta": 0.1,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.64,
+      "rmsDb": -29.81,
+      "crestFactorDb": 19.17,
+      "clippedSamples": 0,
+      "stereoWidth": 0.129,
+      "spectralBalance": {
+        "subBass": 4.6,
+        "lowMid": 94.8,
+        "mid": 0.6,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.129 due to lack of stereo panning or dual-mono spatial spread on sound effects.",
+      "Low-mid energy dominates spectral balance (94.8 percent) with zero presence or air frequencies, giving a muffled acoustic profile.",
+      "Sub-bass energy is extremely low at 4.6 percent, reducing the visceral physical punch of heavy impacts and Brahmastra."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable Stereo Panning for Cues",
+        "spec": "Pass randomized or calculated pan values (-0.4 to 0.4) into the route method calls for impacts and astra events to elevate stereoWidth from 0.129."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Boost Air and Presence Frequencies",
+        "spec": "Add a high-shelf or highpass/bandpass boost in noise bursts and synth layers to introduce presence and air back into the spectral balance."
+      }
+    ]
   }
 ]

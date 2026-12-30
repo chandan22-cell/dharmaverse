@@ -541,28 +541,6 @@
     "createdAt": "2026-12-29T07:41:24.592Z"
   },
   {
-    "id": "cur-7cca84bc",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing instanced particle debris matrices for high-velocity ground displacement under 0.5GB VRAM constraints",
-    "parentTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
-    "depth": 10,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-29T07:41:55.418Z",
-    "completedAt": "2026-12-30T19:48:37.324Z"
-  },
-  {
-    "id": "cur-01dad25b",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing massive projectile volleys during the Kurukshetra war using instanced low-VRAM shaders",
-    "parentTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
-    "depth": 15,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-29T12:29:01.388Z",
-    "completedAt": "2026-12-30T19:48:50.106Z"
-  },
-  {
     "id": "cur-49f9f1ad",
     "track": "threejs_low_vram",
     "topic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
@@ -792,17 +770,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-29T21:11:20.835Z"
-  },
-  {
-    "id": "cur-332525c6",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
-    "depth": 15,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-29T21:11:30.433Z",
-    "completedAt": "2026-12-29T23:50:07.652Z"
   },
   {
     "id": "cur-bbbdf71f",
@@ -1257,5 +1224,38 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-30T19:48:18.911Z"
+  },
+  {
+    "id": "cur-3ef4b8a9",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.129 due to lack of stereo panning or dual-mono spatial spread on sound effects.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-30T19:55:48.759Z"
+  },
+  {
+    "id": "cur-84c3f4d2",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy dominates spectral balance (94.8 percent) with zero presence or air frequencies, giving a muffled acoustic profile.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-30T19:55:48.759Z"
+  },
+  {
+    "id": "cur-2271701f",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is extremely low at 4.6 percent, reducing the visceral physical punch of heavy impacts and Brahmastra.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-30T19:55:48.759Z"
   }
 ]
