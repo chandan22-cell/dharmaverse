@@ -1,5 +1,5 @@
 {
-  "totalCycles": 113,
+  "totalCycles": 115,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-30T19:28:53.265Z",
+  "lastRun": "2026-12-30T19:48:50.106Z",
   "lastSummary": {
     "game_design": {
       "topic": "Combining multi-frame input buffer freezes with dynamic stereo-panning sweeps for off-screen divine attack warnings",
       "updated": "2026-12-30 19:28 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Implementing persistent mapped buffers for dynamic particle attribute streams on integrated AMD hardware",
-      "updated": "2026-12-30 19:28 UTC"
+      "topic": "Optimizing instanced particle debris matrices for high-velocity ground displacement under 0.5GB VRAM constraints",
+      "updated": "2026-12-30 19:48 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Sub-bass transient alignment for chariot axle stress fractures during high-speed Kurukshetra maneuvers",
-      "updated": "2026-12-30 19:28 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing massive projectile volleys during the Kurukshetra war using instanced low-VRAM shaders",
+      "updated": "2026-12-30 19:48 UTC"
     },
     "theory_and_psychology": {
       "topic": "Balancing upper harmonic shimmer and air bands (0% to 15%) in Web Audio biquad filters to prevent ear fatigue during extended Dvapara Yuga temple sequences",
@@ -31,7 +31,7 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 104,
+    "curiosityPending": 105,
     "curiosityTotal": 120,
     "ticketsPending": 60,
     "ticketsTotal": 60

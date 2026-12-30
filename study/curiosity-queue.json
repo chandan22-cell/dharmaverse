@@ -547,8 +547,9 @@
     "parentTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
     "depth": 10,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T07:41:55.418Z"
+    "status": "done",
+    "createdAt": "2026-12-29T07:41:55.418Z",
+    "completedAt": "2026-12-30T19:48:37.324Z"
   },
   {
     "id": "cur-01dad25b",
@@ -557,8 +558,9 @@
     "parentTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
     "depth": 15,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:29:01.388Z"
+    "status": "done",
+    "createdAt": "2026-12-29T12:29:01.388Z",
+    "completedAt": "2026-12-30T19:48:50.106Z"
   },
   {
     "id": "cur-49f9f1ad",

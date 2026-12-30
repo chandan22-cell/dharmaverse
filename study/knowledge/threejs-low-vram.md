@@ -604,3 +604,8 @@ Implement a batched canvas render queue for Treta Yuga projectile and particle s
 
 1. **Core Insight**
 To bypass CPU-GPU synchronization stalls and driver upload bottlenecks on 0.5 GB VRAM integrated AMD architectures during massive particle bursts, we replace frequent `bufferSubData` calls with `
+
+## 2026-12-30 19:48 UTC — Optimizing instanced particle debris matrices for high-velocity ground displacement under 0.5GB VRAM constraints (curiosity d10 p90)
+
+1. **Core Insight**
+To bypass integrated AMD Radeon hardware bottlenecks (0.5 GB VRAM) during high-velocity ground displacement, we eliminate per-frame matrix upload spikes by consolidating particle transformation matrices and physics state into a single

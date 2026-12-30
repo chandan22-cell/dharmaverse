@@ -494,3 +494,8 @@ Implement a canvas-space visual shockwave displacement loop in `Yuga Chronicles`
 
 1. **Core Insight**
 When high-speed chariots execute aggressive
+
+## 2026-12-30 19:48 UTC — Dvapara Yuga (Mahabharata) ONLY: Visualizing massive projectile volleys during the Kurukshetra war using instanced low-VRAM shaders (curiosity d15 p90)
+
+1. **Core Insight**
+Rendering thousands
