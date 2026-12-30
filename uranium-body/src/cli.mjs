@@ -78,6 +78,10 @@ if (isMain) {
     console.log(JSON.stringify(routeTaskToAgent(args.join(" "), { agentsDir }), null, 2));
   } else if (cmd === "providers") {
     console.log(JSON.stringify(getFreeAiStatus(), null, 2));
+  } else if (cmd === "spawn-preview") {
+    const count = Math.max(1, Number(args[0]) || 3);
+    const goal = args.slice(1).join(" ");
+    console.log(JSON.stringify(planMissingAgentsFromBrain(REPO_ROOT, count, goal), null, 2));
   } else if (cmd === "body-plan") {
     const count = Math.max(1, Number(args[0]) || 3);
     const goal = args.slice(1).join(" ");
@@ -90,7 +94,7 @@ if (isMain) {
       console.log(`Uranium Body Command Deck online at http://${host}:${port} (Owner Gate active)`);
     });
   } else {
-    console.error(`Unknown command: ${cmd}. Use status | owner-status | owner-init | limitless | missions | abort | core-status | core-deliberate | core-train | agents | route | providers | body-plan | serve`);
+    console.error(`Unknown command: ${cmd}. Use status | owner-status | owner-init | limitless | missions | abort | core-status | core-deliberate | core-train | agents | route | providers | spawn-preview | body-plan | serve`);
     process.exit(1);
   }
 }
