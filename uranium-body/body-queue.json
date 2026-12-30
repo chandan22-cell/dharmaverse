@@ -31,9 +31,12 @@
     "title": "Add interactive 3D avatar orbit pulse mode synced to Ears stereo width",
     "description": "Enhance the procedural 3D reactor core canvas so orbiting swarm rings subtly expand or tighten based on the live Ears stereoWidth metric while keeping DPR <= 1.5 and clamped dt <= 0.05.",
     "acceptanceCheck": "Zero external CDN URLs, delta clamping intact, and node --test scripts/uranium-body-builder.test.mjs passes.",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T15:30:00.000Z"
+    "createdAt": "2026-12-28T15:30:00.000Z",
+    "branch": "brain/body-body-003",
+    "summary": "Add interactive 3D avatar orbit pulse mode synced to Ears stereo width while respecting DPR <= 1.5 and clamped dt <= 0.05.",
+    "updatedAt": "2026-12-29T23:57:42.654Z"
   },
   {
     "id": "body-004",

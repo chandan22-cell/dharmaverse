@@ -282,6 +282,7 @@
   <script>
     let swarmCount = 24;
     let earsScore = 8;
+    let earsStereoWidth = 0.5;
     let ownerUnlocked = false;
 
     async function api(url, opts = {}) {
@@ -370,7 +371,8 @@
 
         swarmCount = Math.min(72, Math.max(12, data.fleet.baseCount));
         earsScore = data.brain.ears?.overall || 8;
-        document.getElementById("avatarSwarm").textContent = "Orbiting Agents: " + data.fleet.baseCount + " base (" + data.fleet.dynamicCount + " dynamic)";
+        earsStereoWidth = typeof data.brain.ears?.stereoWidth === "number" ? data.brain.ears.stereoWidth : 0.5;
+        document.getElementById("avatarSwarm").textContent = "Orbiting Agents: " + data.fleet.baseCount + " base (" + data.fleet.dynamicCount + " dynamic) | Stereo Width: " + earsStereoWidth.toFixed(2);
 
         document.getElementById("organsList").innerHTML = (data.organs || []).map((o) =>
           '<div class="item"><div><strong>' + escapeHtml(o.name) + '</strong><small>' + escapeHtml(o.role) + '</small></div>' +
@@ -557,12 +559,13 @@
         ctx.restore();
       }
 
-      // Projected 3D swarm nodes orbiting the Uranium Body core
+      // Projected 3D swarm nodes orbiting the Uranium Body core (pulse mode synced to Ears stereo width)
+      const stereoFactor = 1.0 + (earsStereoWidth - 0.5) * 0.38;
       const nodes = [];
       for (let i = 0; i < swarmCount; i++) {
         const phi = Math.acos(1 - (2 * (i + 0.5)) / swarmCount);
         const theta = Math.PI * (1 + Math.sqrt(5)) * i + angle * 0.7;
-        const r = baseR * 1.32;
+        const r = baseR * 1.32 * stereoFactor;
         const x = r * Math.sin(phi) * Math.cos(theta);
         const y = r * Math.cos(phi) * 0.76;
         const z = r * Math.sin(phi) * Math.sin(theta);
