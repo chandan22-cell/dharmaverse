@@ -44,8 +44,11 @@
     "title": "Add spawn-preview CLI command forwarding to unlimited Agent Factory",
     "description": "Support `node uranium-body/src/cli.mjs spawn-preview <count> <goal>` printing a safe dry-run plan from scripts/agent-factory.mjs without mutating disk files.",
     "acceptanceCheck": "node --check uranium-body/src/cli.mjs && node --test scripts/uranium-body-builder.test.mjs passes.",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T15:30:00.000Z"
+    "createdAt": "2026-12-28T15:30:00.000Z",
+    "branch": "brain/body-body-004",
+    "summary": "Add spawn-preview CLI command forwarding to unlimited Agent Factory to support dry-run plan generation without mutating disk files.",
+    "updatedAt": "2026-12-30T07:23:36.346Z"
   }
 ]
