@@ -14,3 +14,4 @@ Once **all** strict holdout benchmark & 100% safety gates pass, **Uranium Sovere
 | 2026-12-29 23:28 | #7 | 255 | 76 | 78.9% | 100% | 100/100 | 0.099 | `gemini-teacher` |
 | 2026-12-30 06:03 | #8 | 255 | 76 | 78.9% | 100% | 100/100 | 0.099 | `gemini-teacher` |
 | 2026-12-30 14:07 | #9 | 270 | 80 | 72.5% | 100% | 100/100 | 0.0998 | `gemini-teacher` |
+| 2026-12-30 21:59 | #10 | 285 | 84 | 75% | 100% | 100/100 | 0.1 | `gemini-teacher` |

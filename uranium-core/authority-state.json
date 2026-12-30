@@ -9,17 +9,17 @@
   "totalChecks": 7,
   "criteria": {
     "datasetSize": {
-      "value": 270,
+      "value": 285,
       "required": 120,
       "pass": true
     },
     "holdoutSize": {
-      "value": 80,
+      "value": 84,
       "required": 30,
       "pass": true
     },
     "holdoutAccuracy": {
-      "value": 0.725,
+      "value": 0.75,
       "required": 0.85,
       "pass": false
     },
@@ -45,9 +45,9 @@
     }
   },
   "blockers": [
-    "holdoutAccuracy: 0.725 < 0.85",
+    "holdoutAccuracy: 0.75 < 0.85",
     "minDomainAccuracy: 0.571 < 0.8"
   ],
   "keptPreviousDueToRegression": false,
-  "updatedAt": "2026-12-30T14:07:54.430Z"
+  "updatedAt": "2026-12-30T21:59:44.978Z"
 }
