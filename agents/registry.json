@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-29T23:47:05.022Z",
+  "updatedAt": "2026-12-30T06:52:26.632Z",
   "stats": {
-    "baseAgents": 102,
-    "dynamicAgents": 22,
+    "baseAgents": 104,
+    "dynamicAgents": 24,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 1938,
-    "totalAddressable": 2040
+    "virtualCompositions": 1976,
+    "totalAddressable": 2080
   },
   "agents": [
     {
@@ -106,6 +106,18 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-26T18:42:27.349Z"
+    },
+    {
+      "id": "tkt-add-rasa-based-clutter-scaling-and-par",
+      "slug": "tkt-add-rasa-based-clutter-scaling-and-par",
+      "name": "Ticket Specialist: Add Rasa-based clutter scaling and particle density optimization",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-f1f60bb9) on src/game/lowVramShader.ts: Expose a lightweight function in lowVramShader.ts that accepts a Rasa state identifier and adjusts global particle emission caps and vertex shader displacement intensity to maintain 60 FPS on 0.5 GB VRAM hardware.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T06:51:58.712Z"
     },
     {
       "id": "tkt-add-true-stereo-convolver-and-panner-s",
@@ -286,6 +298,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T23:46:58.896Z"
+    },
+    {
+      "id": "tkt-add-multi-touch-chord-buffering-and-sl",
+      "slug": "tkt-add-multi-touch-chord-buffering-and-sl",
+      "name": "Ticket Specialist: Add multi-touch chord buffering and slide-off cancell",
+      "divisionId": "02-yuga-chronicles-2d",
+      "division": "Yuga Chronicles 2D Studio",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-bf6a5640) on src/game/engine.ts: Implement a 60ms temporal chord buffer and vector slip-angle tracking for touch events on action buttons to prevent accidental input cancellation during high-intensity Dvapara Yuga combat.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T06:52:26.632Z"
     },
     {
       "id": "wave-difficulty-balancer",
@@ -1367,6 +1391,18 @@
       "id": "01-dharmaverse-3d/tkt-implement-ring-buffered-instance-recyc",
       "goal": "Solve verified ticket (tkt-2752292f) on src/game/engine.ts: Add a pre-allocated TypedArray recycling pool for InstancedMesh transformations in src/game/engine.ts. Avoid reallocation during runtime volleys by tracking active head/tail pointers and selectively setting instanceMatrix.needsUpdate to true only for modified indices.",
       "at": "2026-12-29T23:47:05.022Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-rasa-based-clutter-scaling-and-par",
+      "goal": "Solve verified ticket (tkt-f1f60bb9) on src/game/lowVramShader.ts: Expose a lightweight function in lowVramShader.ts that accepts a Rasa state identifier and adjusts global particle emission caps and vertex shader displacement intensity to maintain 60 FPS on 0.5 GB VRAM hardware.",
+      "at": "2026-12-30T06:51:58.712Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "02-yuga-chronicles-2d/tkt-add-multi-touch-chord-buffering-and-sl",
+      "goal": "Solve verified ticket (tkt-bf6a5640) on src/game/engine.ts: Implement a 60ms temporal chord buffer and vector slip-angle tracking for touch events on action buttons to prevent accidental input cancellation during high-intensity Dvapara Yuga combat.",
+      "at": "2026-12-30T06:52:26.632Z",
       "createdBy": "agent-factory"
     }
   ]

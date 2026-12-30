@@ -17,7 +17,8 @@
         "ears-stereo-field-specialist",
         "tkt-add-true-stereo-convolver-and-panner-s",
         "tkt-replace-raw-cubes-with-sculpted-stone",
-        "tkt-implement-ring-buffered-instance-recyc"
+        "tkt-implement-ring-buffered-instance-recyc",
+        "tkt-add-rasa-based-clutter-scaling-and-par"
       ]
     },
     {
@@ -34,7 +35,8 @@
         "phase-two-aura-designer",
         "pwa-offline-packager",
         "combat-unit-test-writer",
-        "tkt-add-mobile-virtual-thumbstick-and-acti"
+        "tkt-add-mobile-virtual-thumbstick-and-acti",
+        "tkt-add-multi-touch-chord-buffering-and-sl"
       ]
     },
     {
