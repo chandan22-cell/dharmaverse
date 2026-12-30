@@ -314,5 +314,52 @@
         "spec": "Add a high-shelf or high-pass boost filter stage on master or wetBus in audio.ts to introduce high-frequency sparkle and air, correcting the 0% air telemetry."
       }
     ]
+  },
+  {
+    "date": "2026-12-30T07:19:34.425Z",
+    "sha": "238aeb7",
+    "scores": {
+      "warmth": 6.8,
+      "cinematicWeight": 7.2,
+      "clarity": 8,
+      "dynamics": 7.5,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.2,
+      "overall": 7
+    },
+    "overallDelta": 0,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.13,
+      "rmsDb": -29.04,
+      "crestFactorDb": 18.91,
+      "clippedSamples": 0,
+      "stereoWidth": 0.121,
+      "spectralBalance": {
+        "subBass": 3.2,
+        "lowMid": 96.3,
+        "mid": 0.5,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.121, collapsing the immersive temple hall and spatial astra cues towards mono.",
+      "Sub-bass energy is extremely low (3.2%) relative to low-mid energy (96.3%), making heavy impacts and Brahmastra lack profound low-end authority.",
+      "Air and presence frequency bands are completely unpopulated (0%), reducing upper harmonic shimmer on victory bells and shankha shell breath."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable Stereo Panning and Spread in Route",
+        "spec": "Modify the route method or instantiate distinct random pan values per astra and impact based on cue index to expand the stereoWidth from 0.121 toward 0.5+."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Boost Sub-Bass and Air Frequency Response",
+        "spec": "Adjust EQ filter cutoffs and add a dedicated ultra-low sine sub-oscillator layer to heavy impacts and Brahmastra to elevate subBass spectral balance from 3.2% toward 15%."
+      }
+    ]
   }
 ]
