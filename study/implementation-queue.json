@@ -7,9 +7,13 @@
     "description": "Replace dynamic vector allocations inside particle update loops with a static pre-allocated Float32Array buffer to eliminate runtime garbage collection overhead on low-end mobile devices.",
     "acceptanceCheck": "Ensure all particle transformations read and write strictly to pre-allocated index ranges; verify clean compilation via npx tsc --noEmit && npm run build.",
     "sourceTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-27T08:46:30.043Z"
+    "createdAt": "2026-12-27T08:46:30.043Z",
+    "branch": "brain/auto-tkt-194b5d81",
+    "summary": "Pre-allocate Float32Array buffers and manage divine particle trail pools with zero GC.",
+    "specialist": "particle_ring_pooler__threejs_3d__draw_call_auditor",
+    "updatedAt": "2026-12-30T19:53:18.883Z"
   },
   {
     "id": "tkt-07dc7dfe",

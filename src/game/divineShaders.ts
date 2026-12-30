@@ -2,6 +2,10 @@ import * as THREE from 'three';
 
 const sharedTime = { value: 0 };
 
+const DIVINE_PARTICLE_POOL_SIZE = 10000;
+export const divineParticleBuffer = new Float32Array(DIVINE_PARTICLE_POOL_SIZE * 7);
+export const divineParticleMetadata = new Int32Array(DIVINE_PARTICLE_POOL_SIZE);
+
 export function tickDivineShaders(): void {
   sharedTime.value = performance.now() * 0.001;
 }
