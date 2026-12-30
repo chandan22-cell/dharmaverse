@@ -545,5 +545,52 @@
         "spec": "Inject procedural bump mapping and roughness variation into guard headwear and armor shaders to eliminate the flat plastic toy aesthetic"
       }
     ]
+  },
+  {
+    "date": "2026-12-30T06:56:03.387Z",
+    "sha": "8cd94f6",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4.5,
+      "colorHarmony": 5.5,
+      "pbrDepth": 4,
+      "vfxPolish": 4.5,
+      "motionAndCamera": 2,
+      "uiReadability": 7,
+      "overall": 4.6
+    },
+    "overallDelta": 0.1,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.6,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Toy-like untextured low-poly primary primitive heads on foreground characters and companion guards",
+      "Floating blocky golden pillars acting as standalone boxes without architectural support",
+      "Saturated flat yellow-gold spheres and simple untextured cones giving a plastic aesthetic"
+    ],
+    "motionSignals": [
+      "Severe performance hitching at 1.6 FPS with an 800ms frame time P95 causing extreme stuttering",
+      "Static frozen frame feel across camera pans due to lack of motion blur and low refresh pipeline",
+      "Abrupt transitions between yuga environments lacking atmospheric blend steps"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/engine.ts",
+        "title": "Optimize Render Loop and Frame Rate",
+        "spec": "Refactor render loop bottlenecking at 1.6 FPS to strip redundant draw calls and fix the 800ms frame time P95 spike."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive Block Silhouettes",
+        "spec": "Replace floating blocky golden boxes and primitive cones with multi-tiered procedural stone plinths and corbeled bracket geometry."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Enhance PBR Material Roughness Relief",
+        "spec": "Inject detailed roughness variation and normal map bump relief into sandstone and basalt shaders to eliminate plastic sheen."
+      }
+    ]
   }
 ]
