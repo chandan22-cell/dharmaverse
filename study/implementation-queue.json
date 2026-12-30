@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-194b5d81",
-    "track": "canvas2d_combat",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Pre-allocate Float32Array buffers for divine particle trails",
-    "description": "Replace dynamic vector allocations inside particle update loops with a static pre-allocated Float32Array buffer to eliminate runtime garbage collection overhead on low-end mobile devices.",
-    "acceptanceCheck": "Ensure all particle transformations read and write strictly to pre-allocated index ranges; verify clean compilation via npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T08:46:30.043Z"
-  },
-  {
-    "id": "tkt-07dc7dfe",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/engine.ts",
-    "title": "Implement updateRange sub-buffer streaming for projectile trails",
-    "description": "Modify the trail vertex update sequence in engine.ts to assign updateRange.offset and updateRange.count before setting needsUpdate = true on interleaved attributes, minimizing VRAM bandwidth overhead on integrated AMD hardware.",
-    "acceptanceCheck": "Verify that trail updates only flag modified indices via updateRange and that npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Interleaved buffer attribute sub-range streaming using updateRange for partial trail updates",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T12:57:54.627Z"
-  },
-  {
     "id": "tkt-f5237b12",
     "track": "mythic_lore",
     "targetFile": "src/game/engine.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T19:28:53.265Z"
+  },
+  {
+    "id": "tkt-7c80bdc0",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Implement dynamic ring-buffer sizing for low-VRAM particle emitters",
+    "description": "Add a persistent ArrayBuffer ring-buffer structure with buffer-orphaning allocation logic in lowVramShader.ts to eliminate runtime heap allocations and maintain steady frame rates on 0.5GB VRAM hardware.",
+    "acceptanceCheck": "Verify ring-buffer scaling handles particle spikes without allocation warnings and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T19:56:20.810Z"
+  },
+  {
+    "id": "tkt-158931aa",
+    "track": "mythic_lore",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Add instanced skeletal phase displacement for Kurukshetra units",
+    "description": "Implement a lightweight vertex shader displacement function in lowVramShader.ts that applies procedural phase offsets based on instance index to simulate marching motion without CPU skinning overhead.",
+    "acceptanceCheck": "Verify that lowVramShader compiles without errors and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T19:56:32.610Z"
   }
 ]

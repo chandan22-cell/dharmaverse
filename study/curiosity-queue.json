@@ -541,16 +541,6 @@
     "createdAt": "2026-12-29T07:41:24.592Z"
   },
   {
-    "id": "cur-49f9f1ad",
-    "track": "threejs_low_vram",
-    "topic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
-    "depth": 13,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:29:38.896Z"
-  },
-  {
     "id": "cur-cd6aa856",
     "track": "threejs_low_vram",
     "topic": "Optimizing canvas screen-shake and chromatic aberration post-processing passes under 0.5GB VRAM constraints",
@@ -752,16 +742,6 @@
     "createdAt": "2026-12-29T20:29:38.851Z"
   },
   {
-    "id": "cur-313b1d26",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
-    "parentTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
-    "depth": 15,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T20:29:57.547Z"
-  },
-  {
     "id": "cur-555aa9b7",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
@@ -782,17 +762,6 @@
     "createdAt": "2026-12-29T21:11:30.433Z"
   },
   {
-    "id": "cur-c6a6199c",
-    "track": "game_design",
-    "topic": "Multi-band dynamic side-chain release curves for high-density Treta Yuga battle sequences",
-    "parentTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
-    "depth": 13,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-29T21:11:42.467Z",
-    "completedAt": "2026-12-30T02:41:17.757Z"
-  },
-  {
     "id": "cur-accf1cbc",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Aligning ambient orchestral swell frequencies with divine bowstring tension acoustics (Kodanda)",
@@ -801,17 +770,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-29T21:11:42.467Z"
-  },
-  {
-    "id": "cur-a1942f4d",
-    "track": "theory_and_psychology",
-    "topic": "Neurological gating of cognitive load during the shift from Shanta Rasa to tactical decision-making in Dvapara Yuga",
-    "parentTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
-    "depth": 10,
-    "priority": 94,
-    "status": "done",
-    "createdAt": "2026-12-29T21:11:57.784Z",
-    "completedAt": "2026-12-30T02:40:59.065Z"
   },
   {
     "id": "cur-e89caae1",
@@ -1257,5 +1215,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-30T19:55:48.759Z"
+  },
+  {
+    "id": "cur-4ac97c77",
+    "track": "threejs_low_vram",
+    "topic": "Garbage collection mitigation strategies for dynamic attribute streaming buffers on integrated AMD architectures",
+    "parentTopic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
+    "depth": 14,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-30T19:56:20.810Z"
+  },
+  {
+    "id": "cur-d982a0af",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
+    "parentTopic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
+    "depth": 14,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-30T19:56:20.810Z"
+  },
+  {
+    "id": "cur-dc390db9",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha",
+    "parentTopic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
+    "depth": 16,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-30T19:56:32.610Z"
+  },
+  {
+    "id": "cur-cfb6aa95",
+    "track": "threejs_low_vram",
+    "topic": "Dynamic texture-atlas packing for instanced mesh variants to eliminate draw calls under 0.5GB VRAM constraints",
+    "parentTopic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-30T19:56:32.610Z"
   }
 ]

@@ -609,3 +609,17 @@ To bypass CPU-GPU synchronization stalls and driver upload bottlenecks on 0.5 GB
 
 1. **Core Insight**
 To bypass integrated AMD Radeon hardware bottlenecks (0.5 GB VRAM) during high-velocity ground displacement, we eliminate per-frame matrix upload spikes by consolidating particle transformation matrices and physics state into a single
+
+## 2026-12-30 19:56 UTC — Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints (curiosity d13 p90)
+
+1. **Core Insight**
+Dynamic ring-buffer sizing for particle emitters prevents VRAM allocation churn and garbage collection spikes on integrated AMD GPUs (0.5 GB VRAM) by pre-allocating a single, persistent byte buffer that expands and contracts via buffer-orphaning (`GL_DYNAMIC_DRAW` / WebGL equivalent streaming patterns) based on particle birth rates. Rather than repeatedly re-instantiating Float32Arrays for variable-density divine manifestations (such as Dvapara Yuga's Kurukshetra arrow storms), the engine maintains a sliding window tracking active particle offsets and index ranges. This bounds memory footprint strictly to active scene density while eliminating heap allocations during real-time rendering.
+
+2. **Concrete Implementation Pattern**
+Implement a modular ring-buffer manager that tracks `head`, `tail`, and `capacity` pointers over a pre-allocated `ArrayBuffer`. When particle emission spikes exceed current ring capacity, double the allocation size *only* if VRAM headroom permits, recycling the old buffer handle via explicit orphan sub-allocation (`gl.bufferData(target, newSize, gl.DYNAMIC_DRAW)` without copying). Pair this with audio spatial panning sweeps (addressing the narrow 0.129 stereo width flaw by driving pan coordinates from ring-buffer spawn centroids) and remove unshaded placeholder geometry to maintain an immersive, lightweight mythic atmosphere.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor particle stream management inside `src/game/lowVramShader.ts` to implement a dynamic ring-buffer allocation strategy with orphan sub-allocation, ensuring high-density particle emitters do not trigger garbage collection spikes on 0.5 GB VRAM hardware.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D Canvas particle pool manager to use a fixed-capacity circular array index tracker, recycling old impact debris objects without re-instantiating new memory allocations during rapid multi-touch combat sequences.

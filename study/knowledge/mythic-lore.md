@@ -499,3 +499,17 @@ When high-speed chariots execute aggressive
 
 1. **Core Insight**
 Rendering thousands
+
+## 2026-12-30 19:56 UTC — Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering (curiosity d15 p90)
+
+1. **Core Insight**
+Rendering tens of thousands of simultaneous combatants in the Kurukshetra formation (Dvapara Yuga ONLY) on a 0.5 GB VRAM integrated AMD Radeon requires bypassing standard Three.js object hierarchies entirely in favor of interleaved vertex-attribute matrices uploaded via `InstancedMesh` with dynamic skeletal simulation baked directly into vertex shaders. By packing bone matrices into a flat data texture or instanced attribute array, we eliminate CPU skinning overhead, maintaining a locked 60 FPS even when thousands of Kaurava and Pandava infantry units march in lockstep.
+
+2. **Concrete Implementation Pattern**
+Structure human/chariot bone hierarchies using a flat parent-child index matrix stored in a compact Float32Array buffer, driven by a simple sine/cosine phase offset derived from the instance index. This gives marching infantry organic asynchronous sway without CPU matrix multiplication, while keeping memory overhead under 2 MB for 5,000 active instances.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to include a lightweight skeletal wave transformation for instanced mesh buffers, preventing the primitive untextured block look by dynamically driving vertex displacement via instance-specific phase uniforms.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight batch-sprite matrix transformation loop on the 2D HTML5 Canvas that utilizes pre-calculated lookup tables for warrior sprite animation frames, avoiding runtime object allocation during massive formation charges.
