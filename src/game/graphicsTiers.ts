@@ -7,6 +7,39 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 export type GraphicsTier = 'low' | 'balanced' | 'ultra';
 
+export function createProceduralNoiseTexture(type: 'roughness' | 'normal'): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const imgData = ctx.createImageData(256, 256);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const x = (i / 4) % 256;
+      const y = Math.floor((i / 4) / 256);
+      const noise = (Math.sin(x * 0.2) * Math.cos(y * 0.2) + Math.sin(x * 0.05) * 0.5 + 0.5) * 127 + 64;
+      const val = Math.min(255, Math.max(0, Math.floor(noise)));
+      if (type === 'roughness') {
+        data[i] = val;
+        data[i + 1] = val;
+        data[i + 2] = val;
+      } else {
+        data[i] = 128 + Math.floor((Math.random() - 0.5) * 40);
+        data[i + 1] = 128 + Math.floor((Math.random() - 0.5) * 40);
+        data[i + 2] = 255;
+      }
+      data[i + 3] = 255;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 8);
+  return tex;
+}
+
 interface TierConfig {
   label: string;
   maxDpr: number;

@@ -13,3 +13,4 @@ Audit log of verified single-file `src/` tickets implemented by `scripts/cloud-b
 | 2026-12-29 07:39 UTC | `tkt-3172f6f7` | `src/game/audio.ts` | Add Stereo Panning Nodes for Spatial Width | `brain/auto-tkt-3172f6f7` | pr_opened |
 | 2026-12-28 22:58 UTC | `tkt-eb1bc095` | `src/game/worldBuilder.ts` | Replace Primitive Boxes with Procedural Architecture | `brain/auto-tkt-eb1bc095` | pr_opened |
 | 2026-12-30 07:14 UTC | `tkt-042ade45` | `src/game/lowVramShader.ts` | Add zero-allocation Float32Array attribute update helpers for Dvapara projectiles | `brain/auto-tkt-042ade45` | pr_opened |
+| 2026-12-29 20:28 UTC | `tkt-vis-qvy5s1` | `src/game/graphicsTiers.ts` | Enhance PBR Material Roughness and Normal Maps | `brain/auto-tkt-vis-qvy5s1` | pr_opened |
