@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-30T16:18:09.617Z",
+  "updatedAt": "2026-12-30T22:14:53.283Z",
   "stats": {
-    "baseAgents": 106,
-    "dynamicAgents": 26,
+    "baseAgents": 108,
+    "dynamicAgents": 28,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2014,
-    "totalAddressable": 2120
+    "virtualCompositions": 2052,
+    "totalAddressable": 2160
   },
   "agents": [
     {
@@ -154,6 +154,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T12:39:32.892Z"
+    },
+    {
+      "id": "tkt-implement-ring-buffer-offset-wrapping",
+      "slug": "tkt-implement-ring-buffer-offset-wrapping",
+      "name": "Ticket Specialist: Implement ring-buffer offset wrapping for continuous",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-214ae812) on src/game/divineShaders.ts: Add fixed-size ring-buffer index tracking and sub-range calculation logic for projectile trails to avoid runtime array allocation and memory churn on low-VRAM hardware.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T22:14:53.283Z"
     },
     {
       "id": "tkt-implement-ring-buffered-instance-recyc",
@@ -816,6 +828,18 @@
       "updatedAt": "2026-12-26T08:52:36.878Z"
     },
     {
+      "id": "tkt-add-cpu-side-polar-coordinate-matrix-u",
+      "slug": "tkt-add-cpu-side-polar-coordinate-matrix-u",
+      "name": "Ticket Specialist: Add CPU-side polar coordinate matrix updater for Chak",
+      "divisionId": "07-mythic-lore",
+      "division": "Mythic Lore (Separated Yugas)",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-f5237b12) on src/game/engine.ts: Implement a lightweight frame-update loop in engine.ts that calculates concentric ring positions using polar coordinates and applies them to instanced transform matrices without allocating new heap memory per frame.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T22:14:46.181Z"
+    },
+    {
       "id": "treta-dialogue-sculptor",
       "slug": "treta-dialogue-sculptor",
       "name": "Treta Yuga Dialogue Sculptor",
@@ -1439,6 +1463,18 @@
       "id": "01-dharmaverse-3d/tkt-add-roudra-rasa-chromatic-aberration-t",
       "goal": "Solve verified ticket (tkt-ac45b49d) on src/game/divineShaders.ts: Expose a low-VRAM uniform for chromatic aberration intensity driven by player attack input states in src/game/divineShaders.ts, masking input latency perception during Dvapara Yuga mass combat.",
       "at": "2026-12-30T16:18:09.617Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "07-mythic-lore/tkt-add-cpu-side-polar-coordinate-matrix-u",
+      "goal": "Solve verified ticket (tkt-f5237b12) on src/game/engine.ts: Implement a lightweight frame-update loop in engine.ts that calculates concentric ring positions using polar coordinates and applies them to instanced transform matrices without allocating new heap memory per frame.",
+      "at": "2026-12-30T22:14:46.181Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-implement-ring-buffer-offset-wrapping",
+      "goal": "Solve verified ticket (tkt-214ae812) on src/game/divineShaders.ts: Add fixed-size ring-buffer index tracking and sub-range calculation logic for projectile trails to avoid runtime array allocation and memory churn on low-VRAM hardware.",
+      "at": "2026-12-30T22:14:53.283Z",
       "createdBy": "agent-factory"
     }
   ]

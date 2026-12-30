@@ -20,7 +20,8 @@
         "tkt-implement-ring-buffered-instance-recyc",
         "tkt-add-rasa-based-clutter-scaling-and-par",
         "tkt-add-lightweight-parametric-brahmashirs",
-        "tkt-add-roudra-rasa-chromatic-aberration-t"
+        "tkt-add-roudra-rasa-chromatic-aberration-t",
+        "tkt-implement-ring-buffer-offset-wrapping"
       ]
     },
     {
@@ -102,7 +103,8 @@
         "astra-mechanics-historian",
         "ancient-architecture-scout",
         "cutscene-beat-director",
-        "sanskrit-naming-linguist"
+        "sanskrit-naming-linguist",
+        "tkt-add-cpu-side-polar-coordinate-matrix-u"
       ]
     },
     {
