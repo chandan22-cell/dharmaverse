@@ -18,7 +18,9 @@
         "tkt-add-true-stereo-convolver-and-panner-s",
         "tkt-replace-raw-cubes-with-sculpted-stone",
         "tkt-implement-ring-buffered-instance-recyc",
-        "tkt-add-rasa-based-clutter-scaling-and-par"
+        "tkt-add-rasa-based-clutter-scaling-and-par",
+        "tkt-add-lightweight-parametric-brahmashirs",
+        "tkt-add-roudra-rasa-chromatic-aberration-t"
       ]
     },
     {

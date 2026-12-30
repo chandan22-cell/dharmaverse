@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-30T06:52:26.632Z",
+  "updatedAt": "2026-12-30T16:18:09.617Z",
   "stats": {
-    "baseAgents": 104,
-    "dynamicAgents": 24,
+    "baseAgents": 106,
+    "dynamicAgents": 26,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 1976,
-    "totalAddressable": 2080
+    "virtualCompositions": 2014,
+    "totalAddressable": 2120
   },
   "agents": [
     {
@@ -108,6 +108,18 @@
       "updatedAt": "2026-12-26T18:42:27.349Z"
     },
     {
+      "id": "tkt-add-lightweight-parametric-brahmashirs",
+      "slug": "tkt-add-lightweight-parametric-brahmashirs",
+      "name": "Ticket Specialist: Add lightweight parametric Brahmashirsha Astra trail",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-983244b5) on src/game/divineShaders.ts: Introduce a low-VRAM procedural line shader and TypeScript parametric trajectory calculator for the Brahmashirsha Astra motion curve without heavy particle allocation.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T16:18:02.650Z"
+    },
+    {
       "id": "tkt-add-rasa-based-clutter-scaling-and-par",
       "slug": "tkt-add-rasa-based-clutter-scaling-and-par",
       "name": "Ticket Specialist: Add Rasa-based clutter scaling and particle density optimization",
@@ -118,6 +130,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-30T06:51:58.712Z"
+    },
+    {
+      "id": "tkt-add-roudra-rasa-chromatic-aberration-t",
+      "slug": "tkt-add-roudra-rasa-chromatic-aberration-t",
+      "name": "Ticket Specialist: Add Roudra Rasa chromatic aberration temporal pre-emp",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-ac45b49d) on src/game/divineShaders.ts: Expose a low-VRAM uniform for chromatic aberration intensity driven by player attack input states in src/game/divineShaders.ts, masking input latency perception during Dvapara Yuga mass combat.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-30T16:18:09.617Z"
     },
     {
       "id": "tkt-add-true-stereo-convolver-and-panner-s",
@@ -1403,6 +1427,18 @@
       "id": "02-yuga-chronicles-2d/tkt-add-multi-touch-chord-buffering-and-sl",
       "goal": "Solve verified ticket (tkt-bf6a5640) on src/game/engine.ts: Implement a 60ms temporal chord buffer and vector slip-angle tracking for touch events on action buttons to prevent accidental input cancellation during high-intensity Dvapara Yuga combat.",
       "at": "2026-12-30T06:52:26.632Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-lightweight-parametric-brahmashirs",
+      "goal": "Solve verified ticket (tkt-983244b5) on src/game/divineShaders.ts: Introduce a low-VRAM procedural line shader and TypeScript parametric trajectory calculator for the Brahmashirsha Astra motion curve without heavy particle allocation.",
+      "at": "2026-12-30T16:18:02.650Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-roudra-rasa-chromatic-aberration-t",
+      "goal": "Solve verified ticket (tkt-ac45b49d) on src/game/divineShaders.ts: Expose a low-VRAM uniform for chromatic aberration intensity driven by player attack input states in src/game/divineShaders.ts, masking input latency perception during Dvapara Yuga mass combat.",
+      "at": "2026-12-30T16:18:09.617Z",
       "createdBy": "agent-factory"
     }
   ]
