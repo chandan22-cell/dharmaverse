@@ -461,3 +461,17 @@ In `src/game/audio.ts`, implement a side-chain ducking helper function that link
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D Yuga Chronicles combat loop, tie screen-shake intensity and audio volume scaling of cavalry charge sound effects to a lightweight canvas particle impact counter, preventing audio clipping when multiple chariot sprites collide simultaneously.
+
+## 2026-12-30 07:19 UTC — Dvapara Yuga (Mahabharata) ONLY: Multi-stage lookahead limiting for heavy Gada impact transients against heavy armor plate harmonics (curiosity d18 p95)
+
+1. **Core Insight**
+When heavy iron-reinforced maces (Gdas like those wielded by Bhima or Duryodhana) collide with thick steel armor plates during Dvapara Yuga duels, the resulting kinetic transient produces extreme peak spikes that clip standard limiters without destroying low-mid clarity. By implementing a multi-stage lookahead limiting algorithm with micro-release envelopes tailored to heavy metal harmonics, we prevent transient smearing while preserving the physical weight of the impact. This technique bypasses high VRAM overhead by utilizing lightweight circular buffers in Web Audio DSP, keeping frame times locked below 16ms on integrated AMD Radeon architecture.
+
+2. **Concrete Implementation Pattern**
+Translate the multi-stage limiter into an audio-visual feedback loop: when the Gada impact transient hits the lookahead threshold, simultaneously trigger a high-frequency camera micro-shake (targeting the 0.5 GB VRAM budget via low-overhead matrix uniform manipulation) and a dynamic notch filter sweep that ducks frequencies conflicting with the armor plate's primary resonant harmonic. In `src/game/audio.ts`, construct a dual-stage peak detector where stage one handles ultra-fast transient clipping prevention (0.5ms lookahead) and stage two controls sustained plate resonance decay (12ms release), maintaining an open stereo field rather than collapsing into mono.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight multi-stage lookahead limiter structure inside `src/game/audio.ts` using native Web Audio `DynamicsCompressorNode` chain adjustments and custom gain staging to manage heavy Gada-to-armor transient impacts without CPU spikes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Create a canvas-side screen-space impact-frame flash manager in `src/game/engine.ts` that syncs visual white-out frames with the multi-stage audio limiter's peak detection trigger, ensuring synchronous kinetic feedback during 2D Kurukshetra heavy weapon clashes.

@@ -571,3 +571,17 @@ Refactor `src/game/divineShaders.ts` or `src/game/lowVramShader.ts` to implement
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize 2D Canvas particle pooling in Yuga Chronicles by replacing dynamic array `splice`/`push` operations with a fixed-size typed array ring buffer for projectile and impact particle coordinates, preventing frame drops during multi-unit Dvapara Yuga skirmishes.
+
+## 2026-12-30 07:20 UTC — Optimizing alignment and std140 layout padding for multi-attribute instanced particle UBO blocks on integrated AMD GPUs (curiosity d13 p95)
+
+1. **Core Insight**
+On integrated AMD Radeon architectures with restricted 0.5 GB VRAM, multi-attribute instanced particle Uniform Buffer Objects (UBOs) suffer catastrophic memory bus stalling and alignment penalties when `std140` layout rules are violated or vector types are arbitrarily interleaved. Because `std140` enforces strict 16-byte alignment boundaries for vector attributes, packing custom particle metrics (such as lifetime, scale, and velocity vectors) requires flattening arrays into explicit vec4 block strides to prevent driver-side padding blowouts that deplete meager bandwidth. By structuring custom particle UBOs as tight, aligned vec4 chunks, we eliminate redundant alignment padding, protect the 0.5 GB VRAM budget, and sustain steady framerates during heavy divine particle bursts.
+
+2. **Concrete Implementation Pattern**
+Translate this low-VRAM memory alignment principle into a deterministic layout strategy within `src/game/lowVramShader.ts`. Group instanced attributes into tightly packed `vec4` blocks where `xyz` holds spatial or velocity parameters and `w` holds temporal decay or scale factors. Avoid mixing scalar floats directly into vec3 boundaries without explicit scalar padding, ensuring the GLSL compiler and WebGL2 driver map offsets predictably without implicit memory expansion that crushes integrated GPU cache efficiency.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Audit and refactor particle UBO block declarations inside `src/game/lowVramShader.ts` to enforce explicit 16-byte `std140` padding across all instanced particle attributes, eliminating implicit driver padding on AMD Radeon hardware.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize the 2D particle pool allocation arrays in Yuga Chronicles by pre-allocating typed Float32Arrays with fixed strides, preventing garbage collection stutter during high-density projectile impacts.

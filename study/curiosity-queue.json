@@ -498,28 +498,6 @@
     "createdAt": "2026-12-29T02:02:20.366Z"
   },
   {
-    "id": "cur-afb9ea33",
-    "track": "game_design",
-    "topic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
-    "depth": 12,
-    "priority": 88,
-    "status": "done",
-    "createdAt": "2026-12-29T04:13:16.748Z",
-    "completedAt": "2026-12-29T21:11:42.467Z"
-  },
-  {
-    "id": "cur-ce39d5f7",
-    "track": "theory_and_psychology",
-    "topic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
-    "parentTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
-    "depth": 9,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-29T04:13:31.173Z",
-    "completedAt": "2026-12-29T07:41:55.418Z"
-  },
-  {
     "id": "cur-b876e04c",
     "track": "game_design",
     "topic": "Dynamic stereo panning algorithms for localized combat audio cues under restricted CPU overhead",
@@ -530,17 +508,6 @@
     "createdAt": "2026-12-29T04:13:31.173Z"
   },
   {
-    "id": "cur-70e7d06b",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
-    "parentTopic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
-    "depth": 14,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-29T04:13:43.288Z",
-    "completedAt": "2026-12-29T12:29:01.388Z"
-  },
-  {
     "id": "cur-ac13ae5f",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Aligning projectile visual scale and velocity curves with cinematic descriptions of celestial astras",
@@ -549,17 +516,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-29T04:13:43.288Z"
-  },
-  {
-    "id": "cur-83175f22",
-    "track": "game_design",
-    "topic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
-    "parentTopic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
-    "depth": 8,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-29T04:13:54.398Z",
-    "completedAt": "2026-12-29T12:29:48.391Z"
   },
   {
     "id": "cur-897826b1",
@@ -1194,8 +1150,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Side-chaining high-gain chariot wheel impact transients against the 400Hz mud zone during close-quarters cavalry charges",
     "depth": 18,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-30T06:56:19.640Z"
+    "status": "done",
+    "createdAt": "2026-12-30T06:56:19.640Z",
+    "completedAt": "2026-12-30T07:19:49.610Z"
   },
   {
     "id": "cur-fc557dc4",
@@ -1214,8 +1171,9 @@
     "parentTopic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
     "depth": 13,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-30T06:56:28.949Z"
+    "status": "done",
+    "createdAt": "2026-12-30T06:56:28.949Z",
+    "completedAt": "2026-12-30T07:20:04.462Z"
   },
   {
     "id": "cur-3c89f131",
@@ -1259,5 +1217,45 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-30T07:19:34.425Z"
+  },
+  {
+    "id": "cur-2fe90c4e",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Resonant frequency tuning of Gada impact plates against opposing elephant armor harmonics",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-stage lookahead limiting for heavy Gada impact transients against heavy armor plate harmonics",
+    "depth": 19,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-30T07:19:49.610Z"
+  },
+  {
+    "id": "cur-57c0e19b",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing circular buffer memory allocations for Web Audio lookahead limiters under 0.5GB VRAM constraints",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-stage lookahead limiting for heavy Gada impact transients against heavy armor plate harmonics",
+    "depth": 19,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-30T07:19:49.610Z"
+  },
+  {
+    "id": "cur-ed88f264",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing uniform buffer binding updates frequency during high-density particle emitter spawning on integrated AMD GPUs",
+    "parentTopic": "Optimizing alignment and std140 layout padding for multi-attribute instanced particle UBO blocks on integrated AMD GPUs",
+    "depth": 14,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-30T07:20:04.462Z"
+  },
+  {
+    "id": "cur-8597fcaa",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Aligning particle debris timing structures with heavy Gada impact shockwave frequencies",
+    "parentTopic": "Optimizing alignment and std140 layout padding for multi-attribute instanced particle UBO blocks on integrated AMD GPUs",
+    "depth": 14,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-30T07:20:04.462Z"
   }
 ]
