@@ -543,3 +543,17 @@ Refactor `src/game/modelLoader.ts` to cache active skeletal texture bindings, pr
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas sprite batcher in `Yuga Chronicles` to sort rendering sprites by texture source atlas, mirroring the state-reduction strategy used for 3D skeletal binding cycles.
+
+## 2026-12-30 02:41 UTC — Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM (curiosity d11 p90)
+
+1. **Core Insight**
+To bypass 0.5GB VRAM and integrated AMD Radeon memory bandwidth bottlenecks, we can pack both instanced mesh transformation matrices and audio spatial listener-to-emitter coordinate updates into a single tightly interleaved WebGL2 Uniform Buffer Object (UBO). By unifying transform matrices with real-time 3D sound source coordinates (azimuth, elevation, distance attenuation factors) in one GPU memory block, we eliminate CPU-GPU roundtrips and multi-buffer binding overhead during dense Dvapara Yuga chariot formation clashes. This leverages the audio spatial DSP pipeline directly alongside geometry instancing without extra context switches.
+
+2. **Concrete Implementation Pattern**
+Structure a 160-byte aligned UBO layout where instance world matrices occupy the initial stride, followed immediately by vec4 spatial audio uniform coordinates (`[x, y, z, gain]`) for active combat emitters. In the vertex shader, read the emitter position to dynamically modulate vertex displacement or scale based on audio wave envelopes (visualizing low-end impact pulsing), while simultaneously feeding spatial coordinates directly into the Web Audio API position listener node. This creates a synchronized audio-visual pulse without extra uniform upload calls.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/divineShaders.ts`, define a shared UBO layout combining instanced transformation matrices with spatial audio coordinates, and update `src/game/audio.ts` to map spatial sound updates directly into the shared buffer range.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D audio spatial mapper, pre-allocate a Float32Array coordinate ring buffer to eliminate GC pressure during rapid multi-target projectile and chariot audio panning events on mobile or low-spec canvas runtimes.

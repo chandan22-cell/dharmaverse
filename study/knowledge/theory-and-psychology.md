@@ -241,3 +241,7 @@ Implement a smooth transition function in `src/game/audio.ts` that scales the st
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Build a lightweight Canvas HUD state-transition manager that gracefully slides tactical cooldown counters into view over 30 frames when breaking out of resting inventory/dialogue screens.
+
+## 2026-12-30 02:40 UTC — Neurological gating of cognitive load during the shift from Shanta Rasa to tactical decision-making in Dvapara Yuga (curiosity d10 p94)
+
+1. **Core Insight**

@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-2752292f",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/engine.ts",
-    "title": "Implement ring-buffered instance recycling for Dvapara Yuga projectiles",
-    "description": "Add a pre-allocated TypedArray recycling pool for InstancedMesh transformations in src/game/engine.ts. Avoid reallocation during runtime volleys by tracking active head/tail pointers and selectively setting instanceMatrix.needsUpdate to true only for modified indices.",
-    "acceptanceCheck": "Projectiles render correctly at 60 FPS under high load without frame drops, and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "GPU instancing buffer reuse and recycling strategies for dynamic projectile pools",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-26T21:45:21.278Z"
-  },
-  {
-    "id": "tkt-c6d2bb71",
-    "track": "mythic_lore",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add low-VRAM parametric trajectory pool for Dvapara Yuga projectiles",
-    "description": "Implement a pre-allocated Float32Array position buffer and update loop in engine.ts that calculates spiral and exponential weapon trajectories mathematically on the CPU, eliminating per-frame vector allocations for integrated AMD Radeon hardware.",
-    "acceptanceCheck": "Verify that projectile positions update smoothly using typed arrays without triggering GC pauses, and run `npx tsc --noEmit && npm run build` successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-26T21:45:30.014Z"
-  },
-  {
     "id": "tkt-f1f60bb9",
     "track": "theory_and_psychology",
     "targetFile": "src/game/lowVramShader.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-29T23:50:07.652Z"
+  },
+  {
+    "id": "tkt-aa73212d",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic 300Hz-600Hz mud-zone notch filtering for chariot formation clashes",
+    "description": "Create a lightweight BiquadFilterNode sweep function in src/game/audio.ts that automatically attenuates the 300Hz-600Hz frequency band during high-density Dvapara Yuga chariot impact events, maintaining zero garbage collection overhead.",
+    "acceptanceCheck": "Verify filter frequency shifts dynamically during dense audio events and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T02:40:46.660Z"
+  },
+  {
+    "id": "tkt-6cc42968",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add unified UBO structure for instanced transforms and spatial audio coordinates",
+    "description": "Extend divineShaders.ts to include a uniform buffer structure that packs instance transformation matrices alongside audio spatial coordinates, minimizing WebGL2 binding state changes.",
+    "acceptanceCheck": "Verify that uniform buffer bindings compile cleanly and npx tsc --noEmit && npm run build pass without errors.",
+    "sourceTopic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-30T02:41:08.873Z"
   }
 ]

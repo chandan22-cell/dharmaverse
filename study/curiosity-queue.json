@@ -316,17 +316,6 @@
     "createdAt": "2026-12-28T09:44:59.585Z"
   },
   {
-    "id": "cur-baeeaa39",
-    "track": "theory_and_psychology",
-    "topic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
-    "parentTopic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
-    "depth": 5,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T09:45:40.321Z",
-    "completedAt": "2026-12-28T20:48:51.685Z"
-  },
-  {
     "id": "cur-7c2bd2b2",
     "track": "threejs_low_vram",
     "topic": "InstancedMesh matrix update throttling strategies for integrated AMD Radeon hardware",
@@ -370,28 +359,6 @@
     "createdAt": "2026-12-28T15:29:51.210Z"
   },
   {
-    "id": "cur-45160db9",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing spatial audio distance attenuation models for high-velocity celestial projectile flybys",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
-    "depth": 11,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-28T15:30:41.493Z",
-    "completedAt": "2026-12-28T15:39:40.904Z"
-  },
-  {
-    "id": "cur-3dfce18a",
-    "track": "threejs_low_vram",
-    "topic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
-    "depth": 11,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-28T15:30:41.493Z",
-    "completedAt": "2026-12-28T20:49:03.296Z"
-  },
-  {
     "id": "cur-cecfa508",
     "track": "canvas2d_combat",
     "topic": "[EYES Critique] Fix sensory issue: Untextured primitive cylinder and sphere placeholders used for guard characters in the foreground.",
@@ -423,17 +390,6 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-28T15:39:18.932Z"
-  },
-  {
-    "id": "cur-fc609e73",
-    "track": "theory_and_psychology",
-    "topic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
-    "parentTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
-    "depth": 6,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-28T20:48:51.685Z",
-    "completedAt": "2026-12-28T23:00:33.171Z"
   },
   {
     "id": "cur-77e0a9e3",
@@ -636,8 +592,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
     "depth": 11,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T02:03:10.483Z"
+    "status": "done",
+    "createdAt": "2026-12-29T02:03:10.483Z",
+    "completedAt": "2026-12-30T02:41:08.873Z"
   },
   {
     "id": "cur-73281c15",
@@ -1156,8 +1113,9 @@
     "parentTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
     "depth": 13,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:42.467Z"
+    "status": "done",
+    "createdAt": "2026-12-29T21:11:42.467Z",
+    "completedAt": "2026-12-30T02:41:17.757Z"
   },
   {
     "id": "cur-accf1cbc",
@@ -1176,8 +1134,9 @@
     "parentTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
     "depth": 10,
     "priority": 94,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:57.784Z"
+    "status": "done",
+    "createdAt": "2026-12-29T21:11:57.784Z",
+    "completedAt": "2026-12-30T02:40:59.065Z"
   },
   {
     "id": "cur-e89caae1",
@@ -1249,8 +1208,9 @@
     "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
     "depth": 16,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-29T23:50:07.652Z"
+    "status": "done",
+    "createdAt": "2026-12-29T23:50:07.652Z",
+    "completedAt": "2026-12-30T02:40:46.660Z"
   },
   {
     "id": "cur-db25ac7d",
@@ -1261,5 +1221,45 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-29T23:50:07.652Z"
+  },
+  {
+    "id": "cur-63dabdb6",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Side-chaining high-gain chariot wheel impact transients against the 400Hz mud zone during close-quarters cavalry charges",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
+    "depth": 17,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-30T02:40:46.660Z"
+  },
+  {
+    "id": "cur-4d12e4de",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing WebGL2 audio-driven uniform updates for real-time frequency band visualization on integrated AMD Radeon GPUs",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
+    "depth": 17,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-30T02:40:46.660Z"
+  },
+  {
+    "id": "cur-8f6a0b49",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
+    "parentTopic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
+    "depth": 12,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-30T02:41:08.873Z"
+  },
+  {
+    "id": "cur-c91051d1",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
+    "parentTopic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
+    "depth": 12,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-30T02:41:08.873Z"
   }
 ]

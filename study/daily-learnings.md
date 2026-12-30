@@ -256,3 +256,8 @@ Update `src/game/audio.ts` to attach dynamic biquad side-chain filters to the am
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight canvas audio-ducker that scales down background track gain dynamically when multiple projectile sound effects fire simultaneously within a 200ms window.
+
+## 2026-12-30 02:41 UTC — Multi-band dynamic side-chain release curves for high-density Treta Yuga battle sequences (curiosity d13 p90)
+
+1. **Core Insight**
+High-density Treta Yuga battle sequences—such as volleys of divine celestial arrows impacting an advancing Rakshasa

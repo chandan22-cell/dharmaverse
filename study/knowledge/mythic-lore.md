@@ -433,3 +433,17 @@ Update `src/game/audio.ts` to add a dynamic high-shelf presence filter and stere
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas audio manager in Yuga Chronicles to mirror the high-shelf presence boost and pan offset during multi-projectile Astra volleys, ensuring cohesive cross-platform sonic clarity on low-spec hardware.
+
+## 2026-12-30 02:40 UTC — Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes (curiosity d16 p95)
+
+1. **Core Insight**
+During the heavy chariot formation clashes of the Kurukshetra war in Dvapara Yuga, simultaneous bronze armor clatter, chariot axle friction, and low-brass orchestration create severe spectral crowding in the 300Hz–600Hz mud zone. By implementing runtime dynamic notch filtering via the Web Audio API that tracks transient collision density, we carve out a precise acoustic pocket. This preserves low-end physical weight while restoring dialogue and Astra release clarity without increasing VRAM load or CPU overhead on integrated AMD hardware.
+
+2. **Concrete Implementation Pattern**
+Instantiate a real-time `BiquadFilterNode` configured as a `peaking` or `notch` filter dynamically swept between 300Hz and 600Hz whenever simultaneous collision impulses exceed a threshold in `src/game/audio.ts`. Combine this with an automated Q-factor narrowing during heavy chariot maneuvers to prevent frequency masking. Visually, pulse a subtle chromatic aberration in `src/game/divineShaders.ts` synchronized with the notch sweep, translating acoustic relief into immediate somatic player feedback.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a dynamic 300Hz-600Hz notch filter updater in `src/game/audio.ts` tied to active chariot collision counts, ensuring zero allocation garbage collection spikes on the 0.5GB VRAM profile.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Map touch-release transient bursts in 2D canvas particle collisions to a lightweight gain-ducking envelope on mid-range audio assets to prevent muddy overlapping in mobile web contexts.
