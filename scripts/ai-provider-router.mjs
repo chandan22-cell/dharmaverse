@@ -92,7 +92,7 @@ async function callOpenAiCompat({
   if (system) messages.push({ role: "system", content: system });
   messages.push({ role: "user", content: prompt });
   const body = { model, messages, temperature, max_tokens: maxTokens };
-  if (jsonMode) body.response_format = { type: "json_object" };
+  if (jsonMode && provider !== "openrouter") body.response_format = { type: "json_object" };
   const headers = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${apiKey}`,
@@ -104,7 +104,15 @@ async function callOpenAiCompat({
     45000,
     fetchFn
   );
-  const text = data?.choices?.[0]?.message?.content?.trim() || "";
+  const msg = data?.choices?.[0]?.message || {};
+  const text = (
+    typeof msg.content === "string"
+      ? msg.content
+      : Array.isArray(msg.content)
+        ? msg.content.map((c) => (typeof c === "string" ? c : c?.text || "")).join("
+")
+        : ""
+  ).trim() || String(msg.reasoning || msg.reasoning_content || "").trim();
   if (!text) throw new Error("Empty response text");
   return { text, provider, model };
 }
@@ -162,17 +170,26 @@ async function callProvider(provider, opts) {
     const safeFreeModel = requestedModel.endsWith(":free") || requestedModel === "openrouter/free"
       ? requestedModel
       : "openrouter/free";
-    return callOpenAiCompat({
+    const orOpts = {
       ...opts,
       provider: "openrouter",
       url: "https://openrouter.ai/api/v1/chat/completions",
       apiKey: String(env.OPENROUTER_API_KEY || "").trim(),
       model: safeFreeModel,
+      maxTokens: Math.max(opts.maxTokens || 2560, 3500),
       extraHeaders: {
         "HTTP-Referer": "https://github.com/chandan22-cell/dharmaverse",
         "X-Title": "Uranium Sovereign Core"
       }
-    });
+    };
+    try {
+      return await callOpenAiCompat(orOpts);
+    } catch (firstErr) {
+      if (String(firstErr?.message || "").includes("Empty response text")) {
+        return await callOpenAiCompat(orOpts);
+      }
+      throw firstErr;
+    }
   }
   if (provider === "huggingface") {
     return callOpenAiCompat({
