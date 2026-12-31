@@ -408,5 +408,46 @@
         "spec": "Add a high-shelf or highpass/bandpass boost in noise bursts and synth layers to introduce presence and air back into the spectral balance."
       }
     ]
+  },
+  {
+    "date": "2026-12-31T07:25:00.289Z",
+    "sha": "a67e100",
+    "scores": {
+      "warmth": 6.8,
+      "cinematicWeight": 7.2,
+      "clarity": 8,
+      "dynamics": 7.5,
+      "spatialWidth": 4.1,
+      "harshnessControl": 8.5,
+      "overall": 7
+    },
+    "overallDelta": -0.1,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.56,
+      "rmsDb": -29.2,
+      "crestFactorDb": 18.64,
+      "clippedSamples": 0,
+      "stereoWidth": 0.147,
+      "spectralBalance": {
+        "subBass": 3.7,
+        "lowMid": 95.7,
+        "mid": 0.5,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.147 due to the route method creating mono-summed panners without distinct dual-channel phase offsets.",
+      "Spectral balance is overly weighted in lowMid (95.7%) with virtually zero presence and air above mid frequencies, causing a muffled temple hall tone."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable True Stereo Panning and Air Frequencies",
+        "spec": "Update route method to feed differentiated delayed taps or stereo noise sources into the panner, and adjust reverb dampening filters to allow higher frequency air components."
+      }
+    ]
   }
 ]

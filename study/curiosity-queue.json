@@ -1077,17 +1077,6 @@
     "createdAt": "2026-12-30T19:55:48.759Z"
   },
   {
-    "id": "cur-4ac97c77",
-    "track": "threejs_low_vram",
-    "topic": "Garbage collection mitigation strategies for dynamic attribute streaming buffers on integrated AMD architectures",
-    "parentTopic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
-    "depth": 14,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T19:56:20.810Z",
-    "completedAt": "2026-12-31T01:01:01.404Z"
-  },
-  {
     "id": "cur-d982a0af",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
@@ -1096,17 +1085,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-30T19:56:20.810Z"
-  },
-  {
-    "id": "cur-dc390db9",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha",
-    "parentTopic": "Dvapara Yuga Only: Structuring Kurukshetra formation bone hierarchies for low-VRAM instanced unit rendering",
-    "depth": 16,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T19:56:32.610Z",
-    "completedAt": "2026-12-31T01:01:29.925Z"
   },
   {
     "id": "cur-cfb6aa95",
@@ -1251,5 +1229,27 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-31T07:18:47.558Z"
+  },
+  {
+    "id": "cur-f3edaa24",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.147 due to the route method creating mono-summed panners without distinct dual-channel phase offsets.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-31T07:25:00.290Z"
+  },
+  {
+    "id": "cur-d7c96082",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is overly weighted in lowMid (95.7%) with virtually zero presence and air above mid frequencies, causing a muffled temple hall tone.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-31T07:25:00.290Z"
   }
 ]
