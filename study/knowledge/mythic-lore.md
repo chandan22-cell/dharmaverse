@@ -547,3 +547,17 @@ Implement a 2D canvas sprite-sheet LOD frame-skipping routine in `src/game/engin
 ## 2026-12-31 07:25 UTC — Dvapara Yuga Only: Instanced shader attribute packing for elephant tusk ornamentation and metal alloy variance during the inner Chakravyuha defense (curiosity d18 p95)
 
 1. **Core
+
+## 2026-12-31 09:21 UTC — Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts (curiosity d16 p90)
+
+1. **Core Insight**
+During Dvapara Yuga chariot formation shifts—such as transitioning into the tight defensive rings of the Chakravyuha—acoustic spatialization must track rotational velocity and multi-tier axle stress without exhausting low-VRAM Web Audio graphs. By mapping stereo panning angles directly to instanced matrix transformation updates and recycling biquad filter nodes, we bypass garbage collection stutters on integrated AMD Radeon GPUs while delivering visceral directional cues. Cinematic staging mirrors this through low-angle tracking shots that compress depth, forcing the player's auditory cortex to rely on spatial panning shifts rather than visual parallax.
+
+2. **Concrete Implementation Pattern**
+To fix the narrow stereo width (0.147) and heavy low-mid spectral congestion identified in recent audio telemetry, we decouple dual-channel panner node offsets from the main thread camera matrix update. We compute dynamic inter-aural time difference (ITD) and inter-aural level difference (ILD) offsets in a lightweight TypedArray buffer inside `src/game/audio.ts`. When chariots execute high-tension formation pivots, the spatial panner azimuth sweeps across a widened ±60-degree arc while ducking 250Hz low-mid mud to let high-frequency axle-metal friction cut through cleanly.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, expand the spatialization routing to use dual-mono panner nodes with explicit azimuth calculations derived from active chariot matrix instances, ensuring stereo width exceeds 0.60 without allocating new audio nodes per frame.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D chariot combat layer, map wheel rotation velocity changes directly to multi-channel pan offsets and high-pass cutoff frequencies to mirror the 3D acoustic spatialization shift during sharp tactical retreats.

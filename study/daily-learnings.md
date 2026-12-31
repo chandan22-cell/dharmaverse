@@ -302,3 +302,17 @@ Translate the audio transient multiplier directly into physical feedback loops:
 ### 4. Immediate Task for Yuga Chronicles (2D)
 * **Target File:** None (or main 2D engine loop file if applicable; for this ticket, target `src/game/audio.ts` as the primary spatial bridge).
 * **Task:** Add a lightweight Canvas screen-shake decay vector that multiplies its amplitude directly by the real-time RMS amplitude of the high-presence audio band, synchronizing 2D visual impact jolts with audio transients.
+
+## 2026-12-31 09:21 UTC — Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges (curiosity d10 p90)
+
+1. **Core Insight**
+Building on previous multi-band sidechain release mechanics, high-density Dvapara Yuga chariot charges (such as the synchronized deployment of the *Ratha-Yutha* formation) create massive low-mid accumulation (95.7% energy weight) that triggers aggressive, audible downward pumping. To prevent this without consuming our 0.5 GB VRAM / strict CPU limits, we implement a program-adaptive dual-time constant release follower utilizing piecewise exponential decay curves per frequency band. By tying the release stage to the crest factor (maintaining our 18.64 dB dynamic headroom), transient rumble from iron-shod wheels and hooves remains punchy without sucking the life out of high-frequency conch and war-drum signals.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, replace single-pole linear release parameters with a dual-slope envelope calculation: a fast recovery window (30ms) for initial transient snaps following heavy impacts, transitioning smoothly into a sluggish sustain envelope (350ms) during continuous cavalry roll. This psychoacoustic model prevents the listener's ear from perceiving sudden gain drops (pumping) by exploiting the auditory masking properties of simultaneous high-frequency metallic clashes (e.g., *Gandiva*-equivalent bowstring twangs or armor friction) against the thundering low-end substrate of the Kurukshetra plains.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor the multi-band release coefficient interpolator in `src/game/audio.ts` to compute dynamic release times based on real-time RMS-to-Peak crest tracking, avoiding global compressor clamping during clustered Dvapara Yuga chariot audio events.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement lightweight frame-budgeted envelope tracking in the canvas audio mixer loop, applying a lookup-table-based soft knee to prevent clipping or sudden volume dips when multiple projectile sound effects fire simultaneously on mobile hardware.

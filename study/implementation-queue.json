@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-a74ac00a",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Implement Shanta Rasa audio decompression filter sweep and stereo widening",
-    "description": "Add a method in src/game/audio.ts to dynamically sweep master low-pass filters and introduce high-frequency air to counteract narrow stereo width during the Bibhatsa-to-Shanta emotional transition.",
-    "acceptanceCheck": "Verify that calling transitionToShantaRasa modifies master audio nodes without throwing errors and that npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:12:27.813Z"
-  },
-  {
-    "id": "tkt-5b51e576",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Add sub-range update helper for InstancedMesh formation matrices",
-    "description": "Implement a localized buffer update pattern using updateRange.offset and updateRange.count on instanceMatrix attributes to prevent full-buffer reallocation during Dvapara Yuga military formation movements, preserving memory bandwidth on integrated GPUs.",
-    "acceptanceCheck": "Verify that matrix updates on InstancedMesh use explicit sub-range offsets, npx tsc --noEmit passes, and npm run build succeeds cleanly.",
-    "sourceTopic": "Optimizing instanced buffer attribute updates for concentric military formations using Float32Array sub-range streaming",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:40:49.070Z"
-  },
-  {
-    "id": "tkt-c869c471",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Expand stereo width and reallocate sub-bass energy for Shanta and Adbhuta Rasa soundscapes",
-    "description": "Refactor procedural audio routing in src/game/audio.ts to introduce a stereo spreader pass and shift frequency distribution away from the congested low-mid band (97.5%) toward clean low-frequency rumbles (<60Hz) and expansive high-frequency air, addressing the current 0.095 narrow stereo width.",
-    "acceptanceCheck": "Verify soundscape generation outputs stereo-panned nodes with measured width > 0.5, passes npx tsc --noEmit, and builds successfully with npm run build.",
-    "sourceTopic": "Mapping Shanta Rasa (Peace) and Adbhuta Rasa (Wonder) to expansive low-clutter audio-visual breathing room",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:40:58.372Z"
-  },
-  {
-    "id": "tkt-4f4f17f3",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Implement staggered frame-gated buffer updates for low-VRAM AMD driver optimization",
-    "description": "Add a frame counter gate inside divineShaders.ts dynamic buffer update loops to throttle glBufferSubData / updateRange calls to every second frame, preventing integrated AMD Radeon CPU stalls.",
-    "acceptanceCheck": "Verify smooth frame pacing without buffer stalls, and ensure npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Optimizing WebGL buffer sub-range streaming frequency to prevent CPU stalling on integrated AMD Radeon drivers",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T02:06:59.423Z"
-  },
-  {
     "id": "tkt-8e32ca74",
     "track": "theory_and_psychology",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T07:25:29.031Z"
+  },
+  {
+    "id": "tkt-0e22e9db",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Expand Dvapara Yuga acoustic spatialization width and prevent low-mid muddy spectral buildup",
+    "description": "Update spatial audio routing in src/game/audio.ts to widen stereo panner azimuth calculations during chariot formation shifts and apply a dynamic biquad filter notch to clean up 250Hz congestion.",
+    "acceptanceCheck": "Verify stereo width metric exceeds 0.60 in offline audio diagnostics and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T09:21:23.113Z"
+  },
+  {
+    "id": "tkt-e3f928de",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Implement memory-efficient skeletal UBO binding path",
+    "description": "Update lowVramShader.ts to pack bone matrices into 4x3 layouts using persistent typed arrays, avoiding per-frame garbage collection and lowering VRAM bandwidth on AMD integrated chips.",
+    "acceptanceCheck": "Verify shader compiles successfully and npx tsc --noEmit && npm run build passes without errors.",
+    "sourceTopic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T09:21:33.700Z"
+  },
+  {
+    "id": "tkt-10742cfa",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement adaptive dual-time constant release curves for multi-band chariot charge audio",
+    "description": "Update the audio envelope follower in src/game/audio.ts to dynamically adjust release rates based on crest factor, eliminating low-mid pumping during dense Dvapara Yuga chariot movement sounds while respecting low CPU overhead.",
+    "acceptanceCheck": "Verify dual-slope release logic calculates correctly without NaN or memory leaks, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T09:21:44.175Z"
+  },
+  {
+    "id": "tkt-d43453ac",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement dynamic spectral ducking for Dvapara Yuga conch blasts against chariot axle screeches",
+    "description": "Add Web Audio biquad notch filtering and sidechain ducking in audio.ts to resolve frequency masking between conch blasts and axle screeches, boosting perceived stereo width and preventing low-mid muddy spectral buildup.",
+    "acceptanceCheck": "Verify stereo separation and dynamic ducking logic execute without console errors; npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T09:21:53.434Z"
   }
 ]

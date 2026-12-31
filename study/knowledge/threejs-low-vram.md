@@ -656,3 +656,17 @@ Refactor `src/game/audio.ts` to pre-allocate a fixed pool of biquad filter and g
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight sound-pooling lookup map in the 2D audio manager to reuse HTML5 Web Audio API nodes for rapid-fire projectile impacts without triggering mobile/desktop garbage collection spikes.
+
+## 2026-12-31 09:21 UTC — Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints (curiosity d17 p90)
+
+1. **Core Insight**  
+Skeletal animation on integrated AMD Radeon GPUs (0.5 GB VRAM) suffers severe memory bandwidth bottlenecks and texture-cache thrashing when bone matrices are naively packed into standard 2D data textures or unaligned Uniform Buffer Objects (UBOs). By leveraging WebGL2 UBOs with strict STD140 alignment rules—or compacting 4x3 bone transforms directly into floating-point data textures using a 16-bit half-float layout—we eliminate redundant CPU-side matrix multiplication loops and reduce VRAM bandwidth overhead. This keeps frame times stable during dense Treta Yuga formation marches without triggering garbage collection spikes.
+
+2. **Concrete Implementation Pattern**  
+Instead of allocating a fresh `Float32Array` or querying uniform locations per bone per frame, pre-allocate a persistent `Float32Array` backing a WebGL2 UBO. Pack each bone matrix as a 4x3 affine transform (dropping the redundant `[0, 0, 0, 1]` row, saving 25% register space per bone) and upload via `gl.bufferSubData`. In the vertex shader (`src/game/lowVramShader.ts`), fetch bone transformations using integer texels or UBO offsets calculated from vertex attribute bone indices, ensuring zero per-frame allocation and minimal VRAM bus saturation on low-end AMD hardware.
+
+3. **Immediate Task for DharmaVerse (3D)**  
+Refactor `src/game/lowVramShader.ts` to implement STD140-compliant bone matrix packing, replacing dynamic uniform array updates with an optimized UBO binding path that respects the 0.5 GB VRAM budget.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**  
+Optimize sprite batching matrices in the 2D canvas renderer by reusing a pre-allocated Float32Array transformation buffer for on-screen combat entities, preventing garbage collection stutter during high-speed weapon clashes.

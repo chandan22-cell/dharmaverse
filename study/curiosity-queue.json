@@ -591,17 +591,6 @@
     "createdAt": "2026-12-29T12:40:07.062Z"
   },
   {
-    "id": "cur-d7e652aa",
-    "track": "game_design",
-    "topic": "Asset pipeline optimization and holdout accuracy scaling above 85% for 2D character and environment sprites",
-    "parentTopic": null,
-    "depth": 1,
-    "priority": 2,
-    "status": "pending",
-    "source": "limitless",
-    "createdAt": "2026-12-29T12:46:21.699Z"
-  },
-  {
     "id": "cur-778b1e55",
     "track": "game_design",
     "topic": "Maintaining 8/8 safety compliance across all active modules and verification gates",
@@ -611,28 +600,6 @@
     "status": "pending",
     "source": "limitless",
     "createdAt": "2026-12-29T12:46:21.700Z"
-  },
-  {
-    "id": "cur-319f08ae",
-    "track": "game_design",
-    "topic": "Advanced procedural texturing and surface wear relief for unblended white cube prop geometry and capsule guards.",
-    "parentTopic": null,
-    "depth": 1,
-    "priority": 2,
-    "status": "pending",
-    "source": "limitless",
-    "createdAt": "2026-12-29T12:46:53.495Z"
-  },
-  {
-    "id": "cur-305bbf4b",
-    "track": "game_design",
-    "topic": "Investigate advanced procedural texture generation for stone wear and chariot detailing to eliminate blocky brown box placeholders.",
-    "parentTopic": null,
-    "depth": 1,
-    "priority": 1,
-    "status": "pending",
-    "source": "limitless",
-    "createdAt": "2026-12-29T12:47:36.441Z"
   },
   {
     "id": "cur-f243e2f8",
@@ -722,16 +689,6 @@
     "createdAt": "2026-12-29T20:29:38.851Z"
   },
   {
-    "id": "cur-555aa9b7",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
-    "parentTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
-    "depth": 16,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:20.835Z"
-  },
-  {
     "id": "cur-accf1cbc",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Aligning ambient orchestral swell frequencies with divine bowstring tension acoustics (Kodanda)",
@@ -783,16 +740,6 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-29T23:49:40.072Z"
-  },
-  {
-    "id": "cur-24b5d435",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
-    "parentTopic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
-    "depth": 17,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T23:49:59.271Z"
   },
   {
     "id": "cur-d5bf63e4",
@@ -1087,16 +1034,6 @@
     "createdAt": "2026-12-30T19:56:32.610Z"
   },
   {
-    "id": "cur-6d431c4b",
-    "track": "theory_and_psychology",
-    "topic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
-    "parentTopic": "Mapping psychoacoustic spectral balance transitions between Dvapara Yuga court assemblies and battlefield reverberation spaces",
-    "depth": 10,
-    "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-31T01:01:40.269Z"
-  },
-  {
     "id": "cur-ce18ed5c",
     "track": "threejs_low_vram",
     "topic": "Optimizing Web Audio impulse response buffer memory footprints for integrated AMD Radeon 0.5GB VRAM constraints",
@@ -1105,16 +1042,6 @@
     "priority": 82,
     "status": "pending",
     "createdAt": "2026-12-31T01:01:40.269Z"
-  },
-  {
-    "id": "cur-2f1c4271",
-    "track": "game_design",
-    "topic": "Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges",
-    "parentTopic": "Transient shaper multi-band integration for enhancing Dvapara Yuga heavy weapon impact snaps under tight CPU constraints",
-    "depth": 10,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-31T01:01:49.357Z"
   },
   {
     "id": "cur-44569df7",
@@ -1158,17 +1085,6 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-31T06:58:18.093Z"
-  },
-  {
-    "id": "cur-50f72511",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga Only: Instanced shader attribute packing for elephant tusk ornamentation and metal alloy variance during the inner Chakravyuha defense",
-    "parentTopic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
-    "depth": 18,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-31T06:58:48.240Z",
-    "completedAt": "2026-12-31T07:25:18.061Z"
   },
   {
     "id": "cur-58dfa813",
@@ -1251,5 +1167,85 @@
     "priority": 82,
     "status": "pending",
     "createdAt": "2026-12-31T07:25:29.031Z"
+  },
+  {
+    "id": "cur-bbbdf71f",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
+    "depth": 17,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:23.113Z"
+  },
+  {
+    "id": "cur-d77ec1ec",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
+    "depth": 17,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:23.113Z"
+  },
+  {
+    "id": "cur-8bbaed6d",
+    "track": "threejs_low_vram",
+    "topic": "STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers",
+    "parentTopic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
+    "depth": 18,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:33.700Z"
+  },
+  {
+    "id": "cur-0ddd4de9",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga (Ramayana) military formation choreography and low-VRAM instanced mesh batching",
+    "parentTopic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
+    "depth": 18,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:33.700Z"
+  },
+  {
+    "id": "cur-9511ec93",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-channel spatial audio cues with Kaurava formation shifts during night-battle sequences",
+    "parentTopic": "Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges",
+    "depth": 11,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:44.175Z"
+  },
+  {
+    "id": "cur-a3117ee7",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing Web Audio buffer allocation overhead during rapid particle-heavy Dvapara Yuga weapon impacts on AMD Radeon 0.5GB VRAM targets",
+    "parentTopic": "Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges",
+    "depth": 11,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:44.175Z"
+  },
+  {
+    "id": "cur-651fffa6",
+    "track": "theory_and_psychology",
+    "topic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
+    "parentTopic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
+    "depth": 11,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:53.434Z"
+  },
+  {
+    "id": "cur-1c077329",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing Web Audio biquad filter node graphs to run under 1ms frame budget on integrated AMD Radeon 0.5GB VRAM targets",
+    "parentTopic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T09:21:53.434Z"
   }
 ]

@@ -287,3 +287,17 @@ Update `src/game/audio.ts` to add a dynamic court-to-battlefield DSP transition 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
 Implement a Canvas-based spatial audio visualizer HUD indicator in `src/ui/hud.ts` that maps real-time stereo panning and frequency balance (sub-bass vs. air band) to an expanding particle ring during high-intensity Dvapara Yuga weapon impacts.
+
+## 2026-12-31 09:21 UTC — Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching (curiosity d10 p88)
+
+1. **Core Insight**
+Simultaneous Dvapara Yuga conch shell blasts (*Panchajanya*) and hardened iron chariot axle screeches create destructive psychoacoustic masking across the 250Hz–2.5kHz critical band, wiping out vocal intelligibility and spatial awareness. By engineering dynamic downward sidechain compression mapped to spectral centroid shifts rather than raw amplitude, we preserve the piercing upper-mid harmonics of the conch while carving a surgical notch for chariot friction noise. This psychological relief mechanism prevents auditory fatigue on low-RAM integrated AMD Radeon hardware without requiring heavy multi-tap convolution reverbs.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, implement a real-time Web Audio API biquad filter chain linked to an explicit spectral sidechain node. When the conch blast transient triggers, instantly duck the 1.2kHz–3.5kHz band of the chariot axle screech buffer by -12dB using a fast 5ms attack and 120ms release curve, while simultaneously boosting the conch's air band (8kHz+) by +3dB. This structural audio layering trick fools the player's cochlea into perceiving both sounds at maximum volume without actual RMS clipping or stereo phase cancellation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement spectral masking ducking for simultaneous Dvapara Yuga conch triggers and axle screech loops, ensuring the stereo width metric rises cleanly above the current 0.15 baseline.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the Canvas 2D audio manager to dynamically lower the volume of continuous chariot grinding tracks when combat conch sound effects fire, preventing the high-density mid-frequency pileup on low-power mobile/PC runtimes.
