@@ -1,5 +1,5 @@
 {
-  "totalCycles": 137,
+  "totalCycles": 141,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,31 +7,31 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-31T20:15:25.642Z",
+  "lastRun": "2026-12-31T23:31:58.545Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
-      "updated": "2026-12-31 20:03 UTC"
+      "topic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
+      "updated": "2026-12-31 23:31 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
-      "updated": "2026-12-31 20:15 UTC"
+      "topic": "Pre-allocating Web Audio BiquadFilterNode pools for low-latency AMD integrated GPU memory footprints",
+      "updated": "2026-12-31 23:31 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Structuring dynamic cavalry dust plume particle emission rates to sync with multi-band chariot wheel audio transients",
-      "updated": "2026-12-31 20:15 UTC"
+      "topic": "Treta Yuga (Ramayana) ONLY: Spatial acoustic resonance calculations for structural marble fracturing during divine astra impacts",
+      "updated": "2026-12-31 23:31 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
-      "updated": "2026-12-31 17:52 UTC"
+      "topic": "Psychoacoustic balance of Dvapara Yuga bowstring twangs against iron chariot friction using sidechain ducking",
+      "updated": "2026-12-31 23:31 UTC"
     }
   },
   "queueStats": {
-    "curiosityPending": 119,
+    "curiosityPending": 120,
     "curiosityTotal": 120,
     "ticketsPending": 60,
     "ticketsTotal": 60

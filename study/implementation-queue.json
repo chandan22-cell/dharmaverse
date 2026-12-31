@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-6a8f2a51",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add frame-sliced entity matrix update throttling for low-VRAM memory management",
-    "description": "Introduce a lightweight tick-slicing mechanism in the engine loop to distribute non-render-critical entity updates across multiple frames, lowering CPU spikes during multi-entity encounters.",
-    "acceptanceCheck": "Verify engine loop maintains stable delta times and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Cognitive load management during multi-touch combat sequences in low-RAM environments",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T09:45:40.321Z"
-  },
-  {
-    "id": "tkt-33d6bfaa",
-    "track": "mythic_lore",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add preallocated ring-buffer structures for Dvapara Yuga projectile trajectory tracking",
-    "description": "Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
-    "acceptanceCheck": "Verify ring buffer handles wrap-around correctly without out-of-bounds errors, and ensure npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping cosmic weapon trajectory dynamics to ring-buffer allocation sizes",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T15:30:41.493Z"
-  },
-  {
-    "id": "tkt-60248f58",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Fix finalTarget unused variable and implement stereo-widened audio chunking for projectile barrages",
-    "description": "Clean up the unused 'finalTarget' declaration in src/game/audio.ts. Add a batch-routing helper that widens stereo separation past the current 0.161 narrow field and applies a high-shelf boost to clear out the 97.9 percent low-mid spectral dominance during Dvapara Yuga projectile volleys.",
-    "acceptanceCheck": "Verify src/game/audio.ts compiles cleanly with npx tsc --noEmit and npm run build succeeds without TS6133 errors.",
-    "sourceTopic": "Auditory chunking as a cognitive load bypass during high-density Dvapara Yuga projectile barrages",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T20:48:51.685Z"
-  },
-  {
-    "id": "tkt-0433052c",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Optimize instanced projectile trail buffer updates using ring-buffer sliding offsets",
-    "description": "Implement a static Float32Array attribute buffer with a sliding writeHead index in divineShaders.ts to prevent per-frame full-buffer allocations for projectile trails on integrated AMD GPUs.",
-    "acceptanceCheck": "Verify trail animations render correctly without CPU-side buffer reallocation warnings, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Minimizing attribute buffer updates for instanced mesh projectile trails under 0.5GB VRAM constraints",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T20:49:03.296Z"
-  },
-  {
     "id": "tkt-3768a0b9",
     "track": "game_design",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T20:15:15.029Z"
+  },
+  {
+    "id": "tkt-6b0f25aa",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Pre-allocate BiquadFilterNode pool and add stereo decorrelation bus",
+    "description": "Initialize a fixed pool of BiquadFilterNode and StereoPannerNode objects at audio subsystem startup in src/game/audio.ts to eliminate GC stutter and widen stereo spread.",
+    "acceptanceCheck": "Audio nodes recycle cleanly without runtime allocation; npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Pre-allocating Web Audio BiquadFilterNode pools for low-latency AMD integrated GPU memory footprints",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T23:31:33.507Z"
+  },
+  {
+    "id": "tkt-d1f894a7",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add procedural marble fracture audio impulse generator",
+    "description": "Implement a lightweight Web Audio biquad filter sweep function in src/game/audio.ts that simulates high-frequency acoustic resonance during divine astra structural impacts, reusing pre-allocated filter nodes to protect AMD 0.5GB VRAM budgets.",
+    "acceptanceCheck": "Verify sound effect triggers cleanly without allocation spikes and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Treta Yuga (Ramayana) ONLY: Spatial acoustic resonance calculations for structural marble fracturing during divine astra impacts",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T23:31:41.865Z"
+  },
+  {
+    "id": "tkt-39ab73b7",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add thermal-aware stereo widening and high-shelf dynamic compression to Dvapara Yuga combat bus",
+    "description": "Update audio mixer routing in src/game/audio.ts to introduce a stereo decorrelation decorrelation delay and dynamic high-shelf filter on the master combat bus, correcting mono summing and low-mid muddy frequency buildup.",
+    "acceptanceCheck": "Verify stereoWidth > 0.5 in offline audio diagnostics and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T23:31:50.218Z"
+  },
+  {
+    "id": "tkt-f0be78b6",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add sidechain ducking between Dvapara Yuga bowstring twangs and iron chariot friction",
+    "description": "Pre-allocate biquad filter sidechain nodes in audio.ts to dynamically duck the 1kHz-3.5kHz band of iron chariot friction loops when a bowstring release transient occurs, ensuring low-VRAM safety and clean acoustic separation.",
+    "acceptanceCheck": "Verify audio context builds without node leaks, sidechain ducking activates on bowstring events, and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Psychoacoustic balance of Dvapara Yuga bowstring twangs against iron chariot friction using sidechain ducking",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T23:31:58.545Z"
   }
 ]

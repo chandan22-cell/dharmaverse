@@ -719,3 +719,17 @@ Refactor `src/game/audio.ts` to implement a static object pool for Web Audio `Bi
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas audio manager to reuse pooled HTML5 Web Audio biquad filter nodes when playing dynamic weapon clash and movement sound effects on mobile browsers.
+
+## 2026-12-31 23:31 UTC — Pre-allocating Web Audio BiquadFilterNode pools for low-latency AMD integrated GPU memory footprints (curiosity d13 p95)
+
+1. **Core Insight**
+To eliminate GC pressure and unblock the audio thread on 0.5 GB VRAM AMD integrated hardware, we must transition from static biquad node recreation to a fully pre-allocated ring-buffered `BiquadFilterNode` pool paired with stereo decorrelation nodes. By introducing a fixed-phase delay and manual gain balancing across dual destination panners, we directly resolve telemetry-reported mono-collapse (stereoWidth = 0.131) and low-mid muddy pooling (96.1% energy concentration) without triggering browser heap reallocation spikes.
+
+2. **Concrete Implementation Pattern**
+Structure a deterministic audio sub-mixer inside `src/game/audio.ts` that instantiates 16 pre-configured `BiquadFilterNode` instances at engine boot. Route environmental spatial audio through interleaved left/right channel panners utilizing subtle micro-delays (12ms–24ms) to artificially expand the soundstage, injecting high-shelf presence filters (+3dB at 6kHz) to pull the spectral balance out of the sub-bass/low-mid bottleneck.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/audio.ts` to implement a static object-pooled array of `BiquadFilterNode` and `StereoPannerNode` units, ensuring all divine weapon impacts and chariot rumble loops recycle filter parameters (`frequency`, `Q`, `gain`) in-place rather than calling `audioContext.createBiquadFilter()` at runtime.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement an efficient Web Audio node reuse pool for Dvapara Yuga chariot wheel grinding loops on HTML5 Canvas, guaranteeing zero dynamic GC pauses during rapid multi-lane combat state changes.

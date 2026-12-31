@@ -580,3 +580,19 @@ Apply spatial audio panning logic to 2D canvas particle emitters simulating roll
 
 1. **Core Insight**
 To elevate the tactile weight of Kurukshetra war chariots under severe AMD integrated GPU constraints (0.5 GB VRAM), we must couple multi-band chariot wheel audio transients directly with a dynamic particle emission rate in `src/game/audio.ts` and `src/game/worldBuilder.ts`. By analyzing Web Audio biquad filter transients (low-end rumble versus wood-stress high-frequency spikes), we modulate particle spawn rates per wheel instance, replacing heavy geometry with GPU-friendly point sprites that bloom into dense dust plumes *only* when audio energy
+
+## 2026-12-31 23:31 UTC — Treta Yuga (Ramayana) ONLY: Spatial acoustic resonance calculations for structural marble fracturing during divine astra impacts (curiosity d15 p90)
+
+1. **Core Insight**
+When a divine astra strikes sacred structural marble (such as celestial pillared halls in Treta Yuga), the impact generates high-frequency acoustic resonance waves that propagate through crystalline lattices, fracturing them along natural cleavage planes. To respect low-VRAM constraints on AMD integrated GPUs (0.5 GB), we bypass heavy real-time destruction meshes by combining pre-calculated procedural vertex displacement shaders in `src/game/lowVramShader.ts` with lightweight Web Audio biquad filter sweeps in `src/game/audio.ts`. This produces an immersive sensory illusion of stone failing under divine pressure without allocating extra geometry buffers.
+
+2. **Concrete Implementation Pattern**
+Translate structural stress into a two-part low-overhead cue: 
+- *Audio:* Fire a sharp impulse burst into a pre-allocated BiquadFilterNode bandpass sweep (centered at 2.5 kHz to 4 kHz) with a rapid decay envelope, avoiding heavy convolution reverbs that choke 0.5 GB VRAM budgets.
+- *Visual/Camera:* Apply a low-frequency screen shake camera curve coupled with a vertex shader displacement uniform (`uFractureProgress`) that pulses along the object's surface normals when an astra hits.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, add a lightweight procedural marble fracture sound effect generator using a noise buffer combined with a rapidly sweeping bandpass filter, ensuring zero new asset memory allocations during gameplay.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas combat state, implement a screen-space pixel displacement offset filter that triggers during divine astra impacts, shearing the canvas rendering context horizontally for 3 frames to simulate structural shockwaves.

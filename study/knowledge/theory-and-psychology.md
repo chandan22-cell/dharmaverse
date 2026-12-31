@@ -315,3 +315,17 @@ Update `src/game/audio.ts` to instantiate a persistent sidechain compression net
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight canvas visualizer response hook in `src/main.ts` that triggers screen-space micro-shake or chromatic aberration sync'd to the sidechain compression gain reduction envelope during intense Dvapara Yuga conch-and-chariot clashes.
+
+## 2026-12-31 23:31 UTC — Psychoacoustic balance of Dvapara Yuga bowstring twangs against iron chariot friction using sidechain ducking (curiosity d12 p88)
+
+1. **Core Insight**
+Building strictly on prior mid-band sidechain compression work, this lesson targets the psychoacoustic frequency congestion where Dvapara Yuga bowstring twangs (fundamental transients around 1.2kHz–3.2kHz) clash directly against the coarse iron chariot friction and axle screeches (harsh abrasive harmonics spanning 800Hz–4.5kHz). By implementing frequency-conscious sidechain ducking via a zero-allocation Web Audio biquad filter chain in `src/game/audio.ts`, the bowstring’s sharp martial release transient cleanly carves through the continuous metallic grind without raising overall master bus gain or triggering ear fatigue.
+
+2. **Concrete Implementation Pattern**
+To achieve this on the low-VRAM AMD integrated GPU/CPU target without garbage collection spikes, pre-allocate a lightweight dynamics compressor node coupled to a dedicated bandpass sidechain filter node for the chariot audio bus. When a Dvapara Yuga bowstring trigger event fires, transiently attenuate the 1kHz–3.5kHz band of the iron chariot friction loop by 4.5dB with a snappy 2ms attack and 45ms release, widening the perceived stereo soundstage away from the mono-clogged 96.1% low-mid puddle observed in current audio telemetry.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement sidechain ducking between the bowstring release sound generator and the iron chariot friction bus in `src/game/audio.ts`, routing the ducked audio through pre-allocated biquad filters to protect the 0.5 GB VRAM / CPU headroom.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Map touch-release weapon draw vectors in `src/game/engine.ts` to trigger synchronized multi-channel audio events that apply equivalent amplitude envelope ducking to background metallic environment loops.

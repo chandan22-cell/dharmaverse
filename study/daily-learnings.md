@@ -344,3 +344,17 @@ Update `src/game/audio.ts` to include a thermal-throttling haptic intensity curv
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight touch-vibration throttling fallback in the 2D canvas input loop to prevent device haptic queue overflow during rapid multi-chariot screen impacts.
+
+## 2026-12-31 23:31 UTC — Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes (curiosity d11 p90)
+
+1. **Core Insight**
+To correct the heavily mud-clotted spectral balance (96.1% low-mid concentration, zero air energy above 5kHz) and near-mono stereo image (0.13) during Dvapara Yuga battlefield clashes, we must engineer a thermal-aware dynamic range compression (DRC) pipeline that simultaneously acts as an automatic EQ exciter and Haas-effect stereo widener. By routing compressed high-mid transients from heavy weapon impacts and conch shells through pre-allocated biquad high-shelf filters mapped to AMD's thermal headroom, the engine dynamically carves out breathing room for high-frequency divine metallurgy without spiking CPU overhead or crossing the 0.5 GB VRAM budget.
+
+2. **Concrete Implementation Pattern**
+Translate cinematic soundstage principles—specifically IMAX dialogue and percussion separation techniques—into low-cost Web Audio DSP nodes within `src/game/audio.ts`. When thermal throttling sensors register high junction temperatures, the compressor's makeup gain shifts dynamically into a multi-band split, compressing muddy low-mids (100Hz–400Hz) while opening a parallel high-shelf boost (+3dB at 6kHz) coupled with a micro-delay (12ms left/right offset) on chariot axle crashes to instantly widen the stereo field from 0.13 to an immersive 0.75 without adding polyphony voices.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, implement a thermal-aware dynamic compressor node wrapper that injects a stereo decorrelation micro-delay and high-shelf dynamic EQ boost when Dvapara Yuga battlefield particle density peaks.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+In the 2D HTML5 Canvas audio mixer fallback, apply a lightweight Canvas-drawn dynamic spectral bar graph HUD element that visualizes real-time stereo width expansion and high-frequency air recovery during rapid weapon clash sequences.
