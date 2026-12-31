@@ -898,17 +898,6 @@
     "createdAt": "2026-12-30T06:56:19.640Z"
   },
   {
-    "id": "cur-d5b876e4",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing alignment and std140 layout padding for multi-attribute instanced particle UBO blocks on integrated AMD GPUs",
-    "parentTopic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
-    "depth": 13,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T06:56:28.949Z",
-    "completedAt": "2026-12-30T07:20:04.462Z"
-  },
-  {
     "id": "cur-3c89f131",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Structuring dynamic cavalry dust plume particle emission rates to sync with multi-band chariot wheel audio transients",
@@ -952,17 +941,6 @@
     "createdAt": "2026-12-30T07:19:34.425Z"
   },
   {
-    "id": "cur-2fe90c4e",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Resonant frequency tuning of Gada impact plates against opposing elephant armor harmonics",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-stage lookahead limiting for heavy Gada impact transients against heavy armor plate harmonics",
-    "depth": 19,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T07:19:49.610Z",
-    "completedAt": "2026-12-30T11:50:10.319Z"
-  },
-  {
     "id": "cur-57c0e19b",
     "track": "threejs_low_vram",
     "topic": "Optimizing circular buffer memory allocations for Web Audio lookahead limiters under 0.5GB VRAM constraints",
@@ -971,17 +949,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-30T07:19:49.610Z"
-  },
-  {
-    "id": "cur-ed88f264",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing uniform buffer binding updates frequency during high-density particle emitter spawning on integrated AMD GPUs",
-    "parentTopic": "Optimizing alignment and std140 layout padding for multi-attribute instanced particle UBO blocks on integrated AMD GPUs",
-    "depth": 14,
-    "priority": 92,
-    "status": "done",
-    "createdAt": "2026-12-30T07:20:04.462Z",
-    "completedAt": "2026-12-30T11:50:21.085Z"
   },
   {
     "id": "cur-8597fcaa",
@@ -1254,5 +1221,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-31T01:01:49.357Z"
+  },
+  {
+    "id": "cur-6cae265c",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Foreground companion/follower figures feature excessively primitive, smooth capsule-like spherical heads with zero facial detail or helmet relief.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T06:58:18.093Z"
+  },
+  {
+    "id": "cur-cac045e9",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Untextured flat primary-colored white and yellow placeholder boxes and primitive cylinders scattered in the environment.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T06:58:18.093Z"
+  },
+  {
+    "id": "cur-386314fa",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Blocky, unvaried cubic structures used for bridge obstacles and defensive barriers without architectural cornices or weathering decals.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T06:58:18.093Z"
   }
 ]

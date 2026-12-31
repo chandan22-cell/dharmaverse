@@ -14,14 +14,14 @@
     "curiosityAdded": 3,
     "ticketsAdded": 2
   },
-  "updatedAt": "2026-12-30T19:55:48.764Z",
+  "updatedAt": "2026-12-31T06:58:18.100Z",
   "eyes": {
-    "updatedAt": "2026-12-30T19:48:18.919Z",
+    "updatedAt": "2026-12-31T06:58:18.100Z",
     "overall": 4,
-    "overallDelta": -0.6,
+    "overallDelta": 0,
     "videoRecorded": true,
     "videoAttachedToGemini": false,
-    "fpsEstimate": 1.4,
+    "fpsEstimate": 1.1,
     "motionFrameChanged": true,
     "consoleErrorCount": 0,
     "hudOverlapCount": 0,
