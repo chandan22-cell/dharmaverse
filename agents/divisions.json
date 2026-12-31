@@ -24,7 +24,9 @@
         "tkt-implement-ring-buffer-offset-wrapping",
         "tkt-add-post-battlefield-contrast-and-desa",
         "tkt-add-low-vram-horizon-atmospheric-gradi",
-        "tkt-add-gpu-driven-multi-tier-rotational-p"
+        "tkt-add-gpu-driven-multi-tier-rotational-p",
+        "tkt-add-frame-sliced-entity-matrix-update",
+        "tkt-add-preallocated-ring-buffer-structure"
       ]
     },
     {

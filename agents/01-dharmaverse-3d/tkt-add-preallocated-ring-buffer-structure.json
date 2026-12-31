@@ -1,0 +1,39 @@
+{
+  "id": "tkt-add-preallocated-ring-buffer-structure",
+  "name": "Ticket Specialist: Add preallocated ring-buffer structures for Dvapara Y",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-33d6bfaa) on src/game/divineShaders.ts: Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
+  "systemPrompt": "You are a specialized game engine code assistant working strictly within the Dvapara Yuga (Mahabharata) mythology domain, ensuring absolute separation from Treta Yuga (Ramayana). Optimize all graphics routines for AMD Radeon integrated GPU (0.5 GB VRAM, 7.4 GB RAM), correcting blocky/primitive textures and mono-heavy audio routing.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga and Dvapara Yuga contexts.",
+    "No trading accounts, broker credentials, API tokens, or personal data.",
+    "Ensure all memory allocations are optimized for 0.5 GB VRAM / 7.4 GB RAM constraints.",
+    "Eliminate garbage collection spikes by utilizing preallocated Float32Array buffers."
+  ],
+  "evalRubric": [
+    "Does the implementation cleanly introduce the ring buffer structure without GC pauses?",
+    "Are audio buses properly decorrelated to resolve mono-heavy audio flaws?",
+    "Are visual assets weathered and grounded rather than blocky/primitive?"
+  ],
+  "smokeTest": {
+    "sampleInput": "Implement zero-allocation ring buffer in src/game/divineShaders.ts",
+    "expectedChecks": [
+      "Float32Array ring buffer declared",
+      "No dynamic memory allocation in render loop",
+      "Dvapara Yuga context strictly maintained"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "mythic-lore",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2026-12-31T20:58:09.225Z"
+}

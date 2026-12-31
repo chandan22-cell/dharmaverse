@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 112,
-  "builtCount": 112,
-  "dynamicSpawnedCount": 32,
+  "totalTarget": 114,
+  "builtCount": 114,
+  "dynamicSpawnedCount": 34,
   "divisionCount": 10,
   "profileCount": 19,
-  "virtualAgentCount": 2128,
-  "totalAddressable": 2240,
+  "virtualAgentCount": 2166,
+  "totalAddressable": 2280,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2026-12-31T12:30:43.533Z",
+  "lastRun": "2026-12-31T20:58:09.225Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": "01-dharmaverse-3d/tkt-add-gpu-driven-multi-tier-rotational-p"
+  "lastSpawned": "01-dharmaverse-3d/tkt-add-preallocated-ring-buffer-structure"
 }

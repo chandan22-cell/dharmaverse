@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-31T12:30:43.533Z",
+  "updatedAt": "2026-12-31T20:58:09.225Z",
   "stats": {
-    "baseAgents": 112,
-    "dynamicAgents": 32,
+    "baseAgents": 114,
+    "dynamicAgents": 34,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2128,
-    "totalAddressable": 2240
+    "virtualCompositions": 2166,
+    "totalAddressable": 2280
   },
   "agents": [
     {
@@ -108,6 +108,18 @@
       "updatedAt": "2026-12-26T18:42:27.349Z"
     },
     {
+      "id": "tkt-add-frame-sliced-entity-matrix-update",
+      "slug": "tkt-add-frame-sliced-entity-matrix-update",
+      "name": "Ticket Specialist: Add frame-sliced entity matrix update throttling",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-6a8f2a51) on src/game/engine.ts: Introduce a lightweight tick-slicing mechanism in the engine loop to distribute non-render-critical entity updates across multiple frames, lowering CPU spikes during multi-entity encounters.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-31T20:57:55.653Z"
+    },
+    {
       "id": "tkt-add-gpu-driven-multi-tier-rotational-p",
       "slug": "tkt-add-gpu-driven-multi-tier-rotational-p",
       "name": "Ticket Specialist: Add GPU-driven multi-tier rotational particle shader",
@@ -154,6 +166,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-31T02:50:53.395Z"
+    },
+    {
+      "id": "tkt-add-preallocated-ring-buffer-structure",
+      "slug": "tkt-add-preallocated-ring-buffer-structure",
+      "name": "Ticket Specialist: Add preallocated ring-buffer structures for Dvapara Y",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-33d6bfaa) on src/game/divineShaders.ts: Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-31T20:58:09.225Z"
     },
     {
       "id": "tkt-add-rasa-based-clutter-scaling-and-par",
@@ -1547,6 +1571,18 @@
       "id": "01-dharmaverse-3d/tkt-add-gpu-driven-multi-tier-rotational-p",
       "goal": "Solve verified ticket (tkt-0ca2d4c8) on src/game/divineShaders.ts: Implement a lightweight vertex shader modification in divineShaders.ts that calculates counter-rotating particle offsets based on uniform time and radial distance, avoiding CPU array recalculations.",
       "at": "2026-12-31T12:30:43.533Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-frame-sliced-entity-matrix-update",
+      "goal": "Solve verified ticket (tkt-6a8f2a51) on src/game/engine.ts: Introduce a lightweight tick-slicing mechanism in the engine loop to distribute non-render-critical entity updates across multiple frames, lowering CPU spikes during multi-entity encounters.",
+      "at": "2026-12-31T20:57:55.653Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-preallocated-ring-buffer-structure",
+      "goal": "Solve verified ticket (tkt-33d6bfaa) on src/game/divineShaders.ts: Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
+      "at": "2026-12-31T20:58:09.225Z",
       "createdBy": "agent-factory"
     }
   ]
