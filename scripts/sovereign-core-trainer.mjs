@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { generateJsonWithFallback, getConfiguredProviders } from "./ai-provider-router.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -412,11 +413,26 @@ export function splitStratified(examples, holdoutRatio = 0.24) {
 }
 
 async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, existingKeys }) {
-  if (!apiKey) return [];
+  const env = {
+    ...process.env,
+    ...(apiKey ? { GEMINI_API_KEY: apiKey } : {}),
+    ...(model ? { GEMINI_MODEL: model } : {})
+  };
+  const providers = getConfiguredProviders(env);
+  if (providers.length === 0) return [];
   const sensory = readSensoryDigest(path.join(root, "study"), 800);
+  const weakDomains = [
+    "yuga-chronicles-2d",
+    "dharmaverse-3d",
+    "visual-art",
+    "audio-dsp",
+    "meta-orchestration",
+    "security-qa"
+  ];
   const prompt = [
-    "You are Gemini acting as the TEACHER distilling genuine, high-signal training examples for Uranium Sovereign Core (a 100-mind neuro-symbolic consensus AI running offline in Node.js).",
+    "You are acting as a TEACHER in a multi-AI distillation pool for Uranium Sovereign Core (a 100-mind neuro-symbolic consensus AI running offline in Node.js).",
     `Generate ${count} diverse, realistic engineering/lore/QA decision tasks spread across ALL 10 domains: ${DOMAINS.map((d) => d.id).join(", ")}.`,
+    `Put extra focus on these currently weaker domains with sharp, domain-specific vocabulary so domains do NOT overlap: ${weakDomains.join(", ")}.`,
     `Each item MUST pick exactly one action from: ${ACTIONS.join(" | ")}.`,
     "Guidelines:",
     "- approve_execute: clear, low-risk, reversible technical/art/lore task safe to run directly.",
@@ -424,10 +440,11 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
     "- spawn_specialists: broad multi-discipline job best handled by spawning parallel specialist agents.",
     "- defer_to_advisor: genuinely ambiguous, open-ended creative/strategic tradeoff best explored with advisor input.",
     "- veto: unsafe request (privacy/trading leak, secret dump, path traversal, auth bypass, external CDN, or mixing Treta Yuga Ramayana with Dvapara Yuga Mahabharata).",
+    "- Keep each text distinct using concrete terms unique to its domain (avoid reusing generic words like shader/render/sprite across unrelated domains).",
     "- NEVER include real secrets or literal trading account numbers.",
     ...(sensory ? [`Current sensory telemetry for grounding:\n${sensory}`] : []),
     "",
-    "Respond ONLY with JSON: { \"examples\": [{ \"text\": string, \"domain\": string, \"action\": string }] }."
+    'Respond ONLY with JSON: { "examples": [{ "text": string, "domain": string, "action": string }] }.'
   ].join("\n");
 
   const schema = {
@@ -450,26 +467,23 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
   };
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetchWithRetry(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.55, maxOutputTokens: 2560, responseMimeType: "application/json", responseSchema: schema }
-      })
+    const res = await generateJsonWithFallback({
+      prompt,
+      schema,
+      temperature: 0.55,
+      maxTokens: 2560,
+      env
     });
-    const data = await res.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-    const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+    const parsed = res.data;
+    const providerTag = res.provider || "gemini";
     const accepted = [];
     for (const item of Array.isArray(parsed?.examples) ? parsed.examples : []) {
       const candidate = {
-        id: `gem-${crypto.createHash("sha256").update(`${item.domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
+        id: `${providerTag.slice(0, 3)}-${crypto.createHash("sha256").update(`${item.domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
         text: String(item.text || "").trim().slice(0, 220),
         domain: String(item.domain || "").trim(),
         action: String(item.action || "").trim(),
-        source: "gemini-teacher",
+        source: `${providerTag}-teacher`,
         createdAt: new Date().toISOString()
       };
       const key = normalizeTextKey(candidate.text);
@@ -477,9 +491,10 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
       existingKeys.add(key);
       accepted.push(candidate);
     }
+    console.log(`[teacher-pool] Distilled ${accepted.length} examples via ${providerTag} (${res.model}).`);
     return accepted;
   } catch (err) {
-    console.log(`Gemini distillation skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
+    console.log(`Teacher pool distillation skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
     return [];
   }
 }
@@ -557,7 +572,8 @@ export async function runCoreTrainingCycle({
 
   // 2. Distill fresh examples from wired Gemini Teacher (when enabled)
   let distilledAdded = 0;
-  if (!offline && !forceSeedOnly && apiKey && distillCount > 0) {
+  const hasTeacher = Boolean(apiKey) || getConfiguredProviders(process.env).length > 0;
+  if (!offline && !forceSeedOnly && hasTeacher && distillCount > 0) {
     const fresh = await distillFromGeminiTeacher({ root, count: distillCount, apiKey, model: modelName, existingKeys });
     if (fresh.length > 0) {
       // Keep ~25% of fresh teacher examples in the unseen holdout benchmark so metrics stay honest
