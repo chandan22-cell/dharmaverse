@@ -1,35 +1,5 @@
 [
   {
-    "id": "cur-50017241",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing parametric trajectory calculations in Three.js using typed arrays and zero-allocation updates",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating iconic celestial Astra trajectory archetypes into mathematical motion curves",
-    "depth": 5,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-26T21:45:30.014Z"
-  },
-  {
-    "id": "cur-2e0fe008",
-    "track": "threejs_low_vram",
-    "topic": "Dynamic culling distance scaling for integrated AMD Radeon GPUs during high-intensity Rasa shifts",
-    "parentTopic": "Mapping Navarasa emotional states to dynamic audio-visual clutter thresholds",
-    "depth": 5,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-26T21:45:39.036Z"
-  },
-  {
-    "id": "cur-72184eab",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating multi-button tactical wheel formations into touch HUD layouts",
-    "parentTopic": "Multi-touch chord buffering and slide-off cancellation for complex Dvapara Yuga weapon arts on mobile PWAs",
-    "depth": 3,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-26T21:45:47.946Z"
-  },
-  {
     "id": "cur-d6e70e05",
     "track": "threejs_low_vram",
     "topic": "Zero-allocation frustum culling for instanced Dvapara Yuga projectile arrays using typed array bitmask flags",
@@ -1245,5 +1215,38 @@
     "priority": 89,
     "status": "pending",
     "createdAt": "2026-12-31T17:52:44.837Z"
+  },
+  {
+    "id": "cur-f600ded9",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Foreground character and guard props look overly blocky and toy-like with simplistic geometric shapes.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T20:03:04.237Z"
+  },
+  {
+    "id": "cur-766c47be",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Bright unshaded yellow domes and primitive cylinder shapes lack weathering and material grounding.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T20:03:04.237Z"
+  },
+  {
+    "id": "cur-e05a62e6",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Unlit pure white boxes near the wooden cart break the mythic fantasy immersion.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2026-12-31T20:03:04.237Z"
   }
 ]

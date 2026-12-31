@@ -686,5 +686,52 @@
         "spec": "Add custom Fresnel rim lighting and soft particle blending to Vayu and Agni Astra casts to prevent harsh visual clipping."
       }
     ]
+  },
+  {
+    "date": "2026-12-31T20:03:04.236Z",
+    "sha": "0d087dd",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 5,
+      "pbrDepth": 4,
+      "vfxPolish": 4,
+      "motionAndCamera": 2,
+      "uiReadability": 7,
+      "overall": 4.5
+    },
+    "overallDelta": 0.5,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.9,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Foreground character and guard props look overly blocky and toy-like with simplistic geometric shapes.",
+      "Bright unshaded yellow domes and primitive cylinder shapes lack weathering and material grounding.",
+      "Unlit pure white boxes near the wooden cart break the mythic fantasy immersion."
+    ],
+    "motionSignals": [
+      "Extremely severe performance stuttering with an estimated 1.9 FPS and 866.7ms frame time P95.",
+      "Camera pan causes jarring disorientation due to lack of smoothing or damping.",
+      "Astra combat burst lacks dynamic particle weight or screen impact inertia."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Optimize Low-VRAM Performance and Frame Pacing",
+        "spec": "Reduce heavy shadow map resolution and disable redundant post-processing passes on LOW tier to push frame rate above 30 FPS."
+      },
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive White Blockouts with Weathered Textures",
+        "spec": "Apply procedural bump and roughness relief maps to foreground white prop geometries to eliminate toy-like flatness."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Enhance Astra Burst VFX Glow and Contrast",
+        "spec": "Tune bloom threshold and add radial HDR falloff to astra activations so energy bursts read powerfully without washing out the scene."
+      }
+    ]
   }
 ]
