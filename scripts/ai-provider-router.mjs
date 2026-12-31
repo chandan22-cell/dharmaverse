@@ -109,20 +109,56 @@ async function callOpenAiCompat({
   return { text, provider, model };
 }
 
+
+let cachedGroqModel = null;
+async function resolveGroqModel(apiKey, env, fetchFn) {
+  const explicit = String(env.GROQ_MODEL || "").trim();
+  if (explicit) return explicit;
+  if (cachedGroqModel) return cachedGroqModel;
+  const data = await fetchWithTimeout(
+    "https://api.groq.com/openai/v1/models",
+    { method: "GET", headers: { Authorization: `Bearer ${apiKey}` } },
+    20000,
+    fetchFn
+  );
+  const skip = /whisper|tts|orpheus|guard|embed|playai|distil|compound|safeguard/i;
+  const ids = (Array.isArray(data?.data) ? data.data : [])
+    .filter((m) => m && m.id && !skip.test(m.id))
+    .map((m) => String(m.id));
+  const prefs = [
+    /llama-4.*70b|llama-4-maverick|llama-4-scout/i,
+    /qwen.*32b|qwen/i,
+    /gpt-oss-120b|gpt-oss-20b/i,
+    /llama-3.3|llama-3.1-70b|llama-3.1-8b/i,
+    /gemma/i
+  ];
+  let picked = null;
+  for (const re of prefs) {
+    picked = ids.find((id) => re.test(id));
+    if (picked) break;
+  }
+  picked = picked || ids[0];
+  if (!picked) throw new Error("No active chat models returned by Groq /models");
+  cachedGroqModel = picked;
+  return picked;
+}
+
 async function callProvider(provider, opts) {
   const env = opts.env || process.env;
   if (provider === "gemini") return callGemini(opts);
   if (provider === "groq") {
+    const apiKey = String(env.GROQ_API_KEY || "").trim();
+    const model = await resolveGroqModel(apiKey, env, opts.fetchFn || fetch);
     return callOpenAiCompat({
       ...opts,
       provider: "groq",
       url: "https://api.groq.com/openai/v1/chat/completions",
-      apiKey: String(env.GROQ_API_KEY || "").trim(),
-      model: String(env.GROQ_MODEL || "llama-3.3-70b-versatile").trim()
+      apiKey,
+      model
     });
   }
   if (provider === "openrouter") {
-    const requestedModel = String(env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free").trim();
+    const requestedModel = String(env.OPENROUTER_MODEL || "openrouter/free").trim();
     const safeFreeModel = requestedModel.endsWith(":free") || requestedModel === "openrouter/free"
       ? requestedModel
       : "openrouter/free";
