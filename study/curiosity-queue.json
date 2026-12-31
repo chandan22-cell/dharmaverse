@@ -60,28 +60,6 @@
     "createdAt": "2026-12-27T08:46:30.043Z"
   },
   {
-    "id": "cur-57b5d63f",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow (0.122) as audio nodes route through mono/center summing without stereo panning or channel delay separation.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-27T12:57:38.587Z"
-  },
-  {
-    "id": "cur-0f0fd620",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid range (98.1%) with virtually zero air (0%) and high frequencies above presence.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-27T12:57:38.587Z"
-  },
-  {
     "id": "cur-ddd158f1",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing spatial audio telemetry for multi-target celestial weapon trajectories",
@@ -130,16 +108,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-27T16:57:53.731Z"
-  },
-  {
-    "id": "cur-c3999284",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping touch-action input cadence to the rhythmic pressure of Arjuna's Gandiva draw-weight mechanics",
-    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-    "depth": 7,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-27T22:12:17.077Z"
   },
   {
     "id": "cur-dbd8b27a",
@@ -1248,5 +1216,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-31T20:03:46.466Z"
+  },
+  {
+    "id": "cur-82b9f594",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Extremely narrow stereo image (stereoWidth = 0.131) due to underutilized panner nodes and mono-heavy bus routing in route().",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-31T20:15:02.269Z"
+  },
+  {
+    "id": "cur-01cd24db",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance heavily concentrated in lowMid (96.1%) with subBass at 3.4% and zero presence/air energy above 5kHz.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-31T20:15:02.269Z"
+  },
+  {
+    "id": "cur-09082c2c",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Tanpura drone and reverb wet bus sum down to nearly mono without stereo decorrelation or phase offset.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2026-12-31T20:15:02.269Z"
   }
 ]
