@@ -330,3 +330,17 @@ In `src/game/audio.ts`, update the ranged barrage audio routing method to elimin
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas combat loop, bind touch-input intensity during rapid screen-clearing arrow barrages to localized HTML5 Canvas screen-shake displacement vectors synchronized with short-burst navigator vibration API pulses.
+
+## 2026-12-31 20:03 UTC — Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling (curiosity d10 p92)
+
+1. **Core Insight**
+When Kurukshetra's high-density Dvapara Yuga chariot formations encounter intense thermal throttling on constrained AMD integrated hardware (0.5 GB VRAM), static haptic profiles cause violent motor saturation and frame stutter. By introducing a real-time thermal-aware scaling curve that dynamically attenuates low-frequency rumble amplitudes while shifting tactile frequency responses toward higher-transient snappy pulses, we preserve physical feedback legibility without triggering device-level power throttling or audio thread starvation. This builds directly past previous envelope follower releases by coupling haptic gain directly to GPU thermal headroom telemetry.
+
+2. **Concrete Implementation Pattern**
+Implement a lightweight scalar in `src/game/audio.ts` that reads the current frame delta or mock thermal state, mapping core temperature thresholds to an exponential haptic attenuation curve ($I_{scaled} = I_{base} \times (1 - \frac{T_{current}}{T_{max}})^k$). Simultaneously, compress the low-frequency rumble channels into short, rhythmic sub-bass bursts synchronized with the chariot wheel-axle rotation frames, bypassing continuous heavy motor vibration that degrades both battery life and integrated GPU performance under load.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to include a thermal-throttling haptic intensity curve function that throttles continuous rumble vibrations during heavy Dvapara Yuga chariot sequences when frame delta exceeds 16.6ms.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight touch-vibration throttling fallback in the 2D canvas input loop to prevent device haptic queue overflow during rapid multi-chariot screen impacts.

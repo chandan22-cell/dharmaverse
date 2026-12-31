@@ -684,3 +684,24 @@ Refactor `src/game/audio.ts` to implement a static object pool for `BiquadFilter
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight pre-allocated Web Audio sound effect pool in the 2D canvas runner to prevent garbage collection pauses during rapid multi-projectile impacts in Dvapara Yuga chariot engagements.
+
+## 2026-12-31 20:03 UTC — STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers (curiosity d18 p95)
+
+1. **Core Insight**
+AMD OpenGL and WebGL drivers enforce strict STD140 memory alignment rules where vec3 vectors within skeletal Uniform Buffer Objects (UBOs) are padded up to 16-byte boundaries (vec4-equivalent). Failing to pack bone translation matrices or dual-quaternion dual parts explicitly into vec4 arrays causes silent data corruption and jagged matrix multiplication on 0.5GB VRAM chips. By structuring our bone transform arrays to strict 16-byte strides, we eliminate driver-side guessing, reduce GPU pipeline stalls, and ensure stable low-VRAM skeletal deformation for Treta Yuga architectural assets.
+
+2. **Concrete Implementation Pattern**
+To prevent AMD driver misinterpretation of bone data, flatten your skeletal animation matrices into a single `Float32Array` mapped strictly to `mat4x3` or vec4 chunks. In Three.js low-vram shaders, declare uniform blocks explicitly using `layout(std140)` with explicit padding on every vec3 element:
+```glsl
+layout(std140) uniform BoneBlock {
+    vec4 boneRotations[MAX_BONES];
+    vec4 boneTranslations[MAX_BONES]; // w component acts as padding/scale factor
+};
+```
+This guarantees identical layout across CPU upload and GPU fetch, stabilizing frame rates on constrained integrated Radeon drivers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Audit `src/game/divineShaders.ts` and `src/game/modelLoader.ts` to ensure all custom skeletal uniform buffers explicitly pad vec3 bone offset attributes to vec4 boundaries to satisfy AMD STD140 alignment.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Verify that sprite-sheet animation matrix buffers for 2D character rendering use aligned typed array strides (multiples of 4) to maintain seamless frame delivery alongside the 3D pipeline.

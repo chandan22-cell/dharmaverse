@@ -1,5 +1,5 @@
 {
-  "totalCycles": 133,
+  "totalCycles": 135,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,15 +7,15 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-31T17:52:44.837Z",
+  "lastRun": "2026-12-31T20:03:46.466Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
-      "updated": "2026-12-31 17:52 UTC"
+      "topic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
+      "updated": "2026-12-31 20:03 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
-      "updated": "2026-12-31 17:52 UTC"
+      "topic": "STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers",
+      "updated": "2026-12-31 20:03 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",

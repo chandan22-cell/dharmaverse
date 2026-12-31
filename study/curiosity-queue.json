@@ -20,16 +20,6 @@
     "createdAt": "2026-12-27T01:29:09.854Z"
   },
   {
-    "id": "cur-d688ec47",
-    "track": "theory_and_psychology",
-    "topic": "Cognitive load management through color temperature zoning in high-density projectile fields",
-    "parentTopic": "Interleaved vertex attribute layout optimization for dynamic Dvapara Yuga projectile trails",
-    "depth": 6,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:45:59.308Z"
-  },
-  {
     "id": "cur-4d278159",
     "track": "threejs_low_vram",
     "topic": "Procedural instanced mesh pooling for high-density Dvapara Yuga projectile trails within 0.5GB VRAM budgets",
@@ -1097,16 +1087,6 @@
     "createdAt": "2026-12-31T09:21:23.113Z"
   },
   {
-    "id": "cur-8bbaed6d",
-    "track": "threejs_low_vram",
-    "topic": "STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers",
-    "parentTopic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
-    "depth": 18,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T09:21:33.700Z"
-  },
-  {
     "id": "cur-0ddd4de9",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) military formation choreography and low-VRAM instanced mesh batching",
@@ -1197,16 +1177,6 @@
     "createdAt": "2026-12-31T17:52:35.301Z"
   },
   {
-    "id": "cur-d7b7fd7e",
-    "track": "game_design",
-    "topic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
-    "parentTopic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
-    "depth": 10,
-    "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-31T17:52:44.837Z"
-  },
-  {
     "id": "cur-8ef7c353",
     "track": "threejs_low_vram",
     "topic": "Zero-GC Web Audio analyser node buffer recycling for low-VRAM AMD Radeon execution loops",
@@ -1248,5 +1218,35 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-31T20:03:04.237Z"
+  },
+  {
+    "id": "cur-39fefed0",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga (Ramayana) ONLY: Architectural weathering and unlit primitive material grounding for Ayodhya defensive ramparts",
+    "parentTopic": "STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers",
+    "depth": 19,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T20:03:34.743Z"
+  },
+  {
+    "id": "cur-4fc47a4e",
+    "track": "game_design",
+    "topic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
+    "parentTopic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T20:03:46.466Z"
+  },
+  {
+    "id": "cur-0e3fa853",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing uniform buffer updates during high-density chariot wheel rotation matrices on AMD integrated graphics",
+    "parentTopic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
+    "depth": 11,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-31T20:03:46.466Z"
   }
 ]
