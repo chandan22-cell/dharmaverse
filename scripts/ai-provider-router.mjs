@@ -109,8 +109,7 @@ async function callOpenAiCompat({
     typeof msg.content === "string"
       ? msg.content
       : Array.isArray(msg.content)
-        ? msg.content.map((c) => (typeof c === "string" ? c : c?.text || "")).join("
-")
+        ? msg.content.map((c) => (typeof c === "string" ? c : c?.text || "")).join(String.fromCharCode(10))
         : ""
   ).trim() || String(msg.reasoning || msg.reasoning_content || "").trim();
   if (!text) throw new Error("Empty response text");
