@@ -21,7 +21,8 @@
         "tkt-add-rasa-based-clutter-scaling-and-par",
         "tkt-add-lightweight-parametric-brahmashirs",
         "tkt-add-roudra-rasa-chromatic-aberration-t",
-        "tkt-implement-ring-buffer-offset-wrapping"
+        "tkt-implement-ring-buffer-offset-wrapping",
+        "tkt-add-post-battlefield-contrast-and-desa"
       ]
     },
     {
@@ -39,7 +40,8 @@
         "pwa-offline-packager",
         "combat-unit-test-writer",
         "tkt-add-mobile-virtual-thumbstick-and-acti",
-        "tkt-add-multi-touch-chord-buffering-and-sl"
+        "tkt-add-multi-touch-chord-buffering-and-sl",
+        "tkt-lock-down-canvas-touch-action-and-over"
       ]
     },
     {

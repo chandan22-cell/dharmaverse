@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-30T22:14:53.283Z",
+  "updatedAt": "2026-12-31T02:51:06.708Z",
   "stats": {
-    "baseAgents": 108,
-    "dynamicAgents": 28,
+    "baseAgents": 110,
+    "dynamicAgents": 30,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2052,
-    "totalAddressable": 2160
+    "virtualCompositions": 2090,
+    "totalAddressable": 2200
   },
   "agents": [
     {
@@ -118,6 +118,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-30T16:18:02.650Z"
+    },
+    {
+      "id": "tkt-add-post-battlefield-contrast-and-desa",
+      "slug": "tkt-add-post-battlefield-contrast-and-desa",
+      "name": "Ticket Specialist: Add post-battlefield contrast and desaturation unifor",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-b8530597) on src/game/divineShaders.ts: Expose lightweight uniform parameters in divineShaders.ts to instantly crank shadow contrast and desaturate diffuse output when transitioning from Roudra Rasa combat to Bibhatsa Rasa carnage exploration, correcting flat ambient lighting on a 0.5GB VRAM budget.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-31T02:50:53.395Z"
     },
     {
       "id": "tkt-add-rasa-based-clutter-scaling-and-par",
@@ -346,6 +358,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-30T06:52:26.632Z"
+    },
+    {
+      "id": "tkt-lock-down-canvas-touch-action-and-over",
+      "slug": "tkt-lock-down-canvas-touch-action-and-over",
+      "name": "Ticket Specialist: Lock down canvas touch-action and overscroll behavior",
+      "divisionId": "02-yuga-chronicles-2d",
+      "division": "Yuga Chronicles 2D Studio",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-1f305c8f) on src/styles.css: Add touch-action: none, user-select: none, and overscroll-behavior: none to canvas and UI overlay selectors in src/styles.css to eliminate browser layout thrashing during multi-touch weapon combos.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2026-12-31T02:51:06.708Z"
     },
     {
       "id": "wave-difficulty-balancer",
@@ -1475,6 +1499,18 @@
       "id": "01-dharmaverse-3d/tkt-implement-ring-buffer-offset-wrapping",
       "goal": "Solve verified ticket (tkt-214ae812) on src/game/divineShaders.ts: Add fixed-size ring-buffer index tracking and sub-range calculation logic for projectile trails to avoid runtime array allocation and memory churn on low-VRAM hardware.",
       "at": "2026-12-30T22:14:53.283Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-post-battlefield-contrast-and-desa",
+      "goal": "Solve verified ticket (tkt-b8530597) on src/game/divineShaders.ts: Expose lightweight uniform parameters in divineShaders.ts to instantly crank shadow contrast and desaturate diffuse output when transitioning from Roudra Rasa combat to Bibhatsa Rasa carnage exploration, correcting flat ambient lighting on a 0.5GB VRAM budget.",
+      "at": "2026-12-31T02:50:53.395Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "02-yuga-chronicles-2d/tkt-lock-down-canvas-touch-action-and-over",
+      "goal": "Solve verified ticket (tkt-1f305c8f) on src/styles.css: Add touch-action: none, user-select: none, and overscroll-behavior: none to canvas and UI overlay selectors in src/styles.css to eliminate browser layout thrashing during multi-touch weapon combos.",
+      "at": "2026-12-31T02:51:06.708Z",
       "createdBy": "agent-factory"
     }
   ]
