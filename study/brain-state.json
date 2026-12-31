@@ -1,5 +1,5 @@
 {
-  "totalCycles": 129,
+  "totalCycles": 133,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,27 +7,27 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-31T09:21:53.434Z",
+  "lastRun": "2026-12-31T17:52:44.837Z",
   "lastSummary": {
     "game_design": {
-      "topic": "Optimizing multi-band transient envelope follower release curves to prevent audio pumping during high-density Dvapara Yuga chariot charges",
-      "updated": "2026-12-31 09:21 UTC"
+      "topic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
+      "updated": "2026-12-31 17:52 UTC"
     },
     "threejs_low_vram": {
-      "topic": "Optimizing skeletal texture uniform buffer object (UBO) alignment for AMD Radeon memory constraints",
-      "updated": "2026-12-31 09:21 UTC"
+      "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+      "updated": "2026-12-31 17:52 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
-      "updated": "2026-12-31 09:21 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
+      "updated": "2026-12-31 17:52 UTC"
     },
     "theory_and_psychology": {
-      "topic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
-      "updated": "2026-12-31 09:21 UTC"
+      "topic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
+      "updated": "2026-12-31 17:52 UTC"
     }
   },
   "queueStats": {

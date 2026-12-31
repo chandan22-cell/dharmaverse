@@ -561,3 +561,17 @@ In `src/game/audio.ts`, expand the spatialization routing to use dual-mono panne
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D chariot combat layer, map wheel rotation velocity changes directly to multi-channel pan offsets and high-pass cutoff frequencies to mirror the 3D acoustic spatialization shift during sharp tactical retreats.
+
+## 2026-12-31 17:52 UTC — Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels (curiosity d12 p90)
+
+1. **Core Insight**
+To authentically capture the visceral weight of Kurukshetra chariot wheels (Dvapara Yuga) on an integrated AMD Radeon chip (0.5 GB VRAM) without audio thread starvation or GC stutter, we must couple spatial audio Doppler pitch-shifting directly with lightweight Web Audio `PannerNode` positional velocity vectors. Cinematic tension in epic war sequences relies not on infinite voice channels, but on multi-band transient envelope shaping that modulates wooden axel resonance and bronze rim friction dynamically relative to the player's 3D camera vector.
+
+2. **Concrete Implementation Pattern**
+Translate cinematic framing techniques from sweeping epic tracking shots into a mathematical audio-visual feedback loop: as multiple chariot entities accelerate across the Kurukshetra field in `src/game/audio.ts`, compute per-frame Doppler shifts using relative velocity deltas. Map these velocity values directly to low-pass filter cutoff frequencies and pitch ratios on re-used audio graph nodes, preventing memory allocation spikes while maintaining high-tension acoustic spatialization.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement re-usable Web Audio `PannerNode` and Doppler shift calculations inside `src/game/audio.ts` to dynamically modulate chariot wheel frequencies without triggering garbage collection on low-VRAM hardware.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Apply spatial audio panning logic to 2D canvas particle emitters simulating rolling chariot dust and ground impact shockwaves during scrolling combat encounters.

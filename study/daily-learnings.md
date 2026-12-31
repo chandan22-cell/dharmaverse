@@ -316,3 +316,17 @@ Refactor the multi-band release coefficient interpolator in `src/game/audio.ts` 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement lightweight frame-budgeted envelope tracking in the canvas audio mixer loop, applying a lookup-table-based soft knee to prevent clipping or sudden volume dips when multiple projectile sound effects fire simultaneously on mobile hardware.
+
+## 2026-12-31 17:52 UTC — Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages (curiosity d9 p88)
+
+1. **Core Insight**
+Balancing audio panic curves with tactile rumble during high-density Dvapara Yuga ranged barrages requires synchronizing psychoacoustic high-frequency roll-offs with low-latency Gamepad haptic actuator duty cycles. When an archer unleashes a volley (such as Arjuna's divineastra suppressive fire), the auditory masking of competing projectile whirs must yield dynamically to physical, low-frequency rumble bursts that decay in exact phase with the audio transient release curve. This prevents sensory overload on integrated AMD Radeon systems while maximizing tactile immersion within our 0.5 GB VRAM budget.
+
+2. **Concrete Implementation Pattern**
+Translate projectile density into a dual-axis haptic and sonic envelope. As incoming or outgoing Dvapara Yuga arrow volleys saturate the screen, map the Web Audio API analyzer node's high-mid energy peaks directly to the HTML5 Gamepad API's `actuator.playEffect('dual-rumble')` strong/weak magnitude parameters. Simultaneously, dynamically widen the stereo field from the current narrow 0.147 mono-summed state by decoupling left/right panning nodes in `src/game/audio.ts`, ensuring spatial separation matches the tactile rumble vector (e.g., left-heavy rumble paired with right-panned bowstring twangs).
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, update the ranged barrage audio routing method to eliminate mono-summed panner bottlenecks, widening the stereo azimuth calculation while feeding RMS energy metrics to the Web Audio gain stages.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D canvas combat loop, bind touch-input intensity during rapid screen-clearing arrow barrages to localized HTML5 Canvas screen-shake displacement vectors synchronized with short-burst navigator vibration API pulses.

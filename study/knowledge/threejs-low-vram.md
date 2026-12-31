@@ -670,3 +670,17 @@ Refactor `src/game/lowVramShader.ts` to implement STD140-compliant bone matrix p
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**  
 Optimize sprite batching matrices in the 2D canvas renderer by reusing a pre-allocated Float32Array transformation buffer for on-screen combat entities, preventing garbage collection stutter during high-speed weapon clashes.
+
+## 2026-12-31 17:52 UTC — Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips (curiosity d17 p95)
+
+1. **Core Insight**
+Building on prior audio graph node reuse, maintaining a persistent pool of WebAudio `BiquadFilterNode` instances alongside an idle-route recycling pattern eliminates JavaScript garbage collection micro-stutters during dynamic acoustic shifts on memory-constrained AMD Radeon IGPs (0.5 GB VRAM). By bypassing node instantiation loops during runtime filter modulation (such as low-pass sweeps during dense environmental transitions), we stabilize frame delivery and prevent GC-induced audio dropouts. Furthermore, correcting mono-summed panner node routing to explicit stereo channel splits widens our narrow stereo image from 0.147 to a full spatial field.
+
+2. **Concrete Implementation Pattern**
+To resolve narrow stereo width and high low-mid spectral weight (95.7%) without exceeding our 0.5 GB VRAM / low-overhead CPU budget, pool `StereoPannerNode` and `BiquadFilterNode` pairs within `src/game/audio.ts`. When an audio event fires, lease an inactive node from the pre-allocated pool, update its `frequency.setTargetAtTime()` parameters instantaneously without allocation, and return it to the idle list via `onended` or manual reference clearing once the sound concludes. Inject high-shelf filter compensation to lift the missing presence and air frequencies (>4kHz) to balance the acoustic envelope.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/audio.ts` to implement a static object pool for `BiquadFilterNode` and `StereoPannerNode` instances, replacing dynamic instantiation with an active/idle state array and ensuring proper dual-channel stereo distribution.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight pre-allocated Web Audio sound effect pool in the 2D canvas runner to prevent garbage collection pauses during rapid multi-projectile impacts in Dvapara Yuga chariot engagements.

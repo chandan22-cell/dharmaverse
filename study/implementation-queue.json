@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-8e32ca74",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add low-VRAM horizon atmospheric gradient shader for Adbhuta Rasa scale",
-    "description": "Inject a lightweight vertical fog/color ramp in divineShaders.ts to break up uniform ambient lighting across distant environment geometry without adding extra draw calls or geometry buffers.",
-    "acceptanceCheck": "Verify horizon gradient renders correctly across viewport resize, passes npx tsc --noEmit, and completes npm run build without VRAM regression.",
-    "sourceTopic": "Balancing Adbhuta Rasa visual scale with integrated AMD Radeon 0.5GB VRAM draw-call budgets",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T02:07:08.481Z"
-  },
-  {
-    "id": "tkt-0ca2d4c8",
-    "track": "mythic_lore",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add GPU-driven multi-tier rotational particle shader for Chakra Vyuha simulation",
-    "description": "Implement a lightweight vertex shader modification in divineShaders.ts that calculates counter-rotating particle offsets based on uniform time and radial distance, avoiding CPU array recalculations.",
-    "acceptanceCheck": "Verify that particle rotation runs at 60fps on integrated AMD graphics and npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Chakra Vyuha rotation velocity into particle emitter dynamics",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T02:07:18.533Z"
-  },
-  {
-    "id": "tkt-a0dc40d7",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Fix unused finalTarget variable and implement functional stereo panning routing",
-    "description": "Clean up src/game/audio.ts by removing or correctly piping the unread finalTarget variable in the sound routing function so that stereo panner nodes correctly attach to the master gain node without triggering TypeScript TS6133 errors.",
-    "acceptanceCheck": "Verify src/game/audio.ts compiles cleanly with npx tsc --noEmit && npm run build and stereo panner nodes correctly route audio signals.",
-    "sourceTopic": "Why automated edit to src/game/audio.ts for \"Add Stereo Panning to route() and sound nodes\" failed: Typecheck/build failed: src/game/audio.ts(104,9): error TS6133: 'finalTarget' is declared but its value is never read.",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T02:07:27.169Z"
-  },
-  {
-    "id": "tkt-72134d9f",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Optimize particle buffer sub-range updates for low VRAM",
-    "description": "Ensure particle attribute updates use pre-allocated Float32Array sub-ranges without triggering runtime buffer reallocations, targeting integrated AMD Radeon constraints.",
-    "acceptanceCheck": "Verify particle emitter runs without layout thrashing and npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Evaluating WebGL buffer orphan-streaming vs sub-range updates on integrated AMD drivers for particle systems",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T07:26:45.482Z"
-  },
-  {
     "id": "tkt-b4dc0a60",
     "track": "mythic_lore",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T09:21:53.434Z"
+  },
+  {
+    "id": "tkt-ee840171",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement WebAudio filter node pooling and stereo width correction",
+    "description": "Create a static pool for BiquadFilterNode and StereoPannerNode instances in src/game/audio.ts to eliminate GC stutter, add high-shelf presence compensation, and widen stereo output from 0.147.",
+    "acceptanceCheck": "Audio nodes are reused from a static pool without runtime allocations during dynamic playback; stereo width metric exceeds 0.5; npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T17:52:12.392Z"
+  },
+  {
+    "id": "tkt-c5ec82bc",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic mid-band sidechain compression for Dvapara Yuga conches and chariots",
+    "description": "Implement a reusable sidechain compression node linking Dvapara Yuga war conch formants to dynamically duck the 1.2kHz-2.5kHz iron chariot friction band in src/game/audio.ts, avoiding GC thrashing on integrated AMD Radeon hardware.",
+    "acceptanceCheck": "Verify sidechain compressor node is reused across audio events without runtime allocation, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T17:52:23.482Z"
+  },
+  {
+    "id": "tkt-32c3af12",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add low-allocation Doppler shift and spatial panner reuse for Kurukshetra chariot wheels",
+    "description": "Update src/game/audio.ts to maintain a pool of Web Audio PannerNodes and compute lightweight per-frame Doppler shift parameters for Dvapara Yuga chariot wheel sound effects, avoiding runtime allocations on integrated AMD Radeon GPUs.",
+    "acceptanceCheck": "Verify Doppler calculations update active panner velocities without GC spikes and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T17:52:35.301Z"
+  },
+  {
+    "id": "tkt-402fc45c",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Decouple mono-summed panners and integrate dynamic stereo width for Dvapara Yuga ranged volleys",
+    "description": "Refactor src/game/audio.ts route methods to prevent narrow stereo width (currently 0.147). Establish dual-channel panning paths that map projectile density metrics directly to spatial audio coordinates without allocating new nodes per frame.",
+    "acceptanceCheck": "Verify stereo width metric exceeds 0.65 in offline audio context tests, and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T17:52:44.837Z"
   }
 ]

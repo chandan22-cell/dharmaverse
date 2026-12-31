@@ -301,3 +301,17 @@ Update `src/game/audio.ts` to implement spectral masking ducking for simultaneou
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the Canvas 2D audio manager to dynamically lower the volume of continuous chariot grinding tracks when combat conch sound effects fire, preventing the high-density mid-frequency pileup on low-power mobile/PC runtimes.
+
+## 2026-12-31 17:52 UTC — Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression (curiosity d11 p95)
+
+1. **Core Insight**
+To maintain perceptual clarity between Dvapara Yuga war conches (*Panchajanya*/*Devadatta*) and iron chariot friction (*nemis*) without introducing artifacts on an integrated AMD Radeon (0.5 GB VRAM), we implement a dynamic mid-band sidechain compression node within the Web Audio graph. Because the low-mid spectrum (95.7% energy weight) heavily masks transient presence, driving a fast-release compressor via sidechain input from the conch's upper-formant frequencies dynamically carves a precise notch in the chariot axle's 1.2 kHz – 2.5 kHz resonant zone. This preserves the iron-screech mechanical tension while allowing the sacred conch's piercing psychoacoustic impact to cut cleanly through the mix without mono-summing cancellation or GC-heavy audio node re-allocations.
+
+2. **Concrete Implementation Pattern**
+Translate this psychoacoustic carving into low-overhead Web Audio DSP by reusing a single pre-allocated `DynamicsCompressorNode` and a dedicated `BiquadFilterNode` sidechain bandpass filter within `src/game/audio.ts`. When a Dvapara Yuga battle sequence triggers a conch blast, route its signal to the sidechain input of the chariot friction sub-mix. Ensure release curves are tuned (e.g., 120ms) to prevent audio pumping, keeping the stereo width wide and avoiding the narrow 0.147 mono-summed collapse observed in telemetry.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to instantiate a persistent sidechain compression network for Dvapara Yuga battlefield audio channels, ensuring zero dynamic node allocation during real-time chariot charges.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight canvas visualizer response hook in `src/main.ts` that triggers screen-space micro-shake or chromatic aberration sync'd to the sidechain compression gain reduction envelope during intense Dvapara Yuga conch-and-chariot clashes.

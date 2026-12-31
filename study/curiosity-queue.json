@@ -1,15 +1,5 @@
 [
   {
-    "id": "cur-0212dac2",
-    "track": "theory_and_psychology",
-    "topic": "Ergonomic cognitive load management during high-intensity boss encounters on mobile viewports",
-    "parentTopic": "Mobile-friendly virtual thumbstick and action-button ergonomics for Android PWAs",
-    "depth": 2,
-    "priority": 75,
-    "status": "pending",
-    "createdAt": "2026-12-26T16:19:55.464Z"
-  },
-  {
     "id": "cur-50017241",
     "track": "threejs_low_vram",
     "topic": "Optimizing parametric trajectory calculations in Three.js using typed arrays and zero-allocation updates",
@@ -581,38 +571,6 @@
     "createdAt": "2026-12-29T12:39:47.055Z"
   },
   {
-    "id": "cur-ab0df7ef",
-    "track": "game_design",
-    "topic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
-    "parentTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
-    "depth": 9,
-    "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:40:07.062Z"
-  },
-  {
-    "id": "cur-778b1e55",
-    "track": "game_design",
-    "topic": "Maintaining 8/8 safety compliance across all active modules and verification gates",
-    "parentTopic": null,
-    "depth": 1,
-    "priority": 3,
-    "status": "pending",
-    "source": "limitless",
-    "createdAt": "2026-12-29T12:46:21.700Z"
-  },
-  {
-    "id": "cur-f243e2f8",
-    "track": "game_design",
-    "topic": "Analyze stereo width expansion and high-frequency air band EQ algorithms to resolve narrow 0.11 stereo width and 0% high-frequency presence.",
-    "parentTopic": null,
-    "depth": 1,
-    "priority": 2,
-    "status": "pending",
-    "source": "limitless",
-    "createdAt": "2026-12-29T12:47:36.441Z"
-  },
-  {
     "id": "cur-d336e16d",
     "track": "threejs_low_vram",
     "topic": "[EYES Critique] Fix sensory issue: Unshaded flat primitive yellow spheres used for character/guard heads lack normal mapping and feel like children's wooden toys.",
@@ -770,16 +728,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-30T02:40:46.660Z"
-  },
-  {
-    "id": "cur-c91051d1",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
-    "parentTopic": "Using uniform buffers to batch instanced mesh transformation matrices alongside audio spatial coordinate calculations under 0.5GB VRAM",
-    "depth": 12,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-30T02:41:08.873Z"
   },
   {
     "id": "cur-3bc0392b",
@@ -1169,16 +1117,6 @@
     "createdAt": "2026-12-31T07:25:29.031Z"
   },
   {
-    "id": "cur-bbbdf71f",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
-    "depth": 17,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T09:21:23.113Z"
-  },
-  {
     "id": "cur-d77ec1ec",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
@@ -1229,16 +1167,6 @@
     "createdAt": "2026-12-31T09:21:44.175Z"
   },
   {
-    "id": "cur-651fffa6",
-    "track": "theory_and_psychology",
-    "topic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
-    "parentTopic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
-    "depth": 11,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T09:21:53.434Z"
-  },
-  {
     "id": "cur-1c077329",
     "track": "threejs_low_vram",
     "topic": "Optimizing Web Audio biquad filter node graphs to run under 1ms frame budget on integrated AMD Radeon 0.5GB VRAM targets",
@@ -1247,5 +1175,75 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-31T09:21:53.434Z"
+  },
+  {
+    "id": "cur-9b0ae320",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebAudio biquad filter frequency modulation smoothness under high CPU throttling on integrated AMD graphics hardware",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 18,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:12.392Z"
+  },
+  {
+    "id": "cur-6851d542",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatialization widths for multi-chariot formations during Kurukshetra battlefield deployment",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 18,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:12.392Z"
+  },
+  {
+    "id": "cur-7920c33c",
+    "track": "theory_and_psychology",
+    "topic": "Psychoacoustic balance of Dvapara Yuga bowstring twangs against iron chariot friction using sidechain ducking",
+    "parentTopic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
+    "depth": 12,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:23.482Z"
+  },
+  {
+    "id": "cur-bbbdf71f",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "parentTopic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
+    "depth": 12,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:23.482Z"
+  },
+  {
+    "id": "cur-e7b58909",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:35.301Z"
+  },
+  {
+    "id": "cur-d7b7fd7e",
+    "track": "game_design",
+    "topic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
+    "parentTopic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
+    "depth": 10,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:44.837Z"
+  },
+  {
+    "id": "cur-8ef7c353",
+    "track": "threejs_low_vram",
+    "topic": "Zero-GC Web Audio analyser node buffer recycling for low-VRAM AMD Radeon execution loops",
+    "parentTopic": "Balancing audio panic curves with tactile controller rumble feedback during high-density Dvapara Yuga ranged barrages",
+    "depth": 10,
+    "priority": 89,
+    "status": "pending",
+    "createdAt": "2026-12-31T17:52:44.837Z"
   }
 ]
