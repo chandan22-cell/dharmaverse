@@ -671,6 +671,9 @@ function makeInstancedArmy(
   mesh.castShadow = false;
   mesh.receiveShadow = true;
 
+  // Static bounding sphere setup for low-VRAM culling optimization
+  mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.5, 0), 85.0);
+
   const dummy = new THREE.Object3D();
   positions.forEach((p, i) => {
     dummy.position.set(p.x, p.y, p.z);
