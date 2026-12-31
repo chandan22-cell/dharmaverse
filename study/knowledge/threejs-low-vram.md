@@ -628,3 +628,17 @@ Update the 2D Canvas particle pool manager to use a fixed-capacity circular arra
 
 1. **Core Insight**
 Garbage collection stutters on integrated AMD GPUs (0.5GB VRAM) during dynamic attribute streaming are primarily
+
+## 2026-12-31 06:58 UTC — Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures (curiosity d16 p90)
+
+1. **Core Insight**
+Dense Treta Yuga architectural layouts (such as the sprawling gateways of Ayodhya) often trigger fragment-shader overdraw bottlenecks on integrated AMD GPUs (0.5 GB VRAM), where sorting opaque geometry back-to-front fails to prevent expensive pixel shading. Implementing a dedicated depth-prepass (`colorMask(false)`) paired with early-z rejection eliminates redundant pixel pipeline execution for complex, layered stone walls, ensuring frame stability drops are prevented without increasing VRAM allocations. This structural approach parallels master cinematic editing techniques like the *Kuleshov effect*, where omitting redundant visual noise directs the player's psychological focus entirely onto the primary narrative silhouette rather than background clutter.
+
+2. **Concrete Implementation Pattern**
+To optimize rendering under severe VRAM limits, configure Three.js materials in `src/game/lowVramShader.ts` or `src/game/divineShaders.ts` to execute a lightweight depth pass before rendering heavy environment meshes. Force `colorWrite: false` and `depthWrite: true` for the initial pass of static architectural assets, followed by a secondary pass with `colorWrite: true` and `depthFunc: EqualDepth`. This cuts fragment shader overhead in half for densely overlapping structures, maintaining fluid frame rates on low-spec integrated graphics without requiring complex occlusion culling CPU queries.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/lowVramShader.ts` to provide a reusable material configuration template that enforces a strict depth-prepass for static Treta Yuga palace and gateway geometries, minimizing overdraw on 0.5 GB VRAM targets.
+
+4. **Immediate Task for Yuga Chronicles (2D HTML5 Canvas)**
+Refactor the background parallax layer rendering loop in `src/game/engine.ts` to batch drawing calls by sprite texture atlases, eliminating redundant canvas context state switches during fast-paced horizontal scrolling.

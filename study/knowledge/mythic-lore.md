@@ -529,3 +529,17 @@ Update `src/game/divineShaders.ts` to implement a lightweight interleaved instan
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight batch-rendering loop in `src/game/modelLoader.ts` (or the 2D canvas equivalent renderer) that culls off-screen Chakravyuha formation nodes using a single typed array pass to stabilize frame rates.
+
+## 2026-12-31 06:58 UTC — Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha (curiosity d17 p95)
+
+### 1. Core Insight
+During the inner layers of the Dvapara Yuga's Chakravyuha formation, rendering high-detail elephant armor plates strains 0.5 GB VRAM integrated architectures when camera proximity shifts rapidly. Dynamic vertex-shader LOD morphing eliminates CPU-side geometry swapping by interpolating between dense plate meshes and low-poly hull silhouettes using instanced attribute multipliers. By baking structural plate articulation data into vertex shader uniforms, we maintain visual mass and tactile weight without triggering garbage collection spikes.
+
+### 2. Concrete Implementation Pattern
+We implement a lightweight vertex shader modification in `src/game/divineShaders.ts` that evaluates distance-to-camera per instance. When an elephant unit enters the inner Chakravyuha threshold, the shader smoothly blends edge-bevel geometry into flat-shaded reinforcement plates via a smoothstep scalar. This visual compaction mimics cinematic rack-focus transitions—directing player gaze to dense structural layers without sacrificing the integrated GPU's sub-2ms frame budget.
+
+### 3. Immediate Task for DharmaVerse (3D)
+Update `src/game/divineShaders.ts` to include distance-based vertex displacement uniforms that morph elephant armor plate geometry instances based on camera depth relative to the Chakravyuha center.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+Implement a 2D canvas sprite-sheet LOD frame-skipping routine in `src/game/engine.ts` that scales down multi-layered armor overlay sprites for distant infantry units during dense tactical formations.

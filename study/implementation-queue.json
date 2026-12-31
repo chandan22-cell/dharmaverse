@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-b8530597",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add post-battlefield contrast and desaturation uniforms for Bibhatsa Rasa transition",
-    "description": "Expose lightweight uniform parameters in divineShaders.ts to instantly crank shadow contrast and desaturate diffuse output when transitioning from Roudra Rasa combat to Bibhatsa Rasa carnage exploration, correcting flat ambient lighting on a 0.5GB VRAM budget.",
-    "acceptanceCheck": "Verify uniform structures compile cleanly and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T16:57:42.029Z"
-  },
-  {
-    "id": "tkt-1f305c8f",
-    "track": "canvas2d_combat",
-    "targetFile": "src/styles.css",
-    "title": "Lock down canvas touch-action and overscroll behavior",
-    "description": "Add touch-action: none, user-select: none, and overscroll-behavior: none to canvas and UI overlay selectors in src/styles.css to eliminate browser layout thrashing during multi-touch weapon combos.",
-    "acceptanceCheck": "Verify CSS rules compile correctly and canvas prevents default touch gestures without console warnings. Run npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Optimizing mobile browser touch-action and CSS touch-pan manipulation styles to prevent layout thrashing during multi-touch weapon combos",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T16:57:53.731Z"
-  },
-  {
     "id": "tkt-0c36ac16",
     "track": "canvas2d_combat",
     "targetFile": "src/game/engine.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T01:01:49.357Z"
+  },
+  {
+    "id": "tkt-fd2401aa",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add distance-based vertex LOD morphing uniforms for elephant armor plates",
+    "description": "Inject distance-based morph calculation into the custom shader material pipeline to smoothly reduce elephant armor geometry complexity at distance thresholds without CPU buffer re-allocation.",
+    "acceptanceCheck": "Verify shader compiles without errors, check that distance uniform updates correctly per frame, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T06:58:48.240Z"
+  },
+  {
+    "id": "tkt-8c045d30",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/lowVramShader.ts",
+    "title": "Implement depth-prepass material configuration helper for low-VRAM Treta Yuga environments",
+    "description": "Add utility functions in src/game/lowVramShader.ts to configure static architecture materials with colorWrite: false for an initial depth prepass, followed by depthFunc: EqualDepth for color rendering, preventing overdraw on integrated AMD GPUs.",
+    "acceptanceCheck": "Verify depth-prepass utilities export correctly, do not throw runtime errors in Three.js, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T06:58:58.967Z"
   }
 ]

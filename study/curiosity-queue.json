@@ -679,16 +679,6 @@
     "createdAt": "2026-12-29T15:17:48.854Z"
   },
   {
-    "id": "cur-11cfc618",
-    "track": "threejs_low_vram",
-    "topic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
-    "parentTopic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
-    "depth": 16,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T15:18:11.100Z"
-  },
-  {
     "id": "cur-d65713b4",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Optimizing low-VRAM asset representation for ancient structural ruins versus pristine divine citadels",
@@ -961,17 +951,6 @@
     "createdAt": "2026-12-30T07:20:04.462Z"
   },
   {
-    "id": "cur-e9b172b2",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Sub-bass transient alignment for chariot axle stress fractures during high-speed Kurukshetra maneuvers",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Resonant frequency tuning of Gada impact plates against opposing elephant armor harmonics",
-    "depth": 20,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T11:50:10.319Z",
-    "completedAt": "2026-12-30T19:28:17.745Z"
-  },
-  {
     "id": "cur-dbe1517d",
     "track": "threejs_low_vram",
     "topic": "Optimizing dynamic biquad filter audio node pooling to prevent garbage collection spikes on integrated AMD Radeon drivers",
@@ -982,17 +961,6 @@
     "createdAt": "2026-12-30T11:50:10.319Z"
   },
   {
-    "id": "cur-964022d9",
-    "track": "threejs_low_vram",
-    "topic": "Implementing persistent mapped buffers for dynamic particle attribute streams on integrated AMD hardware",
-    "parentTopic": "Optimizing uniform buffer binding updates frequency during high-density particle emitter spawning on integrated AMD GPUs",
-    "depth": 15,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-30T11:50:21.085Z",
-    "completedAt": "2026-12-30T19:28:27.390Z"
-  },
-  {
     "id": "cur-3fa070cc",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Spatial acoustic resonance calculations for structural marble fracturing during divine astra impacts",
@@ -1001,17 +969,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-30T11:50:21.085Z"
-  },
-  {
-    "id": "cur-86a17c0e",
-    "track": "theory_and_psychology",
-    "topic": "Balancing upper harmonic shimmer and air bands (0% to 15%) in Web Audio biquad filters to prevent ear fatigue during extended Dvapara Yuga temple sequences",
-    "parentTopic": "Modulating audio stereo width and phase-offset delays to correct narrow soundscapes during high-wonder atmospheric shifts",
-    "depth": 8,
-    "priority": 92,
-    "status": "done",
-    "createdAt": "2026-12-30T11:50:44.742Z",
-    "completedAt": "2026-12-30T19:28:43.764Z"
   },
   {
     "id": "cur-d6b60946",
@@ -1179,8 +1136,9 @@
     "parentTopic": "Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha",
     "depth": 17,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T01:01:29.925Z"
+    "status": "done",
+    "createdAt": "2026-12-31T01:01:29.925Z",
+    "completedAt": "2026-12-31T06:58:48.240Z"
   },
   {
     "id": "cur-6d431c4b",
@@ -1254,5 +1212,45 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2026-12-31T06:58:18.093Z"
+  },
+  {
+    "id": "cur-50f72511",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga Only: Instanced shader attribute packing for elephant tusk ornamentation and metal alloy variance during the inner Chakravyuha defense",
+    "parentTopic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
+    "depth": 18,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-31T06:58:48.240Z"
+  },
+  {
+    "id": "cur-58dfa813",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing attribute buffer reallocation overhead during dynamic instance count scaling on integrated AMD architectures",
+    "parentTopic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
+    "depth": 18,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T06:58:48.240Z"
+  },
+  {
+    "id": "cur-e79176f3",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing shadow map cascade bounds and resolution for dense Treta Yuga architectural corridors on integrated AMD graphics",
+    "parentTopic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
+    "depth": 17,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-31T06:58:58.967Z"
+  },
+  {
+    "id": "cur-40f1b1c9",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga Only: Architectural design patterns and defensive rampart structures of Ayodhya's outer bastions",
+    "parentTopic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
+    "depth": 17,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2026-12-31T06:58:58.967Z"
   }
 ]
