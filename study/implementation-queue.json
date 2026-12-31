@@ -7,9 +7,13 @@
     "description": "Create a lightweight InstancedMesh setup in worldBuilder.ts for multi-tiered arrays with static bounding spheres and manual matrix updates to maintain 60 FPS on integrated AMD GPUs.",
     "acceptanceCheck": "Verify instanced mesh generation runs without memory allocation spikes and passes npx tsc --noEmit && npm run build.",
     "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-28T09:45:15.503Z"
+    "createdAt": "2026-12-28T09:45:15.503Z",
+    "branch": "brain/auto-tkt-fc383d9a",
+    "summary": "Add low-VRAM instanced mesh clustering and static bounding spheres for Dvapara Yuga formation rings with manual matrix updates to ensure stable 60 FPS on integrated AMD GPUs.",
+    "specialist": "dvapara_vyuha_architect__threejs_3d__lore_separator",
+    "updatedAt": "2026-12-31T20:13:00.107Z"
   },
   {
     "id": "tkt-6a8f2a51",
