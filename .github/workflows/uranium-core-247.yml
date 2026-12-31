@@ -38,9 +38,6 @@ jobs:
       - name: Distill from wired Gemini Teacher, train 100-mind Core & evaluate holdout gates
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           DISTILL_COUNT: ${{ github.event.inputs.distill_count || '16' }}
           EPOCHS: ${{ github.event.inputs.epochs || '45' }}
