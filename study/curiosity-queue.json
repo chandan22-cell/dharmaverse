@@ -981,17 +981,6 @@
     "createdAt": "2026-12-30T11:50:44.742Z"
   },
   {
-    "id": "cur-3614c61a",
-    "track": "theory_and_psychology",
-    "topic": "Mapping psychoacoustic spectral balance transitions between Dvapara Yuga court assemblies and battlefield reverberation spaces",
-    "parentTopic": "Balancing upper harmonic shimmer and air bands (0% to 15%) in Web Audio biquad filters to prevent ear fatigue during extended Dvapara Yuga temple sequences",
-    "depth": 9,
-    "priority": 90,
-    "status": "done",
-    "createdAt": "2026-12-30T19:28:43.764Z",
-    "completedAt": "2026-12-31T01:01:40.269Z"
-  },
-  {
     "id": "cur-0cc790fc",
     "track": "game_design",
     "topic": "Balancing dynamic audio masking thresholds during multi-unit chariot movements in Dvapara Yuga tactical vistas",
@@ -1252,5 +1241,15 @@
     "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-31T06:58:58.967Z"
+  },
+  {
+    "id": "cur-22a29204",
+    "track": "canvas2d_combat",
+    "topic": "Why automated edit to src/game/engine.ts for \"Add edge-of-screen deadzone clamping to touch input handling\" failed: Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts(",
+    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
+    "depth": 2,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2026-12-31T07:18:47.558Z"
   }
 ]

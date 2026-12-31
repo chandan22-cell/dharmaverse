@@ -7,9 +7,11 @@
     "description": "Update touch event listeners in engine.ts to ignore coordinates within a 15px viewport bezel and apply a radial deadzone check, preventing mobile browser swipe-out cancellation during combat.",
     "acceptanceCheck": "Touch interactions near viewport edges do not trigger browser gestures or drop touch states; verified via npx tsc --noEmit && npm run build.",
     "sourceTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T22:12:17.077Z"
+    "status": "failed_requeued",
+    "attempts": 1,
+    "createdAt": "2026-12-27T22:12:17.077Z",
+    "lastError": "Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts(178,11): error TS6133: 'touchStartY' is declared but its value is never read.",
+    "updatedAt": "2026-12-31T07:18:47.558Z"
   },
   {
     "id": "tkt-a74ac00a",
