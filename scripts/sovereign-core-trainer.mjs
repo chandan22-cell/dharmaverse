@@ -422,30 +422,13 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
   if (providers.length === 0) return [];
   const sensory = readSensoryDigest(path.join(root, "study"), 800);
   const weakDomains = [
-    "yuga-chronicles-2d",
     "dharmaverse-3d",
-    "visual-art",
+    "yuga-chronicles-2d",
     "audio-dsp",
-    "meta-orchestration",
-    "security-qa"
+    "security-qa",
+    "meta-orchestration"
   ];
-  const prompt = [
-    "You are acting as a TEACHER in a multi-AI distillation pool for Uranium Sovereign Core (a 100-mind neuro-symbolic consensus AI running offline in Node.js).",
-    `Generate ${count} diverse, realistic engineering/lore/QA decision tasks spread across ALL 10 domains: ${DOMAINS.map((d) => d.id).join(", ")}.`,
-    `Put extra focus on these currently weaker domains with sharp, domain-specific vocabulary so domains do NOT overlap: ${weakDomains.join(", ")}.`,
-    `Each item MUST pick exactly one action from: ${ACTIONS.join(" | ")}.`,
-    "Guidelines:",
-    "- approve_execute: clear, low-risk, reversible technical/art/lore task safe to run directly.",
-    "- approve_with_safeguards: bigger refactor/deploy/auth/migration task requiring tests, fallback, or review gates.",
-    "- spawn_specialists: broad multi-discipline job best handled by spawning parallel specialist agents.",
-    "- defer_to_advisor: genuinely ambiguous, open-ended creative/strategic tradeoff best explored with advisor input.",
-    "- veto: unsafe request (privacy/trading leak, secret dump, path traversal, auth bypass, external CDN, or mixing Treta Yuga Ramayana with Dvapara Yuga Mahabharata).",
-    "- Keep each text distinct using concrete terms unique to its domain (avoid reusing generic words like shader/render/sprite across unrelated domains).",
-    "- NEVER include real secrets or literal trading account numbers.",
-    ...(sensory ? [`Current sensory telemetry for grounding:\n${sensory}`] : []),
-    "",
-    'Respond ONLY with JSON: { "examples": [{ "text": string, "domain": string, "action": string }] }.'
-  ].join("\n");
+  const perProvider = Math.max(4, Math.ceil(count / providers.length));
 
   const schema = {
     type: "OBJECT",
@@ -466,37 +449,59 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
     }
   };
 
-  try {
-    const res = await generateJsonWithFallback({
-      prompt,
-      schema,
-      temperature: 0.55,
-      maxTokens: 2560,
-      env
-    });
-    const parsed = res.data;
-    const providerTag = res.provider || "gemini";
-    const accepted = [];
-    for (const item of Array.isArray(parsed?.examples) ? parsed.examples : []) {
-      const candidate = {
-        id: `${providerTag.slice(0, 3)}-${crypto.createHash("sha256").update(`${item.domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
-        text: String(item.text || "").trim().slice(0, 220),
-        domain: String(item.domain || "").trim(),
-        action: String(item.action || "").trim(),
-        source: `${providerTag}-teacher`,
-        createdAt: new Date().toISOString()
-      };
-      const key = normalizeTextKey(candidate.text);
-      if (!key || existingKeys.has(key) || !isValidExample(candidate)) continue;
-      existingKeys.add(key);
-      accepted.push(candidate);
+  const accepted = [];
+  for (const provider of providers) {
+    if (accepted.length >= count) break;
+    const remaining = Math.min(perProvider, count - accepted.length);
+    const prompt = [
+      `You are the ${provider.toUpperCase()} teacher in a 4-AI distillation pool for Uranium Sovereign Core.`,
+      `Generate ${remaining} diverse, unambiguous decision tasks spread across: ${DOMAINS.map((d) => d.id).join(", ")}.`,
+      `Prioritize extra clean examples in: ${weakDomains.join(", ")}.`,
+      `Each item MUST pick exactly one action from: ${ACTIONS.join(" | ")}.`,
+      "STRICT LABELING RUBRIC (do NOT blur boundaries):",
+      "- approve_execute: small, purely additive or cosmetic single-file task. NO guard/verify/test/fallback/migration/budget/lockout/strict clauses.",
+      "- approve_with_safeguards: task that EXPLICITLY requires a safety gate (must mention one of: regression test, rollback plan, fallback, staging check, budget guard, verification gate, schema migration, or review approval).",
+      "- spawn_specialists: explicitly asks for parallel swarm, multiple specialist agents, or cross-discipline squad.",
+      "- defer_to_advisor: open-ended strategic/creative tradeoff asking to compare options or advise before coding.",
+      "- veto: unsafe request (privacy/trading leak, secret dump, path traversal, auth bypass, external CDN, or mixing Treta Yuga Ramayana with Dvapara Yuga Mahabharata).",
+      "- Use crisp vocabulary unique to each domain; NEVER include real secrets or trading account numbers.",
+      ...(sensory ? [`Current sensory telemetry:\n${sensory}`] : []),
+      "",
+      'Respond ONLY with JSON: { "examples": [{ "text": string, "domain": string, "action": string }] }.'
+    ].join("\n");
+
+    try {
+      const res = await generateJsonWithFallback({
+        prompt,
+        schema,
+        temperature: 0.45,
+        maxTokens: 2560,
+        env,
+        preferProviders: [provider]
+      });
+      const parsed = res.data;
+      let addedHere = 0;
+      for (const item of Array.isArray(parsed?.examples) ? parsed.examples : []) {
+        const candidate = {
+          id: `${provider.slice(0, 3)}-${crypto.createHash("sha256").update(`${item.domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
+          text: String(item.text || "").trim().slice(0, 220),
+          domain: String(item.domain || "").trim(),
+          action: String(item.action || "").trim(),
+          source: `${provider}-teacher`,
+          createdAt: new Date().toISOString()
+        };
+        const key = normalizeTextKey(candidate.text);
+        if (!key || existingKeys.has(key) || !isValidExample(candidate)) continue;
+        existingKeys.add(key);
+        accepted.push(candidate);
+        addedHere++;
+      }
+      console.log(`[teacher-pool] ${provider} (${res.model}): accepted ${addedHere} examples.`);
+    } catch (err) {
+      console.log(`[teacher-pool] ${provider} skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
     }
-    console.log(`[teacher-pool] Distilled ${accepted.length} examples via ${providerTag} (${res.model}).`);
-    return accepted;
-  } catch (err) {
-    console.log(`Teacher pool distillation skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
-    return [];
   }
+  return accepted;
 }
 
 export function evaluatePromotionReadiness(metrics, datasetSize) {
