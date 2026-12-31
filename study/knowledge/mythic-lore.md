@@ -543,3 +543,7 @@ Update `src/game/divineShaders.ts` to include distance-based vertex displacement
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 Implement a 2D canvas sprite-sheet LOD frame-skipping routine in `src/game/engine.ts` that scales down multi-layered armor overlay sprites for distant infantry units during dense tactical formations.
+
+## 2026-12-31 07:25 UTC — Dvapara Yuga Only: Instanced shader attribute packing for elephant tusk ornamentation and metal alloy variance during the inner Chakravyuha defense (curiosity d18 p95)
+
+1. **Core

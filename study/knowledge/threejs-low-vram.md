@@ -642,3 +642,17 @@ Update `src/game/lowVramShader.ts` to provide a reusable material configuration 
 
 4. **Immediate Task for Yuga Chronicles (2D HTML5 Canvas)**
 Refactor the background parallax layer rendering loop in `src/game/engine.ts` to batch drawing calls by sprite texture atlases, eliminating redundant canvas context state switches during fast-paced horizontal scrolling.
+
+## 2026-12-31 07:25 UTC — Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips (curiosity d15 p90)
+
+1. **Core Insight**
+Dynamic Web Audio biquad filter graphs suffer from chronic garbage collection (GC) stutter on integrated AMD Radeon chips because instantiating new `BiquadFilterNode`, `GainNode`, or `AudioBufferSourceNode` objects per audio event forces the JavaScript runtime's V8 engine into frequent minor and major GC cycles. By pre-allocating a static pool of reusable audio nodes and dynamically routing signal paths via gain node damping instead of node teardown, we completely eliminate runtime memory churn. This sustains 60 FPS frame pacing on constrained 7.4GB RAM systems while preserving crisp auditory feedback for divine impacts.
+
+2. **Concrete Implementation Pattern**
+To prevent allocation stalls during dense combat audio cues, establish an explicit audio pool manager within `src/game/audio.ts`. Maintain a fixed array of pre-configured biquad filter nodes connected to destination gain nodes at initialization. When a sound triggers, fetch an inactive node index via a fast bitmask or pointer sweep, instantly update its `.frequency` and `.Q` parameters using `.setValueAtTime()`, and route the source buffer without ever invoking `new BiquadFilterNode()`.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/audio.ts` to pre-allocate a fixed pool of biquad filter and gain nodes during engine boot, replacing dynamic runtime instantiation with an active-node pooling index check.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight sound-pooling lookup map in the 2D audio manager to reuse HTML5 Web Audio API nodes for rapid-fire projectile impacts without triggering mobile/desktop garbage collection spikes.

@@ -732,16 +732,6 @@
     "createdAt": "2026-12-29T21:11:20.835Z"
   },
   {
-    "id": "cur-bbbdf71f",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
-    "depth": 15,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:30.433Z"
-  },
-  {
     "id": "cur-accf1cbc",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Aligning ambient orchestral swell frequencies with divine bowstring tension acoustics (Kodanda)",
@@ -1097,17 +1087,6 @@
     "createdAt": "2026-12-30T19:56:32.610Z"
   },
   {
-    "id": "cur-582915c9",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
-    "parentTopic": "Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha",
-    "depth": 17,
-    "priority": 95,
-    "status": "done",
-    "createdAt": "2026-12-31T01:01:29.925Z",
-    "completedAt": "2026-12-31T06:58:48.240Z"
-  },
-  {
     "id": "cur-6d431c4b",
     "track": "theory_and_psychology",
     "topic": "Psychoacoustic masking thresholds during simultaneous Dvapara Yuga conch shell blasts and chariot axle screeching",
@@ -1187,8 +1166,9 @@
     "parentTopic": "Dvapara Yuga Only: Dynamic LOD morphing for elephant armor plates during the inner layers of the Chakravyuha",
     "depth": 18,
     "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T06:58:48.240Z"
+    "status": "done",
+    "createdAt": "2026-12-31T06:58:48.240Z",
+    "completedAt": "2026-12-31T07:25:18.061Z"
   },
   {
     "id": "cur-58dfa813",
@@ -1251,5 +1231,25 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-31T07:25:00.290Z"
+  },
+  {
+    "id": "cur-b70d6a8e",
+    "track": "threejs_low_vram",
+    "topic": "Minimizing Web Audio context state changes and buffer decode overhead on low-VRAM integrated GPUs",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 16,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2026-12-31T07:25:29.031Z"
+  },
+  {
+    "id": "cur-2bf8262b",
+    "track": "game_design",
+    "topic": "Balancing low-latency audio cue scheduling with visual impact frames under tight CPU frame-budget limits",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 16,
+    "priority": 82,
+    "status": "pending",
+    "createdAt": "2026-12-31T07:25:29.031Z"
   }
 ]
