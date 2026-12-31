@@ -1,17 +1,5 @@
 [
   {
-    "id": "tkt-fc383d9a",
-    "track": "mythic_lore",
-    "targetFile": "src/game/worldBuilder.ts",
-    "title": "Add low-VRAM instanced mesh clustering for Dvapara Yuga formation rings",
-    "description": "Create a lightweight InstancedMesh setup in worldBuilder.ts for multi-tiered arrays with static bounding spheres and manual matrix updates to maintain 60 FPS on integrated AMD GPUs.",
-    "acceptanceCheck": "Verify instanced mesh generation runs without memory allocation spikes and passes npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mapping the acoustic and visual geometry of the Dronacharya Vyuhabhedan array to low-poly instanced mesh clustering",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T09:45:15.503Z"
-  },
-  {
     "id": "tkt-6a8f2a51",
     "track": "theory_and_psychology",
     "targetFile": "src/game/engine.ts",
@@ -718,5 +706,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T20:03:46.466Z"
+  },
+  {
+    "id": "tkt-fcd63bcd",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement static Web Audio biquad filter and stereo panner node pool to prevent GC stutter",
+    "description": "Pre-allocate BiquadFilterNode and StereoPannerNode instances inside src/game/audio.ts to eliminate runtime allocations during real-time audio parameter automation and fix narrow stereo width.",
+    "acceptanceCheck": "Verify zero BiquadFilterNode runtime allocations during audio updates, confirm stereoWidth > 0.4 in telemetry, and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T20:15:15.029Z"
   }
 ]

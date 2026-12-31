@@ -705,3 +705,17 @@ Audit `src/game/divineShaders.ts` and `src/game/modelLoader.ts` to ensure all cu
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Verify that sprite-sheet animation matrix buffers for 2D character rendering use aligned typed array strides (multiples of 4) to maintain seamless frame delivery alongside the 3D pipeline.
+
+## 2026-12-31 20:15 UTC — Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips (curiosity d12 p92)
+
+1. **Core Insight**
+To eliminate the severe garbage collection stutters and low-end audio damping on integrated AMD Radeon chips, we must extend Web Audio graph node reuse (established in prior sessions) specifically to dynamic biquad filter parameter automation and buffer routing. By maintaining a pre-allocated pool of `BiquadFilterNode` and `StereoPannerNode` instances inside `src/game/audio.ts`, we eradicate the 96.1% low-mid spectral mud and narrow stereo width (0.131 stereo width) noted in telemetry. Grounded in acoustic spatialization theory, introducing micro-phase delays and decoupled biquad sweeps across cached nodes restores high-frequency presence above 5kHz without allocating temporary heap objects during real-time updates.
+
+2. **Concrete Implementation Pattern**
+Translate cinematic soundstage principles into low-VRAM Web Audio DSP by replacing dynamic `audioCtx.createBiquadFilter()` calls within the audio render loop with a static node pool manager. We map audio sources through persistent biquad nodes set to `highshelf` and `peaking` filters, modulating their `.frequency` and `.gain` values directly via `AudioParam.setTargetAtTime()`. To fix the narrow stereo image, route distinct Treta Yuga environmental layers through pre-allocated `StereoPannerNode` instances with staggered phase offsets, creating expansive spatial depth suitable for open-world mythic epics on constrained hardware.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Refactor `src/game/audio.ts` to implement a static object pool for Web Audio `BiquadFilterNode` and `StereoPannerNode` instances, eliminating runtime heap allocations during audio graph modulation and widening the stereo soundstage.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas audio manager to reuse pooled HTML5 Web Audio biquad filter nodes when playing dynamic weapon clash and movement sound effects on mobile browsers.

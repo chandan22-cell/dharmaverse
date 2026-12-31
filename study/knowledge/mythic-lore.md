@@ -575,3 +575,8 @@ Implement re-usable Web Audio `PannerNode` and Doppler shift calculations inside
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Apply spatial audio panning logic to 2D canvas particle emitters simulating rolling chariot dust and ground impact shockwaves during scrolling combat encounters.
+
+## 2026-12-31 20:15 UTC — Dvapara Yuga (Mahabharata) ONLY: Structuring dynamic cavalry dust plume particle emission rates to sync with multi-band chariot wheel audio transients (curiosity d13 p90)
+
+1. **Core Insight**
+To elevate the tactile weight of Kurukshetra war chariots under severe AMD integrated GPU constraints (0.5 GB VRAM), we must couple multi-band chariot wheel audio transients directly with a dynamic particle emission rate in `src/game/audio.ts` and `src/game/worldBuilder.ts`. By analyzing Web Audio biquad filter transients (low-end rumble versus wood-stress high-frequency spikes), we modulate particle spawn rates per wheel instance, replacing heavy geometry with GPU-friendly point sprites that bloom into dense dust plumes *only* when audio energy

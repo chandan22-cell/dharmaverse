@@ -110,16 +110,6 @@
     "createdAt": "2026-12-27T16:57:53.731Z"
   },
   {
-    "id": "cur-dbd8b27a",
-    "track": "threejs_low_vram",
-    "topic": "Low-VRAM post-processing color grading and filter sweeps for emotional state shifts in Three.js",
-    "parentTopic": "Pacing the psychological recovery window between Bibhatsa Rasa disgust and Shanta Rasa peace in post-war Dvapara Yuga exploration",
-    "depth": 9,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2026-12-27T22:12:27.813Z"
-  },
-  {
     "id": "cur-4238740a",
     "track": "game_design",
     "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.095 due to mono-summed or centrally panned procedural nodes without stereo spread or a stereo convolver impulse.",
@@ -707,8 +697,9 @@
     "parentTopic": "Optimizing UBO buffer sub-allocation strategies for dynamic instanced particle systems under 0.5GB VRAM",
     "depth": 13,
     "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-30T06:56:28.949Z"
+    "status": "done",
+    "createdAt": "2026-12-30T06:56:28.949Z",
+    "completedAt": "2026-12-31T20:15:25.642Z"
   },
   {
     "id": "cur-372ff7b3",
@@ -1125,16 +1116,6 @@
     "createdAt": "2026-12-31T17:52:23.482Z"
   },
   {
-    "id": "cur-bbbdf71f",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
-    "parentTopic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
-    "depth": 12,
-    "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-31T17:52:23.482Z"
-  },
-  {
     "id": "cur-e7b58909",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
@@ -1249,5 +1230,25 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2026-12-31T20:15:02.269Z"
+  },
+  {
+    "id": "cur-8e0a3ceb",
+    "track": "threejs_low_vram",
+    "topic": "Pre-allocating Web Audio BiquadFilterNode pools for low-latency AMD integrated GPU memory footprints",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 13,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2026-12-31T20:15:15.029Z"
+  },
+  {
+    "id": "cur-8901c791",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga (Ramayana) ONLY: Spatial audio positioning and acoustic resonance of divine arrows across dense forest environments",
+    "parentTopic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2026-12-31T20:15:15.029Z"
   }
 ]

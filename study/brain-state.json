@@ -1,5 +1,5 @@
 {
-  "totalCycles": 135,
+  "totalCycles": 137,
   "nextTrackIndex": 3,
   "trackPointers": {
     "game_design": 7,
@@ -7,23 +7,23 @@
     "canvas2d_combat": 0,
     "mythic_lore": 5
   },
-  "lastRun": "2026-12-31T20:03:46.466Z",
+  "lastRun": "2026-12-31T20:15:25.642Z",
   "lastSummary": {
     "game_design": {
       "topic": "Dynamic haptic intensity scaling curves for high-density Dvapara Yuga chariot wheel vibrations under thermal throttling",
       "updated": "2026-12-31 20:03 UTC"
     },
     "threejs_low_vram": {
-      "topic": "STD140 layout padding rules for skeletal UBOs on AMD OpenGL/WebGL drivers",
-      "updated": "2026-12-31 20:03 UTC"
+      "topic": "Optimizing WebGL2 biquad filter audio graph node reuse to prevent GC stutter on integrated AMD Radeon chips",
+      "updated": "2026-12-31 20:15 UTC"
     },
     "canvas2d_combat": {
       "topic": "Optimizing touch identifier tracking maps to prevent ghost inputs during rapid multi-finger weapon swaps",
       "updated": "2026-12-28 09:45 UTC"
     },
     "mythic_lore": {
-      "topic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
-      "updated": "2026-12-31 17:52 UTC"
+      "topic": "Dvapara Yuga (Mahabharata) ONLY: Structuring dynamic cavalry dust plume particle emission rates to sync with multi-band chariot wheel audio transients",
+      "updated": "2026-12-31 20:15 UTC"
     },
     "theory_and_psychology": {
       "topic": "Psychoacoustic separation of Dvapara Yuga war conches from iron chariot friction using dynamic mid-band sidechain compression",
@@ -31,7 +31,7 @@
     }
   },
   "queueStats": {
-    "curiosityPending": 120,
+    "curiosityPending": 119,
     "curiosityTotal": 120,
     "ticketsPending": 60,
     "ticketsTotal": 60
