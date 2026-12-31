@@ -273,3 +273,17 @@ Implement dynamic high-shelf biquad filtering in `src/game/audio.ts` to tame upp
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Update the 2D audio mixer loop in Yuga Chronicles to apply a parallel gentle high-frequency roll-off on ambient temple tracks when UI menus or council screens are active, maintaining a clear separation between crisp UI feedback blips and lush background soundscapes.
+
+## 2026-12-31 01:01 UTC — Mapping psychoacoustic spectral balance transitions between Dvapara Yuga court assemblies and battlefield reverberation spaces (curiosity d9 p90)
+
+1. **Core Insight**
+Transitioning spatial acoustics from the confined, stone-and-velvet dampening of a Dvapara Yuga court assembly to the open-air, infinite impulse decay of a Kurukshetra battlefield requires a psychoacoustic dynamic impulse-response crossfade. By simultaneously widening the stereo correlation coefficient and shifting the high-mid spectral centroid from 1.2 kHz (stone-arch chamber resonance) to 4.5 kHz (wind-torn chariot plumes), we bypass the current 94.8% low-mid spectral muffle without triggering high-frequency ear fatigue. This acoustic shift leverages the human brain's interaural time difference (ITD) processing to instantly convey spatial scale and tactical tension.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, implement a real-time DSP transition curve that links court-to-battlefield state changes to Web Audio API biquad filter nodes and stereo panner spread parameters. When entering the battlefield state, widen the stereo separation vector from 0.129 to 0.75 via a phase-decorrelated dual-delay node, while boosting the air band (10 kHz to 16 kHz) by +3 dB to counteract the flat spectral balance. Simultaneously, apply an exponential decay envelope to simulate the loss of early architectural reflections, forcing the player's cognitive apparatus to rely on dynamic directional cues for incoming threats.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to add a dynamic court-to-battlefield DSP transition helper that widens stereo width from 0.129 to 0.75 and scales high-mid frequency filters to eliminate the 94.8% low-mid spectral dominance.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
+Implement a Canvas-based spatial audio visualizer HUD indicator in `src/ui/hud.ts` that maps real-time stereo panning and frequency balance (sub-bass vs. air band) to an expanding particle ring during high-intensity Dvapara Yuga weapon impacts.

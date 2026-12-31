@@ -1,41 +1,5 @@
 [
   {
-    "id": "tkt-f5237b12",
-    "track": "mythic_lore",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add CPU-side polar coordinate matrix updater for Chakra Vyuha rings",
-    "description": "Implement a lightweight frame-update loop in engine.ts that calculates concentric ring positions using polar coordinates and applies them to instanced transform matrices without allocating new heap memory per frame.",
-    "acceptanceCheck": "Verify that Chakra Vyuha formation matrices update smoothly at 60fps without triggering GC pauses, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical representation of Chakra Vyuha entry and breach mechanics",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T12:58:04.457Z"
-  },
-  {
-    "id": "tkt-214ae812",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Implement ring-buffer offset wrapping for continuous projectile trails",
-    "description": "Add fixed-size ring-buffer index tracking and sub-range calculation logic for projectile trails to avoid runtime array allocation and memory churn on low-VRAM hardware.",
-    "acceptanceCheck": "Verify that trail vertex updates use circular indexing modulo buffer capacity, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Optimizing ring-buffer offset wrapping for continuous projectile trails without buffer reallocation",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T16:57:23.902Z"
-  },
-  {
-    "id": "tkt-5f85b524",
-    "track": "mythic_lore",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add optimized rotating sector entry vector math for Chakra Vyuha breach simulation",
-    "description": "Implement a lightweight pre-calculated lookup structure in engine.ts for calculating counter-rotating defensive ring velocities and identifying safe entry vectors without runtime allocations, keeping frame drops under 2ms on AMD integrated graphics.",
-    "acceptanceCheck": "Verify that getChakraEntryVector() returns valid coordinates and angle deltas without heap allocation, and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Mathematical optimization of Abhimanyu's entry vector calculation against rotating defensive sectors",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-27T16:57:32.579Z"
-  },
-  {
     "id": "tkt-b8530597",
     "track": "theory_and_psychology",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +682,41 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-30T19:56:32.610Z"
+  },
+  {
+    "id": "tkt-e57879e6",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add interleaved instanced buffer layout for hybrid chariot-elephant units",
+    "description": "Create a specialized low-VRAM instanced buffer structure in divineShaders.ts that packs hybrid unit transformation matrices and armor stress attributes into a single interleaved Float32Array, avoiding runtime allocation overhead on integrated AMD hardware.",
+    "acceptanceCheck": "Verify that custom attribute layouts compile cleanly, integrate with Three.js InstancedMesh buffers without memory leaks, and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T01:01:29.925Z"
+  },
+  {
+    "id": "tkt-136fc2af",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement court-to-battlefield psychoacoustic spectral balance and stereo width expansion",
+    "description": "In src/game/audio.ts, update the master audio pipeline to dynamically widen stereo separation from 0.129 to 0.75 and adjust biquad filter cutoffs to eliminate low-mid spectral dominance (94.8%) during Dvapara Yuga battlefield transitions.",
+    "acceptanceCheck": "Verify stereo width and filter node properties update smoothly via Web Audio telemetry, then run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Mapping psychoacoustic spectral balance transitions between Dvapara Yuga court assemblies and battlefield reverberation spaces",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T01:01:40.269Z"
+  },
+  {
+    "id": "tkt-a1dcd182",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add lightweight dual-band transient shaper for Dvapara Yuga heavy weapon impacts",
+    "description": "In src/game/audio.ts, implement a zero-allocation dual-band transient processing helper that filters impact buffers into sub-bass (<120Hz) and presence (>2.5kHz) nodes, applying a 45ms gain boost on impact triggers to elevate tactile punch under strict CPU limits.",
+    "acceptanceCheck": "Verify dual-band transient boost executes without memory allocation spikes, and ensure npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Transient shaper multi-band integration for enhancing Dvapara Yuga heavy weapon impact snaps under tight CPU constraints",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-31T01:01:49.357Z"
   }
 ]

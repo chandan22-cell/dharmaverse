@@ -513,3 +513,19 @@ Update `src/game/lowVramShader.ts` to include a lightweight skeletal wave transf
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight batch-sprite matrix transformation loop on the 2D HTML5 Canvas that utilizes pre-calculated lookup tables for warrior sprite animation frames, avoiding runtime object allocation during massive formation charges.
+
+## 2026-12-31 01:01 UTC — Dvapara Yuga Only: Optimizing instanced buffer attribute layouts for elephant and chariot hybrid units during the formation of the Chakravyuha (curiosity d16 p95)
+
+1. **Core Insight**
+Optimizing instanced buffer attribute layouts for Dvapara Yuga's hybrid elephant-chariot formations during the Chakravyuha maneuver requires interleaving custom vertex metadata (harness stress vectors, tusk armor integrity, and wheel rotation phases) into a single tightly packed `InstancedBufferAttribute` buffer to eliminate CPU-to-GPU data transfer overhead. By baking multi-entity structural matrices and combat state flags into uniform layout blocks, the integrated AMD Radeon GPU (0.5 GB VRAM) can process thousands of complex composite units without triggering main-thread garbage collection stalls or exceeding memory bandwidth limits.
+
+2. **Concrete Implementation Pattern**
+To achieve high-density Kurukshetra formations without tanking the 1.4 FPS baseline, pack the elephant's massive quad-pedal stride matrix and the chariot's axle rotation matrix into a dual-stride interleaved floating-point array. 
+- *Camera Framing*: Use wide, low-angle tracking shots that compress distance, making the dense concentric layers of the Chakravyuha feel oppressive and claustrophobic.
+- *Audio Pacing*: Couple instanced buffer updates with dynamic stereo-panned low-mid frequency impacts (avoiding the 94.8% muddy spectral trap) by triggering spatialized procedural thuds whenever composite units shift formation layers.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/divineShaders.ts` to implement a lightweight interleaved instanced attribute layout specifically parsing composite scaling and rotational offset data for low-VRAM hybrid chariot-elephant units.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight batch-rendering loop in `src/game/modelLoader.ts` (or the 2D canvas equivalent renderer) that culls off-screen Chakravyuha formation nodes using a single typed array pass to stabilize frame rates.

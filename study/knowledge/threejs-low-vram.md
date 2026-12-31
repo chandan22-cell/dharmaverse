@@ -623,3 +623,8 @@ Refactor particle stream management inside `src/game/lowVramShader.ts` to implem
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D Canvas particle pool manager to use a fixed-capacity circular array index tracker, recycling old impact debris objects without re-instantiating new memory allocations during rapid multi-touch combat sequences.
+
+## 2026-12-31 01:01 UTC — Garbage collection mitigation strategies for dynamic attribute streaming buffers on integrated AMD architectures (curiosity d14 p95)
+
+1. **Core Insight**
+Garbage collection stutters on integrated AMD GPUs (0.5GB VRAM) during dynamic attribute streaming are primarily

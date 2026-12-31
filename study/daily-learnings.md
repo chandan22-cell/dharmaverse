@@ -283,3 +283,22 @@ Integrate a lightweight frame-freeze check and stereo pan interpolation function
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a Canvas-edge radar pulse handler that matches stereo audio sweep coordinates to off-screen 2D sprite projectile vectors during intense combat sequences.
+
+## 2026-12-31 01:01 UTC — Transient shaper multi-band integration for enhancing Dvapara Yuga heavy weapon impact snaps under tight CPU constraints (curiosity d9 p88)
+
+### 1. Core Insight
+To make Dvapara Yuga heavy weapon impacts (such as Bhima's Gada club strikes) land with crushing visceral weight under a 0.5 GB VRAM and restricted CPU budget, we must isolate attack transients using a lightweight multi-band envelope follower rather than processing full-spectrum compression. By splitting the audio stream into a sub-bass band (<120Hz) for physical chest-thump weight and a presence band (>2.5kHz) for the metallic-stone snap, we bypass heavy multi-band compressors and dynamically scale transient gain directly in the Web Audio DSP graph. Combined with synchronous micro-frame screen-shakes, this tricks the player's perception into feeling massive kinetic impact without triggering heavy garbage collection or frame drops on integrated AMD hardware.
+
+### 2. Concrete Implementation Pattern
+Translate the audio transient multiplier directly into physical feedback loops:
+* **DSP Pipeline (Web Audio API):** Implement a dual-bi-quad filter split (Lowpass at 120Hz, Highpass at 2.5kHz) running a lightweight peak-detector node that injects a momentary +4dB gain boost to the attack envelope lasting precisely 45ms.
+* **Acoustic-Visual Synaesthesia:** Tie the transient peak directly to a 2-frame camera translation snap and an instantaneous field-of-view (FOV) pulse of +0.8 degrees, matching the exact millisecond the Gada connects with a Kaurava chariot armor plate.
+* **Low-VRAM Optimization:** Avoid allocating new Float32Arrays inside the audio render loop by recycling static pre-allocated buffer arrays for envelope calculations.
+
+### 3. Immediate Task for DharmaVerse (3D)
+* **Target File:** `src/game/audio.ts`
+* **Task:** Implement a lightweight dual-band transient shaper node function that splits heavy Dvapara Yuga weapon impact sounds into sub-bass and high-presence channels, applying a temporary 45ms gain boost to transients without allocating runtime memory buffers.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+* **Target File:** None (or main 2D engine loop file if applicable; for this ticket, target `src/game/audio.ts` as the primary spatial bridge).
+* **Task:** Add a lightweight Canvas screen-shake decay vector that multiplies its amplitude directly by the real-time RMS amplitude of the high-presence audio band, synchronizing 2D visual impact jolts with audio transients.
