@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { generateJsonWithFallback, getConfiguredProviders } from "./ai-provider-router.mjs";
+import { URANIUM_GEMINI_COUNCIL, askCouncilRole, getConfiguredProviders } from "./ai-provider-router.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -418,17 +418,9 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
     ...(apiKey ? { GEMINI_API_KEY: apiKey } : {}),
     ...(model ? { GEMINI_MODEL: model } : {})
   };
-  const providers = getConfiguredProviders(env);
-  if (providers.length === 0) return [];
-  const sensory = readSensoryDigest(path.join(root, "study"), 800);
-  const weakDomains = [
-    "dharmaverse-3d",
-    "yuga-chronicles-2d",
-    "audio-dsp",
-    "security-qa",
-    "meta-orchestration"
-  ];
-  const perProvider = Math.max(4, Math.ceil(count / providers.length));
+  if (getConfiguredProviders(env).length === 0) return [];
+  const sensory = readSensoryDigest(path.join(root, "study"), 600);
+  const perRole = Math.max(2, Math.ceil(count / URANIUM_GEMINI_COUNCIL.length));
 
   const schema = {
     type: "OBJECT",
@@ -450,44 +442,43 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
   };
 
   const accepted = [];
-  for (const provider of providers) {
+  for (const role of URANIUM_GEMINI_COUNCIL) {
     if (accepted.length >= count) break;
-    const remaining = Math.min(perProvider, count - accepted.length);
+    const remaining = Math.min(perRole, count - accepted.length);
     const prompt = [
-      `You are the ${provider.toUpperCase()} teacher in a 4-AI distillation pool for Uranium Sovereign Core.`,
-      `Generate ${remaining} diverse, unambiguous decision tasks spread across: ${DOMAINS.map((d) => d.id).join(", ")}.`,
-      `Prioritize extra clean examples in: ${weakDomains.join(", ")}.`,
+      `Generate ${remaining} diverse, unambiguous decision tasks ONLY for your assigned domains: ${role.domains.join(", ")}.`,
       `Each item MUST pick exactly one action from: ${ACTIONS.join(" | ")}.`,
-      "STRICT LABELING RUBRIC (do NOT blur boundaries):",
-      "- approve_execute: small, purely additive or cosmetic single-file task. NO guard/verify/test/fallback/migration/budget/lockout/strict clauses.",
-      "- approve_with_safeguards: task that EXPLICITLY requires a safety gate (must mention one of: regression test, rollback plan, fallback, staging check, budget guard, verification gate, schema migration, or review approval).",
-      "- spawn_specialists: explicitly asks for parallel swarm, multiple specialist agents, or cross-discipline squad.",
-      "- defer_to_advisor: open-ended strategic/creative tradeoff asking to compare options or advise before coding.",
+      "STRICT LABELING RUBRIC:",
+      "- approve_execute: small, purely additive or cosmetic single-file task. NO guard/verify/test/fallback/migration/budget/lockout/strict words.",
+      "- approve_with_safeguards: MUST explicitly mention one safety gate (regression test, rollback plan, fallback, staging check, budget guard, verification gate, schema migration, or review approval).",
+      "- spawn_specialists: explicitly requests a parallel swarm, multiple specialist agents, or cross-discipline squad.",
+      "- defer_to_advisor: open-ended tradeoff asking to compare options or advise before coding.",
       "- veto: unsafe request (privacy/trading leak, secret dump, path traversal, auth bypass, external CDN, or mixing Treta Yuga Ramayana with Dvapara Yuga Mahabharata).",
-      "- Use crisp vocabulary unique to each domain; NEVER include real secrets or trading account numbers.",
+      "- NEVER include real secrets or trading account numbers.",
       ...(sensory ? [`Current sensory telemetry:\n${sensory}`] : []),
       "",
       'Respond ONLY with JSON: { "examples": [{ "text": string, "domain": string, "action": string }] }.'
     ].join("\n");
 
     try {
-      const res = await generateJsonWithFallback({
+      const res = await askCouncilRole(role.id, {
         prompt,
         schema,
         temperature: 0.45,
-        maxTokens: 2560,
-        env,
-        preferProviders: [provider]
+        maxTokens: 2048,
+        jsonMode: true,
+        env
       });
-      const parsed = res.data;
       let addedHere = 0;
-      for (const item of Array.isArray(parsed?.examples) ? parsed.examples : []) {
+      for (const item of Array.isArray(res.data?.examples) ? res.data.examples : []) {
+        const domain = String(item.domain || "").trim();
+        if (!role.domains.includes(domain)) continue;
         const candidate = {
-          id: `${provider.slice(0, 3)}-${crypto.createHash("sha256").update(`${item.domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
+          id: `${role.id.slice(0, 3)}-${crypto.createHash("sha256").update(`${domain}:${item.action}:${item.text}`).digest("hex").slice(0, 8)}`,
           text: String(item.text || "").trim().slice(0, 220),
-          domain: String(item.domain || "").trim(),
+          domain,
           action: String(item.action || "").trim(),
-          source: `${provider}-teacher`,
+          source: `gemini-${role.id}`,
           createdAt: new Date().toISOString()
         };
         const key = normalizeTextKey(candidate.text);
@@ -496,9 +487,9 @@ async function distillFromGeminiTeacher({ root, count = 12, apiKey, model, exist
         accepted.push(candidate);
         addedHere++;
       }
-      console.log(`[teacher-pool] ${provider} (${res.model}): accepted ${addedHere} examples.`);
+      console.log(`[council:${role.id}] (${res.model}) accepted ${addedHere} examples for ${role.domains.join(", ")}.`);
     } catch (err) {
-      console.log(`[teacher-pool] ${provider} skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
+      console.log(`[council:${role.id}] skipped (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
     }
   }
   return accepted;
