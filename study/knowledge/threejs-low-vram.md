@@ -815,3 +815,17 @@ Implement a lightweight ring-buffer sample queue for 2D impact sound triggers du
 
 1. **Core Insight**
 Partitioned convolution divides
+
+## 2027-01-01 23:32 UTC — Zero-allocation biquad filter cutoff coefficient interpolation for low-VRAM Web Audio graphs (curiosity d14 p92)
+
+1. **Core Insight**
+To eliminate the 95.9% low-mid frequency spectral skew and lift stereo width from a narrow 0.12 baseline on integrated AMD hardware (0.5 GB VRAM), we must implement zero-allocation biquad filter coefficient interpolation directly on pre-allocated AudioParam automation arrays. By bypassing runtime garbage collection via pre-baked parameter update cycles, we enable real-time high-shelf presence and air synthesis above 8kHz without stuttering the main thread. This mirrors how classical epic storytelling introduces brilliant high-register instrumentation (such as the *tuntuna* or *shankha* harmonics) to contrast dense narrative weight.
+
+2. **Concrete Implementation Pattern**
+Instead of calling costly `linearRampToValueAtTime` per frame—which triggers allocation overhead in the Web Audio context—maintain a flat Float32Array of pre-calculated coefficient curves within `src/game/audio.ts`. During the audio tick loop, write directly to `BiquadFilterNode.frequency.setValueAtTime()` using raw indices from a ring pointer. This keeps CPU cycles minimal for integrated AMD graphics nodes while dynamically opening filter cutoffs to inject high-frequency air when mythic action intensifies.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement zero-allocation cutoff interpolation tables inside `src/game/audio.ts` for real-time biquad filter sweeps, ensuring the high-shelf presence filter opens smoothly during dynamic bridge encounters without GC pressure.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Map screen-space weapon-swing velocity directly to pre-allocated biquad filter coefficient indexes in the canvas audio mixer to dynamically boost high-end shimmer during rapid combat inputs.

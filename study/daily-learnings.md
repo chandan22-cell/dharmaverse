@@ -386,3 +386,17 @@ Implement a thermal-scaling low-pass filter hook inside `src/game/audio.ts` that
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D HTML5 Canvas battle sequence, implement a low-fidelity audio-muffling gain and filter pass using the Web Audio API's `BiquadFilterNode` that scales with active onscreen combat entity counts to preserve runtime performance on low-end hardware.
+
+## 2027-01-01 23:33 UTC — Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes (curiosity d13 p89)
+
+1. **Core Insight**
+Building on previous thermal-aware transient shaping and low-pass filtering, high-density Dvapara Yuga battlefield clashes suffer from extreme dynamic range compression collapse when the AMD Radeon (0.5 GB VRAM) struggles with CPU/GPU thermal spikes. To prevent audio pumping and maintain tactical spatial clarity during massive Kurukshetra troop movements without heavy DSP overhead, we must implement a lightweight, thermal-scaled upward/downward envelope follower directly into the Web Audio gain node network of `src/game/audio.ts`. By coupling compressor attack/release ratios dynamically to the thermal throttling coefficient, we preserve high-frequency war-horn transients while reining in heavy war-drum resonance tails.
+
+2. **Concrete Implementation Pattern**
+Translate thermal telemetry directly into Web Audio `DynamicsCompressorNode` parameter automation with zero dynamic allocations. When thermal throttling exceeds safe thresholds, tighten the compressor's threshold and ratio linearly while widening the stereo panner field (fixing the current narrow 0.12 stereo width observed in telemetry) by mapping battle-pawn array indices to explicit `StereoPannerNode` or `PannerNode` azimuths. This restores spatial immersion and rescues the low-mid frequency spectral imbalance (currently 95.9% clogged in low-mids) by carving dynamic sidechain presence.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to include thermal-aware dynamic range compression scaling that adjusts threshold, knee, ratio, attack, and release parameters on the master battlefield clash bus based on the engine's current thermal state, while ensuring stereo panner separation isn't collapsed to mono.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight Canvas-side Web Audio parameter interpolator in the 2D battlefield sound manager that scales master compression ratios down during heavy particle-count frames to prevent audio buffer stutter on low-spec hardware.

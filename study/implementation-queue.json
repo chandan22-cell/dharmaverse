@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-5e862c29",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Map Astra projectile velocity decay to spatial audio biquad filters and widen stereo stage",
-    "description": "In src/game/audio.ts, expand spatial audio calculation methods to accept projectile velocity decay ratios, modulating biquad filter frequencies dynamically and widening stereo separation from 0.11 to 0.85 for high-velocity celestial flybys.",
-    "acceptanceCheck": "Verify stereo width and filter frequency updates execute cleanly without audio context stalling, followed by passing npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Translating Astra projectile velocity decay into spatial audio distance filters and ring-buffer draw ranges",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:29:38.896Z"
-  },
-  {
-    "id": "tkt-beca19bc",
-    "track": "game_design",
-    "targetFile": "src/game/engine.ts",
-    "title": "Add lightweight micro-pause time-dilation hook to engine loop",
-    "description": "Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
-    "acceptanceCheck": "Function triggerMicroPause exists in engine.ts, integrates with the main update loop without dropping frame budget, and passes npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:29:48.391Z"
-  },
-  {
-    "id": "tkt-ca30e6cd",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Add packed vec4 uniform rotation matrix calculation for instanced tiers",
-    "description": "Implement vertex shader logic in lowVramShader.ts that unpacks a vec4 uniform array into rotation matrices for multi-tiered instanced rendering without increasing attribute buffer size.",
-    "acceptanceCheck": "Shader compiles without warnings, maintains 60fps on integrated Radeon GPU, and passes npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Custom vertex shader uniform packing for multi-tiered instanced rotation matrices under 0.5GB VRAM",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:39:28.567Z"
-  },
-  {
-    "id": "tkt-36e78a22",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add dynamic stereo width expansion and ensure zero unused variables",
-    "description": "Modify src/game/audio.ts to dynamically scale stereo panning width for combat audio nodes based on active tension flags, ensuring every declared variable and constant is strictly utilized to pass npx tsc --noEmit cleanly.",
-    "acceptanceCheck": "Verify that audio node routing expands stereo separation during high tension events and that npx tsc --noEmit && npm run build passes with zero errors.",
-    "sourceTopic": "Dynamic stereo width expansion during high-tension Dvapara Yuga combat to fix narrow 0.165 mono spatial presentation",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:39:47.055Z"
-  },
-  {
     "id": "tkt-c8a5f231",
     "track": "theory_and_psychology",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T20:31:59.237Z"
+  },
+  {
+    "id": "tkt-8d872bf6",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add multi-band frequency crossover and stereo panner node creation for Dvapara Yuga audio separation",
+    "description": "Implement explicit stereo panner nodes and biquad filter cross-bands in src/game/audio.ts to widen stereo spatialization from 0.12 and prevent frequency masking between elephant trumpets and war-drum resonance during Kurukshetra deployments.",
+    "acceptanceCheck": "Verify stereo panner nodes are active in audio graph, audio telemetry shows increased stereo width and balanced spectrum above 2kHz, and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T23:32:50.674Z"
+  },
+  {
+    "id": "tkt-77bceab0",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add zero-allocation biquad filter coefficient interpolation for high-shelf presence",
+    "description": "In src/game/audio.ts, implement a zero-allocation Float32Array coefficient table updater for biquad filter cutoff nodes to expand stereo width and eliminate low-mid frequency spectral skew without triggering garbage collection.",
+    "acceptanceCheck": "Verify that audio presence filter cutoffs interpolate smoothly using pre-allocated arrays, and npx tsc --noEmit && npm run build pass cleanly.",
+    "sourceTopic": "Zero-allocation biquad filter cutoff coefficient interpolation for low-VRAM Web Audio graphs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T23:32:59.952Z"
+  },
+  {
+    "id": "tkt-3af3cae3",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add thermal-aware multi-band transient shaping for conch shell battle-horns",
+    "description": "Implement an in-place parameter updater in src/game/audio.ts that modifies existing Web Audio gain and filter envelopes based on runtime frame delta spikes, preventing allocation overhead while rebalancing spectrum away from clogged low-mids.",
+    "acceptanceCheck": "Verify that audio.ts compiles cleanly, updates active node parameters without calling createBiquadFilter or createGain during gameplay loops, and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T23:33:08.733Z"
+  },
+  {
+    "id": "tkt-b14be7e0",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add thermal-scaled dynamic range compression and spatial panner widening to battlefield audio bus",
+    "description": "In src/game/audio.ts, update the battlefield audio pipeline to apply thermal-aware DynamicsCompressorNode adjustments and enforce explicit stereo panning spread to resolve the narrow 0.12 stereo width flaw.",
+    "acceptanceCheck": "Verify that battlefield audio nodes incorporate thermal compression scaling and stereo panner spread, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T23:33:17.646Z"
   }
 ]

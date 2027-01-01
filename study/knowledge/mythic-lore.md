@@ -666,3 +666,17 @@ Update `src/game/audio.ts` to implement multi-band transient release curve proce
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight canvas audio-visual flash sync in `src/main.ts` that triggers screen-space shockwave displacement rings whenever the multi-band low-frequency transient envelope detector crosses a dynamic threshold during chariot charge impacts.
+
+## 2027-01-01 23:32 UTC — Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments (curiosity d14 p95)
+
+1. **Core Insight**
+To prevent massive Kurukshetra soundscapes from sounding muddy on low-VRAM integrated hardware, elephant trumpeting (high-mid fundamental sweep around 400Hz–1.2kHz) and war-drum resonance (sub-bass 60Hz–120Hz) must utilize a multi-band crossover matrix with inverse sidechain ducking. Building on previous transient release curves and spatial occlusion, frequency-domain masking is eliminated by dynamically carving out notched EQ slots in the master bus for overlapping trumpet harmonics rather than relying solely on broadband volume reduction. This preserves the terrifying, visceral clarity of individual Dvapara Yuga war engines without spiking CPU thread overhead.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, implement a lightweight Web Audio multi-band frequency analyzer and dynamic biquad notch filter chain. When dense elephant formations and war drums execute simultaneous calls during Kurukshetra deployments, route drum sub-bass through a compressor with a sidechain input tied to the elephant trumpet's envelope follower. As the elephant frequency band peaks, dynamically lower the Q-factor and apply a targeted -4dB dip on the drum bus at 800Hz, ensuring both distinct sonic textures cut through the mix without clipping the offline audio context or degrading stereo width.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to instantiate explicit stereo panner nodes and a multi-band frequency crossover filter network that separates low war-drum resonance from elephant trumpet bands, correcting the narrow 0.12 stereo width and spectral imbalance observed in audio telemetry.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement a lightweight canvas-based frequency visualizer HUD element in `src/ui/hud.ts` that renders real-time multi-band audio amplitude meters (Sub-Bass, Mid-Trumpet, High-Clash) to visually reinforce the separation of war-drum resonance and elephant calls during 2D skirmish sequences.
