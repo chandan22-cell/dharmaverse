@@ -496,5 +496,58 @@
         "spec": "Insert a high-shelf EQ boost at 6kHz on the master compressor bus to restore air and presence spectral balance currently at 0%."
       }
     ]
+  },
+  {
+    "date": "2027-01-01T07:40:15.862Z",
+    "sha": "fc638f3",
+    "scores": {
+      "warmth": 4.5,
+      "cinematicWeight": 5,
+      "clarity": 6.5,
+      "dynamics": 7,
+      "spatialWidth": 2.5,
+      "harshnessControl": 6,
+      "overall": 5.2
+    },
+    "overallDelta": -2.2,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.28,
+      "rmsDb": -29.83,
+      "crestFactorDb": 19.55,
+      "clippedSamples": 0,
+      "stereoWidth": 0.13,
+      "spectralBalance": {
+        "subBass": 4.5,
+        "lowMid": 94.9,
+        "mid": 0.6,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.13, resulting in a nearly mono experience without immersive spatial presence.",
+      "Sub-bass energy is critically low at 4.5%, while low-mid is heavily bloated at 94.9%, masking upper frequencies and reducing warmth.",
+      "Zero energy in presence (0%) and air (0%), causing sounds to feel muffled and lack high-end sparkle or detail.",
+      "Master compressor threshold is set too high at -14dB with a 4:1 ratio, muffling heavy impacts and Brahmastra dynamic punch."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable Stereo Panning and Widen Spatial Image",
+        "spec": "Update route method to fully utilize StereoPannerNode with dynamic pan values per cue, increasing overall stereo width from 0.13 towards 0.65."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Rebalance Spectral Output and Add High-End Air",
+        "spec": "Add a highshelf filter or EQ stage in the master signal chain to boost presence and air frequencies while attenuating low-mid mud around 200Hz-400Hz."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Optimize Compressor Threshold for Cinematic Impact",
+        "spec": "Lower compressor threshold to -20dB and adjust attack/release times to let massive impacts like Brahmastra and heavy impacts punch through without pumping."
+      }
+    ]
   }
 ]

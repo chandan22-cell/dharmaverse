@@ -286,39 +286,6 @@
     "createdAt": "2026-12-29T04:13:54.398Z"
   },
   {
-    "id": "cur-df6dc7cf",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.11, making the mix sound nearly mono and lacking immersive spatial staging.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T07:41:24.592Z"
-  },
-  {
-    "id": "cur-3f651dfb",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is relatively low (6.2%) compared to low-mid dominance (92.8%), reducing the visceral weight of heavy impacts and the Brahmastra.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T07:41:24.592Z"
-  },
-  {
-    "id": "cur-b62292d0",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Absence of high-frequency presence and air bands (0%) results in a muted, slightly boxy upper frequency response.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T07:41:24.592Z"
-  },
-  {
     "id": "cur-cd6aa856",
     "track": "threejs_low_vram",
     "topic": "Optimizing canvas screen-shake and chromatic aberration post-processing passes under 0.5GB VRAM constraints",
@@ -1242,5 +1209,38 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2027-01-01T07:22:08.099Z"
+  },
+  {
+    "id": "cur-c4515342",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.13, resulting in a nearly mono experience without immersive spatial presence.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T07:40:15.863Z"
+  },
+  {
+    "id": "cur-e07ab99c",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is critically low at 4.5%, while low-mid is heavily bloated at 94.9%, masking upper frequencies and reducing warmth.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T07:40:15.863Z"
+  },
+  {
+    "id": "cur-7a0050ca",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Zero energy in presence (0%) and air (0%), causing sounds to feel muffled and lack high-end sparkle or detail.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T07:40:15.863Z"
   }
 ]
