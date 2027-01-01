@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2027-01-01T12:58:27.001Z",
+  "updatedAt": "2027-01-01T21:23:55.557Z",
   "stats": {
-    "baseAgents": 118,
-    "dynamicAgents": 38,
+    "baseAgents": 120,
+    "dynamicAgents": 40,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2242,
-    "totalAddressable": 2360
+    "virtualCompositions": 2280,
+    "totalAddressable": 2400
   },
   "agents": [
     {
@@ -274,6 +274,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2027-01-01T02:54:31.466Z"
+    },
+    {
+      "id": "tkt-map-astra-projectile-velocity-decay-to",
+      "slug": "tkt-map-astra-projectile-velocity-decay-to",
+      "name": "Ticket Specialist: Map Astra projectile velocity decay to spatial audio",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-5e862c29) on src/game/audio.ts: In src/game/audio.ts, expand spatial audio calculation methods to accept projectile velocity decay ratios, modulating biquad filter frequencies dynamically and widening stereo separation from 0.11 to 0.85 for high-velocity celestial flybys.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T21:23:49.772Z"
     },
     {
       "id": "tkt-pack-projectile-lifetime-attributes-in",
@@ -1416,6 +1428,18 @@
       "updatedAt": "2026-12-29T12:46:09.596Z"
     },
     {
+      "id": "tkt-add-lightweight-micro-pause-time-dilat",
+      "slug": "tkt-add-lightweight-micro-pause-time-dilat",
+      "name": "Ticket Specialist: Add lightweight micro-pause time-dilation hook to eng",
+      "divisionId": "12-dynamic-specialists",
+      "division": "Dynamic Mission Specialists",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-beca19bc) on src/game/engine.ts: Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T21:23:55.557Z"
+    },
+    {
       "id": "tkt-enhance-pbr-material-roughness-and-nor",
       "slug": "tkt-enhance-pbr-material-roughness-and-nor",
       "name": "Ticket Specialist: Enhance PBR Material Roughness and Normal Maps",
@@ -1655,6 +1679,18 @@
       "id": "01-dharmaverse-3d/tkt-add-projectile-density-gain-ducking-to",
       "goal": "Solve verified ticket (tkt-86bff2b3) on src/game/audio.ts: Implement a density-based gain staging method in src/game/audio.ts that ducks background ambiance when active projectile counts spike, preventing audio clipping and clutter on integrated AMD Radeon GPUs.",
       "at": "2027-01-01T12:58:27.001Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-map-astra-projectile-velocity-decay-to",
+      "goal": "Solve verified ticket (tkt-5e862c29) on src/game/audio.ts: In src/game/audio.ts, expand spatial audio calculation methods to accept projectile velocity decay ratios, modulating biquad filter frequencies dynamically and widening stereo separation from 0.11 to 0.85 for high-velocity celestial flybys.",
+      "at": "2027-01-01T21:23:49.772Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "12-dynamic-specialists/tkt-add-lightweight-micro-pause-time-dilat",
+      "goal": "Solve verified ticket (tkt-beca19bc) on src/game/engine.ts: Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
+      "at": "2027-01-01T21:23:55.557Z",
       "createdBy": "agent-factory"
     }
   ]

@@ -30,7 +30,8 @@
         "tkt-add-dynamic-eq-side-chain-ducking-node",
         "tkt-insert-micro-silence-ducking-gaps-betw",
         "tkt-pack-projectile-lifetime-attributes-in",
-        "tkt-add-projectile-density-gain-ducking-to"
+        "tkt-add-projectile-density-gain-ducking-to",
+        "tkt-map-astra-projectile-velocity-decay-to"
       ]
     },
     {
@@ -177,7 +178,8 @@
       "label": "Dynamic Mission Specialists",
       "dynamic": true,
       "agents": [
-        "tkt-enhance-pbr-material-roughness-and-nor"
+        "tkt-enhance-pbr-material-roughness-and-nor",
+        "tkt-add-lightweight-micro-pause-time-dilat"
       ]
     }
   ]

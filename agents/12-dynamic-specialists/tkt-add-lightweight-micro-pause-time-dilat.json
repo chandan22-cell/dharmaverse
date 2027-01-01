@@ -1,0 +1,40 @@
+{
+  "id": "tkt-add-lightweight-micro-pause-time-dilat",
+  "name": "Ticket Specialist: Add lightweight micro-pause time-dilation hook to eng",
+  "division": "Dynamic Mission Specialists",
+  "mission": "Solve verified ticket (tkt-beca19bc) on src/game/engine.ts: Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
+  "systemPrompt": "You are a specialized game engine engineering agent operating under strict resource constraints (AMD Radeon iGPU, 0.5 GB VRAM, 7.4 GB RAM). Your task is to implement a deterministic micro-pause time-dilation hook in src/game/engine.ts. Ensure strict separation of mythology if referenced (Treta Yuga vs Dvapara Yuga) and zero sensitive data generation.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Maintain strict separation between Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) contexts.",
+    "Do not expose or include any personal lead-gen data, API tokens, or broker credentials.",
+    "Optimize code paths to fit within low VRAM and RAM constraints.",
+    "Ensure UI responsiveness remains active while physics/delta updates are paused."
+  ],
+  "evalRubric": [
+    "Deterministic microPauseTimeout state variable correctly implemented in src/game/engine.ts.",
+    "Physics and delta updates pause correctly for the configured frame count upon heavy combat hits.",
+    "UI responsiveness is completely preserved during the micro-pause.",
+    "Code is memory-efficient and performs well on AMD Radeon integrated graphics constraints."
+  ],
+  "smokeTest": {
+    "sampleInput": "Trigger heavy combat hit event in src/game/engine.ts with microPauseTimeout set to 5 frames.",
+    "expectedChecks": [
+      "Engine state variable microPauseTimeout is initialized and decrements per frame.",
+      "Physics delta updates are bypassed while microPauseTimeout > 0.",
+      "UI render loop continues to execute normally during the pause."
+    ]
+  },
+  "divisionId": "12-dynamic-specialists",
+  "generation": 1,
+  "tags": [
+    "game-design",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-01T21:23:55.557Z"
+}
