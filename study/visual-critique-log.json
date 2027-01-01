@@ -733,5 +733,51 @@
         "spec": "Tune bloom threshold and add radial HDR falloff to astra activations so energy bursts read powerfully without washing out the scene."
       }
     ]
+  },
+  {
+    "date": "2027-01-01T07:21:46.113Z",
+    "sha": "3fc3770",
+    "scores": {
+      "silhouette": 4.5,
+      "lightingContrast": 5,
+      "colorHarmony": 5.5,
+      "pbrDepth": 4,
+      "vfxPolish": 4.5,
+      "motionAndCamera": 3,
+      "uiReadability": 6.5,
+      "overall": 4.7
+    },
+    "overallDelta": 0.2,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 2.4,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "floating raw untextured geometric cube barriers flanking the bridge",
+      "glowing plain white primitive untextured placeholder mesh blocks next to the cart",
+      "oversized smooth spherical heads on guard/character models resembling plastic toys"
+    ],
+    "motionSignals": [
+      "critically low frame rate with 666ms p95 frame times causing extreme stuttering",
+      "camera pans show abrupt snapping without smooth interpolation or damping"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace raw cube barriers with procedural stone pillars",
+        "spec": "Generate procedurally stepped plinths and corbeled stone architecture instead of plain floating cubes for the bridge barriers."
+      },
+      {
+        "targetFile": "src/game/textures.ts",
+        "title": "Add roughness and bump maps for material depth",
+        "spec": "Implement procedural canvas and canvas normal/roughness data to eliminate untextured plain white primitive placeholder meshes."
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Optimize geometry draw calls to fix frame drop",
+        "spec": "Reduce shadow map overhead and simplify geometry instances on LOW and ULTRA tiers to bring frame times below 16ms."
+      }
+    ]
   }
 ]
