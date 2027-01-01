@@ -624,3 +624,17 @@ Implement a ring-buffered instanced attribute manager in `src/game/divineShaders
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Create a lightweight particle pooling system in Canvas for 2D archer volley trails, using integer-indexed arrays to recycle projectile objects and avoid garbage collection during heavy screen-clearing arrow storms.
+
+## 2027-01-01 16:39 UTC — Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences (curiosity d17 p90)
+
+### 1. Core Insight
+During the Dvapara Yuga Chakravyuha breach sequences, advancing elephant units require more than basic panning; their terrifying scale must be conveyed through low-frequency ground-impact rumble coupled with dynamic binaural occlusion as massive beast bodies obstruct sound paths between the camera and the war drums. Drawing from epic cinematic staging of massed infantry and pachyderms (as seen in historical epics), we map elephant footfall transients directly to low-pass filter frequency sweeps and distance-attenuated stereo delays, preventing the 0.5 GB VRAM / integrated Radeon setup from choking on heavy audio voice pooling while instantly signaling multi-ton tactical threats.
+
+### 2. Concrete Implementation Pattern
+We implement a lightweight spatialization mapping inside `src/game/audio.ts` that calculates real-time distance and angle offsets for advancing Dvapara Yuga elephant units against the active camera frustum. Instead of spawning heavy individual audio nodes per beast, we utilize a pooled Web Audio `BiquadFilterNode` and `DelayNode` configuration where elephant mass updates a shared low-pass cutoff ($150\text{Hz} - 800\text{Hz}$) and inter-aural time difference (ITD). This addresses the current acoustic flaw of narrow stereo width (0.13) and excessive low-mid bloat by dynamically shifting frequency weight based on proximity, giving heavy units a physical chest-hit without clipping.
+
+### 3. Immediate Task for DharmaVerse (3D)
+Update `src/game/audio.ts` to add a dedicated Dvapara Yuga elephant spatializer function that takes entity world positions, computes distance attenuation and stereo panning coefficients, and modulates a shared low-pass filter cutoff to simulate massive beast footfall thuds during Chakravyuha formations.
+
+### 4. Immediate Task for Yuga Chronicles (2D)
+Implement screen-shake intensity scaling and low-frequency rumble particle cues keyed to advancing elephant sprite coordinates in the 2D canvas tactical overview, ensuring visual feedback matches the heavy spatial audio transients.

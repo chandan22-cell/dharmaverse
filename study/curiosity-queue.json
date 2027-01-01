@@ -369,28 +369,6 @@
     "createdAt": "2026-12-29T15:18:11.100Z"
   },
   {
-    "id": "cur-1358476f",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.134, making the mix sound nearly mono and lacking immersive spatial staging.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T20:29:38.851Z"
-  },
-  {
-    "id": "cur-a6552b9a",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid frequency band (95.6%), completely starving the presence and air bands (0%).",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T20:29:38.851Z"
-  },
-  {
     "id": "cur-bb66cbca",
     "track": "game_design",
     "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is very weak at 3.8%, starving heavier impacts and Brahmastra of their physical cinematic weight.",
@@ -832,16 +810,6 @@
     "createdAt": "2026-12-31T07:25:29.031Z"
   },
   {
-    "id": "cur-d77ec1ec",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic spatialization expansion mapping during high-tension chariot formation shifts",
-    "depth": 17,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-31T09:21:23.113Z"
-  },
-  {
     "id": "cur-0ddd4de9",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) military formation choreography and low-VRAM instanced mesh batching",
@@ -1151,16 +1119,6 @@
     "createdAt": "2027-01-01T07:21:46.115Z"
   },
   {
-    "id": "cur-db9972b9",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
-    "parentTopic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
-    "depth": 16,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T07:21:59.637Z"
-  },
-  {
     "id": "cur-7ff505b0",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga ONLY: Acoustic spectral distribution mapping for conch shell battle-horns in Mahabharata war sequences",
@@ -1242,5 +1200,45 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2027-01-01T07:40:37.775Z"
+  },
+  {
+    "id": "cur-51e9a762",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation circular buffer pointer management for real-time stereo impulse response convolution on AMD integrated GPUs",
+    "parentTopic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
+    "depth": 17,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T16:39:00.102Z"
+  },
+  {
+    "id": "cur-d68d1b5f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatialization widths to the varying scale of chariot wheel formations during Kurukshetra deployments",
+    "parentTopic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
+    "depth": 17,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T16:39:00.102Z"
+  },
+  {
+    "id": "cur-f56628f6",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic occlusion volume ducking for chariot and elephant mixed formations during Chakravyuha collapse",
+    "parentTopic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
+    "depth": 18,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2027-01-01T16:39:08.658Z"
+  },
+  {
+    "id": "cur-db9972b9",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
+    "parentTopic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
+    "depth": 18,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2027-01-01T16:39:08.658Z"
   }
 ]

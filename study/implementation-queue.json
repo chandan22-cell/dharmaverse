@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-4fba8d54",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Pack projectile lifetime attributes into static instanced vertex buffers",
-    "description": "Add a vec2 attribute packing spawn time and maximum lifetime to lowVramShader.ts, evaluating projectile scaling and position offset entirely in the vertex shader using a global time uniform.",
-    "acceptanceCheck": "Verify instanced projectiles animate and self-terminate without per-frame CPU matrix streaming, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Custom vertex shader uniform packing for instanced projectile lifetime management under 0.5GB VRAM",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T04:13:43.288Z"
-  },
-  {
-    "id": "tkt-86bff2b3",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add projectile density gain ducking to sound engine routing",
-    "description": "Implement a density-based gain staging method in src/game/audio.ts that ducks background ambiance when active projectile counts spike, preventing audio clipping and clutter on integrated AMD Radeon GPUs.",
-    "acceptanceCheck": "Verify that soundEngine.setProjectileDensity() adjusts target gain nodes smoothly without audio pops, and npx tsc --noEmit && npm run build passes successfully.",
-    "sourceTopic": "Dynamic gain-staging micro-pauses for high-density projectile combat readability",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T04:13:54.398Z"
-  },
-  {
     "id": "tkt-2df6cb85",
     "track": "mythic_lore",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T07:40:37.775Z"
+  },
+  {
+    "id": "tkt-a453b3b4",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement zero-allocation ring-buffer delay lines for stereo decorrelation and high-end air boost",
+    "description": "Add pre-allocated Float32Array circular delay buffers inside src/game/audio.ts to handle Haas-effect phase decorrelation and high-shelf frequency enhancement, eliminating the 94.9% low-mid bloat without triggering GC stutter.",
+    "acceptanceCheck": "Verify stereo width exceeds 0.4 in offline audio telemetry, sub-bass sits under 10%, and npx tsc --noEmit && npm run build compiles cleanly.",
+    "sourceTopic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T16:39:00.102Z"
+  },
+  {
+    "id": "tkt-2cf81d3f",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Dvapara Yuga elephant spatialization mapping and low-pass filter pooling",
+    "description": "In src/game/audio.ts, implement an efficient spatial audio mapper for Dvapara Yuga elephant units that calculates stereo pan, distance attenuation, and dynamic low-pass filter cutoff to eliminate the narrow stereo width issue and simulate heavy pachyderm footfalls without exceeding low-VRAM Web Audio pool limits.",
+    "acceptanceCheck": "Verify that audio.ts compiles cleanly, manages pooled filter nodes without memory leaks, and passes npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga Only: Acoustic spatialization mapping for advancing elephant units during Chakravyuha breach sequences",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T16:39:08.658Z"
   }
 ]

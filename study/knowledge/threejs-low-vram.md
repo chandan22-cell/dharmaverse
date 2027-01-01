@@ -765,3 +765,17 @@ Optimize canvas audio-visual synchronization by binding 2D particle burst trigge
 ## 2027-01-01 07:40 UTC — Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools (curiosity d14 p95)
 
 1. **Core Insight**
+
+## 2027-01-01 16:39 UTC — Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools (curiosity d16 p95)
+
+1. **Core Insight**
+To cure the muffled 94.9% low-mid bloat and 0.13 narrow stereo width observed in our telemetry, we must introduce a zero-allocation ring-buffer delay network that applies Haas-effect micro-delays (5-25ms) paired with comb-filtering feedback isolation directly inside `src/game/audio.ts`. By feeding pre-allocated Float32Array delay lines into our existing biquad filter node pools without triggering garbage collection, we bypass Web Audio API's dynamic allocation limits while widening the stereo field. This directly translates cinematic spatial positioning into lightweight, low-VRAM Web Audio architecture tailored for AMD integrated graphics constraint profiles.
+
+2. **Concrete Implementation Pattern**
+To transform the audio mix from a mono-like wall of low-mid mud into a spacious epic soundscape (evoking the open-air resonance of ancient chariot battlefields in Dvapara Yuga), we split the pooled audio channel into left and right streams governed by a circular buffer index pointer. We inject a frequency-dependent high-shelf filter past 4kHz to restore "presence" and "air" (currently at 0%), while applying opposing sub-sample delays to left/right channel taps. This tricks the human psychoacoustic system into widening the perceived soundstage without consuming additional CPU cycles or allocating new memory blocks during real-time gameplay spikes.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a zero-allocation ring-buffer delay node class that feeds stereo phase decorrelation offsets into the pre-allocated Web Audio biquad filter pool, clamping feedback coefficients to eliminate clipping.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Integrate a lightweight Web Audio gain and biquad filter stage linked to 2D projectile impact counts, dynamically shaping stereo pan positions based on the canvas screen-space coordinate of colliding weapons.
