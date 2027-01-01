@@ -7,9 +7,13 @@
     "description": "Extend SoundEngine in src/game/audio.ts to support dynamic playback rate adjustment and basic stereo panning for chariot motion loops, aligning auditory feedback with mechanical wheel rotation speed without exceeding the 0.5GB VRAM or CPU budget.",
     "acceptanceCheck": "Verify that wheel audio pitch scales with input velocity and npx tsc --noEmit && npm run build passes cleanly.",
     "sourceTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-29T04:13:31.173Z"
+    "createdAt": "2026-12-29T04:13:31.173Z",
+    "branch": "brain/auto-tkt-cc2a5f90",
+    "summary": "Extend SoundEngine in src/game/audio.ts with velocity-driven chariot motion loops and dynamic stereo panning for immersive 60fps audio feedback.",
+    "specialist": "spatial_pan_mixer__soundscape__frame_time_profiler",
+    "updatedAt": "2027-01-01T07:37:19.832Z"
   },
   {
     "id": "tkt-4fba8d54",
