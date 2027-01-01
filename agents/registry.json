@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2027-01-01T02:54:31.466Z",
+  "updatedAt": "2027-01-01T12:58:27.001Z",
   "stats": {
-    "baseAgents": 116,
-    "dynamicAgents": 36,
+    "baseAgents": 118,
+    "dynamicAgents": 38,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2204,
-    "totalAddressable": 2320
+    "virtualCompositions": 2242,
+    "totalAddressable": 2360
   },
   "agents": [
     {
@@ -192,6 +192,18 @@
       "updatedAt": "2026-12-31T20:58:09.225Z"
     },
     {
+      "id": "tkt-add-projectile-density-gain-ducking-to",
+      "slug": "tkt-add-projectile-density-gain-ducking-to",
+      "name": "Ticket Specialist: Add projectile density gain ducking to sound engine r",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-86bff2b3) on src/game/audio.ts: Implement a density-based gain staging method in src/game/audio.ts that ducks background ambiance when active projectile counts spike, preventing audio clipping and clutter on integrated AMD Radeon GPUs.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T12:58:27.001Z"
+    },
+    {
       "id": "tkt-add-rasa-based-clutter-scaling-and-par",
       "slug": "tkt-add-rasa-based-clutter-scaling-and-par",
       "name": "Ticket Specialist: Add Rasa-based clutter scaling and particle density optimization",
@@ -262,6 +274,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2027-01-01T02:54:31.466Z"
+    },
+    {
+      "id": "tkt-pack-projectile-lifetime-attributes-in",
+      "slug": "tkt-pack-projectile-lifetime-attributes-in",
+      "name": "Ticket Specialist: Pack projectile lifetime attributes into static insta",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-4fba8d54) on src/game/lowVramShader.ts: Add a vec2 attribute packing spawn time and maximum lifetime to lowVramShader.ts, evaluating projectile scaling and position offset entirely in the vertex shader using a global time uniform.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T12:58:18.825Z"
     },
     {
       "id": "tkt-replace-raw-cubes-with-sculpted-stone",
@@ -1619,6 +1643,18 @@
       "id": "01-dharmaverse-3d/tkt-insert-micro-silence-ducking-gaps-betw",
       "goal": "Solve verified ticket (tkt-54048b0d) on src/game/audio.ts: Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
       "at": "2027-01-01T02:54:31.466Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-pack-projectile-lifetime-attributes-in",
+      "goal": "Solve verified ticket (tkt-4fba8d54) on src/game/lowVramShader.ts: Add a vec2 attribute packing spawn time and maximum lifetime to lowVramShader.ts, evaluating projectile scaling and position offset entirely in the vertex shader using a global time uniform.",
+      "at": "2027-01-01T12:58:18.825Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-projectile-density-gain-ducking-to",
+      "goal": "Solve verified ticket (tkt-86bff2b3) on src/game/audio.ts: Implement a density-based gain staging method in src/game/audio.ts that ducks background ambiance when active projectile counts spike, preventing audio clipping and clutter on integrated AMD Radeon GPUs.",
+      "at": "2027-01-01T12:58:27.001Z",
       "createdBy": "agent-factory"
     }
   ]

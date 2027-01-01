@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 116,
-  "builtCount": 116,
-  "dynamicSpawnedCount": 36,
+  "totalTarget": 118,
+  "builtCount": 118,
+  "dynamicSpawnedCount": 38,
   "divisionCount": 10,
   "profileCount": 19,
-  "virtualAgentCount": 2204,
-  "totalAddressable": 2320,
+  "virtualAgentCount": 2242,
+  "totalAddressable": 2360,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2027-01-01T02:54:31.466Z",
+  "lastRun": "2027-01-01T12:58:27.001Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": "01-dharmaverse-3d/tkt-insert-micro-silence-ducking-gaps-betw"
+  "lastSpawned": "01-dharmaverse-3d/tkt-add-projectile-density-gain-ducking-to"
 }

@@ -28,7 +28,9 @@
         "tkt-add-frame-sliced-entity-matrix-update",
         "tkt-add-preallocated-ring-buffer-structure",
         "tkt-add-dynamic-eq-side-chain-ducking-node",
-        "tkt-insert-micro-silence-ducking-gaps-betw"
+        "tkt-insert-micro-silence-ducking-gaps-betw",
+        "tkt-pack-projectile-lifetime-attributes-in",
+        "tkt-add-projectile-density-gain-ducking-to"
       ]
     },
     {
