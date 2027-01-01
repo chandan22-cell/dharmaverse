@@ -26,7 +26,9 @@
         "tkt-add-low-vram-horizon-atmospheric-gradi",
         "tkt-add-gpu-driven-multi-tier-rotational-p",
         "tkt-add-frame-sliced-entity-matrix-update",
-        "tkt-add-preallocated-ring-buffer-structure"
+        "tkt-add-preallocated-ring-buffer-structure",
+        "tkt-add-dynamic-eq-side-chain-ducking-node",
+        "tkt-insert-micro-silence-ducking-gaps-betw"
       ]
     },
     {

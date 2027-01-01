@@ -1,15 +1,15 @@
 {
   "unlimited": true,
-  "totalTarget": 114,
-  "builtCount": 114,
-  "dynamicSpawnedCount": 34,
+  "totalTarget": 116,
+  "builtCount": 116,
+  "dynamicSpawnedCount": 36,
   "divisionCount": 10,
   "profileCount": 19,
-  "virtualAgentCount": 2166,
-  "totalAddressable": 2280,
+  "virtualAgentCount": 2204,
+  "totalAddressable": 2320,
   "nextIndex": 0,
   "generation": 2,
-  "lastRun": "2026-12-31T20:58:09.225Z",
+  "lastRun": "2027-01-01T02:54:31.466Z",
   "lastAgent": "01-dharmaverse-3d/low-vram-shader-smith",
-  "lastSpawned": "01-dharmaverse-3d/tkt-add-preallocated-ring-buffer-structure"
+  "lastSpawned": "01-dharmaverse-3d/tkt-insert-micro-silence-ducking-gaps-betw"
 }

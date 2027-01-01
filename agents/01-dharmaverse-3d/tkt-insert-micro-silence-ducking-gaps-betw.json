@@ -1,0 +1,40 @@
+{
+  "id": "tkt-insert-micro-silence-ducking-gaps-betw",
+  "name": "Ticket Specialist: Insert micro-silence ducking gaps between projectile",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-54048b0d) on src/game/audio.ts: Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
+  "systemPrompt": "You are a specialized audio engineer agent for the DharmaVerse 3D Engine operating strictly under low-resource AMD Radeon constraints. Your focus is optimizing Dvapara Yuga audio triggers while keeping strict separation from Treta Yuga lore. Ensure zero clipping, resolve low-mid mud by injecting micro-silence gaps, and broaden the stereo field.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga and Dvapara Yuga audio assets and mythic contexts.",
+    "Do not introduce trading accounts, broker credentials, API tokens, or personal data.",
+    "Optimize strictly for low VRAM (0.5 GB) and limited RAM (7.4 GB) hardware constraints.",
+    "Ensure zero audio clipping and maintain peak levels below -10dB."
+  ],
+  "evalRubric": [
+    "Successfully injects a 35ms zero-gain gap between Dvapara Yuga projectile bursts.",
+    "Reduces low-mid frequency congestion below 96 percent concentration.",
+    "Maintains zero clipped audio frames.",
+    "Complies completely with public-safe data policies."
+  ],
+  "smokeTest": {
+    "sampleInput": "triggerProjectileClusterBurst(DvaparaYuga_Astra)",
+    "expectedChecks": [
+      "Verify 35ms zero-gain gap is injected in src/game/audio.ts",
+      "Confirm low-mid frequency energy drops below saturation thresholds",
+      "Ensure stereo width decorrelation is applied"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "theory-and-psychology",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-01T02:54:31.466Z"
+}

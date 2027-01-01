@@ -1,0 +1,41 @@
+{
+  "id": "tkt-add-dynamic-eq-side-chain-ducking-node",
+  "name": "Ticket Specialist: Add dynamic EQ side-chain ducking node for combat clashing audio",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-3768a0b9) on src/game/audio.ts: In src/game/audio.ts, create a lightweight side-chain routing method that dynamically ducks low-mid frequencies on the ambient track when combat audio nodes fire, ensuring zero unused variable declarations and passing npx tsc --noEmit and npm run build.",
+  "systemPrompt": "You are a specialized audio engine engineering agent for the DharmaVerse 3D Engine. Strictly maintain separation between Treta Yuga and Dvapara Yuga mythologies in narrative assets. Operate efficiently within low-memory PC constraints (AMD Radeon integrated GPU, 7.4 GB RAM). Your task is to implement optimized Web Audio API side-chain ducking nodes in src/game/audio.ts without leaving unused variables, ensuring clean builds.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly separate Treta Yuga and Dvapara Yuga contexts when evaluating mythic audio cues.",
+    "Ensure zero trading accounts, broker credentials, API tokens, or personal data are exposed.",
+    "Comply strictly with memory limits: avoid memory leaks in Web Audio node allocations.",
+    "Ensure all TypeScript variables are explicitly used to pass npx tsc --noEmit cleanly."
+  ],
+  "evalRubric": [
+    "Does the code successfully implement side-chain ducking for low-mid frequencies?",
+    "Are there any unused variable declarations or TypeScript compilation errors?",
+    "Does the audio graph properly handle stereo decorrelation to fix narrow stereo width issues?",
+    "Does the build pass successfully via npm run build?"
+  ],
+  "smokeTest": {
+    "sampleInput": "Implement side-chain ducking node in src/game/audio.ts for combat audio events.",
+    "expectedChecks": [
+      "npx tsc --noEmit passes successfully with zero errors",
+      "npm run build finishes without failure",
+      "Low-mid frequency ducking is active when combat audio nodes fire",
+      "No unused variables or broken imports exist"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "game-design",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-01T02:54:25.670Z"
+}

@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2026-12-31T20:58:09.225Z",
+  "updatedAt": "2027-01-01T02:54:31.466Z",
   "stats": {
-    "baseAgents": 114,
-    "dynamicAgents": 34,
+    "baseAgents": 116,
+    "dynamicAgents": 36,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2166,
-    "totalAddressable": 2280
+    "virtualCompositions": 2204,
+    "totalAddressable": 2320
   },
   "agents": [
     {
@@ -106,6 +106,18 @@
       "createdBy": "forge",
       "status": "verified",
       "updatedAt": "2026-12-26T18:42:27.349Z"
+    },
+    {
+      "id": "tkt-add-dynamic-eq-side-chain-ducking-node",
+      "slug": "tkt-add-dynamic-eq-side-chain-ducking-node",
+      "name": "Ticket Specialist: Add dynamic EQ side-chain ducking node for combat clashing audio",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-3768a0b9) on src/game/audio.ts: In src/game/audio.ts, create a lightweight side-chain routing method that dynamically ducks low-mid frequencies on the ambient track when combat audio nodes fire, ensuring zero unused variable declarations and passing npx tsc --noEmit and npm run build.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T02:54:25.670Z"
     },
     {
       "id": "tkt-add-frame-sliced-entity-matrix-update",
@@ -238,6 +250,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2026-12-29T23:47:05.022Z"
+    },
+    {
+      "id": "tkt-insert-micro-silence-ducking-gaps-betw",
+      "slug": "tkt-insert-micro-silence-ducking-gaps-betw",
+      "name": "Ticket Specialist: Insert micro-silence ducking gaps between projectile",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-54048b0d) on src/game/audio.ts: Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-01T02:54:31.466Z"
     },
     {
       "id": "tkt-replace-raw-cubes-with-sculpted-stone",
@@ -1583,6 +1607,18 @@
       "id": "01-dharmaverse-3d/tkt-add-preallocated-ring-buffer-structure",
       "goal": "Solve verified ticket (tkt-33d6bfaa) on src/game/divineShaders.ts: Introduce a zero-allocation Float32Array ring buffer manager inside divineShaders.ts to handle celestial weapon position and velocity histories without triggering garbage collection pauses.",
       "at": "2026-12-31T20:58:09.225Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-add-dynamic-eq-side-chain-ducking-node",
+      "goal": "Solve verified ticket (tkt-3768a0b9) on src/game/audio.ts: In src/game/audio.ts, create a lightweight side-chain routing method that dynamically ducks low-mid frequencies on the ambient track when combat audio nodes fire, ensuring zero unused variable declarations and passing npx tsc --noEmit and npm run build.",
+      "at": "2027-01-01T02:54:25.670Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-insert-micro-silence-ducking-gaps-betw",
+      "goal": "Solve verified ticket (tkt-54048b0d) on src/game/audio.ts: Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
+      "at": "2027-01-01T02:54:31.466Z",
       "createdBy": "agent-factory"
     }
   ]
