@@ -810,3 +810,8 @@ Update `src/game/audio.ts` to implement a zero-allocation circular buffer pointe
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas Combat)**
 Implement a lightweight ring-buffer sample queue for 2D impact sound triggers during rapid melee exchanges, preventing audio queue buildup and frame drops on low-RAM mobile/browser contexts.
+
+## 2027-01-01 20:31 UTC — Partitioned convolution FFT block sizing optimization for AMD Radeon integrated graphics (curiosity d18 p95)
+
+1. **Core Insight**
+Partitioned convolution divides

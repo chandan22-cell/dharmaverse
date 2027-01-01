@@ -1,17 +1,5 @@
 [
   {
-    "id": "tkt-dd5f0964",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Implement vertex-level clip-space rejection for expired instanced projectiles",
-    "description": "Add custom vertex shader logic in lowVramShader.ts to check instance lifetime uniforms and push expired projectile vertices into degenerate clip space (gl_Position.w = -1.0) to bypass fragment rasterization on 0.5GB VRAM.",
-    "acceptanceCheck": "Verify instanced projectiles disappear cleanly upon expiration without CPU-side buffer manipulation; run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:29:01.388Z"
-  },
-  {
     "id": "tkt-5e862c29",
     "track": "mythic_lore",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +706,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T20:12:33.321Z"
+  },
+  {
+    "id": "tkt-9ad8fce8",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement multi-band transient release curves and stereo width expansion for chariot charges",
+    "description": "Add multi-band filtering and explicit stereo panner nodes in src/game/audio.ts with frequency-dependent release times (fast high, slow low) to correct narrow 0.12 stereo width and enhance Dvapara Yuga chariot charge impact feel under low-VRAM constraints.",
+    "acceptanceCheck": "Verify stereo panner nodes exist and process multi-band audio streams without errors, then run npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T20:31:59.237Z"
   }
 ]

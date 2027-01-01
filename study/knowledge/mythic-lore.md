@@ -652,3 +652,17 @@ Update `src/game/audio.ts` to implement a lightweight dynamic ducking utility th
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a canvas-based layer sorting mechanism in Yuga Chronicles that orders rendering and audio emission priority based on unit mass (elephants over chariots) to maintain clear combat readability during high-density 2D skirmishes.
+
+## 2027-01-01 20:31 UTC — Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges (curiosity d13 p90)
+
+1. **Core Insight**
+When high-density Dvapara Yuga chariot charges collide, standard multi-band compressors squash overall dynamics, losing the distinct acoustic transients of iron-shod wheels, axle stress groans, and warhorse hooves. By pairing a multi-band transient envelope follower with band-specific asymmetric release curves—fast release on high-frequency axle shatters (10–15ms) and heavy inertial drag release on sub-bass earth impacts (180–250ms)—we preserve heavy kinetic punch without clipping the 0.5 GB VRAM/RAM audio thread budget. Translating cinematic battle editing from epics like *The Mahabharata*, where rapid cutting alternates between micro-detail (creaking wood) and macro-weight (thundering ground), creates an overwhelming sense of mass suited for low-power hardware.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, instantiate a Web Audio multi-band splitter feeding three distinct `DynamicsCompressorNode` or custom `AudioWorklet`-style envelope extraction loops optimized for low CPU overhead. For the sub-band (20Hz–150Hz) governing chariot chassis impacts, set a slow release curve that holds density; for the mid-band (150Hz–2kHz) governing hooves and metallic armor clatter, use a medium release; and for the high-band (2kHz–16kHz) governing splintering ash wood and reins, use an ultra-fast release with adaptive thresholding to prevent narrow stereo summing (addressing the live ears' 0.12 stereo width flaw by applying alternating pan nodes per band).
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement multi-band transient release curve processing for heavy chariot impact channels, ensuring explicit stereo panner separation to widen the current 0.12 audio field.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight canvas audio-visual flash sync in `src/main.ts` that triggers screen-space shockwave displacement rings whenever the multi-band low-frequency transient envelope detector crosses a dynamic threshold during chariot charge impacts.

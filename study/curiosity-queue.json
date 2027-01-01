@@ -783,16 +783,6 @@
     "createdAt": "2026-12-31T17:52:12.392Z"
   },
   {
-    "id": "cur-e7b58909",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Spatial audio positioning and Doppler shift parameters for Kurukshetra war chariot wheels",
-    "depth": 13,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-31T17:52:35.301Z"
-  },
-  {
     "id": "cur-8ef7c353",
     "track": "threejs_low_vram",
     "topic": "Zero-GC Web Audio analyser node buffer recycling for low-VRAM AMD Radeon execution loops",
@@ -1168,16 +1158,6 @@
     "createdAt": "2027-01-01T20:11:47.702Z"
   },
   {
-    "id": "cur-0664e674",
-    "track": "threejs_low_vram",
-    "topic": "Partitioned convolution FFT block sizing optimization for AMD Radeon integrated graphics",
-    "parentTopic": "Zero-allocation circular buffer pointer management for real-time stereo impulse response convolution on AMD integrated GPUs",
-    "depth": 18,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T20:12:24.537Z"
-  },
-  {
     "id": "cur-fdd9bb82",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga Only: Acoustic impulse response modeling for massive bronze chariot formations on open plains",
@@ -1239,5 +1219,25 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2027-01-01T20:31:14.409Z"
+  },
+  {
+    "id": "cur-cda19f47",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
+    "depth": 14,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T20:31:59.237Z"
+  },
+  {
+    "id": "cur-f28b5520",
+    "track": "threejs_low_vram",
+    "topic": "Partitioned convolution FFT block sizing optimization for AMD Radeon integrated graphics to handle complex battle reverberation without audio dropouts",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band transient envelope follower release curves for high-density chariot charges",
+    "depth": 14,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T20:31:59.237Z"
   }
 ]
