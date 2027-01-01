@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-2df6cb85",
-    "track": "mythic_lore",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add instanced rotation velocity tier culling uniforms for Chakra Vyuha formation",
-    "description": "Extend divineShaders.ts to accept packed tier velocity attributes and skip full matrix recomputations for out-of-range instances, reducing CPU overhead for the 0.5GB VRAM target.",
-    "acceptanceCheck": "Verify instanced mesh generation renders multi-tiered rings correctly and npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Optimizing low-VRAM instanced mesh culling for multi-tiered Chakra Vyuha rotation velocity extremes",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T07:41:44.370Z"
-  },
-  {
-    "id": "tkt-3793b418",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Add lightweight vertex-level speed stretch uniform for vestibular entrainment",
-    "description": "Inject a lightweight velocity-based vertex displacement into divineShaders.ts to warp world geometry slightly along the movement vector during high-speed chariot maneuvers, enhancing perceived speed without extra render passes.",
-    "acceptanceCheck": "Verify that vertex shader compiles without errors, uniforms update correctly from engine speed state, and npx tsc --noEmit && npm run build pass cleanly.",
-    "sourceTopic": "Vestibular entrainment and player reaction time compression during high-speed Dvapara Yuga chariot maneuvers",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T07:41:55.418Z"
-  },
-  {
     "id": "tkt-dd5f0964",
     "track": "threejs_low_vram",
     "targetFile": "src/game/lowVramShader.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T16:39:08.658Z"
+  },
+  {
+    "id": "tkt-f6c05f73",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement zero-allocation circular buffer pointer pool for real-time stereo IR convolution",
+    "description": "Add a fixed Float32Array ring buffer pointer manager in src/game/audio.ts to handle stereo impulse response convolution updates without triggering runtime garbage collection on 0.5GB VRAM AMD hardware.",
+    "acceptanceCheck": "Verify zero allocations during active audio convolution loops and ensure npx tsc --noEmit && npm run build pass cleanly.",
+    "sourceTopic": "Zero-allocation circular buffer pointer management for real-time stereo impulse response convolution on AMD integrated GPUs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T20:12:24.537Z"
+  },
+  {
+    "id": "tkt-a087bb21",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement dynamic occlusion volume ducking for mixed elephant-chariot audio nodes",
+    "description": "Add a lightweight spatial ducking pass in audio.ts that lowers low-mid gain when heavy war-elephant units occlude chariot sound sources, alleviating the 94.9% low-mid frequency bloat on low-VRAM setups.",
+    "acceptanceCheck": "Verify that audio node parameter updates run without heap allocations and pass npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic occlusion volume ducking for chariot and elephant mixed formations during Chakravyuha collapse",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T20:12:33.321Z"
   }
 ]

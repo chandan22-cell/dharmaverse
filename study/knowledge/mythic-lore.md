@@ -638,3 +638,17 @@ Update `src/game/audio.ts` to add a dedicated Dvapara Yuga elephant spatializer 
 
 ### 4. Immediate Task for Yuga Chronicles (2D)
 Implement screen-shake intensity scaling and low-frequency rumble particle cues keyed to advancing elephant sprite coordinates in the 2D canvas tactical overview, ensuring visual feedback matches the heavy spatial audio transients.
+
+## 2027-01-01 20:12 UTC — Dvapara Yuga (Mahabharata) ONLY: Dynamic occlusion volume ducking for chariot and elephant mixed formations during Chakravyuha collapse (curiosity d18 p92)
+
+1. **Core Insight**
+During the chaotic *Chakravyuha* collapse in the *Mahabharata*, massive elephant phalanxes and rolling chariots overlap in deep spatial layers, creating an acoustic and visual bottleneck. To prevent audio mud (compounding the current 94.9% low-mid frequency bloat) and visual clutter on 0.5 GB AMD VRAM hardware, we apply dynamic occlusion volume ducking. As heavy war-elephant bodies physically mask chariot wheel thunder, we lower high-pass filters and duck sidechain frequencies to preserve clarity without allocating heap garbage.
+
+2. **Concrete Implementation Pattern**
+Translate this acoustic masking into a real-time occlusion pipeline inside `src/game/audio.ts` and `src/game/engine.ts`. When elephant bounding volumes intersect the ray between the player and distant chariot formations, dynamically modulate Web Audio `BiquadFilterNode` gain and cutoff parameters. Visually, use lightweight distance-based instanced attribute scaling rather than heavy geometry to simulate the chaotic dust clouds kicked up by mixed formations, keeping draw calls low and frame rates stable above 30 FPS.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a lightweight dynamic ducking utility that intercepts mixed chariot-elephant audio nodes, attenuating low-mid frequencies when spatial occlusion flags are triggered.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a canvas-based layer sorting mechanism in Yuga Chronicles that orders rendering and audio emission priority based on unit mass (elephants over chariots) to maintain clear combat readability during high-density 2D skirmishes.
