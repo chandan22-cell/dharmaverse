@@ -35,6 +35,9 @@ export class SoundEngine {
   private droneFifth: OscillatorNode | null = null;
   private droneGain: GainNode | null = null;
   private muted = false;
+  private chariotOsc: OscillatorNode | null = null;
+  private chariotGain: GainNode | null = null;
+  private chariotPanner: StereoPannerNode | null = null;
 
   unlock(): void {
     if (this.ctx) {
@@ -97,6 +100,30 @@ export class SoundEngine {
 
     this.droneOsc.start();
     this.droneFifth.start();
+
+    // Chariot mechanical motion loop oscillator and panner setup
+    if (typeof this.ctx.createStereoPanner === 'function') {
+      this.chariotPanner = this.ctx.createStereoPanner();
+      this.chariotPanner.pan.value = 0.0;
+    }
+    this.chariotOsc = this.ctx.createOscillator();
+    this.chariotOsc.type = 'triangle';
+    this.chariotOsc.frequency.value = 45;
+    const chariotFilter = this.ctx.createBiquadFilter();
+    chariotFilter.type = 'lowpass';
+    chariotFilter.frequency.value = 120;
+    this.chariotGain = this.ctx.createGain();
+    this.chariotGain.gain.value = 0.0;
+
+    this.chariotOsc.connect(chariotFilter);
+    chariotFilter.connect(this.chariotGain);
+    if (this.chariotPanner && this.masterGain) {
+      this.chariotGain.connect(this.chariotPanner);
+      this.chariotPanner.connect(this.masterGain);
+    } else if (this.masterGain) {
+      this.chariotGain.connect(this.masterGain);
+    }
+    this.chariotOsc.start();
   }
 
   private route(node: AudioNode, sendAmount = 0.25, pan = 0.0): void {
@@ -312,6 +339,18 @@ export class SoundEngine {
     this.route(gain, 0.12);
     osc.start(now);
     osc.stop(now + 0.12);
+  }
+
+  updateChariotMotion(velocity: number, pan = 0.0): void {
+    if (!this.ctx || !this.chariotGain || !this.chariotOsc || this.muted) return;
+    const now = this.ctx.currentTime;
+    const targetGain = Math.min(0.25, Math.abs(velocity) * 0.15);
+    const targetFreq = 35 + Math.abs(velocity) * 32;
+    this.chariotGain.gain.setTargetAtTime(targetGain, now, 0.08);
+    this.chariotOsc.frequency.setTargetAtTime(targetFreq, now, 0.08);
+    if (this.chariotPanner) {
+      this.chariotPanner.pan.setTargetAtTime(Math.max(-1, Math.min(1, pan)), now, 0.08);
+    }
   }
 
   playVictory(): void {
