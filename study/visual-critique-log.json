@@ -779,5 +779,52 @@
         "spec": "Reduce shadow map overhead and simplify geometry instances on LOW and ULTRA tiers to bring frame times below 16ms."
       }
     ]
+  },
+  {
+    "date": "2027-01-01T20:11:47.701Z",
+    "sha": "e257668",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4,
+      "colorHarmony": 5,
+      "pbrDepth": 4,
+      "vfxPolish": 4,
+      "motionAndCamera": 3,
+      "uiReadability": 6,
+      "overall": 4.4
+    },
+    "overallDelta": -0.3,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.2,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Gateway pillars flanking the bridge are flat, raw untextured cubes that destroy mythic scale.",
+      "Foreground companion/follower pawns read as smooth, yellow plastic cones with white spherical heads.",
+      "Unlit white glowing primitive blocks near the cart lack material definition and look like untextured placeholder geometry."
+    ],
+    "motionSignals": [
+      "Critical frame pacing failure with a 1.2 FPS estimate and 1083.3 ms frame time P95, causing severe stuttering.",
+      "Camera pan reveals abrupt culling and lack of smooth interpolation during rotational movement.",
+      "VFX burst for Vayu Astra lacks particle density and dynamic scaling, appearing as a static floating cyan diamond."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Raw Cubes with Procedural Plinths",
+        "spec": "Subdivide the floating bridge entry cubes into multi-tiered sandstone blocks with corbeled brackets and bronze collars."
+      },
+      {
+        "targetFile": "src/game/modelLoader.ts",
+        "title": "Upgrade Follower Pawn Geometry",
+        "spec": "Replace smooth cone and sphere follower primitives with faceted procedural stone avatars featuring distinct helmets and cloth draping."
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Enhance Vayu Astra VFX Polish",
+        "spec": "Add custom vertex displacement and soft particle turbulence to the Vayu Astra burst to prevent a flat diamond appearance."
+      }
+    ]
   }
 ]

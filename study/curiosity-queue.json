@@ -369,17 +369,6 @@
     "createdAt": "2026-12-29T15:18:11.100Z"
   },
   {
-    "id": "cur-bb66cbca",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is very weak at 3.8%, starving heavier impacts and Brahmastra of their physical cinematic weight.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-29T20:29:38.851Z"
-  },
-  {
     "id": "cur-accf1cbc",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Aligning ambient orchestral swell frequencies with divine bowstring tension acoustics (Kodanda)",
@@ -504,28 +493,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2026-12-30T06:56:19.640Z"
-  },
-  {
-    "id": "cur-372ff7b3",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.121, collapsing the immersive temple hall and spatial astra cues towards mono.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-30T07:19:34.425Z"
-  },
-  {
-    "id": "cur-cc7e9976",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is extremely low (3.2%) relative to low-mid energy (96.3%), making heavy impacts and Brahmastra lack profound low-end authority.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-30T07:19:34.425Z"
   },
   {
     "id": "cur-8f27e462",
@@ -1240,5 +1207,38 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2027-01-01T16:39:08.658Z"
+  },
+  {
+    "id": "cur-a6bfe3a2",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Gateway pillars flanking the bridge are flat, raw untextured cubes that destroy mythic scale.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-01T20:11:47.702Z"
+  },
+  {
+    "id": "cur-e28b3c31",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Foreground companion/follower pawns read as smooth, yellow plastic cones with white spherical heads.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-01T20:11:47.702Z"
+  },
+  {
+    "id": "cur-742a57a5",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Unlit white glowing primitive blocks near the cart lack material definition and look like untextured placeholder geometry.",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-01T20:11:47.702Z"
   }
 ]
