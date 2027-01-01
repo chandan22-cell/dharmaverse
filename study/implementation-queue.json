@@ -1,17 +1,5 @@
 [
   {
-    "id": "tkt-cc2a5f90",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add velocity-driven rotational audio pacing and stereo panning",
-    "description": "Extend SoundEngine in src/game/audio.ts to support dynamic playback rate adjustment and basic stereo panning for chariot motion loops, aligning auditory feedback with mechanical wheel rotation speed without exceeding the 0.5GB VRAM or CPU budget.",
-    "acceptanceCheck": "Verify that wheel audio pitch scales with input velocity and npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Neurological cueing of Dvapara Yuga chariot wheel rotation speed as a subconscious pacing meter for ranged attack intervals",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T04:13:31.173Z"
-  },
-  {
     "id": "tkt-4fba8d54",
     "track": "threejs_low_vram",
     "targetFile": "src/game/lowVramShader.ts",
@@ -718,5 +706,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T07:22:08.099Z"
+  },
+  {
+    "id": "tkt-6fa8b40c",
+    "track": "mythic_lore",
+    "targetFile": "src/game/divineShaders.ts",
+    "title": "Add ring-buffered instanced projectile attributes for low-VRAM Dvapara volley rendering",
+    "description": "Create a lightweight utility in divineShaders.ts that manages a fixed Float32Array ring buffer for instanced projectile positions and velocities, updating only active slice ranges via sub-updates to prevent GC pressure on AMD integrated GPUs.",
+    "acceptanceCheck": "Verify ring buffer updates compile cleanly and npx tsc --noEmit && npm run build passes without errors.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T07:40:37.775Z"
   }
 ]

@@ -761,3 +761,7 @@ Update `src/game/audio.ts` to statically configure zero-allocation stereo decorr
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Optimize canvas audio-visual synchronization by binding 2D particle burst triggers directly to the newly widened stereo panner envelope peaks in `src/game/engine.ts`, eliminating input-to-audio latency on low-end mobile devices.
+
+## 2027-01-01 07:40 UTC — Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools (curiosity d14 p95)
+
+1. **Core Insight**

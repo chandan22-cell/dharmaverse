@@ -610,3 +610,17 @@ Implement off-screen *astra* trajectory tracking in `src/game/audio.ts` by mappi
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D Canvas rendering loop in `src/main.ts` to draw directional projectile indicator arrows along the screen border whenever a Treta Yuga *astra* travels beyond the active camera bounds.
+
+## 2027-01-01 07:40 UTC — Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes (curiosity d14 p90)
+
+1. **Core Insight**
+Visualizing massive Dvapara Yuga celestial projectile volleys (such as dense salvos of iron-tipped arrows or divine *astras*) on constrained AMD integrated hardware (0.5 GB VRAM) requires ring-buffered instanced attribute updating instead of per-frame geometry re-allocation or CPU-side matrix computation. By maintaining a fixed-size pre-allocated buffer on the GPU and updating sequential slices via `Float32Array` sub-updates (`updateRange`), we eliminate garbage collection spikes and driver overhead while preserving dense battlefield scale. This cinematic weight is mirrored in narrative structure by shifting from individual duels to sweeping, synchronized tactical volleys that convey the sheer mechanized scale of the Kurukshetra war.
+
+2. **Concrete Implementation Pattern**
+Structure projectile data in a circular buffer managed inside `src/game/divineShaders.ts` or a custom instanced mesh utility. Each instance stores position, velocity, scale, and dispersion parameters packed into float attributes. The CPU advances trajectory equations mathematically in a single tight loop and streams changes into the buffer using `attribute.needsUpdate = true` coupled with strict `updateRange` offsets. Audio-wise, tie the volley spawn cadence to multi-layered low-mid transient thuds, using dynamic audio filtering to keep the low-end clear of muddy accumulation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a ring-buffered instanced attribute manager in `src/game/divineShaders.ts` for rendering clustered projectile volleys with zero per-frame allocation overhead, tailored for low VRAM consumption.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Create a lightweight particle pooling system in Canvas for 2D archer volley trails, using integer-indexed arrays to recycle projectile objects and avoid garbage collection during heavy screen-clearing arrow storms.

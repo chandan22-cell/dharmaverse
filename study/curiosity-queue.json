@@ -687,16 +687,6 @@
     "createdAt": "2026-12-30T19:55:48.759Z"
   },
   {
-    "id": "cur-d982a0af",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
-    "parentTopic": "Dynamic ring-buffer sizing for particle emitters under 0.5GB VRAM constraints",
-    "depth": 14,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-30T19:56:20.810Z"
-  },
-  {
     "id": "cur-cfb6aa95",
     "track": "threejs_low_vram",
     "topic": "Dynamic texture-atlas packing for instanced mesh variants to eliminate draw calls under 0.5GB VRAM constraints",
@@ -1098,16 +1088,6 @@
     "createdAt": "2027-01-01T06:46:21.450Z"
   },
   {
-    "id": "cur-33cedbde",
-    "track": "threejs_low_vram",
-    "topic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
-    "parentTopic": "Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint",
-    "depth": 14,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T06:46:31.583Z"
-  },
-  {
     "id": "cur-8ca5e204",
     "track": "theory_and_psychology",
     "topic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
@@ -1242,5 +1222,25 @@
     "status": "pending",
     "source": "ears",
     "createdAt": "2027-01-01T07:40:15.863Z"
+  },
+  {
+    "id": "cur-9154746f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga ONLY: Dynamic low-pass filter cutoff scaling based on thermal throttling severity during massive troop clashes",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
+    "depth": 15,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:40:37.775Z"
+  },
+  {
+    "id": "cur-ee6f7621",
+    "track": "threejs_low_vram",
+    "topic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools for Dvapara battlefield acoustics",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Visualizing the dynamic scaling of celestial projectile volleys using ring-buffered instanced attributes",
+    "depth": 15,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:40:37.775Z"
   }
 ]
