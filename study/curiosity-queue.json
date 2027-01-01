@@ -588,28 +588,6 @@
     "createdAt": "2026-12-30T19:48:18.911Z"
   },
   {
-    "id": "cur-84c3f4d2",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy dominates spectral balance (94.8 percent) with zero presence or air frequencies, giving a muffled acoustic profile.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-30T19:55:48.759Z"
-  },
-  {
-    "id": "cur-2271701f",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is extremely low at 4.6 percent, reducing the visceral physical punch of heavy impacts and Brahmastra.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-30T19:55:48.759Z"
-  },
-  {
     "id": "cur-cfb6aa95",
     "track": "threejs_low_vram",
     "topic": "Dynamic texture-atlas packing for instanced mesh variants to eliminate draw calls under 0.5GB VRAM constraints",
@@ -689,16 +667,6 @@
     "parentTopic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
     "depth": 17,
     "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-31T06:58:58.967Z"
-  },
-  {
-    "id": "cur-40f1b1c9",
-    "track": "mythic_lore",
-    "topic": "Treta Yuga Only: Architectural design patterns and defensive rampart structures of Ayodhya's outer bastions",
-    "parentTopic": "Evaluating vertex-level clip-space rejection vs depth-prepass efficiency for dense Treta Yuga architectures",
-    "depth": 17,
-    "priority": 80,
     "status": "pending",
     "createdAt": "2026-12-31T06:58:58.967Z"
   },
@@ -1238,5 +1206,38 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2027-01-01T20:12:33.321Z"
+  },
+  {
+    "id": "cur-e5bd7ada",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.12 due to lack of explicit channel panning or stereo panner node creation in route method.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T20:31:14.409Z"
+  },
+  {
+    "id": "cur-86136572",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily skewed toward low-mid frequencies (95.9 percent) with virtually zero presence and air above mid range.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T20:31:14.409Z"
+  },
+  {
+    "id": "cur-60d0c57a",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Peak amplitude at -10.14 dB leaves substantial headroom unused in offline render context.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-01T20:31:14.409Z"
   }
 ]

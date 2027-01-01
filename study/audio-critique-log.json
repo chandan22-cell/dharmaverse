@@ -549,5 +549,52 @@
         "spec": "Lower compressor threshold to -20dB and adjust attack/release times to let massive impacts like Brahmastra and heavy impacts punch through without pumping."
       }
     ]
+  },
+  {
+    "date": "2027-01-01T20:31:14.408Z",
+    "sha": "e79be34",
+    "scores": {
+      "warmth": 6.8,
+      "cinematicWeight": 7.2,
+      "clarity": 7.5,
+      "dynamics": 6.9,
+      "spatialWidth": 4,
+      "harshnessControl": 8,
+      "overall": 6.8
+    },
+    "overallDelta": 1.6,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -10.14,
+      "rmsDb": -29.11,
+      "crestFactorDb": 18.97,
+      "clippedSamples": 0,
+      "stereoWidth": 0.12,
+      "spectralBalance": {
+        "subBass": 3.5,
+        "lowMid": 95.9,
+        "mid": 0.5,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.12 due to lack of explicit channel panning or stereo panner node creation in route method.",
+      "Spectral balance is heavily skewed toward low-mid frequencies (95.9 percent) with virtually zero presence and air above mid range.",
+      "Peak amplitude at -10.14 dB leaves substantial headroom unused in offline render context."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable true stereo panning",
+        "spec": "Update route() to correctly randomize or assign stereo pan values between -0.4 and 0.4 using createStereoPanner when available instead of defaulting to 0.0."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enhance high-frequency air and presence",
+        "spec": "Add a high shelf filter or increase high-band pass parameters in the master bus chain or reverb wet path to boost presence and air frequency ranges."
+      }
+    ]
   }
 ]
