@@ -372,3 +372,17 @@ In `src/game/audio.ts`, add a lightweight thermal-aware transient shaping functi
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 In the 2D audio helper, implement a fallback mono-to-stereo pseudo-decorrelation filter using a single 10ms delay line to prevent battlefield sound assets from collapsing into a narrow mono field on low-spec mobile/browser targets.
+
+## 2027-01-01 07:22 UTC — Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes (curiosity d13 p95)
+
+1. **Core Insight**
+To simulate the claustrophobic, high-pressure sensory overload of a massive Dvapara Yuga troop clash under severe AMD integrated GPU/CPU thermal throttling, we dynamically scale down the biquad low-pass filter cutoff frequency and narrow the resonance ($Q$) curve of the master audio bus. Borrowing from cinematic acoustic muffling techniques used when characters experience shockwaves or extreme physical exhaustion, this frequency compression strips away high-frequency clutter (air and presence bands) to save DSP cycles while reinforcing the tactile, visceral rumble of Kurukshetra chariot wheels and war drums.
+
+2. **Concrete Implementation Pattern**
+When the hardware telemetry loop detects thermal throttling severity rising above a set threshold (e.g., frame rate dropping toward single digits or CPU frame budgets stretching), the master audio engine dynamically interpolates the low-pass filter cutoff from $20\text{kHz}$ down to a muffled $2.8\text{kHz}$. This audio occlusion forces the player's psychoacoustic focus entirely into the low-mid war drums and elephant marches, masking stuttering frame rates by matching the sensory bandwidth of the degraded visual presentation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a thermal-scaling low-pass filter hook inside `src/game/audio.ts` that reads the current frame delta or thermal state from `src/game/engine.ts` and updates a master biquad filter cutoff to reduce CPU/DSP load during massive Dvapara Yuga troop clashes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D HTML5 Canvas battle sequence, implement a low-fidelity audio-muffling gain and filter pass using the Web Audio API's `BiquadFilterNode` that scales with active onscreen combat entity counts to preserve runtime performance on low-end hardware.

@@ -747,3 +747,17 @@ Update `src/game/audio.ts` to attach zero-alloc stereo decorrelation gain/delay 
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight canvas audio visualizer strip in the 2D HUD that reads real-time FFT frequency bins from the decorrelated Web Audio stereo bus to provide visual feedback for divine conch blasts.
+
+## 2027-01-01 07:21 UTC — Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools (curiosity d15 p95)
+
+1. **Core Insight**
+To cure the glaring narrow stereo image (`stereoWidth = 0.131`) and severe low-mid mud (`96.1%`) revealed in our audio telemetry, we must execute zero-allocation micro-delays (Haas effect) and phase inversion across pre-allocated Web Audio biquad filter pools. By injecting subtle inter-channel time differences (5ms–20ms) into the auxiliary stereo decorrelation panners without triggering garbage collection, we widen the soundstage of Dvapara Yuga conch shell battle-horns and atmospheric drones while preserving rock-solid 60 FPS on 0.5GB VRAM AMD integrated graphics.
+
+2. **Concrete Implementation Pattern**
+Translate the spatial expansion of epic war rooms into code: instead of instantiating new `StereoPannerNode` or `DelayNode` instances per frame, maintain a static typed array buffer of delay times and gain coefficients linked to the existing `audio.ts` biquad filter node pool. Apply a phase-inverted feedforward tap on the right channel paired with a 12ms delay, instantly pulling the perceived sound field past the physical monitor boundaries while cutting the low-mid frequency congestion down from 96% to a balanced harmonic spectrum.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to statically configure zero-allocation stereo decorrelation delay offsets inside the pre-allocated biquad filter node pool recycling loop, ensuring zero garbage collection spikes during intense battle sequences.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Optimize canvas audio-visual synchronization by binding 2D particle burst triggers directly to the newly widened stereo panner envelope peaks in `src/game/engine.ts`, eliminating input-to-audio latency on low-end mobile devices.

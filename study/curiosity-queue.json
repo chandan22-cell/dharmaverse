@@ -223,28 +223,6 @@
     "createdAt": "2026-12-28T20:49:15.575Z"
   },
   {
-    "id": "cur-c62b346b",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily concentrated in the low-mid frequencies (93.7%), with complete absence of high-frequency presence and air (0%) above 10kHz.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T23:00:16.480Z"
-  },
-  {
-    "id": "cur-5889338e",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Binaural or stereo channel panning is currently unused in the SoundEngine routing, reducing spatial dynamism.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T23:00:16.480Z"
-  },
-  {
     "id": "cur-fe941710",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating scale dynamics of Brahmashirsha Astra into low-VRAM particle field vertex offsets",
@@ -1133,16 +1111,6 @@
     "createdAt": "2026-12-31T23:31:58.545Z"
   },
   {
-    "id": "cur-5fdd6fc0",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
-    "parentTopic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
-    "depth": 15,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T06:46:11.848Z"
-  },
-  {
     "id": "cur-b641c9bb",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic balance of Kurukshetra war conch shells across wide stereo fields",
@@ -1151,16 +1119,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2027-01-01T06:46:11.848Z"
-  },
-  {
-    "id": "cur-d45f4235",
-    "track": "game_design",
-    "topic": "Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes",
-    "parentTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
-    "depth": 13,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T06:46:21.450Z"
   },
   {
     "id": "cur-4e8a850c",
@@ -1244,5 +1202,45 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2027-01-01T07:21:46.115Z"
+  },
+  {
+    "id": "cur-db9972b9",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation ring-buffer delay integration for stereo phase decorrelation in low-VRAM Web Audio pools",
+    "parentTopic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
+    "depth": 16,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:21:59.637Z"
+  },
+  {
+    "id": "cur-7ff505b0",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga ONLY: Acoustic spectral distribution mapping for conch shell battle-horns in Mahabharata war sequences",
+    "parentTopic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:21:59.637Z"
+  },
+  {
+    "id": "cur-052f6277",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation biquad filter cutoff coefficient interpolation for low-VRAM Web Audio graphs",
+    "parentTopic": "Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes",
+    "depth": 14,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:22:08.099Z"
+  },
+  {
+    "id": "cur-aeb2de1f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga ONLY: Acoustic dampening design for chariot wheel resonance during massive Kurukshetra formations",
+    "parentTopic": "Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes",
+    "depth": 14,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2027-01-01T07:22:08.099Z"
   }
 ]

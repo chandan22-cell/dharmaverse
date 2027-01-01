@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-211e23f2",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Synchronize Chakra Vyuha Tier Rotation with Panning Azimuths",
-    "description": "Add spatial audio panner updates inside the animation loop in src/game/audio.ts or src/game/engine.ts, mapping concentric military ring rotation angles to Web Audio PannerNode coordinates to widen stereo separation from 0.165 to 0.8.",
-    "acceptanceCheck": "Verify stereo width expands during rotation updates without runtime audio artifacts, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-tiered Chakra Vyuha acoustic panning sweeps with instanced mesh rotation rates",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T02:03:10.483Z"
-  },
-  {
-    "id": "tkt-785883e5",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Integrate side-chain dynamic compression on ambient drones linked to Chakra Vyuha velocity",
-    "description": "Add a DynamicsCompressorNode to the Web Audio routing pipeline in src/game/audio.ts that ducks low-mid ambient battle drones when Chakra Vyuha rotation velocity spikes occur, preserving high-frequency projectile clarity under low-VRAM constraints.",
-    "acceptanceCheck": "Verify compressor node active state, ensure zero audio clipping artifacts, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating side-chain dynamic compression on ambient battlefield drones triggered by Chakra Vyuha rotation velocity spikes",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T04:13:16.748Z"
-  },
-  {
     "id": "tkt-cc2a5f90",
     "track": "theory_and_psychology",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T06:46:40.918Z"
+  },
+  {
+    "id": "tkt-53371a68",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Integrate zero-allocation stereo decorrelation delay offsets into biquad filter pools",
+    "description": "Modify src/game/audio.ts to inject static micro-delay and phase-inversion parameters into the pre-allocated audio node pool, widening stereo width above 0.5 without allocating new objects during runtime execution.",
+    "acceptanceCheck": "Verify stereoWidth > 0.4 in offline audio telemetry logs and ensure npx tsc --noEmit && npm run build passes successfully without errors.",
+    "sourceTopic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T07:21:59.637Z"
+  },
+  {
+    "id": "tkt-8f7e57cf",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add dynamic low-pass filter cutoff scaling for thermal throttling during Dvapara Yuga battles",
+    "description": "Expose a function in src/game/audio.ts that adjusts the master BiquadFilterNode cutoff frequency based on thermal/performance metrics passed from the engine, dampening high-frequency audio clutter during heavy Dvapara Yuga troop clashes.",
+    "acceptanceCheck": "Verify filter frequency updates smoothly without audio artifacts or memory allocation; npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T07:22:08.099Z"
   }
 ]
