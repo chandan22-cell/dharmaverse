@@ -189,12 +189,18 @@ export function applyBakedAoAndExpFog(
     shader.uniforms.uDvFogDensity = { value: preset.fogDensity };
     shader.uniforms.uDvFogHeightFalloff = { value: preset.fogHeightFalloff };
     shader.uniforms.uDvFogBaseHeight = { value: preset.fogBaseHeight };
+    shader.uniforms.uDvCurrentTime = { value: 0.0 };
 
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
-varying float vDvWorldY;`,
+varying float vDvWorldY;
+uniform float uDvCurrentTime;
+#ifdef USE_INSTANCING
+attribute float aDvPhaseOffset;
+attribute float aDvFlightDuration;
+#endif`,
       )
       .replace(
         '#include <worldpos_vertex>',
@@ -202,6 +208,11 @@ varying float vDvWorldY;`,
 vec4 dvWorldPos = vec4( transformed, 1.0 );
 #ifdef USE_INSTANCING
 	dvWorldPos = instanceMatrix * dvWorldPos;
+	float dvAge = uDvCurrentTime - aDvPhaseOffset;
+	if (dvAge < 0.0 || dvAge > aDvFlightDuration) {
+		gl_Position = vec4(0.0, 0.0, 0.0, -1.0);
+		return;
+	}
 #endif
 dvWorldPos = modelMatrix * dvWorldPos;
 vDvWorldY = dvWorldPos.y;`,

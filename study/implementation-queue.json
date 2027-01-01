@@ -7,9 +7,13 @@
     "description": "Add custom vertex shader logic in lowVramShader.ts to check instance lifetime uniforms and push expired projectile vertices into degenerate clip space (gl_Position.w = -1.0) to bypass fragment rasterization on 0.5GB VRAM.",
     "acceptanceCheck": "Verify instanced projectiles disappear cleanly upon expiration without CPU-side buffer manipulation; run npx tsc --noEmit && npm run build successfully.",
     "sourceTopic": "Optimizing custom vertex shader discard patterns for GPU-side instanced projectile culling under 0.5GB VRAM",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-29T12:29:01.388Z"
+    "createdAt": "2026-12-29T12:29:01.388Z",
+    "branch": "brain/auto-tkt-dd5f0964",
+    "summary": "Add vertex-level clip-space rejection logic for expired instanced projectiles in lowVramShader.ts via uniform and instanced attributes.",
+    "specialist": "instanced_mesh_packer__threejs_3d__spec_writer",
+    "updatedAt": "2027-01-01T20:28:12.806Z"
   },
   {
     "id": "tkt-5e862c29",
