@@ -733,3 +733,17 @@ Refactor `src/game/audio.ts` to implement a static object-pooled array of `Biqua
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement an efficient Web Audio node reuse pool for Dvapara Yuga chariot wheel grinding loops on HTML5 Canvas, guaranteeing zero dynamic GC pauses during rapid multi-lane combat state changes.
+
+## 2027-01-01 06:46 UTC — Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools (curiosity d14 p95)
+
+1. **Core Insight**
+Building on our pre-allocated Web Audio biquad filter pools, we resolve the critical 0.131 stereo width bottleneck by integrating lightweight stereo decorrelation panners directly into the existing node pool. By introducing microscopic, asymmetric delays (5ms to 18ms) and subtle complementary phase-inverted biquad shelving across left/right channels, we create expansive spatial width for Dvapara Yuga battlefield ambiances without spawning dynamic audio nodes or violating integrated AMD Radeon memory limits.
+
+2. **Concrete Implementation Pattern**
+To cure the "muddy mono sum" revealed by our telemetry (96.1% lowMid concentration, 0% air above 5kHz), we attach a dual-delay decorrelator to the pooled biquad output taps. Channel A receives a micro-delay of $7\text{ms}$ with a high-shelf boost at $6\text{kHz}$, while Channel B receives $14\text{ms}$ with a matching cut. This psychoacoustic trick fools the human ear into perceiving a wide, epic soundscape reminiscent of vast ancient plains, while keeping zero garbage collection overhead.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to attach zero-alloc stereo decorrelation gain/delay pairs to the pooled biquad filter output nodes, widening the master bus stereo image from 0.13 to >0.65 without dynamic allocations.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight canvas audio visualizer strip in the 2D HUD that reads real-time FFT frequency bins from the decorrelated Web Audio stereo bus to provide visual feedback for divine conch blasts.

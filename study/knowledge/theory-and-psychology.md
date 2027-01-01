@@ -329,3 +329,17 @@ Implement sidechain ducking between the bowstring release sound generator and th
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Map touch-release weapon draw vectors in `src/game/engine.ts` to trigger synchronized multi-channel audio events that apply equivalent amplitude envelope ducking to background metallic environment loops.
+
+## 2027-01-01 06:46 UTC — Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint (curiosity d13 p92)
+
+1. **Core Insight**
+Widening Dvapara Yuga drone busses (such as the Tanpura and atmospheric reverb returns) on ultra-tight hardware requires zero extra VRAM or buffer allocations by exploiting psychoacoustic precedence (Haas effect) and phase decorrelation via static sample-delay taps and inverted all-pass filter networks. Rather than doubling voice counts or instantiating expensive spatial panner nodes, offsetting left and right channel biquad filter cutoff frequencies by micro-cents combined with a 15–25ms inter-channel delay tricks the auditory cortex into perceiving an expansive, immersive court/temple space while maintaining a near-zero memory footprint and pristine mono-compatibility.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, intercept the master drone bus before summing to destination. Split the signal into a stereo pair using two parallel `DelayNode` instances with differing micro-delays (e.g., Left: 0ms, Right: 18ms) and apply subtle, opposing biquad filter frequency tweaks. Pair this audio width expansion with narrative pacing in Dvapara Yuga assembly scenes—as high-tension counsel unfolds, dynamically automate the stereo width coefficient outward from 0.15 to 0.75, matching the psychological expansion of the assembly hall's perceived architectural scale without a single extra asset allocation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a zero-allocation stereo phase-decorrelation decorator for the Dvapara Yuga drone bus using micro-delay taps and biquad split-frequency filtering.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D sound manager, implement a lightweight pseudo-stereo pan mapper that shifts weapon-clash and conch sample playback buffers across left/right HTML5 Web Audio gain nodes based on player coordinate offsets, widening the 2D soundstage without extra decoder overhead.

@@ -140,28 +140,6 @@
     "createdAt": "2026-12-28T02:07:18.533Z"
   },
   {
-    "id": "cur-9c93ae98",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.165 due to mono routing of oscillator and noise buses without stereo panner nodes.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T07:26:26.115Z"
-  },
-  {
-    "id": "cur-266e6df2",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy is dominant at 98.2 percent in spectral balance, causing slight boxiness in the tanpura drone.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T07:26:26.115Z"
-  },
-  {
     "id": "cur-a0ef3186",
     "track": "threejs_low_vram",
     "topic": "Optimizing Web Audio StereoPannerNode pooling across dynamic entity counts on integrated AMD mobile and desktop architectures",
@@ -190,28 +168,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-28T09:45:40.321Z"
-  },
-  {
-    "id": "cur-f52857aa",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is narrow at 0.161, collapsing the soundstage into a mono-like field",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T15:29:51.210Z"
-  },
-  {
-    "id": "cur-22737b7f",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Low-mid energy dominates spectral balance at 97.9 percent, leaving sub-bass and presence underutilized",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-28T15:29:51.210Z"
   },
   {
     "id": "cur-eb03afa3",
@@ -752,16 +708,6 @@
     "createdAt": "2026-12-30T19:28:53.265Z"
   },
   {
-    "id": "cur-3463b14b",
-    "track": "mythic_lore",
-    "topic": "Treta Yuga ONLY: Audio-visual cue synchronization for off-screen celestial astra trajectories",
-    "parentTopic": "Combining multi-frame input buffer freezes with dynamic stereo-panning sweeps for off-screen divine attack warnings",
-    "depth": 10,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2026-12-30T19:28:53.265Z"
-  },
-  {
     "id": "cur-88b3538d",
     "track": "canvas2d_combat",
     "topic": "[EYES Critique] Fix sensory issue: floating raw untextured brown rectangular pillars flanking the bridge entrance look extremely primitive and blocky",
@@ -1169,16 +1115,6 @@
     "createdAt": "2026-12-31T20:15:15.029Z"
   },
   {
-    "id": "cur-33cedbde",
-    "track": "threejs_low_vram",
-    "topic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
-    "parentTopic": "Pre-allocating Web Audio BiquadFilterNode pools for low-latency AMD integrated GPU memory footprints",
-    "depth": 14,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T23:31:33.507Z"
-  },
-  {
     "id": "cur-df56495d",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Synchronizing multi-band audio transient filters with heavy chariot wheel dust emission rates",
@@ -1209,16 +1145,6 @@
     "createdAt": "2026-12-31T23:31:41.865Z"
   },
   {
-    "id": "cur-6e74e326",
-    "track": "game_design",
-    "topic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
-    "parentTopic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
-    "depth": 12,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2026-12-31T23:31:50.218Z"
-  },
-  {
     "id": "cur-935deb65",
     "track": "threejs_low_vram",
     "topic": "Zero-allocation Web Audio stereo panner node recycling pools for AMD integrated graphics architectures",
@@ -1229,16 +1155,6 @@
     "createdAt": "2026-12-31T23:31:50.218Z"
   },
   {
-    "id": "cur-972a647d",
-    "track": "theory_and_psychology",
-    "topic": "Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint",
-    "parentTopic": "Psychoacoustic balance of Dvapara Yuga bowstring twangs against iron chariot friction using sidechain ducking",
-    "depth": 13,
-    "priority": 92,
-    "status": "pending",
-    "createdAt": "2026-12-31T23:31:58.545Z"
-  },
-  {
     "id": "cur-4fc47a4e",
     "track": "game_design",
     "topic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
@@ -1247,5 +1163,85 @@
     "priority": 89,
     "status": "pending",
     "createdAt": "2026-12-31T23:31:58.545Z"
+  },
+  {
+    "id": "cur-5fdd6fc0",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation stereo decorrelation panner integration inside Web Audio biquad filter node pools",
+    "parentTopic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
+    "depth": 15,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:11.848Z"
+  },
+  {
+    "id": "cur-b641c9bb",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic balance of Kurukshetra war conch shells across wide stereo fields",
+    "parentTopic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
+    "depth": 15,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:11.848Z"
+  },
+  {
+    "id": "cur-d45f4235",
+    "track": "game_design",
+    "topic": "Dynamic low-pass filter cutoff scaling based on thermal throttling severity during Dvapara Yuga massive troop clashes",
+    "parentTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
+    "depth": 13,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:21.450Z"
+  },
+  {
+    "id": "cur-4e8a850c",
+    "track": "threejs_low_vram",
+    "topic": "Integrating lightweight stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
+    "parentTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
+    "depth": 13,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:21.450Z"
+  },
+  {
+    "id": "cur-33cedbde",
+    "track": "threejs_low_vram",
+    "topic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
+    "parentTopic": "Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint",
+    "depth": 14,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:31.583Z"
+  },
+  {
+    "id": "cur-8ca5e204",
+    "track": "theory_and_psychology",
+    "topic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
+    "parentTopic": "Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint",
+    "depth": 14,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:31.583Z"
+  },
+  {
+    "id": "cur-ea1d9b26",
+    "track": "mythic_lore",
+    "topic": "Treta Yuga ONLY: Multi-stage elemental timbre morphing for Brahmashirsha Astra flight phases",
+    "parentTopic": "Treta Yuga ONLY: Audio-visual cue synchronization for off-screen celestial astra trajectories",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:40.918Z"
+  },
+  {
+    "id": "cur-f589628c",
+    "track": "threejs_low_vram",
+    "topic": "Optimizing screen-edge projectile indicators using zero-allocation instanced 2D glyph sprites",
+    "parentTopic": "Treta Yuga ONLY: Audio-visual cue synchronization for off-screen celestial astra trajectories",
+    "depth": 11,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-01T06:46:40.918Z"
   }
 ]

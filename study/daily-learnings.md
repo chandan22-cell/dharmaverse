@@ -358,3 +358,17 @@ In `src/game/audio.ts`, implement a thermal-aware dynamic compressor node wrappe
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 In the 2D HTML5 Canvas audio mixer fallback, apply a lightweight Canvas-drawn dynamic spectral bar graph HUD element that visualizes real-time stereo width expansion and high-frequency air recovery during rapid weapon clash sequences.
+
+## 2027-01-01 06:46 UTC — Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling (curiosity d12 p95)
+
+1. **Core Insight**
+When CPU thermal throttling constrains low-VRAM Dvapara Yuga battlefield simulations, conch shell battle-horns (such as Krishna's *Panchajanya*) risk sounding flat, thin, and muddy if transient shapers and multi-band envelopes run unadjusted. By dynamically coupling multi-band transient shaping release times to real-time CPU frame-drop metrics and expanding the stereo decorrelation envelope above 5kHz, we restore mythic impact and spectral width without increasing VRAM or thread allocation.
+
+2. **Concrete Implementation Pattern**
+Translate thermal degradation (measured via frame delta) directly into audio DSP parameters within `src/game/audio.ts`: scale down the high-mid multiband compressor release time to maintain aggressive punch, while injecting a micro-delay phase offset into the auxiliary panner bus to artificially widen the stereo width from 0.13 to >0.6. Cinematographically, pair this audio expansion with an instantaneous low-pass filter sweep and camera chromatic aberration kick, signaling absolute tactical dominance right as the conch blast initiates.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, add a lightweight thermal-aware transient shaping function that dynamically adjusts the multi-band release curves for Dvapara Yuga conch shell audio nodes when frame rates dip below 30 FPS.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+In the 2D audio helper, implement a fallback mono-to-stereo pseudo-decorrelation filter using a single 10ms delay line to prevent battlefield sound assets from collapsing into a narrow mono field on low-spec mobile/browser targets.

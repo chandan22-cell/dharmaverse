@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-3768a0b9",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add dynamic EQ side-chain ducking node for combat clarity against ambient swells",
-    "description": "In src/game/audio.ts, create a lightweight side-chain routing method that dynamically ducks low-mid frequencies on the ambient track when combat audio nodes fire, ensuring zero unused variable declarations and passing npx tsc --noEmit and npm run build.",
-    "acceptanceCheck": "Verify that ambient audio ducks cleanly during combat events without compilation errors from unused variables, and run npx tsc --noEmit && npm run build.",
-    "sourceTopic": "Dynamic EQ side-chaining for combat clarity against ambient orchestral swells",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T20:49:15.575Z"
-  },
-  {
-    "id": "tkt-54048b0d",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Insert micro-silence ducking gaps between projectile cluster bursts",
-    "description": "Modify the projectile audio trigger loop to inject a 35ms zero-gain gap between rapid Dvapara Yuga projectile cluster bursts, reducing low-mid frequency mud and resetting player reaction latency.",
-    "acceptanceCheck": "Verify audio buffer scheduler inserts attenuation frames without clicking or popping, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Using micro-silence gaps between Dvapara Yuga projectile cluster bursts to reset player reaction latency",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T23:00:33.171Z"
-  },
-  {
-    "id": "tkt-bbcf3283",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Add vertex shader offset calculation for instanced projectile scaling",
-    "description": "Update lowVramShader.ts to multiply vertex positions by a static instanced scale attribute and a uniform scale multiplier, eliminating CPU matrix updates.",
-    "acceptanceCheck": "Verify shader compiles successfully and runs under 0.5GB VRAM constraints with npx tsc --noEmit && npm run build",
-    "sourceTopic": "Using vertex shader offset calculation with static instanced buffers for dynamic projectile scaling under 0.5GB VRAM",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-28T23:00:41.764Z"
-  },
-  {
-    "id": "tkt-a68b28bf",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add spatial stereo panning and high-frequency attenuation for Dvapara ranged projectiles",
-    "description": "Modify audio routing in src/game/audio.ts to calculate stereo panning (-1.0 to 1.0) and apply a dynamic high-frequency filter sweep to incoming Dvapara Yuga projectile sounds based on their relative screen position, resolving the mono spatial width limitation.",
-    "acceptanceCheck": "Verify stereo pan changes dynamically during projectile flight, check that audio nodes do not leak, and ensure npx tsc --noEmit && npm run build pass cleanly.",
-    "sourceTopic": "Psychological refraction windows in multi-stage Dvapara Yuga ranged combat encounters",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T02:03:00.890Z"
-  },
-  {
     "id": "tkt-211e23f2",
     "track": "mythic_lore",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-31T23:31:58.545Z"
+  },
+  {
+    "id": "tkt-153e6c0e",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Integrate zero-alloc stereo decorrelation panners into biquad filter pools",
+    "description": "Add pre-allocated delay and phase inversion nodes to the existing biquad filter pool in src/game/audio.ts to expand stereo width from 0.13 to >0.65 without triggering garbage collection on AMD integrated hardware.",
+    "acceptanceCheck": "Verify stereo width metric > 0.5 in offline audio context test and ensure npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Integrating stereo decorrelation panners into low-VRAM Web Audio biquad filter pools",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T06:46:11.848Z"
+  },
+  {
+    "id": "tkt-e9fb5331",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement thermal-aware transient shaping and stereo widening for Dvapara Yuga conch shell audio",
+    "description": "Update audio processing logic in src/game/audio.ts to read thermal throttling states, adjust multi-band transient envelope release times, and apply a lightweight stereo decorrelation phase offset to lift high-frequency air above 5kHz without exceeding CPU budgets.",
+    "acceptanceCheck": "Verify conch shell audio maintains high-mid punch and stereo width under simulated CPU throttling, and run npx tsc --noEmit && npm run build with zero errors.",
+    "sourceTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T06:46:21.450Z"
+  },
+  {
+    "id": "tkt-76295b2e",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add zero-VRAM stereo phase-decorrelation to Dvapara Yuga drone busses",
+    "description": "Inject a lightweight phase-decorrelation network using micro-delay taps (15-25ms) and split biquad filters in src/game/audio.ts to widen the Dvapara Yuga drone and reverb busses from their current mono-heavy state (width ~0.13) without allocating new audio buffers or violating the 0.5 GB VRAM constraint.",
+    "acceptanceCheck": "Verify drone bus stereo width increases past 0.6 in offline audio context metrics, and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Psychoacoustic phase-decorrelation techniques for widening Dvapara Yuga drone busses without increasing memory footprint",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T06:46:31.583Z"
+  },
+  {
+    "id": "tkt-3b3eec8f",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add off-screen astra audio panning and filtering synchronization",
+    "description": "Extend audio routing in src/game/audio.ts to accept off-screen celestial projectile coordinates, updating stereo panner azimuth and biquad filter cutoff dynamically to simulate high-velocity trajectory passes.",
+    "acceptanceCheck": "Verify that audio panning responds to off-screen coordinates without node leaks, and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Treta Yuga ONLY: Audio-visual cue synchronization for off-screen celestial astra trajectories",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-01T06:46:40.918Z"
   }
 ]

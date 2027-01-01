@@ -596,3 +596,17 @@ In `src/game/audio.ts`, add a lightweight procedural marble fracture sound effec
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D canvas combat state, implement a screen-space pixel displacement offset filter that triggers during divine astra impacts, shearing the canvas rendering context horizontally for 3 frames to simulate structural shockwaves.
+
+## 2027-01-01 06:46 UTC — Treta Yuga ONLY: Audio-visual cue synchronization for off-screen celestial astra trajectories (curiosity d10 p90)
+
+1. **Core Insight**
+To simulate off-screen celestial *astra* trajectories (such as *Agneya* or *Vayavya* launched in Treta Yuga) under 0.5 GB VRAM constraints without fragmenting spatial audio or over-allocating Web Audio nodes, we synchronize visual screen-edge directional light pulses with low-frequency phase-inverted audio transients. Drawing from classic cinematic off-screen framing (where unseen threats are mapped via parallax audio panning and lateral illumination), we trick the player's brain into perceiving immense velocity and trajectory across the invisible canvas perimeter.
+
+2. **Concrete Implementation Pattern**
+Translate off-screen *astra* movement into a lightweight, CPU-cheap procedural cue system: calculate the vector from the viewport camera to the *astra's* 3D world position, project it to normalized 2D screen space, and feed the resulting angle into `src/game/audio.ts` to modulate a stereo-decorrelated biquad filter pan. Simultaneously, flash a subtle edge-vignette gradient in `src/ui/hud.ts` matching the elemental hue (e.g., fiery orange for *Agneya*), using pre-allocated 2D canvas gradients to avoid runtime memory allocation spikes.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement off-screen *astra* trajectory tracking in `src/game/audio.ts` by mapping positional vectors of active Treta Yuga projectiles to lightweight Web Audio stereo panner azimuth adjustments and dynamic high-shelf filter sweeps.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D Canvas rendering loop in `src/main.ts` to draw directional projectile indicator arrows along the screen border whenever a Treta Yuga *astra* travels beyond the active camera bounds.
