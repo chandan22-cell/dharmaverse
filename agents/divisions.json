@@ -31,7 +31,9 @@
         "tkt-insert-micro-silence-ducking-gaps-betw",
         "tkt-pack-projectile-lifetime-attributes-in",
         "tkt-add-projectile-density-gain-ducking-to",
-        "tkt-map-astra-projectile-velocity-decay-to"
+        "tkt-map-astra-projectile-velocity-decay-to",
+        "tkt-implement-dynamic-stereo-field-expansi",
+        "tkt-replace-fragment-discard-with-vertex-c"
       ]
     },
     {

@@ -1,0 +1,40 @@
+{
+  "id": "tkt-implement-dynamic-stereo-field-expansi",
+  "name": "Ticket Specialist: Implement dynamic stereo field expansion for Dvapara",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-c8a5f231) on src/game/audio.ts: Add runtime logic to audio.ts that maps active hostile proximity metrics to a stereo width multiplier, scaling spatial spread from 0.122 to 0.85 during high-stakes multi-vector encirclement without exceeding Web Audio API resource budgets.",
+  "systemPrompt": "You are a specialist audio programming agent optimized for lightweight AMD Radeon integrated graphics and low-overhead memory usage (7.4 GB RAM limit). Your task is to modify src/game/audio.ts to implement a dynamic stereo width expander for Dvapara Yuga (Mahabharata) battle sequences, strictly avoiding any reference to Treta Yuga (Ramayana). Ensure all audio nodes are pooled efficiently to respect strict Web Audio API limits.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly adhere to Dvapara Yuga (Mahabharata) lore and audio themes; never mix with Treta Yuga (Ramayana).",
+    "Keep memory footprint minimal to fit within 7.4 GB RAM and 0.5 GB VRAM constraints.",
+    "Do not hardcode trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Ensure stereo width expansion multiplier stays within the safe bounds of 0.122 and 0.85."
+  ],
+  "evalRubric": [
+    "Does the code successfully map hostile proximity metrics to stereo width in src/game/audio.ts?",
+    "Is the stereo width scaling contained within 0.122 to 0.85?",
+    "Are all Web Audio API nodes properly managed without memory leaks?",
+    "Is the mythology strictly separated to Dvapara Yuga?"
+  ],
+  "smokeTest": {
+    "sampleInput": "simulate_hostile_encirclement_proximity_0.9",
+    "expectedChecks": [
+      "stereo_width_expanded",
+      "no_memory_leak_detected",
+      "dvapara_yuga_context_verified"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "theory-and-psychology",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-02T02:44:42.256Z"
+}

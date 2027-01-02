@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2027-01-01T21:23:55.557Z",
+  "updatedAt": "2027-01-02T02:44:47.639Z",
   "stats": {
-    "baseAgents": 120,
-    "dynamicAgents": 40,
+    "baseAgents": 122,
+    "dynamicAgents": 42,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2280,
-    "totalAddressable": 2400
+    "virtualCompositions": 2318,
+    "totalAddressable": 2440
   },
   "agents": [
     {
@@ -240,6 +240,18 @@
       "updatedAt": "2026-12-29T12:39:32.892Z"
     },
     {
+      "id": "tkt-implement-dynamic-stereo-field-expansi",
+      "slug": "tkt-implement-dynamic-stereo-field-expansi",
+      "name": "Ticket Specialist: Implement dynamic stereo field expansion for Dvapara",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-c8a5f231) on src/game/audio.ts: Add runtime logic to audio.ts that maps active hostile proximity metrics to a stereo width multiplier, scaling spatial spread from 0.122 to 0.85 during high-stakes multi-vector encirclement without exceeding Web Audio API resource budgets.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-02T02:44:42.256Z"
+    },
+    {
       "id": "tkt-implement-ring-buffer-offset-wrapping",
       "slug": "tkt-implement-ring-buffer-offset-wrapping",
       "name": "Ticket Specialist: Implement ring-buffer offset wrapping for continuous",
@@ -298,6 +310,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2027-01-01T12:58:18.825Z"
+    },
+    {
+      "id": "tkt-replace-fragment-discard-with-vertex-c",
+      "slug": "tkt-replace-fragment-discard-with-vertex-c",
+      "name": "Ticket Specialist: Replace fragment discard with vertex clip-space rejection",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-fe1160eb) on src/game/divineShaders.ts: Update the custom shader implementation in divineShaders.ts to handle visibility flags at the vertex shader stage, driving out-of-bounds instanced geometry directly to degenerate clip coordinates instead of using fragment-level discard.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-02T02:44:47.639Z"
     },
     {
       "id": "tkt-replace-raw-cubes-with-sculpted-stone",
@@ -1691,6 +1715,18 @@
       "id": "12-dynamic-specialists/tkt-add-lightweight-micro-pause-time-dilat",
       "goal": "Solve verified ticket (tkt-beca19bc) on src/game/engine.ts: Implement a deterministic microPauseTimeout state variable in engine.ts that pauses physics/delta updates for a configured frame count when triggered by heavy combat hits, preserving UI responsiveness while delivering crunchy attack readability.",
       "at": "2027-01-01T21:23:55.557Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-implement-dynamic-stereo-field-expansi",
+      "goal": "Solve verified ticket (tkt-c8a5f231) on src/game/audio.ts: Add runtime logic to audio.ts that maps active hostile proximity metrics to a stereo width multiplier, scaling spatial spread from 0.122 to 0.85 during high-stakes multi-vector encirclement without exceeding Web Audio API resource budgets.",
+      "at": "2027-01-02T02:44:42.256Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-replace-fragment-discard-with-vertex-c",
+      "goal": "Solve verified ticket (tkt-fe1160eb) on src/game/divineShaders.ts: Update the custom shader implementation in divineShaders.ts to handle visibility flags at the vertex shader stage, driving out-of-bounds instanced geometry directly to degenerate clip coordinates instead of using fragment-level discard.",
+      "at": "2027-01-02T02:44:47.639Z",
       "createdBy": "agent-factory"
     }
   ]
