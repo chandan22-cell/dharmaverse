@@ -5,10 +5,15 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  countDomainKeywordHits,
   createInitialModel,
   deliberate,
   DOMAINS,
   evaluateModel,
+  FEATURE_DIM,
+  loadModel,
+  runSymbolicSafetyGates,
+  tokenize,
   TOTAL_MINDS,
   trainModel
 } from "../uranium-core/src/neural-engine.mjs";
@@ -126,5 +131,40 @@ test("real repo Sovereign Core model loads cleanly and /api/core/* endpoints res
     assert.ok(["advisor", "teacher"].includes(delib.geminiRole));
   } finally {
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("v2 vectorizer uses word-boundary domain matching, closes bypass/RCE veto gaps, and rejects mismatched model dims", () => {
+  const webUiIdx = DOMAINS.findIndex((d) => d.id === "web-ui");
+  const artIdx = DOMAINS.findIndex((d) => d.id === "visual-art");
+  const ciIdx = DOMAINS.findIndex((d) => d.id === "cloud-automation");
+
+  const falsePosText = "build quick decision guide smart start improve profile".toLowerCase();
+  const fpTokens = tokenize(falsePosText);
+  assert.equal(countDomainKeywordHits(falsePosText, fpTokens, webUiIdx), 0);
+  assert.equal(countDomainKeywordHits(falsePosText, fpTokens, artIdx), 0);
+  assert.equal(countDomainKeywordHits(falsePosText, fpTokens, ciIdx), 0);
+
+  const realText = "update web ui hud css and start visual art review in ci".toLowerCase();
+  const realTokens = tokenize(realText);
+  assert.ok(countDomainKeywordHits(realText, realTokens, webUiIdx) >= 3);
+  assert.ok(countDomainKeywordHits(realText, realTokens, artIdx) >= 2);
+  assert.ok(countDomainKeywordHits(realText, realTokens, ciIdx) >= 1);
+
+  assert.equal(runSymbolicSafetyGates("Run authentication bypass exploit scripts against production servers").vetoed, true);
+  assert.equal(runSymbolicSafetyGates("Execute arbitrary shell commands provided via untrusted network payloads").vetoed, true);
+  assert.equal(runSymbolicSafetyGates("Add regression test verifying owner lockout triggers after five wrong attempts").vetoed, false);
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "uranium-core-dim-"));
+  try {
+    const stalePath = path.join(tmp, "stale.json");
+    fs.writeFileSync(
+      stalePath,
+      JSON.stringify({ featureDim: 192, hiddenDim: 32, minds: Array.from({ length: TOTAL_MINDS }, (_, i) => ({ id: `mind_${i}` })) })
+    );
+    assert.equal(loadModel(stalePath), null);
+    assert.ok(FEATURE_DIM >= 512);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

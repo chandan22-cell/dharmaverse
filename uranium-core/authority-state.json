@@ -4,8 +4,8 @@
   "geminiRole": "teacher",
   "ownerOverride": "chandan22-cell (Owner Gate supreme authority)",
   "promotedAt": null,
-  "readinessPct": 71,
-  "passedChecks": 5,
+  "readinessPct": 86,
+  "passedChecks": 6,
   "totalChecks": 7,
   "criteria": {
     "datasetSize": {
@@ -19,12 +19,12 @@
       "pass": true
     },
     "holdoutAccuracy": {
-      "value": 0.8,
+      "value": 0.867,
       "required": 0.85,
-      "pass": false
+      "pass": true
     },
     "minDomainAccuracy": {
-      "value": 0.652,
+      "value": 0.667,
       "required": 0.8,
       "pass": false
     },
@@ -45,9 +45,8 @@
     }
   },
   "blockers": [
-    "holdoutAccuracy: 0.8 < 0.85",
-    "minDomainAccuracy: 0.652 < 0.8"
+    "minDomainAccuracy: 0.667 < 0.8"
   ],
   "keptPreviousDueToRegression": false,
-  "updatedAt": "2027-01-02T11:20:40.071Z"
+  "updatedAt": "2027-01-02T13:36:36.295Z"
 }
