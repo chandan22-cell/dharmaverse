@@ -34,6 +34,7 @@ export class SoundEngine {
   private droneOsc: OscillatorNode | null = null;
   private droneFifth: OscillatorNode | null = null;
   private droneGain: GainNode | null = null;
+  private presenceFilter: BiquadFilterNode | null = null;
   private muted = false;
 
   unlock(): void {
@@ -59,6 +60,11 @@ export class SoundEngine {
     this.compressor.attack.value = 0.005;
     this.compressor.release.value = 0.16;
 
+    this.presenceFilter = this.ctx.createBiquadFilter();
+    this.presenceFilter.type = 'highshelf';
+    this.presenceFilter.frequency.value = 6500;
+    this.presenceFilter.gain.value = 3.5;
+
     this.masterGain = this.ctx.createGain();
     this.masterGain.gain.value = this.muted ? 0 : 0.42;
 
@@ -68,7 +74,8 @@ export class SoundEngine {
     this.wetBus = this.ctx.createGain();
     this.wetBus.gain.value = 0.24;
 
-    this.masterGain.connect(this.compressor);
+    this.masterGain.connect(this.presenceFilter);
+    this.presenceFilter.connect(this.compressor);
     this.wetBus.connect(this.reverb);
     this.reverb.connect(this.compressor);
     this.compressor.connect(this.ctx.destination);
@@ -115,6 +122,14 @@ export class SoundEngine {
       targetNode.connect(send);
       send.connect(this.wetBus);
     }
+  }
+
+  updateChakraVyuhaShift(rotationVelocity: number): void {
+    if (!this.ctx || !this.presenceFilter) return;
+    const now = this.ctx.currentTime;
+    const absVel = Math.abs(rotationVelocity);
+    const targetGain = 3.0 + Math.min(9.0, absVel * 6.5);
+    this.presenceFilter.gain.setTargetAtTime(targetGain, now, 0.08);
   }
 
   private playNoiseBurst(

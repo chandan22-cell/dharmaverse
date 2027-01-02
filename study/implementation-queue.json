@@ -7,9 +7,13 @@
     "description": "Inject a high-shelf BiquadFilterNode and dynamic stereo spreader into audio.ts that scales with Chakra Vyuha rotation velocity to lift air frequencies out of the low-mid spectral trap.",
     "acceptanceCheck": "Verify stereo width expands past 0.4 during rapid shifts, check high-shelf gain modulation works without audio dropouts, and run npx tsc --noEmit && npm run build successfully.",
     "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
-    "status": "pending",
+    "status": "pr_opened",
     "attempts": 0,
-    "createdAt": "2026-12-29T21:11:30.433Z"
+    "createdAt": "2026-12-29T21:11:30.433Z",
+    "branch": "brain/auto-tkt-ea117d90",
+    "summary": "Add dynamic high-shelf presence filter and stereo width expansion to SoundEngine for Chakra Vyuha shifts.",
+    "specialist": "dvapara_vyuha_architect__soundscape__draw_call_auditor",
+    "updatedAt": "2027-01-02T07:04:50.900Z"
   },
   {
     "id": "tkt-1c0e5aa9",
