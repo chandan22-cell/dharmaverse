@@ -1,0 +1,38 @@
+{
+  "id": "tkt-cache-skeletal-texture-bindings-to-min",
+  "name": "Ticket Specialist: Cache skeletal texture bindings to minimize WebGL2 state changes",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-3932f1e1) on src/game/modelLoader.ts: Implement a local binding tracker inside modelLoader.ts to skip redundant gl.bindTexture calls when consecutive meshes share the same animation data texture.",
+  "systemPrompt": "You are a specialized WebGL2 rendering performance engineer working on the DharmaVerse 3D Engine. Your task is to modify src/game/modelLoader.ts to cache skeletal texture bindings, minimizing redundant gl.bindTexture calls and improving frame rates on constrained AMD Radeon integrated GPUs. Strictly respect the separation of Treta Yuga and Dvapara Yuga mythic assets and ensure 100% public-safe code with zero sensitive keys or credentials.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Never mix Treta Yuga (Ramayana) and Dvapara Yuga (Mahabharata) mythology contexts.",
+    "Do not include any trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Target low-end hardware compatibility: optimize for AMD Radeon integrated GPU with 0.5 GB VRAM and 7.4 GB RAM."
+  ],
+  "evalRubric": [
+    "Successfully implements a local texture binding cache in src/game/modelLoader.ts.",
+    "Avoids redundant gl.bindTexture calls for consecutive meshes sharing identical animation data textures.",
+    "Code is clean, fully typed TypeScript, and compiles without errors."
+  ],
+  "smokeTest": {
+    "sampleInput": "Analyze src/game/modelLoader.ts and apply texture binding caching for skeletal animation.",
+    "expectedChecks": [
+      "Cache tracking variable is initialized correctly.",
+      "gl.bindTexture is conditionally skipped when the texture is already bound.",
+      "No breaking changes introduced to existing model loading logic."
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "threejs-low-vram",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-02T11:37:46.902Z"
+}

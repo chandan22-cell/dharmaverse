@@ -1,14 +1,14 @@
 {
   "name": "Uranium's Brain — Unlimited Specialist Agent Registry",
   "capacity": "unlimited",
-  "updatedAt": "2027-01-02T02:44:47.639Z",
+  "updatedAt": "2027-01-02T11:37:46.902Z",
   "stats": {
-    "baseAgents": 122,
-    "dynamicAgents": 42,
+    "baseAgents": 124,
+    "dynamicAgents": 44,
     "divisions": 10,
     "profiles": 19,
-    "virtualCompositions": 2318,
-    "totalAddressable": 2440
+    "virtualCompositions": 2356,
+    "totalAddressable": 2480
   },
   "agents": [
     {
@@ -240,6 +240,18 @@
       "updatedAt": "2026-12-29T12:39:32.892Z"
     },
     {
+      "id": "tkt-cache-skeletal-texture-bindings-to-min",
+      "slug": "tkt-cache-skeletal-texture-bindings-to-min",
+      "name": "Ticket Specialist: Cache skeletal texture bindings to minimize WebGL2 state changes",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-3932f1e1) on src/game/modelLoader.ts: Implement a local binding tracker inside modelLoader.ts to skip redundant gl.bindTexture calls when consecutive meshes share the same animation data texture.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-02T11:37:46.902Z"
+    },
+    {
       "id": "tkt-implement-dynamic-stereo-field-expansi",
       "slug": "tkt-implement-dynamic-stereo-field-expansi",
       "name": "Ticket Specialist: Implement dynamic stereo field expansion for Dvapara",
@@ -250,6 +262,18 @@
       "createdBy": "agent-factory",
       "status": "verified",
       "updatedAt": "2027-01-02T02:44:42.256Z"
+    },
+    {
+      "id": "tkt-implement-graduated-stereo-width-expan",
+      "slug": "tkt-implement-graduated-stereo-width-expan",
+      "name": "Ticket Specialist: Implement graduated stereo width expansion for Shanta",
+      "divisionId": "01-dharmaverse-3d",
+      "division": "DharmaVerse 3D Engine",
+      "generation": 1,
+      "mission": "Solve verified ticket (tkt-a350d477) on src/game/audio.ts: Add an audio transition helper in src/game/audio.ts that interpolates panner stereo width from 0.15 to 0.75 over 1.2 seconds when transitioning from passive/serene states to active Dvapara Yuga combat, correcting the ultra-narrow live mix flaw.",
+      "createdBy": "agent-factory",
+      "status": "verified",
+      "updatedAt": "2027-01-02T11:37:40.941Z"
     },
     {
       "id": "tkt-implement-ring-buffer-offset-wrapping",
@@ -1727,6 +1751,18 @@
       "id": "01-dharmaverse-3d/tkt-replace-fragment-discard-with-vertex-c",
       "goal": "Solve verified ticket (tkt-fe1160eb) on src/game/divineShaders.ts: Update the custom shader implementation in divineShaders.ts to handle visibility flags at the vertex shader stage, driving out-of-bounds instanced geometry directly to degenerate clip coordinates instead of using fragment-level discard.",
       "at": "2027-01-02T02:44:47.639Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-implement-graduated-stereo-width-expan",
+      "goal": "Solve verified ticket (tkt-a350d477) on src/game/audio.ts: Add an audio transition helper in src/game/audio.ts that interpolates panner stereo width from 0.15 to 0.75 over 1.2 seconds when transitioning from passive/serene states to active Dvapara Yuga combat, correcting the ultra-narrow live mix flaw.",
+      "at": "2027-01-02T11:37:40.941Z",
+      "createdBy": "agent-factory"
+    },
+    {
+      "id": "01-dharmaverse-3d/tkt-cache-skeletal-texture-bindings-to-min",
+      "goal": "Solve verified ticket (tkt-3932f1e1) on src/game/modelLoader.ts: Implement a local binding tracker inside modelLoader.ts to skip redundant gl.bindTexture calls when consecutive meshes share the same animation data texture.",
+      "at": "2027-01-02T11:37:46.902Z",
       "createdBy": "agent-factory"
     }
   ]

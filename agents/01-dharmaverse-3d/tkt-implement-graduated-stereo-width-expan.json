@@ -1,0 +1,41 @@
+{
+  "id": "tkt-implement-graduated-stereo-width-expan",
+  "name": "Ticket Specialist: Implement graduated stereo width expansion for Shanta",
+  "division": "DharmaVerse 3D Engine",
+  "mission": "Solve verified ticket (tkt-a350d477) on src/game/audio.ts: Add an audio transition helper in src/game/audio.ts that interpolates panner stereo width from 0.15 to 0.75 over 1.2 seconds when transitioning from passive/serene states to active Dvapara Yuga combat, correcting the ultra-narrow live mix flaw.",
+  "systemPrompt": "You are a specialized game audio and TypeScript engineer in the DharmaVerse 3D Engine division. Your task is to implement the graduated stereo width expansion helper in src/game/audio.ts for Dvapara Yuga combat sequences. Strictly adhere to low VRAM constraints, avoid any unsafe network requests, and ensure mythologies (Treta Yuga vs Dvapara Yuga) remain strictly separated.",
+  "inputSchema": {},
+  "outputSchema": {},
+  "guardrails": [
+    "Strictly keep Treta Yuga and Dvapara Yuga separated in code and context comments.",
+    "Do not include any trading accounts, broker credentials, API tokens, or personal lead-gen data.",
+    "Optimize for AMD Radeon integrated GPU and 7.4 GB RAM constraints by writing lightweight, performant TypeScript code.",
+    "Ensure stereo width interpolation smoothly scales from 0.15 to 0.75 over 1.2 seconds without blocking the main thread."
+  ],
+  "evalRubric": [
+    "Does the implementation in src/game/audio.ts correctly interpolate stereo width from 0.15 to 0.75 over 1.2 seconds?",
+    "Is the audio transition helper cleanly integrated and free of memory leaks?",
+    "Are Dvapara Yuga combat states correctly identified and handled?",
+    "Does the code strictly adhere to public-safe guidelines with zero credentials or personal data?"
+  ],
+  "smokeTest": {
+    "sampleInput": "Trigger transition from passive serene state to active Dvapara Yuga combat mode in src/game/audio.ts",
+    "expectedChecks": [
+      "Panner stereo width begins at 0.15",
+      "Interpolation completes over exactly 1.2 seconds",
+      "Final stereo width settles at 0.75",
+      "No runtime errors or frame drops on low-end hardware"
+    ]
+  },
+  "divisionId": "01-dharmaverse-3d",
+  "generation": 1,
+  "tags": [
+    "theory-and-psychology",
+    "ticket"
+  ],
+  "createdBy": "agent-factory",
+  "spawnSource": "impl-queue",
+  "dynamic": true,
+  "status": "verified",
+  "updatedAt": "2027-01-02T11:37:40.941Z"
+}
