@@ -1070,39 +1070,6 @@
     "createdAt": "2027-01-01T20:12:33.321Z"
   },
   {
-    "id": "cur-e5bd7ada",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.12 due to lack of explicit channel panning or stereo panner node creation in route method.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T20:31:14.409Z"
-  },
-  {
-    "id": "cur-86136572",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Spectral balance is heavily skewed toward low-mid frequencies (95.9 percent) with virtually zero presence and air above mid range.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T20:31:14.409Z"
-  },
-  {
-    "id": "cur-60d0c57a",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Peak amplitude at -10.14 dB leaves substantial headroom unused in offline render context.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T20:31:14.409Z"
-  },
-  {
     "id": "cur-f28b5520",
     "track": "threejs_low_vram",
     "topic": "Partitioned convolution FFT block sizing optimization for AMD Radeon integrated graphics to handle complex battle reverberation without audio dropouts",
@@ -1231,5 +1198,38 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2027-01-02T06:01:03.106Z"
+  },
+  {
+    "id": "cur-d3d37601",
+    "track": "canvas2d_combat",
+    "topic": "[EYES Critique] Fix sensory issue: Untextured primitive white box geometry objects sitting awkwardly near structures",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-02T06:52:14.244Z"
+  },
+  {
+    "id": "cur-b1984528",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Simplistic capsule/sphere-headed character and guard models that read as children's toys rather than mythic warriors",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-02T06:52:14.244Z"
+  },
+  {
+    "id": "cur-d4f6f496",
+    "track": "threejs_low_vram",
+    "topic": "[EYES Critique] Fix sensory issue: Raw standalone boxes and unadorned vertical pillars lacking architectural corbels or bronze collars",
+    "parentTopic": "cloud-brain-eyes",
+    "depth": 1,
+    "priority": 84,
+    "status": "pending",
+    "source": "eyes",
+    "createdAt": "2027-01-02T06:52:14.244Z"
   }
 ]

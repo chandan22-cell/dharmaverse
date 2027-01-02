@@ -826,5 +826,51 @@
         "spec": "Add custom vertex displacement and soft particle turbulence to the Vayu Astra burst to prevent a flat diamond appearance."
       }
     ]
+  },
+  {
+    "date": "2027-01-02T06:52:14.244Z",
+    "sha": "dd3dc63",
+    "scores": {
+      "silhouette": 5,
+      "lightingContrast": 4.5,
+      "colorHarmony": 5.5,
+      "pbrDepth": 4,
+      "vfxPolish": 5,
+      "motionAndCamera": 3,
+      "uiReadability": 7.5,
+      "overall": 4.9
+    },
+    "overallDelta": 0.5,
+    "videoRecorded": true,
+    "videoAttachedToGemini": false,
+    "fpsEstimate": 1.9,
+    "motionFrameChanged": true,
+    "consoleErrorCount": 0,
+    "toySignals": [
+      "Untextured primitive white box geometry objects sitting awkwardly near structures",
+      "Simplistic capsule/sphere-headed character and guard models that read as children's toys rather than mythic warriors",
+      "Raw standalone boxes and unadorned vertical pillars lacking architectural corbels or bronze collars"
+    ],
+    "motionSignals": [
+      "Extremely low framerate telemetry (1.9 FPS, frame time P95 816ms) causing severe stuttering and frozen motion impressions",
+      "Camera pans lack cinematic weight and exhibit abrupt transitions between asset groupings"
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/worldBuilder.ts",
+        "title": "Replace Primitive White Boxes",
+        "spec": "Remove raw untextured white box placeholders and construct multi-tiered procedural stone structures with cornices and weathered textures"
+      },
+      {
+        "targetFile": "src/game/graphicsTiers.ts",
+        "title": "Optimize Render Performance and Shadow Mapping",
+        "spec": "Streamline shadow map resolution and geometry complexity on low-end profiles to raise the active framerate above 30 FPS"
+      },
+      {
+        "targetFile": "src/game/divineShaders.ts",
+        "title": "Enhance PBR Relief and Material Weathering",
+        "spec": "Inject procedural bump and roughness variation shaders into sandstone and terracotta surfaces to remove the flat plastic toy look"
+      }
+    ]
   }
 ]
