@@ -27,6 +27,34 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
+const modelCache = new Map();
+
+function loadModelCached(filePath) {
+  const key = path.resolve(filePath);
+  let stat;
+  try {
+    stat = fs.statSync(key);
+  } catch {
+    modelCache.delete(key);
+    return null;
+  }
+  const hit = modelCache.get(key);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) {
+    return hit.model;
+  }
+  const model = loadModel(key);
+  if (model) {
+    modelCache.set(key, { mtimeMs: stat.mtimeMs, size: stat.size, model });
+  } else {
+    modelCache.delete(key);
+  }
+  return model;
+}
+
+export function clearModelCache() {
+  modelCache.clear();
+}
+
 export function getAuthorityStatus(root = DEFAULT_ROOT) {
   const authority = readJsonSafe(getAuthorityStatePath(root), {
     phase: "training",
@@ -45,7 +73,7 @@ export function getAuthorityStatus(root = DEFAULT_ROOT) {
     totalMinds: 100,
     lastMetrics: null
   });
-  const modelLoaded = Boolean(loadModel(getCoreModelPath(root)));
+  const modelLoaded = Boolean(loadModelCached(getCoreModelPath(root)));
   return {
     ok: true,
     modelLoaded,
@@ -62,7 +90,7 @@ export function getAuthorityStatus(root = DEFAULT_ROOT) {
  */
 export function decideWithAuthority({ task, geminiSuggestion = null, root = DEFAULT_ROOT } = {}) {
   const authority = getAuthorityStatus(root);
-  const model = loadModel(getCoreModelPath(root));
+  const model = loadModelCached(getCoreModelPath(root));
   const sovereignVerdict = model ? deliberate(model, String(task || "")) : null;
 
   const isSovereignPrimary = authority.primaryAuthority === "uranium-sovereign-core" && sovereignVerdict !== null;
@@ -138,7 +166,7 @@ export function decideWithAuthority({ task, geminiSuggestion = null, root = DEFA
 }
 
 export function getCoreMindSummary(root = DEFAULT_ROOT) {
-  const model = loadModel(getCoreModelPath(root));
+  const model = loadModelCached(getCoreModelPath(root));
   if (!model) return [];
   return model.minds.map((m) => ({
     id: m.id,

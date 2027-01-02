@@ -109,7 +109,7 @@ export function buildBodySnapshot(root = REPO_ROOT, { env = process.env } = {}) 
   const fleet = getFleetStats({ agentsDir });
   const divisions = listDivisions({ agentsDir }).divisions;
   const profiles = loadProfiles({ agentsDir }).profiles;
-  const providers = getFreeAiStatus();
+  const providers = getFreeAiStatus(env);
   const ownerAuth = getOwnerAuthStatus({ root, env });
   const missions = listMissions(root);
   const authority = getAuthorityStatus(root);
@@ -308,7 +308,7 @@ export function createUraniumBodyServer({ root = REPO_ROOT, apiToken = process.e
         return sendJson(res, 200, buildBodySnapshot(root, { env }));
       }
       if (pathname === "/api/body/evolution" && method === "GET") {
-        const evolutionPath = path.join(root, "EVOLUTION.md");
+        const evolutionPath = path.join(root, "uranium-body", "EVOLUTION.md");
         const bodyQueuePath = path.join(root, "uranium-body", "body-queue.json");
         let content = "";
         try {
@@ -318,12 +318,18 @@ export function createUraniumBodyServer({ root = REPO_ROOT, apiToken = process.e
         } catch {}
         const bodyQueue = readJsonSafe(bodyQueuePath, []);
         const pendingCount = Array.isArray(bodyQueue) ? bodyQueue.filter((i) => i && i.status === "pending").length : 0;
-        const lines = content ? content.split("\n") : [];
+        const lines = content ? content.split(/\r?\n/) : [];
+        const entries = lines
+          .filter((ln) => ln.startsWith("|") && !ln.startsWith("| Date") && !ln.startsWith("| ---"))
+          .map((ln) => ln.split("|").slice(1, -1).map((cell) => cell.trim().replace(/^`|`$/g, "")))
+          .filter((cols) => cols.length >= 6)
+          .map(([date, id, targetFile, title, branch, status]) => ({ date, id, targetFile, title, branch, status }));
         return sendJson(res, 200, {
           ok: true,
           evolutionFileExists: Boolean(content),
           pendingQueueCount: pendingCount,
           totalLines: lines.length,
+          entries,
           summarySnippet: lines.slice(0, 30).join("\n"),
           timestamp: new Date().toISOString()
         });
@@ -347,7 +353,7 @@ export function createUraniumBodyServer({ root = REPO_ROOT, apiToken = process.e
         return sendJson(res, 200, { ok: true, unlimited: true, previewOnly: true, plannedCount: proposals.length, proposals });
       }
       if (pathname === "/api/providers") {
-        return sendJson(res, 200, { ok: true, providers: getFreeAiStatus() });
+        return sendJson(res, 200, { ok: true, providers: getFreeAiStatus(env) });
       }
       if (pathname === "/api/games/status") {
         const snap = buildBodySnapshot(root, { env });
