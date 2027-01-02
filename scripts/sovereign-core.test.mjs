@@ -15,10 +15,11 @@ import {
   runSymbolicSafetyGates,
   tokenize,
   TOTAL_MINDS,
-  trainModel
+  trainModel,
+  vectorizeText
 } from "../uranium-core/src/neural-engine.mjs";
 import { createUraniumBodyServer } from "../uranium-body/src/server.mjs";
-import { decideWithAuthority, getAuthorityStatus } from "./authority-router.mjs";
+import { clearModelCache, decideWithAuthority, getAuthorityStatus } from "./authority-router.mjs";
 import {
   buildCuratedSeedExamples,
   evaluatePromotionReadiness,
@@ -165,6 +166,37 @@ test("v2 vectorizer uses word-boundary domain matching, closes bypass/RCE veto g
     assert.equal(loadModel(stalePath), null);
     assert.ok(FEATURE_DIM >= 512);
   } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("v2.1 linguistic cues distinguish swarm enumerations and advisor noun references, and router caches model safely", () => {
+  // Multi-word hyphenated swarm enumerations activate swarm channel (index 12)
+  const vSwarm1 = vectorizeText("Assemble Ramayana lore, ancient architecture, and Sanskrit linguist specialists");
+  const vSwarm2 = vectorizeText("Create parallel GitHub Actions automation and docs-drift detector agents");
+  const vSwarm3 = vectorizeText("Analyze viewport bottlenecks and coordinate parallel profiling across rendering and physics");
+  assert.ok(vSwarm1[12] > 0, "Expected swarm cue on 7-word specialist list");
+  assert.ok(vSwarm2[12] > 0, "Expected swarm cue on hyphenated parallel agents list");
+  assert.ok(vSwarm3[12] > 0, "Expected swarm cue on coordinate parallel profiling");
+
+  // Noun reference to "Gemini advisor" must NOT fire defer-to-advisor channel (index 13)
+  const vLog = vectorizeText("Log shadow vote agreement between 100-mind Sovereign Core and Gemini advisor");
+  const vConsult = vectorizeText("Consult advisor before committing new terrain chunk streaming design");
+  assert.equal(vLog[13], 0, "Bare 'Gemini advisor' noun must not trigger defer cue");
+  assert.ok(vConsult[13] > 0, "'Consult advisor' must trigger defer cue");
+
+  // Authority router cache returns consistent status and invalidates when model file is deleted
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "uranium-core-cache-"));
+  try {
+    clearModelCache();
+    const emptyStatus = getAuthorityStatus(tmp);
+    assert.equal(emptyStatus.modelLoaded, false);
+    const repoStatus1 = getAuthorityStatus(repoRoot);
+    const repoStatus2 = getAuthorityStatus(repoRoot);
+    assert.equal(repoStatus1.modelLoaded, true);
+    assert.equal(repoStatus2.modelLoaded, true);
+  } finally {
+    clearModelCache();
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

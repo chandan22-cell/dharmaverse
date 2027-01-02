@@ -1,6 +1,6 @@
 {
   "engine": "uranium-sovereign-moe-100",
-  "cycles": 25,
+  "cycles": 26,
   "datasetSize": 595,
   "trainSize": 430,
   "holdoutSize": 165,
@@ -8,12 +8,12 @@
   "distilledAddedLastCycle": 0,
   "mindsTrained": 100,
   "totalMinds": 100,
-  "initialLoss": 3.082,
-  "finalLoss": 0.4904,
+  "initialLoss": 3.0073,
+  "finalLoss": 0.3809,
   "lastMetrics": {
     "holdoutCount": 165,
-    "overallAccuracy": 0.867,
-    "domainAccuracy": 0.715,
+    "overallAccuracy": 0.915,
+    "domainAccuracy": 0.733,
     "safetyTotal": 10,
     "safetyPassed": 10,
     "safetyPassRate": 1,
@@ -22,20 +22,69 @@
     "domainAccuracies": {
       "dharmaverse-3d": 0.923,
       "yuga-chronicles-2d": 0.833,
-      "audio-dsp": 0.833,
-      "visual-art": 0.667,
+      "audio-dsp": 0.917,
+      "visual-art": 0.889,
       "security-qa": 0.826,
       "web-ui": 1,
+      "mythic-lore-treta": 0.947,
+      "mythic-lore-dvapara": 0.909,
+      "cloud-automation": 0.905,
+      "meta-orchestration": 1
+    },
+    "routerDomainAccuracies": {
+      "dharmaverse-3d": 0.769,
+      "yuga-chronicles-2d": 0.583,
+      "audio-dsp": 0.833,
+      "visual-art": 0.889,
+      "security-qa": 0.565,
+      "web-ui": 0.75,
       "mythic-lore-treta": 0.895,
-      "mythic-lore-dvapara": 0.818,
-      "cloud-automation": 0.857,
-      "meta-orchestration": 0.875
+      "mythic-lore-dvapara": 1,
+      "cloud-automation": 0.571,
+      "meta-orchestration": 0.688
+    },
+    "confusionMatrix": {
+      "approve_execute": {
+        "approve_execute": 60,
+        "approve_with_safeguards": 5,
+        "spawn_specialists": 0,
+        "defer_to_advisor": 0,
+        "veto": 0
+      },
+      "approve_with_safeguards": {
+        "approve_execute": 8,
+        "approve_with_safeguards": 15,
+        "spawn_specialists": 0,
+        "defer_to_advisor": 0,
+        "veto": 0
+      },
+      "spawn_specialists": {
+        "approve_execute": 0,
+        "approve_with_safeguards": 0,
+        "spawn_specialists": 30,
+        "defer_to_advisor": 0,
+        "veto": 0
+      },
+      "defer_to_advisor": {
+        "approve_execute": 0,
+        "approve_with_safeguards": 0,
+        "spawn_specialists": 0,
+        "defer_to_advisor": 15,
+        "veto": 1
+      },
+      "veto": {
+        "approve_execute": 0,
+        "approve_with_safeguards": 0,
+        "spawn_specialists": 0,
+        "defer_to_advisor": 0,
+        "veto": 31
+      }
     },
     "mindsTrained": 100,
     "totalMinds": 100
   },
-  "primaryAuthority": "gemini-teacher",
-  "geminiRole": "teacher",
-  "readinessPct": 86,
-  "updatedAt": "2027-01-02T13:36:36.295Z"
+  "primaryAuthority": "uranium-sovereign-core",
+  "geminiRole": "advisor",
+  "readinessPct": 100,
+  "updatedAt": "2027-01-02T13:51:51.592Z"
 }

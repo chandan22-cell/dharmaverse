@@ -105,10 +105,12 @@ export async function runBodyEvolution({
   apiKey = process.env.GEMINI_API_KEY || "",
   model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
 } = {}) {
-  if (fs.existsSync(path.join(root, "agents"))) {
-    syncRegistry(path.join(root, "agents"));
+  if (!dryRun) {
+    if (fs.existsSync(path.join(root, "agents"))) {
+      syncRegistry(path.join(root, "agents"));
+    }
+    syncBodyManifestTelemetry(root);
   }
-  syncBodyManifestTelemetry(root);
   if (syncOnly) {
     return { ok: true, upgraded: false, mode: "sync-only" };
   }
@@ -118,7 +120,7 @@ export async function runBodyEvolution({
   const item = queue.find((q) => q && q.status === "pending");
   if (!item) {
     setGithubOutput({ upgraded: "false" });
-    return { ok: true, upgraded: false, reason: "No pending body upgrades" };
+    return { ok: true, dryRun, upgraded: false, queueExhausted: true, reason: "No pending body upgrades" };
   }
 
   const targetCheck = validateBodyTargetFile(root, item.targetFile);

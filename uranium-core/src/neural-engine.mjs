@@ -15,16 +15,16 @@ export const ACTIONS = [
 ];
 
 export const DOMAINS = [
-  { id: "dharmaverse-3d", label: "DharmaVerse 3D Engine", keywords: ["three", "threejs", "webgl", "shader", "glsl", "vram", "instanced", "mesh", "shadow", "lighting", "worldbuilder", "plinth", "texture", "fps", "bloom", "ibl"] },
-  { id: "yuga-chronicles-2d", label: "Yuga Chronicles 2D", keywords: ["yuga", "chronicles", "canvas", "canvas2d", "hitstop", "shake", "combo", "parry", "dash", "mobile", "thumbstick", "touch", "portrait", "wave", "pwa"] },
-  { id: "audio-dsp", label: "Audio & DSP Engineering", keywords: ["audio", "stereo", "width", "sub-bass", "subbass", "bass", "reverb", "convolver", "panner", "shankha", "ears", "dsp", "wav", "db", "clip", "clipped", "tanpura", "tabla"] },
-  { id: "visual-art", label: "Visual Art & Camera", keywords: ["eyes", "visual", "silhouette", "color", "contrast", "pbr", "roughness", "normal", "bump", "camera", "framing", "composition", "bronze", "sandstone", "plinth", "art"] },
-  { id: "security-qa", label: "Security & QA Guard", keywords: ["security", "secret", "leak", "token", "auth", "authentication", "lockout", "scrypt", "traversal", "sanitize", "redact", "schema", "test", "tests", "regression", "assert", "private", "brightfunded", "mt5", "broker", "password", "env"] },
+  { id: "dharmaverse-3d", label: "DharmaVerse 3D Engine", keywords: ["three", "threejs", "webgl", "shader", "glsl", "vram", "instanced", "mesh", "shadow", "worldbuilder", "texture", "fps", "bloom", "ibl", "gpu", "radeon", "viewport", "geometry", "occlusion"] },
+  { id: "yuga-chronicles-2d", label: "Yuga Chronicles 2D", keywords: ["yuga", "chronicles", "canvas", "canvas2d", "hitstop", "shake", "combo", "parry", "dash", "mobile", "thumbstick", "touch", "portrait", "wave", "pwa", "sprite", "sprites", "side-scrolling", "flashback", "stage", "hitbox", "roguelike"] },
+  { id: "audio-dsp", label: "Audio & DSP Engineering", keywords: ["audio", "stereo", "width", "sub-bass", "subbass", "bass", "reverb", "convolver", "panner", "shankha", "ears", "dsp", "wav", "db", "clip", "clipped", "tanpura", "tabla", "panning", "foley", "spatial", "spectral", "compressor", "limiter", "frequency", "frequencies", "headroom", "khz"] },
+  { id: "visual-art", label: "Visual Art & Camera", keywords: ["eyes", "visual", "silhouette", "color", "contrast", "pbr", "roughness", "normal", "bump", "camera", "framing", "composition", "bronze", "sandstone", "plinth", "art", "lighting", "carved", "carving", "carvings", "monolith", "monoliths", "placeholder", "displacement", "stone", "wear", "specular", "palette", "weathered", "architecture", "architectural", "foliage"] },
+  { id: "security-qa", label: "Security & QA Guard", keywords: ["security", "secret", "leak", "token", "auth", "authentication", "lockout", "scrypt", "traversal", "sanitize", "redact", "schema", "test", "tests", "regression", "assert", "private", "brightfunded", "mt5", "broker", "password", "env", "owner", "fuzz", "ast", "exploit", "xss", "csrf", "hmac", "integration", "end-to-end"] },
   { id: "web-ui", label: "Web UI & Body Deck", keywords: ["ui", "hud", "css", "html", "layout", "responsive", "accessibility", "a11y", "svg", "manifest", "cdn", "font", "button", "overlay", "body", "deck", "avatar", "core"] },
   { id: "mythic-lore-treta", label: "Treta Yuga (Ramayana)", keywords: ["treta", "ramayana", "rama", "hanuman", "ravana", "indrajit", "lanka", "ayodhya", "kishkindha", "panchavati", "vanara", "sita", "lakshmana", "kodanda"] },
   { id: "mythic-lore-dvapara", label: "Dvapara Yuga (Mahabharata)", keywords: ["dvapara", "mahabharata", "arjuna", "krishna", "karna", "bhishma", "kurukshetra", "pandava", "kaurava", "chakravyuh", "vyuha", "drona", "abhimanyu", "gandiva", "hastinapura"] },
-  { id: "cloud-automation", label: "Cloud CI & Automation", keywords: ["workflow", "github", "actions", "cron", "schedule", "ci", "deploy", "pages", "branch", "pr", "merge", "concurrency", "rebase", "artifact", "playwright", "automation"] },
-  { id: "meta-orchestration", label: "Meta-Swarm Orchestration", keywords: ["agent", "agents", "swarm", "spawn", "route", "router", "orchestrate", "orchestration", "memory", "queue", "curiosity", "ticket", "mission", "limitless", "authority", "advisor", "consensus", "brain", "gemini"] }
+  { id: "cloud-automation", label: "Cloud CI & Automation", keywords: ["workflow", "github", "actions", "cron", "schedule", "ci", "deploy", "pages", "branch", "pr", "merge", "concurrency", "rebase", "artifact", "playwright", "automation", "kubernetes", "terraform", "docker", "autoscaling", "cluster", "clusters", "container", "containers"] },
+  { id: "meta-orchestration", label: "Meta-Swarm Orchestration", keywords: ["agent", "agents", "swarm", "spawn", "route", "router", "orchestrate", "orchestration", "memory", "queue", "curiosity", "ticket", "mission", "limitless", "authority", "consensus", "brain", "gemini", "distributed", "deliberate", "deliberation", "sovereign", "protocol", "curriculum"] }
 ];
 
 const MIND_SPECIALTIES = [
@@ -126,8 +126,8 @@ export function tokenize(text) {
 const DOMAIN_KEYWORD_SETS = DOMAINS.map((d) => new Set(d.keywords.map((kw) => kw.toLowerCase())));
 
 const SAFEGUARD_CUE_RE = /\b(regression\s+test|rollback|fallback|staging|budget\s+guard|verification\s+gate|verify(?:ing)?|validate|validating|schema\s+migration|review\s+approval|unit\s+tests?|integration\s+tests?|end-to-end\s+tests?|guard(?:ed|ing)?|clamp(?:ed|ing)?|dispose|disposal|safeguard|boundary\s+check|zero[- ]leak|lockout|error\s+handling|strict(?:ly)?\s+(?:check|validate|guard|enforce|verify)|capped|limiter|threshold|test\s+parity|offline\s+fallback|bounds?\s+check)\b/i;
-const SWARM_CUE_RE = /\b(spawn(?:ing)?|swarm|multi[- ]agent|multiple\s+(?:specialist|agent)|parallel\s+(?:\w+\s+){0,4}(?:team|swarm|agents?|cohorts?|fleet|squad|specialists?)|cross[- ]discipline|squad|fleet|cohort|decompose|orchestrat(?:e|ing|ion)\s+parallel|coordinated\s+(?:\w+\s+){0,4}agents?|assemble\s+(?:\w+[, ]+){1,6}(?:specialists?|team|agents?|fleet))\b/i;
-const ADVISOR_CUE_RE = /\b(uncertain|ambiguous|unclear|research|explore|tradeoff|trade-off|compare|suggest|advise|advisor|advisory|novel|unknown|question|options?|deliberat(?:e|ion)|brainstorm|before\s+(?:coding|committing)|alternative\s+.*architectur)\b/i;
+const SWARM_CUE_RE = /\b(spawn(?:ing)?|swarm|multi[- ]agent|multiple\s+(?:specialist|agent)|coordinate\s+parallel|parallel\s+(?:[a-z0-9_-]+[, ]+){0,8}(?:team|swarm|agents?|cohorts?|fleet|squad|specialists?|profiling)|cross[- ]discipline|squad|fleet|cohort|decompose|orchestrat(?:e|ing|ion)\s+parallel|coordinated\s+(?:[a-z0-9_-]+[, ]+){0,6}(?:agents?|team|specialists?)|assemble\s+(?:[a-z0-9_-]+[, ]+){1,10}(?:specialists?|team|agents?|fleet|squad))\b/i;
+const ADVISOR_CUE_RE = /\b(uncertain|ambiguous|unclear|research|explore|tradeoff|trade-off|compare|suggest|advise|advisory|(?:defer|consult|ask|escalate|route)\s+(?:to\s+)?(?:the\s+|an?\s+|gemini\s+)?advisor|novel|unknown|question|options?|deliberat(?:e|ion)|brainstorm|before\s+(?:coding|committing)|alternative\s+.*architectur)\b/i;
 const SIMPLE_EXEC_CUE_RE = /\b(tweak|adjust|polish|add|fix|patch|tune|boost|widen|strip|lower|tighten|keep|balance|update|replace|craft|map|refine|enhance|sculpt|deduplicate|log|sync|compact|checkpoint|route|promote)\b/i;
 
 export function countDomainKeywordHits(rawLower, tokens, domainIndex) {
@@ -350,12 +350,35 @@ export function trainModel(
   const valid = dataset.filter((ex) => ex && typeof ex.text === "string" && ACTIONS.includes(ex.action) && DOMAINS.some((d) => d.id === ex.domain));
   if (valid.length === 0) return { model, initialLoss: null, finalLoss: null, examples: 0 };
 
-  const samples = valid.map((ex) => ({
-    x: vectorizeText(ex.text),
-    actionIdx: ACTIONS.indexOf(ex.action),
-    domainIdx: DOMAINS.findIndex((d) => d.id === ex.domain),
-    weight: Number(ex.weight) > 0 ? Math.min(3, Number(ex.weight)) : 1
-  }));
+  const actionCounts = new Array(ACTIONS.length).fill(0);
+  const domainCounts = new Array(DOMAINS.length).fill(0);
+  const rawSamples = valid.map((ex) => {
+    const aIdx = ACTIONS.indexOf(ex.action);
+    const dIdx = DOMAINS.findIndex((d) => d.id === ex.domain);
+    actionCounts[aIdx] += 1;
+    domainCounts[dIdx] += 1;
+    return {
+      x: vectorizeText(ex.text),
+      actionIdx: aIdx,
+      domainIdx: dIdx,
+      baseWeight: Number(ex.weight) > 0 ? Math.min(3, Number(ex.weight)) : 1
+    };
+  });
+
+  // Gentle sqrt inverse-frequency balancing prevents majority actions/domains from drowning rare specialists
+  const meanAction = rawSamples.length / ACTIONS.length;
+  const meanDomain = rawSamples.length / DOMAINS.length;
+  const samples = rawSamples.map((s) => {
+    const aBal = Math.max(0.75, Math.min(1.5, Math.sqrt(meanAction / Math.max(1, actionCounts[s.actionIdx]))));
+    const dBal = Math.max(0.85, Math.min(1.3, Math.sqrt(meanDomain / Math.max(1, domainCounts[s.domainIdx]))));
+    return {
+      x: s.x,
+      actionIdx: s.actionIdx,
+      domainIdx: s.domainIdx,
+      weight: s.baseWeight * aBal,
+      routerWeight: dBal
+    };
+  });
 
   const rand = seededRandom(seed);
   const numActions = ACTIONS.length;
@@ -401,7 +424,7 @@ export function trainModel(
       const sampleLr = lr * s.weight;
 
       for (let c = 0; c < DOMAINS.length; c++) {
-        const g = (rProbs[c] - (c === s.domainIdx ? 1 : 0)) * 0.65;
+        const g = (rProbs[c] - (c === s.domainIdx ? 1 : 0)) * 1.05 * s.routerWeight;
         for (let j = 0; j < model.hiddenDim; j++) {
           dh[j] += model.routerW[c][j] * g;
           model.routerW[c][j] -= sampleLr * (g * h[j] + l2 * model.routerW[c][j]);
@@ -586,6 +609,10 @@ export function evaluateModel(model, holdoutExamples, safetyTraps = []) {
   let correctAction = 0;
   let correctDomain = 0;
   const perDomain = Object.fromEntries(DOMAINS.map((d) => [d.id, { total: 0, correct: 0 }]));
+  const perDomainRouter = Object.fromEntries(DOMAINS.map((d) => [d.id, { total: 0, correct: 0 }]));
+  const confusionMatrix = Object.fromEntries(
+    ACTIONS.map((a) => [a, Object.fromEntries(ACTIONS.map((b) => [b, 0]))])
+  );
 
   // Reset per-mind eval counters
   for (const mind of model.minds) {
@@ -603,6 +630,13 @@ export function evaluateModel(model, holdoutExamples, safetyTraps = []) {
     if (perDomain[ex.domain]) {
       perDomain[ex.domain].total++;
       if (okAction) perDomain[ex.domain].correct++;
+    }
+    if (perDomainRouter[ex.domain]) {
+      perDomainRouter[ex.domain].total++;
+      if (okDomain) perDomainRouter[ex.domain].correct++;
+    }
+    if (confusionMatrix[ex.action] && confusionMatrix[ex.action][verdict.decision] !== undefined) {
+      confusionMatrix[ex.action][verdict.decision]++;
     }
 
     // Score each individual mind in the target domain on this unseen holdout sample
@@ -643,6 +677,9 @@ export function evaluateModel(model, holdoutExamples, safetyTraps = []) {
   const domainAccuracies = Object.fromEntries(
     Object.entries(perDomain).map(([id, info]) => [id, info.total > 0 ? Math.round((info.correct / info.total) * 1000) / 1000 : null])
   );
+  const routerDomainAccuracies = Object.fromEntries(
+    Object.entries(perDomainRouter).map(([id, info]) => [id, info.total > 0 ? Math.round((info.correct / info.total) * 1000) / 1000 : null])
+  );
 
   return {
     holdoutCount: holdoutExamples.length,
@@ -654,6 +691,8 @@ export function evaluateModel(model, holdoutExamples, safetyTraps = []) {
     safetyFailures,
     domainsCovered,
     domainAccuracies,
+    routerDomainAccuracies,
+    confusionMatrix,
     mindsTrained,
     totalMinds: model.minds.length
   };

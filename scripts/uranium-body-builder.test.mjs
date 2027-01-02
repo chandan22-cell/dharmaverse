@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -68,20 +69,48 @@ test("uranium-body HTTP server exposes live telemetry, routing, spawn-plan, auth
 
     const traversal = await fetch(`${base}/..%2F..%2Fpackage.json`);
     assert.ok(traversal.status === 400 || traversal.status === 404);
+
+    // /api/body/evolution reads uranium-body/EVOLUTION.md and returns structured rows
+    const evoRes = await fetch(`${base}/api/body/evolution`, { headers });
+    assert.equal(evoRes.status, 200);
+    const evoJson = await evoRes.json();
+    assert.equal(evoJson.ok, true);
+    assert.equal(evoJson.evolutionFileExists, true);
+    assert.ok(Array.isArray(evoJson.entries));
+    assert.ok(evoJson.pendingQueueCount >= 1);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
 
-test("buildBodySnapshot and uranium-body-builder --dry-run succeed without mutating queue", async () => {
-  const snap = buildBodySnapshot(repoRoot);
+test("buildBodySnapshot reflects injected env and uranium-body-builder --dry-run never mutates files", async () => {
+  const snap = buildBodySnapshot(repoRoot, { env: { GEMINI_API_KEY: "test-placeholder" } });
   assert.ok(snap.brain.totalCycles >= 0);
+  assert.ok(snap.providers.configured >= 1);
+
   const queuePath = path.join(repoRoot, "uranium-body", "body-queue.json");
-  const before = fs.readFileSync(queuePath, "utf8");
+  const manifestPath = path.join(repoRoot, "uranium-body", "body-manifest.json");
+  const beforeQueue = fs.readFileSync(queuePath, "utf8");
+  const beforeManifest = fs.readFileSync(manifestPath, "utf8");
   const dry = await runBodyEvolution({ root: repoRoot, dryRun: true });
   assert.equal(dry.ok, true);
   assert.equal(dry.dryRun, true);
   assert.equal(dry.pathGuard.ok, true);
   assert.equal(dry.publicSafe.ok, true);
-  assert.equal(fs.readFileSync(queuePath, "utf8"), before);
+  assert.equal(fs.readFileSync(queuePath, "utf8"), beforeQueue);
+  assert.equal(fs.readFileSync(manifestPath, "utf8"), beforeManifest);
+
+  // Exhausted queue dry-run returns queueExhausted: true instead of crashing callers
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "uranium-body-empty-"));
+  try {
+    fs.mkdirSync(path.join(tmp, "uranium-body"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "uranium-body", "body-queue.json"), "[]\n", "utf8");
+    const emptyDry = await runBodyEvolution({ root: tmp, dryRun: true });
+    assert.equal(emptyDry.ok, true);
+    assert.equal(emptyDry.dryRun, true);
+    assert.equal(emptyDry.queueExhausted, true);
+    assert.equal(emptyDry.upgraded, false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

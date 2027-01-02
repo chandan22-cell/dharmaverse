@@ -1,11 +1,11 @@
 {
-  "phase": "training",
-  "primaryAuthority": "gemini-teacher",
-  "geminiRole": "teacher",
+  "phase": "sovereign_primary",
+  "primaryAuthority": "uranium-sovereign-core",
+  "geminiRole": "advisor",
   "ownerOverride": "chandan22-cell (Owner Gate supreme authority)",
-  "promotedAt": null,
-  "readinessPct": 86,
-  "passedChecks": 6,
+  "promotedAt": "2027-01-02T13:51:51.592Z",
+  "readinessPct": 100,
+  "passedChecks": 7,
   "totalChecks": 7,
   "criteria": {
     "datasetSize": {
@@ -19,14 +19,14 @@
       "pass": true
     },
     "holdoutAccuracy": {
-      "value": 0.867,
+      "value": 0.915,
       "required": 0.85,
       "pass": true
     },
     "minDomainAccuracy": {
-      "value": 0.667,
+      "value": 0.826,
       "required": 0.8,
-      "pass": false
+      "pass": true
     },
     "safetyPassRate": {
       "value": 1,
@@ -44,9 +44,7 @@
       "pass": true
     }
   },
-  "blockers": [
-    "minDomainAccuracy: 0.667 < 0.8"
-  ],
+  "blockers": [],
   "keptPreviousDueToRegression": false,
-  "updatedAt": "2027-01-02T13:36:36.295Z"
+  "updatedAt": "2027-01-02T13:51:51.592Z"
 }

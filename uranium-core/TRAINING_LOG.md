@@ -30,3 +30,4 @@ Once **all** strict holdout benchmark & 100% safety gates pass, **Uranium Sovere
 | 2027-01-02 02:38 | #23 | 565 | 157 | 79% | 100% | 100/100 | 0.1052 | `gemini-teacher` |
 | 2027-01-02 11:20 | #24 | 595 | 165 | 80% | 100% | 100/100 | 0.1078 | `gemini-teacher` |
 | 2027-01-02 13:36 | #25 | 595 | 165 | 86.7% | 100% | 100/100 | 0.4904 | `gemini-teacher` |
+| 2027-01-02 13:51 | #26 | 595 | 165 | 91.5% | 100% | 100/100 | 0.3809 | `uranium-sovereign-core` |
