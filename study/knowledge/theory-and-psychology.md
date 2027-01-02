@@ -371,3 +371,17 @@ In `src/game/audio.ts`, implement a lightweight pre-allocated `StereoPannerNode`
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D audio manager, map multi-touch weapon swap frequency rates to an exponential decay envelope on high-pass filter cutoff frequencies, preventing tactile audio clipping during rapid Dvapara Yuga inventory cycling on low-spec hardware.
+
+## 2027-01-02 07:12 UTC — Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering (curiosity d16 p92)
+
+1. **Core Insight**
+To resolve the severely narrow stereo width (0.162) and extreme lowMid masking (95.6%) identified in the latest Web Audio diagnostics, we must implement psychoacoustic Haas-effect precedence delays coupled with dynamic high-shelf excitation on the Dvapara Yuga war conch busses. By offsetting left and right channel transient arrivals by 12–18ms under zero-allocation buffer conditions, we trick the AMD integrated GPU/CPU pipeline into widening the soundstage without allocating additional memory or triggering thermal throttling.
+
+2. **Concrete Implementation Pattern**
+In `src/game/audio.ts`, manage spatial presence by applying a zero-allocation `DelayNode` pair with cross-feed attenuation to the conch shell node graph. Simultaneously, use a lightweight biquad filter configured as a high-shelf boost (+3.5dB at 4.2kHz) to slice through the oppressive lowMid mud, restoring vocal and horn clarity without exceeding the 0.5 GB VRAM / low-power constraints.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement zero-allocation Haas-effect stereo widening and high-shelf EQ correction for Dvapara Yuga conch audio nodes, driving stereo width past 0.60.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight canvas visualizer particle response in `src/game/engine.ts` that triggers screen-edge shockwave distortion rings when high-frequency conch transients cross the 4kHz threshold, reinforcing spatial audio cues visually on low-end hardware.

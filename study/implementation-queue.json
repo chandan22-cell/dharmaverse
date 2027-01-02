@@ -1,29 +1,5 @@
 [
   {
-    "id": "tkt-ea117d90",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add dynamic high-shelf presence filtering and stereo width expansion for Chakra Vyuha shifts",
-    "description": "Inject a high-shelf BiquadFilterNode and dynamic stereo spreader into audio.ts that scales with Chakra Vyuha rotation velocity to lift air frequencies out of the low-mid spectral trap.",
-    "acceptanceCheck": "Verify stereo width expands past 0.4 during rapid shifts, check high-shelf gain modulation works without audio dropouts, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Balancing high-frequency presence filters with dynamic stereo width expansion during rapid Chakra Vyuha shifts",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T21:11:30.433Z"
-  },
-  {
-    "id": "tkt-1c0e5aa9",
-    "track": "game_design",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add frequency-band side-chaining for combat clarity against orchestral swells",
-    "description": "Introduce a side-chain biquad filter node on the ambient music bus in src/game/audio.ts that ducks the 2kHz-4kHz presence band dynamically on weapon impact triggers.",
-    "acceptanceCheck": "Verify sound nodes duck cleanly during combat events without master bus clipping; run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Dynamic EQ side-chaining thresholds for combat clarity against ambient orchestral swells",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T21:11:42.467Z"
-  },
-  {
     "id": "tkt-a350d477",
     "track": "theory_and_psychology",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +694,29 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-02T06:52:36.625Z"
+  },
+  {
+    "id": "tkt-023a1cae",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Inject zero-allocation high-shelf biquad smoothing into audio graph",
+    "description": "Add pre-allocated Float32Array coefficient buffers and setTargetAtTime smoothing loops to src/game/audio.ts to elevate presence frequencies and broaden stereo width without garbage collection spikes.",
+    "acceptanceCheck": "Verify audio graph compiles cleanly and high-shelf frequency adjustments execute without memory allocation ticks; npx tsc --noEmit && npm run build passes.",
+    "sourceTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T07:11:55.035Z"
+  },
+  {
+    "id": "tkt-bbe9c0fb",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Haas-effect stereo widening and high-shelf filter to Dvapara Yuga conch audio graph",
+    "description": "Insert zero-allocation DelayNode stereo split and high-shelf biquad filter into the audio processing chain within src/game/audio.ts to lift high-frequency presence above 4kHz and expand stereo width beyond 0.162.",
+    "acceptanceCheck": "Verify stereo width metric exceeds 0.50 in offline audio context test and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T07:12:03.246Z"
   }
 ]

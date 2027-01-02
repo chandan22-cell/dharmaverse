@@ -40,16 +40,6 @@
     "createdAt": "2026-12-27T08:46:10.929Z"
   },
   {
-    "id": "cur-a7687680",
-    "track": "threejs_low_vram",
-    "topic": "Instanced mesh buffer management for Dvapara Yuga chariot wheel particle debris under 0.5 GB VRAM limits",
-    "parentTopic": "Harnessing the Roudra Rasa escalation curve to modulate player input latency perception during chaotic Dvapara Yuga mass combat",
-    "depth": 7,
-    "priority": 82,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:46:19.677Z"
-  },
-  {
     "id": "cur-350512a8",
     "track": "threejs_low_vram",
     "topic": "TypedArray-backed object recycling strategies for high-frequency low-VRAM particle systems in Three.js",
@@ -1120,26 +1110,6 @@
     "createdAt": "2027-01-02T06:00:31.524Z"
   },
   {
-    "id": "cur-87d951b9",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
-    "parentTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
-    "depth": 16,
-    "priority": 94,
-    "status": "pending",
-    "createdAt": "2027-01-02T06:00:42.059Z"
-  },
-  {
-    "id": "cur-fdebf6fb",
-    "track": "theory_and_psychology",
-    "topic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
-    "parentTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
-    "depth": 16,
-    "priority": 92,
-    "status": "pending",
-    "createdAt": "2027-01-02T06:00:42.059Z"
-  },
-  {
     "id": "cur-cda19f47",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
@@ -1223,14 +1193,43 @@
     "createdAt": "2027-01-02T06:52:36.625Z"
   },
   {
-    "id": "cur-52352c1c",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is relatively low at 3.9%, making heavy impacts like brahmastra and heavy_impact lack physical chest-hit rumble.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
+    "id": "cur-9d03673b",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
+    "parentTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "depth": 17,
+    "priority": 95,
     "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-02T07:11:40.691Z"
+    "createdAt": "2027-01-02T07:11:55.035Z"
+  },
+  {
+    "id": "cur-323cd478",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata): Spectral balancing of chariot wheel friction versus conch shell harmonics during Kurukshetra deployment",
+    "parentTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "depth": 17,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T07:11:55.035Z"
+  },
+  {
+    "id": "cur-2d1cf915",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation Haas-effect stereo delay line buffering for Web Audio graph expansion on AMD integrated hardware",
+    "parentTopic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "depth": 17,
+    "priority": 94,
+    "status": "pending",
+    "createdAt": "2027-01-02T07:12:03.246Z"
+  },
+  {
+    "id": "cur-74776f14",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic spacing of Panchajanya conch blast transients against Kaurava war drum low-end thuds",
+    "parentTopic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "depth": 17,
+    "priority": 91,
+    "status": "pending",
+    "createdAt": "2027-01-02T07:12:03.246Z"
   }
 ]

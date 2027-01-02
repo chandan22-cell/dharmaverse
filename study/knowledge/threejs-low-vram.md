@@ -847,3 +847,17 @@ Implement a lightweight gain-staging envelope follower on the 2D sound manager t
 ## 2027-01-02 06:52 UTC — Zero-allocation Web Audio StereoPannerNode spatialization mapping for Kurukshetra chariot formations (curiosity d14 p95)
 
 1. **Core Insight**
+
+## 2027-01-02 07:11 UTC — Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs (curiosity d16 p94)
+
+1. **Core Insight**
+Building directly upon prior biquad smoothing, high-shelf frequency enhancement requires dynamic phase-aligned boost curves that avoid allocation spikes on constrained AMD integrated hardware. By utilizing pre-allocated coefficient arrays updated via direct pointer mutation (`AudioParam.setTargetAtTime`), we eliminate garbage collection pauses that otherwise disrupt frame pacing during intense Dvapara Yuga chariot engagements.
+
+2. **Concrete Implementation Pattern**
+To counter the narrow stereo width (0.162) and low presence frequencies noted in recent acoustic audits, we deploy a lightweight, zero-allocation mid-side high-shelf compensation pass. Instead of heavy convolution, we modulate filter frequency coefficients via typed arrays mapped directly to `BiquadFilterNode` parameters, driving high-end crispness into chariot axle screeches without breaching 0.5 GB VRAM limits.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement zero-allocation high-shelf filter coefficient interpolation for the master Web Audio graph, routing Dvapara Yuga chariot audio streams through a dynamic shelf boost that widens the perceived soundstage.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Implement an equivalent lightweight Web Audio high-shelf EQ node sweep tied to weapon impact velocity variables in the 2D canvas context, injecting presence frequencies into close-quarters combat cues.
