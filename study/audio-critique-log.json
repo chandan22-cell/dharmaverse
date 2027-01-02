@@ -596,5 +596,52 @@
         "spec": "Add a high shelf filter or increase high-band pass parameters in the master bus chain or reverb wet path to boost presence and air frequency ranges."
       }
     ]
+  },
+  {
+    "date": "2027-01-02T07:11:40.690Z",
+    "sha": "6411351",
+    "scores": {
+      "warmth": 7.8,
+      "cinematicWeight": 7.2,
+      "clarity": 8,
+      "dynamics": 7.5,
+      "spatialWidth": 4.5,
+      "harshnessControl": 8.5,
+      "overall": 7.6
+    },
+    "overallDelta": 0.8,
+    "metrics": {
+      "captureMode": "offline-audio-context",
+      "durationSec": 9,
+      "peakDb": -9.96,
+      "rmsDb": -29.33,
+      "crestFactorDb": 19.37,
+      "clippedSamples": 0,
+      "stereoWidth": 0.162,
+      "spectralBalance": {
+        "subBass": 3.9,
+        "lowMid": 95.6,
+        "mid": 0.5,
+        "presence": 0,
+        "air": 0
+      }
+    },
+    "harshSignals": [
+      "Stereo width is exceptionally narrow at 0.162, lacking spatial immersion and horizontal soundstage separation.",
+      "Spectral balance is severely skewed towards lowMid (95.6%) with virtually no presence or air frequencies, resulting in a muffled top-end.",
+      "Sub-bass energy is relatively low at 3.9%, making heavy impacts like brahmastra and heavy_impact lack physical chest-hit rumble."
+    ],
+    "topFixes": [
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Enable Stereo Panning Across Route Function",
+        "spec": "Modify route() to randomize or assign distinct stereo panner values between -0.4 and +0.4 for each cue instead of defaulting to center panner."
+      },
+      {
+        "targetFile": "src/game/audio.ts",
+        "title": "Boost Air and Presence Frequency Response",
+        "spec": "Add a high-shelf or highpass/bandpass filter adjustment in noise bursts and master bus to introduce air (8kHz+) and presence (3kHz-5kHz) to counteract the 0% air telemetry."
+      }
+    ]
   }
 ]

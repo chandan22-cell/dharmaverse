@@ -1160,16 +1160,6 @@
     "createdAt": "2027-01-02T06:00:50.968Z"
   },
   {
-    "id": "cur-d5b4067d",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs during large-scale war-drum sequences",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers",
-    "depth": 16,
-    "priority": 80,
-    "status": "pending",
-    "createdAt": "2027-01-02T06:00:50.968Z"
-  },
-  {
     "id": "cur-526c430b",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing audio transients for iron-axle chariot collisions during Kurukshetra twilight formations",
@@ -1231,5 +1221,16 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2027-01-02T06:52:36.625Z"
+  },
+  {
+    "id": "cur-52352c1c",
+    "track": "game_design",
+    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is relatively low at 3.9%, making heavy impacts like brahmastra and heavy_impact lack physical chest-hit rumble.",
+    "parentTopic": "cloud-brain-ears",
+    "depth": 1,
+    "priority": 80,
+    "status": "pending",
+    "source": "ears",
+    "createdAt": "2027-01-02T07:11:40.691Z"
   }
 ]
