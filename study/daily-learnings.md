@@ -400,3 +400,17 @@ Update `src/game/audio.ts` to include thermal-aware dynamic range compression sc
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight Canvas-side Web Audio parameter interpolator in the 2D battlefield sound manager that scales master compression ratios down during heavy particle-count frames to prevent audio buffer stutter on low-spec hardware.
+
+## 2027-01-02 06:01 UTC — Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress (curiosity d15 p90)
+
+1. **Core Insight**
+During high-density Dvapara Yuga chariot charges under thermal stress, audio-visual ducking must dynamically scale to preserve core sensory legibility without triggering CPU/GPU overdraw spikes on 0.5 GB VRAM AMD hardware. By coupling Web Audio gain-node ducking thresholds directly to real-time framerate degradation, low-priority audio layers (such as ambient wind and distant soldier murmurs) compress out of the mix while visual post-processing bloom and particle emission counts step down, maintaining intense cinematic pacing without pushing the browser below playable thresholds. This leverages psychoacoustic masking where sheer kinetic force of the chariot wheels overrides peripheral audio-visual clutter.
+
+2. **Concrete Implementation Pattern**
+Implement a lightweight feedback loop in `src/game/audio.ts` and `src/game/graphicsTiers.ts` that tracks frame delta time. When thermal throttling forces a drop below 30 FPS during a Kurukshetra chariot charge (Mahabharata Dvapara Yuga only), automatically lower the sidechain ducking threshold on the master compressor node by 4dB and suppress non-essential particle systems. Visually, this concentrates user focus squarely on the central chariot dust plumes and axle screech transients, eliminating audio-visual mud and preserving frame pacing.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement thermal-reactive audio ducking coefficients that scale dynamically with frame-rate drops during intensive Dvapara Yuga chariot movement, ensuring low-frequency axle screeches cleanly duck secondary environmental layers without allocating new Web Audio nodes.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D HTML5 Canvas rendering loop for Yuga Chronicles, scale down background parallax layer alpha drawing frequency and duck auxiliary multi-channel sound effects when canvas frame times exceed 33ms during high-density chariot sprite collisions.

@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-c8a5f231",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Implement dynamic stereo field expansion for Dvapara Yuga encirclement events",
-    "description": "Add runtime logic to audio.ts that maps active hostile proximity metrics to a stereo width multiplier, scaling spatial spread from 0.122 to 0.85 during high-stakes multi-vector encirclement without exceeding Web Audio API resource budgets.",
-    "acceptanceCheck": "Verify stereo width scales correctly between 0.122 and 0.85 during combat state changes, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Mapping stereo field width expansion (0.122 to 0.85) to player panic response curves during high-stakes mythological encirclement events",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T12:40:07.062Z"
-  },
-  {
-    "id": "tkt-fe1160eb",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/divineShaders.ts",
-    "title": "Replace fragment discard with vertex clip-space rejection for low-VRAM optimization",
-    "description": "Update the custom shader implementation in divineShaders.ts to handle visibility flags at the vertex shader stage, driving out-of-bounds instanced geometry directly to degenerate clip coordinates instead of using fragment-level discard.",
-    "acceptanceCheck": "Verify vertex shader sets invalid clip coordinates for culled instances, ensure zero visual regression on architectural assets, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Optimizing fragment discard performance vs vertex-level clip-space rejection on integrated AMD Radeon GPUs",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T15:18:11.100Z"
-  },
-  {
-    "id": "tkt-88d9af85",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/textures.ts",
-    "title": "Add skeletal animation DataTexture packing for WebGL2 skinning",
-    "description": "Implement a lightweight function to pack 4x4 bone matrices into a Float32Array DataTexture for WebGL2 vertex texture fetching, keeping Dvapara Yuga unit rendering fully GPU-side under 0.5GB VRAM constraints.",
-    "acceptanceCheck": "DataTexture initializes correctly as RGBA32F, passes to shader without layout errors, and npx tsc --noEmit && npm run build succeeds cleanly.",
-    "sourceTopic": "Packing hierarchical skeletal animation matrices into WebGL2 texture buffers for low-VRAM Dvapara Yuga unit rendering",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T20:29:57.547Z"
-  },
-  {
-    "id": "tkt-4889b005",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add dynamic stereo width expansion mapped to Chakra Vyuha rotation velocity",
-    "description": "Extend audio.ts to compute asymmetric delay and pan spreads driven by Chakra Vyuha tier rotation delta, widening the stereo field from mono-like (0.13) to immersive tactical width (0.8) during high-speed shifts.",
-    "acceptanceCheck": "Verify that audio stereo width dynamically scales with Vyuha velocity without throwing Web Audio errors, and npx tsc --noEmit && npm run build passes clean.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Pacing acoustic spatialization spreads to widen stereo field during rapid Chakra Vyuha shifts",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T20:30:06.595Z"
-  },
-  {
     "id": "tkt-ec55c5f1",
     "track": "threejs_low_vram",
     "targetFile": "src/game/lowVramShader.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-01T23:33:17.646Z"
+  },
+  {
+    "id": "tkt-be9cec05",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement zero-allocation high-shelf filter smoothing for presence and air",
+    "description": "Add pre-allocated Float32Array coefficient smoothing buffers for Web Audio high-shelf biquad nodes in src/game/audio.ts to lift frequencies above 8kHz without garbage collection overhead on AMD integrated hardware.",
+    "acceptanceCheck": "Verify high-shelf gain interpolates smoothly without object allocations, and ensure npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T06:00:31.524Z"
+  },
+  {
+    "id": "tkt-05d256ee",
+    "track": "theory_and_psychology",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add pre-allocated StereoPanner and thermal-scaled high-shelf filter to Dvapara conch audio graph",
+    "description": "Instantiate persistent StereoPannerNode and highshelf BiquadFilterNode in audio context initialization to fix narrow stereo width (0.12) and low-mid spectral imbalance (95.9%), using zero garbage collection overhead.",
+    "acceptanceCheck": "Verify stereo panner and highshelf filter nodes are active in audio graph, increasing stereo spread and high-frequency presence above 6kHz without allocation leaks; npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T06:00:42.059Z"
+  },
+  {
+    "id": "tkt-723f8c7c",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement dynamic sidechain compression thresholds for chariot flank maneuvers",
+    "description": "Add lightweight RMS envelope tracking in src/game/audio.ts to dynamically drive sidechain compressor thresholds when Dvapara Yuga chariots execute high-speed flank maneuvers near elephant units, ensuring zero GC overhead on integrated AMD hardware.",
+    "acceptanceCheck": "Verify that sidechain ducking triggers correctly during high-speed chariot proximity checks without dropping frame rate below 30 fps, and verify clean compilation via npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T06:00:50.968Z"
+  },
+  {
+    "id": "tkt-3f804246",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Implement thermal-reactive audio ducking scaling for Dvapara Yuga chariot charges",
+    "description": "Add a lightweight method in src/game/audio.ts that checks current frame delta or thermal state to dynamically adjust master compressor ducking thresholds and auxiliary gain nodes during heavy Dvapara Yuga chariot maneuvers, avoiding Web Audio garbage collection spikes.",
+    "acceptanceCheck": "Verify that audio ducking adjusts smoothly based on performance metrics without runtime allocation errors, and npx tsc --noEmit && npm run build passes successfully.",
+    "sourceTopic": "Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T06:01:03.106Z"
   }
 ]

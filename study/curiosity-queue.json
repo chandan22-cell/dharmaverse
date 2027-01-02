@@ -824,17 +824,6 @@
     "createdAt": "2026-12-31T20:03:46.466Z"
   },
   {
-    "id": "cur-09082c2c",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Tanpura drone and reverb wet bus sum down to nearly mono without stereo decorrelation or phase offset.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2026-12-31T20:15:02.269Z"
-  },
-  {
     "id": "cur-8901c791",
     "track": "mythic_lore",
     "topic": "Treta Yuga (Ramayana) ONLY: Spatial audio positioning and acoustic resonance of divine arrows across dense forest environments",
@@ -976,39 +965,6 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2027-01-01T07:22:08.099Z"
-  },
-  {
-    "id": "cur-c4515342",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Stereo width is exceptionally narrow at 0.13, resulting in a nearly mono experience without immersive spatial presence.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T07:40:15.863Z"
-  },
-  {
-    "id": "cur-e07ab99c",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Sub-bass energy is critically low at 4.5%, while low-mid is heavily bloated at 94.9%, masking upper frequencies and reducing warmth.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T07:40:15.863Z"
-  },
-  {
-    "id": "cur-7a0050ca",
-    "track": "game_design",
-    "topic": "[EARS Critique] Fix sensory issue: Zero energy in presence (0%) and air (0%), causing sounds to feel muffled and lack high-end sparkle or detail.",
-    "parentTopic": "cloud-brain-ears",
-    "depth": 1,
-    "priority": 80,
-    "status": "pending",
-    "source": "ears",
-    "createdAt": "2027-01-01T07:40:15.863Z"
   },
   {
     "id": "cur-9154746f",
@@ -1157,16 +1113,6 @@
     "createdAt": "2027-01-01T20:31:59.237Z"
   },
   {
-    "id": "cur-c847de06",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers",
-    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
-    "depth": 15,
-    "priority": 92,
-    "status": "pending",
-    "createdAt": "2027-01-01T23:32:50.674Z"
-  },
-  {
     "id": "cur-46e993ab",
     "track": "threejs_low_vram",
     "topic": "Optimizing biquad filter node pooling in Web Audio to prevent garbage collection stutter on AMD Radeon integrated graphics",
@@ -1177,16 +1123,6 @@
     "createdAt": "2027-01-01T23:32:50.674Z"
   },
   {
-    "id": "cur-87d951b9",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
-    "parentTopic": "Zero-allocation biquad filter cutoff coefficient interpolation for low-VRAM Web Audio graphs",
-    "depth": 15,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T23:32:59.952Z"
-  },
-  {
     "id": "cur-8bd53a51",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency balancing for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
@@ -1195,26 +1131,6 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2027-01-01T23:32:59.952Z"
-  },
-  {
-    "id": "cur-1211f22e",
-    "track": "theory_and_psychology",
-    "topic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
-    "parentTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
-    "depth": 15,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T23:33:08.733Z"
-  },
-  {
-    "id": "cur-14c8f2c0",
-    "track": "game_design",
-    "topic": "Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress",
-    "parentTopic": "Thermal-aware multi-band transient shaping for Dvapara Yuga conch shell battle-horns under CPU throttling",
-    "depth": 15,
-    "priority": 90,
-    "status": "pending",
-    "createdAt": "2027-01-01T23:33:08.733Z"
   },
   {
     "id": "cur-24484e66",
@@ -1235,5 +1151,85 @@
     "priority": 90,
     "status": "pending",
     "createdAt": "2027-01-01T23:33:17.646Z"
+  },
+  {
+    "id": "cur-f6f15e9b",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for chariot wheel resonance and bowstring snap clarity during Kurukshetra deployments",
+    "parentTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:31.524Z"
+  },
+  {
+    "id": "cur-87d951b9",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
+    "parentTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "depth": 16,
+    "priority": 94,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:42.059Z"
+  },
+  {
+    "id": "cur-fdebf6fb",
+    "track": "theory_and_psychology",
+    "topic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "parentTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "depth": 16,
+    "priority": 92,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:42.059Z"
+  },
+  {
+    "id": "cur-cda19f47",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Multi-band frequency crossover optimization for elephant trumpeting and war-drum resonance masking during Kurukshetra deployments",
+    "parentTopic": "Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:42.059Z"
+  },
+  {
+    "id": "cur-de0d3f10",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic reflection decay modeling for chariot axle screeches inside dense phalanx formations",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers",
+    "depth": 16,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:50.968Z"
+  },
+  {
+    "id": "cur-d5b4067d",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs during large-scale war-drum sequences",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers",
+    "depth": 16,
+    "priority": 80,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:00:50.968Z"
+  },
+  {
+    "id": "cur-373870fa",
+    "track": "game_design",
+    "topic": "Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress",
+    "parentTopic": "Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress",
+    "depth": 16,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:01:03.106Z"
+  },
+  {
+    "id": "cur-526c430b",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing audio transients for iron-axle chariot collisions during Kurukshetra twilight formations",
+    "parentTopic": "Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress",
+    "depth": 16,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:01:03.106Z"
   }
 ]

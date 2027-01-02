@@ -680,3 +680,17 @@ Update `src/game/audio.ts` to instantiate explicit stereo panner nodes and a mul
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement a lightweight canvas-based frequency visualizer HUD element in `src/ui/hud.ts` that renders real-time multi-band audio amplitude meters (Sub-Bass, Mid-Trumpet, High-Clash) to visually reinforce the separation of war-drum resonance and elephant calls during 2D skirmish sequences.
+
+## 2027-01-02 06:00 UTC — Dvapara Yuga (Mahabharata) ONLY: Dynamic sidechain compression thresholds for elephant trumpeting against chariot axle screech during high-speed flank maneuvers (curiosity d15 p92)
+
+1. **Core Insight**
+To prevent high-velocity *Mahabharata* flank maneuvers (such as the *Vyuhas* executed by cavalry and elephant corps) from turning into an indistinct sonic mudslide on integrated AMD hardware (0.5 GB VRAM), we implement **dynamic sidechain compression thresholds** that key off chariot axle screech transients. When an armored chariot cuts across an elephant flank at high speed, its high-frequency metallic squeal triggers an instantaneous, frequency-selective downward expansion on the elephant's low-mid trumpeting fundamentals (300Hz–800Hz), carving out precise acoustic pocketing without sacrificing overall battlefield density. Building on prior multi-band crossover and release curve work, this real-time threshold adaptation maintains sub-1ms DSP execution by reusing static Web Audio `DynamicsCompressorNode` parameters modulated via lightweight ScriptProcessor/AudioWorklet RMS envelope tracking.
+
+2. **Concrete Implementation Pattern**
+Translate this acoustic priority into real-time audio ducking inside `src/game/audio.ts` by configuring dedicated sidechain nodes for Dvapara Yuga tactical units. When an elephant unit enters a 15-meter radius of a high-speed chariot flanking vector, the game engine calculates the relative angular velocity and feeds a normalized control signal into the sidechain threshold multiplier. Visually, this is reinforced via camera framing: a low-angle tracking shot (`fov: 45`, slight Dutch tilt matching the chariot drift) that pushes the horizon down, letting the dust clouds and dynamic shadow cascades on the AMD GPU handle scale while audio compression tightly couples the mechanical axle shriek to the organic bellow of the beasts.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement zero-allocation sidechain threshold modulation that dynamically adjusts compressor thresholds based on active Dvapara Yuga chariot-elephant proximity and relative speed vectors, avoiding garbage collection spikes on low-RAM targets.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight Web Audio canvas-event bridge in the 2D build that maps fast-moving chariot sprite collisions to dynamic volume-ducking envelopes for background elephant audio loops, preventing mid-range frequency saturation on mobile or low-spec web runtimes.

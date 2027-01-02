@@ -357,3 +357,17 @@ Update `src/game/audio.ts` to include a thermal-aware transient shaping updater 
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D Canvas audio controller in Yuga Chronicles to scale synthetic conch shell attack envelope durations down when mobile/browser CPU throttling events trigger execution delays, preserving punchy feedback during rapid weapon-swap actions.
+
+## 2027-01-02 06:00 UTC — Psychoacoustic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering (curiosity d15 p95)
+
+1. **Core Insight**
+To bypass AMD integrated thermal throttling (0.5 GB VRAM / 7.4 GB RAM constraints) while resolving the severe low-mid frequency masking (95.9% spectral weight) and flat stereo image (0.12 width), we introduce a zero-allocation, temperature-scaled dynamic high-shelf boost. As the CPU thermal state climbs under Kurukshetra Dvapara Yuga battlefield load, we dynamically tilt high-frequency biquad filter coefficients above 6 kHz—recovering the brilliant, piercing metallic transients of Panchajanya or Devadatta war conches without spawning new heap memory or triggering garbage collection spikes.
+
+2. **Concrete Implementation Pattern**
+Translate this psychoacoustic air recovery into Web Audio graph manipulation inside `src/game/audio.ts`. Instead of instantiating new filter nodes or panner nodes per blast (which collapses stereo width to 0.12 and starves the 7.4 GB RAM budget), maintain a persistent, pre-allocated `BiquadFilterNode` (type `'highshelf'`, frequency set to 6500 Hz) and a `StereoPannerNode` (pan randomized between -0.6 and +0.6 per conch call). Scale the filter's `.gain` property directly from the thermal throttling sensor metric (0.0 to 1.0), injecting +3dB to +6dB of air when thermal limits near threshold, instantly restoring acoustic presence and spatial width.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, implement a lightweight pre-allocated `StereoPannerNode` and a temperature-scaled high-shelf biquad filter node to widen stereo imaging past 0.12 and lift high-frequency conch transients above the 95.9% low-mid mud.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In the 2D audio manager, map multi-touch weapon swap frequency rates to an exponential decay envelope on high-pass filter cutoff frequencies, preventing tactile audio clipping during rapid Dvapara Yuga inventory cycling on low-spec hardware.

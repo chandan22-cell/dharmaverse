@@ -829,3 +829,17 @@ Implement zero-allocation cutoff interpolation tables inside `src/game/audio.ts`
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Map screen-space weapon-swing velocity directly to pre-allocated biquad filter coefficient indexes in the canvas audio mixer to dynamically boost high-end shimmer during rapid combat inputs.
+
+## 2027-01-02 06:00 UTC — Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs (curiosity d15 p95)
+
+1. **Core Insight**
+To eliminate the 95.9% low-mid spectral bottleneck and widen stereo width beyond 0.12 on AMD integrated Web Audio graphs, we must implement a zero-allocation high-shelf biquad filter coefficient smoothing engine that dynamically sculpts presence and air (8kHz–16kHz) without triggering garbage collection spikes. By reusing a pre-allocated Float32Array coefficient buffer and driving `setTargetAtTime` inside the audio thread's render quantum clock, we lift high-frequency sparkle for Dvapara Yuga tactical cues while preserving the 0.5 GB VRAM budget.
+
+2. **Concrete Implementation Pattern**
+Translate this audio clarity into mythic feedback by coupling high-shelf frequency gains directly with the Dvapara Yuga weapon clash intensity, forcing the upper register to expand as combat pressure mounts. In code, maintain a static coefficient ring buffer inside `src/game/audio.ts` that interpolates gain coefficients over a 15ms smoothing window, preventing zipper noise during rapid state transitions without instantiating new objects.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement zero-allocation high-shelf biquad filter coefficient smoothing for the master audio node, lifting the 8kHz+ air band to correct the spectral imbalance noted in the telemetry ears digest.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight gain-staging envelope follower on the 2D sound manager to dynamically duck low-mid battle rumble when high-frequency projectile impacts occur on the HTML5 Canvas.
