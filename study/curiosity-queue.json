@@ -40,16 +40,6 @@
     "createdAt": "2026-12-27T08:46:10.929Z"
   },
   {
-    "id": "cur-350512a8",
-    "track": "threejs_low_vram",
-    "topic": "TypedArray-backed object recycling strategies for high-frequency low-VRAM particle systems in Three.js",
-    "parentTopic": "Zero-allocation touch pooling buffer design for low-memory Android webviews",
-    "depth": 5,
-    "priority": 82,
-    "status": "pending",
-    "createdAt": "2026-12-27T08:46:30.043Z"
-  },
-  {
     "id": "cur-ddd158f1",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing spatial audio telemetry for multi-target celestial weapon trajectories",
@@ -78,16 +68,6 @@
     "priority": 88,
     "status": "pending",
     "createdAt": "2026-12-27T16:57:32.579Z"
-  },
-  {
-    "id": "cur-d308d98e",
-    "track": "cinema_direction",
-    "topic": "Using low-angle static framing to convey existential insignificance during aftermath sequences in low-VRAM 3D environments",
-    "parentTopic": "Transitioning from Roudra Rasa fury to Bibhatsa Rasa disgust during post-battlefield carnage exploration",
-    "depth": 8,
-    "priority": 82,
-    "status": "pending",
-    "createdAt": "2026-12-27T16:57:42.029Z"
   },
   {
     "id": "cur-e7108bb7",
@@ -276,16 +256,6 @@
     "createdAt": "2026-12-29T04:13:54.398Z"
   },
   {
-    "id": "cur-cd6aa856",
-    "track": "threejs_low_vram",
-    "topic": "Optimizing canvas screen-shake and chromatic aberration post-processing passes under 0.5GB VRAM constraints",
-    "parentTopic": "Micro-pauses and frame-stutter cadence for ultimate attack readability",
-    "depth": 9,
-    "priority": 82,
-    "status": "pending",
-    "createdAt": "2026-12-29T12:29:48.391Z"
-  },
-  {
     "id": "cur-7d5adc35",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Translating single-target celestial Astra impact frames into localized screen-stutter cadences",
@@ -367,16 +337,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-29T21:11:42.467Z"
-  },
-  {
-    "id": "cur-e89caae1",
-    "track": "game_design",
-    "topic": "Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes",
-    "parentTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
-    "depth": 10,
-    "priority": 88,
-    "status": "pending",
-    "createdAt": "2026-12-29T21:11:57.784Z"
   },
   {
     "id": "cur-e4a51f59",
@@ -659,16 +619,6 @@
     "priority": 85,
     "status": "pending",
     "createdAt": "2026-12-31T06:58:58.967Z"
-  },
-  {
-    "id": "cur-22a29204",
-    "track": "canvas2d_combat",
-    "topic": "Why automated edit to src/game/engine.ts for \"Add edge-of-screen deadzone clamping to touch input handling\" failed: Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts(",
-    "parentTopic": "Coordinating touch-action: none with virtual thumbstick deadzone calculation to prevent edge-of-screen swipe-out cancellation on Android browsers",
-    "depth": 2,
-    "priority": 85,
-    "status": "pending",
-    "createdAt": "2026-12-31T07:18:47.558Z"
   },
   {
     "id": "cur-b70d6a8e",
@@ -1193,16 +1143,6 @@
     "createdAt": "2027-01-02T06:52:36.625Z"
   },
   {
-    "id": "cur-9d03673b",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
-    "parentTopic": "Zero-allocation high-shelf biquad filter coefficient smoothing for AMD integrated Web Audio graphs",
-    "depth": 17,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-02T07:11:55.035Z"
-  },
-  {
     "id": "cur-323cd478",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata): Spectral balancing of chariot wheel friction versus conch shell harmonics during Kurukshetra deployment",
@@ -1223,13 +1163,73 @@
     "createdAt": "2027-01-02T07:12:03.246Z"
   },
   {
-    "id": "cur-74776f14",
-    "track": "mythic_lore",
-    "topic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic spacing of Panchajanya conch blast transients against Kaurava war drum low-end thuds",
-    "parentTopic": "Psychoanalytic balance of Dvapara Yuga war conch high-frequency transients against thermal-induced low-pass filtering",
-    "depth": 17,
-    "priority": 91,
+    "id": "cur-596de212",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation Mid-Side matrix encoder integration for Web Audio ScriptProcessor and AudioWorklet nodes on AMD integrated hardware",
+    "parentTopic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
+    "depth": 18,
+    "priority": 96,
     "status": "pending",
-    "createdAt": "2027-01-02T07:12:03.246Z"
+    "createdAt": "2027-01-02T13:36:20.162Z"
+  },
+  {
+    "id": "cur-1df45450",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata): Spatial positioning and stereo width scaling for multi-chariot Akshauhini army flank maneuvers",
+    "parentTopic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
+    "depth": 18,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:20.162Z"
+  },
+  {
+    "id": "cur-96a6d31e",
+    "track": "game_design",
+    "topic": "Dynamic stereo width expansion triggered by combat intensity and camera focal distance in low-VRAM 3D scenes",
+    "parentTopic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
+    "depth": 18,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:20.162Z"
+  },
+  {
+    "id": "cur-240b0ad1",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Transient sharpening algorithms for Gandiva bowstring snaps against battlefield wind resonance",
+    "parentTopic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic spacing of Panchajanya conch blast transients against Kaurava war drum low-end thuds",
+    "depth": 18,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:33.412Z"
+  },
+  {
+    "id": "cur-718ab5c3",
+    "track": "game_design",
+    "topic": "Zero-allocation stress curve lookup tables for real-time Web Audio parameter modulation under thermal throttling",
+    "parentTopic": "Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes",
+    "depth": 11,
+    "priority": 95,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:43.258Z"
+  },
+  {
+    "id": "cur-36b0d02f",
+    "track": "mythic_lore",
+    "topic": "Dvapara Yuga (Mahabharata) ONLY: Mapping acoustic spatial separation of celestial astras to Kaurava infantry formation density",
+    "parentTopic": "Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes",
+    "depth": 11,
+    "priority": 90,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:43.258Z"
+  },
+  {
+    "id": "cur-25f14daa",
+    "track": "canvas2d_combat",
+    "topic": "Zero-allocation touch coordinate clamping for mobile touchmove events",
+    "parentTopic": "Why automated edit to src/game/engine.ts for \"Add edge-of-screen deadzone clamping to touch input handling\" failed: Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts(",
+    "depth": 3,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-02T13:36:51.494Z"
   }
 ]

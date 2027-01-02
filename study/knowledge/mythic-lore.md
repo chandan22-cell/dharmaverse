@@ -694,3 +694,17 @@ Update `src/game/audio.ts` to implement zero-allocation sidechain threshold modu
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight Web Audio canvas-event bridge in the 2D build that maps fast-moving chariot sprite collisions to dynamic volume-ducking envelopes for background elephant audio loops, preventing mid-range frequency saturation on mobile or low-spec web runtimes.
+
+## 2027-01-02 13:36 UTC — Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic spacing of Panchajanya conch blast transients against Kaurava war drum low-end thuds (curiosity d17 p91)
+
+1. **Core Insight**
+Psychoacoustic spacing of the Panchajanya conch blast against Kaurava war drum low-end thuds requires carving a precise frequency notch and employing a temporal Haas-effect pre-delay. By offsetting the conch's primary harmonic centroid (approx. 420Hz-680Hz) away from the war drums' sub-bass fundamental (45Hz-85Hz), while widening the conch's stereo mid-side field dynamically, we prevent frequency masking on the AMD integrated GPU audio buffer. This lets the mythic clarity of the conch slice cleanly through dense low-frequency percussion without clipping the restricted -9.96dB peak headroom.
+
+2. **Concrete Implementation Pattern**
+To achieve spatial separation on low-VRAM hardware, use an offline Web Audio biquad filter chain that dynamically applies a sharp parametric notch filter to the war drum bus whenever the Panchajanya audio node triggers. Simultaneously, route the conch through a zero-allocation mid-side splitter to expand the stereo width from the current flat 0.162 value up to a sweeping 0.75, anchoring the thundering drums in center-mono mass while the conch envelops the horizontal soundstage.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Update `src/game/audio.ts` to implement a lightweight dynamic sidechain notch filter and mid-side stereo spreader for the Panchajanya conch transient against war drum low-end bursts, utilizing pre-allocated `BiquadFilterNode` instances to eliminate runtime garbage collection on 0.5 GB VRAM hardware.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+Implement a lightweight Canvas Web Audio analyser hook in the 2D combat UI loop that maps conch blast activation to a screen-wide chromatic aberration pulse and sidechain ducking envelope on drum playback nodes.

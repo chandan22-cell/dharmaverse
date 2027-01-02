@@ -428,3 +428,17 @@ Implement a lightweight Mid-Side spatial expansion processor in `src/game/audio.
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Update the 2D canvas audio manager to dynamically scale stereo panning offsets for passing chariot sprites based on their horizontal screen velocity, ensuring directional audio cues match visual scrolling.
+
+## 2027-01-02 13:36 UTC — Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes (curiosity d10 p88)
+
+1. **Core Insight**
+Building on prior mid-side matrix expansion and single-channel chariot panning, dynamic stereo-width curves must directly map to player stress metrics (heart rate/incoming multi-vector projectile density) during intense Dvapara Yuga skirmishes. By tying stereo expansion directly to stress intensity via lightweight coefficient curves, we exploit psychological adrenaline responses to widen the soundstage precisely when cognitive load peaks, preventing auditory mud on AMD integrated graphics without allocating new heap memory.
+
+2. **Concrete Implementation Pattern**
+Implement a zero-allocation stress-to-width modulator in TypeScript that maps active projectile counts and proximity vectors to the Web Audio stereo panner node's lateral spread. As Dvapara Yuga chariot formations converge, the stress curve exponentially scales the side-channel gain from a narrow mono baseline (0.16) out to a wide tactical panorama (0.85), separating high-frequency bowstring releases from central war drum thuds.
+
+3. **Immediate Task for DharmaVerse (3D)**
+In `src/game/audio.ts`, add a lightweight stress-metric listener that dynamically updates active `StereoPannerNode` or mid-side gain multipliers based on nearby enemy unit velocity vectors without triggering garbage collection.
+
+4. **Immediate Task for Yuga Chronicles (2D Canvas)**
+In Yuga Chronicles, scale canvas spatial audio panning offsets and visual camera shake amplitude simultaneously using a unified scalar stress metric derived from active multi-vector projectile collisions.

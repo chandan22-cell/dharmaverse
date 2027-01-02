@@ -1,53 +1,5 @@
 [
   {
-    "id": "tkt-a350d477",
-    "track": "theory_and_psychology",
-    "targetFile": "src/game/audio.ts",
-    "title": "Implement graduated stereo width expansion for Shanta-to-Combat transitions",
-    "description": "Add an audio transition helper in src/game/audio.ts that interpolates panner stereo width from 0.15 to 0.75 over 1.2 seconds when transitioning from passive/serene states to active Dvapara Yuga combat, correcting the ultra-narrow live mix flaw.",
-    "acceptanceCheck": "Verify stereo width property interpolates smoothly without audio artifacts; npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "Balancing cognitive load during the transition from Shanta Rasa back to operational duty in Dvapara Yuga",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T21:11:57.784Z"
-  },
-  {
-    "id": "tkt-3932f1e1",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/modelLoader.ts",
-    "title": "Cache skeletal texture bindings to minimize WebGL2 state changes",
-    "description": "Implement a local binding tracker inside modelLoader.ts to skip redundant gl.bindTexture calls when consecutive meshes share the same animation data texture.",
-    "acceptanceCheck": "Verify that repeated skeletal mesh rendering calls do not re-bind already active texture units, and run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Minimizing WebGL2 state changes during skeletal texture binding cycles on 0.5GB VRAM integrated GPUs",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T23:49:59.271Z"
-  },
-  {
-    "id": "tkt-6b8121fe",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add high-shelf presence modulation and stereo widening on Astra release",
-    "description": "Implement a real-time Web Audio high-shelf boost and stereo panner spread adjustment inside audio.ts when an Astra is fired in Dvapara Yuga, cleaning up low-mid frequency crowding.",
-    "acceptanceCheck": "Verify audio.ts compiles cleanly with dynamic shelf filters and npx tsc --noEmit && npm run build passes.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Integrating high-shelf presence modulation with rapid Astra release vectors to counteract low-mid spectral crowding",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T23:50:07.652Z"
-  },
-  {
-    "id": "tkt-aa73212d",
-    "track": "mythic_lore",
-    "targetFile": "src/game/audio.ts",
-    "title": "Add dynamic 300Hz-600Hz mud-zone notch filtering for chariot formation clashes",
-    "description": "Create a lightweight BiquadFilterNode sweep function in src/game/audio.ts that automatically attenuates the 300Hz-600Hz frequency band during high-density Dvapara Yuga chariot impact events, maintaining zero garbage collection overhead.",
-    "acceptanceCheck": "Verify filter frequency shifts dynamically during dense audio events and npx tsc --noEmit && npm run build passes cleanly.",
-    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Dynamic notch filtering in the 300Hz-600Hz mud zone during Kurukshetra chariot formation clashes",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-30T02:40:46.660Z"
-  },
-  {
     "id": "tkt-6cc42968",
     "track": "threejs_low_vram",
     "targetFile": "src/game/divineShaders.ts",
@@ -718,5 +670,53 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-02T07:12:03.246Z"
+  },
+  {
+    "id": "tkt-75c1698f",
+    "track": "threejs_low_vram",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add zero-allocation mid-side matrix stereo width expansion to audio master bus",
+    "description": "Write a lightweight zero-allocation mid-side expansion function operating on existing Float32Array audio block buffers inside src/game/audio.ts to widen the soundstage from 0.162 to 0.85 without heap allocations.",
+    "acceptanceCheck": "Ensure audio.ts compiles cleanly with zero allocations per frame; run npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T13:36:20.162Z"
+  },
+  {
+    "id": "tkt-2811b9bf",
+    "track": "mythic_lore",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add Panchajanya conch sidechain notch and mid-side expansion",
+    "description": "In src/game/audio.ts, implement dynamic frequency separation and mid-side stereo width expansion for the Panchajanya conch transient against war drum low-end thuds using pre-allocated Web Audio nodes to preserve low VRAM and avoid GC spikes.",
+    "acceptanceCheck": "Verify conch audio node frequency separation does not trigger clipping or exceed -9.96dB peak, then run npx tsc --noEmit && npm run build.",
+    "sourceTopic": "Dvapara Yuga (Mahabharata) ONLY: Psychoacoustic spacing of Panchajanya conch blast transients against Kaurava war drum low-end thuds",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T13:36:33.412Z"
+  },
+  {
+    "id": "tkt-93a7739f",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add zero-allocation stress-driven stereo width curve modulator",
+    "description": "Implement a lightweight coefficient mapper in audio.ts that reads active Dvapara Yuga combat stress metrics and scales Web Audio channel widths dynamically without heap allocation.",
+    "acceptanceCheck": "Verify stereo width scales with stress metric in offline audio context and run npx tsc --noEmit && npm run build successfully.",
+    "sourceTopic": "Dynamic stereo-width expansion curves tied to player stress metrics during multi-vector Dvapara Yuga skirmishes",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T13:36:43.258Z"
+  },
+  {
+    "id": "tkt-0e3770f8",
+    "track": "canvas2d_combat",
+    "targetFile": "src/game/engine.ts",
+    "title": "Remove unused touchStartX variable to resolve TS6133 build error",
+    "description": "Open src/game/engine.ts and remove or utilize the unread touchStartX declaration around line 177 to satisfy TypeScript strict mode.",
+    "acceptanceCheck": "npx tsc --noEmit && npm run build passes without TS6133 errors.",
+    "sourceTopic": "Why automated edit to src/game/engine.ts for \"Add edge-of-screen deadzone clamping to touch input handling\" failed: Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts(",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T13:36:51.494Z"
   }
 ]

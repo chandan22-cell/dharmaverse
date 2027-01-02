@@ -861,3 +861,17 @@ Update `src/game/audio.ts` to implement zero-allocation high-shelf filter coeffi
 
 4. **Immediate Task for Yuga Chronicles (2D)**
 Implement an equivalent lightweight Web Audio high-shelf EQ node sweep tied to weapon impact velocity variables in the 2D canvas context, injecting presence frequencies into close-quarters combat cues.
+
+## 2027-01-02 13:36 UTC — Zero-allocation mid-side matrix calculation for Web Audio stereo width expansion on AMD integrated graphics (curiosity d17 p95)
+
+1. **Core Insight**
+A zero-allocation mid-side (M/S) matrix encoder/decoder transforms mono or narrow stereo tracks into wide, immersive soundscapes without garbage collection spikes or heap allocations on AMD integrated graphics. By manipulating the sum ($M = L + R$) and difference ($S = L - R$) signals directly within pre-allocated Float32Array buffers, we bypass the heavy VRAM and CPU overhead of multiple standard panner nodes. This directly resolves our telemetry warning of a compressed 0.162 stereo width while respecting our strict 0.5 GB VRAM ceiling.
+
+2. **Concrete Implementation Pattern**
+To widen the soundstage for Dvapara Yuga chariot formations and conch-shell blasts without allocation churn, we intercept audio samples in an `AudioWorkletProcessor` or direct buffer pass. We scale the side channel component ($S \times \text{widthFactor}$) before reconstructing left and right outputs ($L_{new} = M + S_{scaled}$, $R_{new} = M - S_{scaled}$). In terms of audio pacing, widening the stereo image during dramatic narrative beats creates a psychological sense of vast, open Kurukshetra plains, contrasting sharply with tight, monophonic close-ups during tense tactical dialogues.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a zero-allocation mid-side matrix expansion DSP routine in `src/game/audio.ts` using pre-allocated working buffers to widen master bus stereo width from 0.162 to a cinematic 0.85 without triggering VRAM garbage collection.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Map touch coordinate delta X movements during inventory weapon swaps to dynamically adjust panning width offset in `src/game/audio.ts`, giving physical spatial feedback during menu interactions.

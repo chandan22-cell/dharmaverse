@@ -308,3 +308,17 @@ Update the 2D canvas virtual thumbstick event handlers to incorporate edge-margi
 
 1. **Core Insight**
 Ghost inputs during rapid multi-finger weapon swaps on mobile canvases stem from browser touch ID reuse lag and stale coordinate maps colliding within dynamic bounding rect lookups. By replacing standard index-based arrays with a fixed-size, pre-allocated `Int32Array` state-tracking matrix keyed directly by native `touch.identifier`, touch tracking achieves zero garbage collection overhead and locks input ownership to specific
+
+## 2027-01-02 13:36 UTC — Why automated edit to src/game/engine.ts for "Add edge-of-screen deadzone clamping to touch input handling" failed: Typecheck/build failed: src/game/engine.ts(177,11): error TS6133: 'touchStartX' is declared but its value is never read. src/game/engine.ts( (curiosity d2 p85)
+
+1. **Core Insight**
+TypeScript strict compiler rules (TS6133) enforce zero unused variables, turning variable declaration hygiene into an automatic guard against dead touch state variables left behind during deadzone clamping refinements. By actively removing or utilizing tracking variables like `touchStartX` when clamping coordinates inside engine touch handlers, we maintain low overhead while preserving strict type safety on integrated mobile GPUs.
+
+2. **Concrete Implementation Pattern**
+When applying edge-of-screen deadzone clamping to mobile touch inputs, ensure all captured coordinate anchors are either fed directly into delta calculations or omitted to prevent TypeScript build failures. In low-VRAM 2D canvas loops, keeping event-handling functions devoid of orphaned let/const declarations reduces garbage collection pressure during high-frequency touchmove events.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Audit `src/game/engine.ts` around line 177 to clean up or utilize the unread `touchStartX` variable within the touch event listeners.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Validate that mobile touch-start coordinate anchors are consumed by deadzone offset logic rather than left unreferenced in canvas event binders.
