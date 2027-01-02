@@ -1100,16 +1100,6 @@
     "createdAt": "2027-01-01T23:32:59.952Z"
   },
   {
-    "id": "cur-24484e66",
-    "track": "threejs_low_vram",
-    "topic": "Zero-allocation Web Audio StereoPannerNode spatialization mapping for Kurukshetra chariot formations",
-    "parentTopic": "Thermal-aware audio dynamic range compression for low-VRAM Dvapara Yuga battlefield clashes",
-    "depth": 14,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-01T23:33:17.646Z"
-  },
-  {
     "id": "cur-5bf77721",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Acoustic frequency zoning for conch shells versus war-drums during high-density array formations",
@@ -1180,16 +1170,6 @@
     "createdAt": "2027-01-02T06:00:50.968Z"
   },
   {
-    "id": "cur-373870fa",
-    "track": "game_design",
-    "topic": "Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress",
-    "parentTopic": "Dynamic audio-visual ducking scaling during high-density Dvapara Yuga chariot charges under thermal stress",
-    "depth": 16,
-    "priority": 95,
-    "status": "pending",
-    "createdAt": "2027-01-02T06:01:03.106Z"
-  },
-  {
     "id": "cur-526c430b",
     "track": "mythic_lore",
     "topic": "Dvapara Yuga (Mahabharata) ONLY: Pacing audio transients for iron-axle chariot collisions during Kurukshetra twilight formations",
@@ -1231,5 +1211,25 @@
     "status": "pending",
     "source": "eyes",
     "createdAt": "2027-01-02T06:52:14.244Z"
+  },
+  {
+    "id": "cur-4b841cc8",
+    "track": "game_design",
+    "topic": "Dynamic high-frequency EQ band-pass boosting for single-channel chariot axle screech under low thermal stress",
+    "parentTopic": "Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress",
+    "depth": 17,
+    "priority": 88,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:52:36.625Z"
+  },
+  {
+    "id": "cur-7b7fb15d",
+    "track": "threejs_low_vram",
+    "topic": "Zero-allocation Web Audio Mid-Side matrix integration for Dvapara Yuga chariot formations",
+    "parentTopic": "Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress",
+    "depth": 17,
+    "priority": 85,
+    "status": "pending",
+    "createdAt": "2027-01-02T06:52:36.625Z"
   }
 ]

@@ -843,3 +843,7 @@ Update `src/game/audio.ts` to implement zero-allocation high-shelf biquad filter
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 Implement a lightweight gain-staging envelope follower on the 2D sound manager to dynamically duck low-mid battle rumble when high-frequency projectile impacts occur on the HTML5 Canvas.
+
+## 2027-01-02 06:52 UTC — Zero-allocation Web Audio StereoPannerNode spatialization mapping for Kurukshetra chariot formations (curiosity d14 p95)
+
+1. **Core Insight**

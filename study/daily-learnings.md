@@ -414,3 +414,17 @@ Update `src/game/audio.ts` to implement thermal-reactive audio ducking coefficie
 
 4. **Immediate Task for Yuga Chronicles (2D Canvas)**
 In the 2D HTML5 Canvas rendering loop for Yuga Chronicles, scale down background parallax layer alpha drawing frequency and duck auxiliary multi-channel sound effects when canvas frame times exceed 33ms during high-density chariot sprite collisions.
+
+## 2027-01-02 06:52 UTC — Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress (curiosity d16 p95)
+
+1. **Core Insight**
+Single-channel chariot audio streams on low-VRAM AMD integrated systems suffer from a collapsed 0.12 stereo width because monophonic assets lack inter-channel phase differential and dynamic frequency-dependent panning. By implementing a lightweight, zero-allocation Mid-Side (M/S) spatial expansion matrix directly inside `src/game/audio.ts`, we widen the soundfield based on real-time chariot velocity and thermal throttling metrics. This creates an immersive acoustic panorama for Dvapara Yuga chariot maneuvers without spawning excessive Web Audio nodes or violating the 0.5 GB VRAM / strict single-Yuga boundary.
+
+2. **Concrete Implementation Pattern**
+To fix the narrow 6.8/10 Ears score and zero-out the 95.9% low-mid spectral congestion, we pass the mono audio buffer through a dual-tap delay and phase-invert filter matrix that dynamically scales pan width from 0.12 to 0.85 as the Kurukshetra chariot speed increases. When CPU thermal stress rises, the expansion algorithm gracefully degrades to a safe monophonic center sum, protecting the frame-rate (currently pinned at a bottlenecked 1.9 FPS) from audio thread starvation.
+
+3. **Immediate Task for DharmaVerse (3D)**
+Implement a lightweight Mid-Side spatial expansion processor in `src/game/audio.ts` that takes the single-channel chariot stream, applies phase separation based on chariot speed, and injects high-frequency presence above 4kHz to combat the heavy low-mid skew.
+
+4. **Immediate Task for Yuga Chronicles (2D)**
+Update the 2D canvas audio manager to dynamically scale stereo panning offsets for passing chariot sprites based on their horizontal screen velocity, ensuring directional audio cues match visual scrolling.

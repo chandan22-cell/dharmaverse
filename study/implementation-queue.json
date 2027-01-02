@@ -1,17 +1,5 @@
 [
   {
-    "id": "tkt-ec55c5f1",
-    "track": "threejs_low_vram",
-    "targetFile": "src/game/lowVramShader.ts",
-    "title": "Optimize WebGL2 skeletal texture fetch via flat single-row RGBA32F layout",
-    "description": "Refactor the skeletal vertex shader logic inside lowVramShader.ts to fetch bone matrices using flat single-row texelFetch offsets, eliminating vertical cache misses on integrated AMD Radeon GPUs.",
-    "acceptanceCheck": "Verify skeletal animations render smoothly without texture fetch stalls; run npx tsc --noEmit && npm run build successfully.",
-    "sourceTopic": "Optimizing WebGL2 texture fetch performance for skeletal matrices on integrated AMD Radeon architectures",
-    "status": "pending",
-    "attempts": 0,
-    "createdAt": "2026-12-29T21:11:20.835Z"
-  },
-  {
     "id": "tkt-ea117d90",
     "track": "mythic_lore",
     "targetFile": "src/game/audio.ts",
@@ -718,5 +706,17 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2027-01-02T06:01:03.106Z"
+  },
+  {
+    "id": "tkt-de9be7ad",
+    "track": "game_design",
+    "targetFile": "src/game/audio.ts",
+    "title": "Add lightweight Mid-Side spatial expansion and high-frequency presence boost for single-channel chariot audio",
+    "description": "In src/game/audio.ts, implement a zero-allocation M/S expansion helper that widens the stereo field of single-channel chariot streams based on velocity and thermal state, while boosting presence above 4kHz to resolve the low-mid spectral bottleneck.",
+    "acceptanceCheck": "Verify stereo width expands past 0.5 during high-speed chariot movement and npx tsc --noEmit && npm run build passes cleanly.",
+    "sourceTopic": "Dynamic spatial panning width expansion algorithms for single-channel chariot audio streams under low-VRAM thermal stress",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2027-01-02T06:52:36.625Z"
   }
 ]
